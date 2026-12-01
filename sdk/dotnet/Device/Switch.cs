@@ -77,6 +77,7 @@ namespace Pulumi.JuniperMist.Device
         /// This disables the default behavior of a cloud-ready switch/gateway being managed/configured by Mist. Setting this to `True` means you want to disable the default behavior and do not want the device to be Mist-managed.
         /// </summary>
         [Output("disableAutoConfig")]
+        [Obsolete(@"This attribute is being deprecated, please use `MistConfigured` instead")]
         public Output<bool> DisableAutoConfig { get; private set; } = null!;
 
         /// <summary>
@@ -143,6 +144,7 @@ namespace Pulumi.JuniperMist.Device
         /// An adopted switch/gateway will not be managed/configured by Mist by default. Setting this parameter to `True` enables the adopted switch/gateway to be managed/configured by Mist. Deprecated in favour of mist_configured, which is more intuitive and can be used for both adopted and claimed devices.
         /// </summary>
         [Output("managed")]
+        [Obsolete(@"This attribute is being deprecated, please use `MistConfigured` instead")]
         public Output<bool> Managed { get; private set; } = null!;
 
         /// <summary>
@@ -481,6 +483,7 @@ namespace Pulumi.JuniperMist.Device
         /// This disables the default behavior of a cloud-ready switch/gateway being managed/configured by Mist. Setting this to `True` means you want to disable the default behavior and do not want the device to be Mist-managed.
         /// </summary>
         [Input("disableAutoConfig")]
+        [Obsolete(@"This attribute is being deprecated, please use `MistConfigured` instead")]
         public Input<bool>? DisableAutoConfig { get; set; }
 
         [Input("dnsServers")]
@@ -553,6 +556,7 @@ namespace Pulumi.JuniperMist.Device
         /// An adopted switch/gateway will not be managed/configured by Mist by default. Setting this parameter to `True` enables the adopted switch/gateway to be managed/configured by Mist. Deprecated in favour of mist_configured, which is more intuitive and can be used for both adopted and claimed devices.
         /// </summary>
         [Input("managed")]
+        [Obsolete(@"This attribute is being deprecated, please use `MistConfigured` instead")]
         public Input<bool>? Managed { get; set; }
 
         /// <summary>
@@ -894,6 +898,7 @@ namespace Pulumi.JuniperMist.Device
         /// This disables the default behavior of a cloud-ready switch/gateway being managed/configured by Mist. Setting this to `True` means you want to disable the default behavior and do not want the device to be Mist-managed.
         /// </summary>
         [Input("disableAutoConfig")]
+        [Obsolete(@"This attribute is being deprecated, please use `MistConfigured` instead")]
         public Input<bool>? DisableAutoConfig { get; set; }
 
         [Input("dnsServers")]
@@ -990,6 +995,7 @@ namespace Pulumi.JuniperMist.Device
         /// An adopted switch/gateway will not be managed/configured by Mist by default. Setting this parameter to `True` enables the adopted switch/gateway to be managed/configured by Mist. Deprecated in favour of mist_configured, which is more intuitive and can be used for both adopted and claimed devices.
         /// </summary>
         [Input("managed")]
+        [Obsolete(@"This attribute is being deprecated, please use `MistConfigured` instead")]
         public Input<bool>? Managed { get; set; }
 
         /// <summary>

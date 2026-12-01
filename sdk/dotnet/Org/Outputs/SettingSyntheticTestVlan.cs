@@ -16,6 +16,7 @@ namespace Pulumi.JuniperMist.Org.Outputs
         /// <summary>
         /// Deprecated custom URLs tested by VLAN-based synthetic probes
         /// </summary>
+        [Obsolete(@"This attribute is deprecated.")]
         public readonly ImmutableArray<string> CustomTestUrls;
         /// <summary>
         /// For some vlans where we don't want this to run
@@ -40,7 +41,9 @@ namespace Pulumi.JuniperMist.Org.Outputs
 
             ImmutableArray<string> vlanIds)
         {
+#pragma warning disable CS0618
             CustomTestUrls = customTestUrls;
+#pragma warning restore CS0618
             Disabled = disabled;
             Probes = probes;
             VlanIds = vlanIds;

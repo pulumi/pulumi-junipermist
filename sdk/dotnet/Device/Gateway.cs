@@ -156,6 +156,7 @@ namespace Pulumi.JuniperMist.Device
         /// Whether the device is managed by Mist. Deprecated in favour of mist_configured.
         /// </summary>
         [Output("managed")]
+        [Obsolete(@"This attribute is being deprecated, please use `MistConfigured` instead")]
         public Output<bool> Managed { get; private set; } = null!;
 
         /// <summary>
@@ -494,6 +495,7 @@ namespace Pulumi.JuniperMist.Device
         /// Whether the device is managed by Mist. Deprecated in favour of mist_configured.
         /// </summary>
         [Input("managed")]
+        [Obsolete(@"This attribute is being deprecated, please use `MistConfigured` instead")]
         public Input<bool>? Managed { get; set; }
 
         /// <summary>
@@ -853,6 +855,7 @@ namespace Pulumi.JuniperMist.Device
         /// Whether the device is managed by Mist. Deprecated in favour of mist_configured.
         /// </summary>
         [Input("managed")]
+        [Obsolete(@"This attribute is being deprecated, please use `MistConfigured` instead")]
         public Input<bool>? Managed { get; set; }
 
         /// <summary>
