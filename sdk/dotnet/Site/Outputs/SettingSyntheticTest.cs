@@ -32,6 +32,7 @@ namespace Pulumi.JuniperMist.Site.Outputs
         /// <summary>
         /// Deprecated VLAN-based synthetic test settings
         /// </summary>
+        [Obsolete(@"This attribute is deprecated.")]
         public readonly ImmutableArray<Outputs.SettingSyntheticTestVlan> Vlans;
         /// <summary>
         /// WAN speedtest settings for synthetic tests
@@ -56,7 +57,9 @@ namespace Pulumi.JuniperMist.Site.Outputs
             CustomProbes = customProbes;
             Disabled = disabled;
             LanNetworks = lanNetworks;
+#pragma warning disable CS0618
             Vlans = vlans;
+#pragma warning restore CS0618
             WanSpeedtest = wanSpeedtest;
         }
     }

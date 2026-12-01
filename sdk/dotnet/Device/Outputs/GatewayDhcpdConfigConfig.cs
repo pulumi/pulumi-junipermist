@@ -20,6 +20,7 @@ namespace Pulumi.JuniperMist.Device.Outputs
         /// <summary>
         /// If `Type`==`Local` or `Type6`==`Local`, DNS search suffixes advertised to DHCP clients
         /// </summary>
+        [Obsolete(@"Configuring `DnsSuffix` is deprecated and will not be supported in the future, please configure Code 15 or Code 119 in Server `Options` instead")]
         public readonly ImmutableArray<string> DnsSuffixes;
         /// <summary>
         /// If `Type`==`Local` or `Type6`==`Local`, fixed client bindings for local DHCP service
@@ -114,7 +115,9 @@ namespace Pulumi.JuniperMist.Device.Outputs
             ImmutableDictionary<string, Outputs.GatewayDhcpdConfigConfigVendorEncapsulated>? vendorEncapsulated)
         {
             DnsServers = dnsServers;
+#pragma warning disable CS0618
             DnsSuffixes = dnsSuffixes;
+#pragma warning restore CS0618
             FixedBindings = fixedBindings;
             Gateway = gateway;
             Ip6End = ip6End;
