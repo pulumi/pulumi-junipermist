@@ -5,7 +5,10 @@ package com.pulumi.junipermist.device.inputs;
 
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
+import com.pulumi.junipermist.device.inputs.SwitchVrfConfigVrfsArgs;
 import java.lang.Boolean;
+import java.lang.String;
+import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -30,10 +33,26 @@ public final class SwitchVrfConfigArgs extends com.pulumi.resources.ResourceArgs
         return Optional.ofNullable(this.enabled);
     }
 
+    /**
+     * Per-device settings for each VRF instance. Property key is the VRF instance name
+     * 
+     */
+    @Import(name="vrfs")
+    private @Nullable Output<Map<String,SwitchVrfConfigVrfsArgs>> vrfs;
+
+    /**
+     * @return Per-device settings for each VRF instance. Property key is the VRF instance name
+     * 
+     */
+    public Optional<Output<Map<String,SwitchVrfConfigVrfsArgs>>> vrfs() {
+        return Optional.ofNullable(this.vrfs);
+    }
+
     private SwitchVrfConfigArgs() {}
 
     private SwitchVrfConfigArgs(SwitchVrfConfigArgs $) {
         this.enabled = $.enabled;
+        this.vrfs = $.vrfs;
     }
 
     public static Builder builder() {
@@ -73,6 +92,27 @@ public final class SwitchVrfConfigArgs extends com.pulumi.resources.ResourceArgs
          */
         public Builder enabled(Boolean enabled) {
             return enabled(Output.of(enabled));
+        }
+
+        /**
+         * @param vrfs Per-device settings for each VRF instance. Property key is the VRF instance name
+         * 
+         * @return builder
+         * 
+         */
+        public Builder vrfs(@Nullable Output<Map<String,SwitchVrfConfigVrfsArgs>> vrfs) {
+            $.vrfs = vrfs;
+            return this;
+        }
+
+        /**
+         * @param vrfs Per-device settings for each VRF instance. Property key is the VRF instance name
+         * 
+         * @return builder
+         * 
+         */
+        public Builder vrfs(Map<String,SwitchVrfConfigVrfsArgs> vrfs) {
+            return vrfs(Output.of(vrfs));
         }
 
         public SwitchVrfConfigArgs build() {

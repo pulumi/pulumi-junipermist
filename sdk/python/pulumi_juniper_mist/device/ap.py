@@ -55,6 +55,7 @@ class ApArgs:
                  usb_config: pulumi.Input[Optional['ApUsbConfigArgs']] = None,
                  uwb_config: pulumi.Input[Optional['ApUwbConfigArgs']] = None,
                  vars: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 vostio: pulumi.Input[Optional['ApVostioArgs']] = None,
                  x: pulumi.Input[Optional[_builtins.float]] = None,
                  y: pulumi.Input[Optional[_builtins.float]] = None,
                  zigbee_config: pulumi.Input[Optional['ApZigbeeConfigArgs']] = None):
@@ -78,7 +79,7 @@ class ApArgs:
         :param pulumi.Input['ApIpConfigArgs'] ip_config: Management IP addressing settings for this access point
         :param pulumi.Input['ApLacpConfigArgs'] lacp_config: Link aggregation settings for supported AP Ethernet uplinks
         :param pulumi.Input['ApLedArgs'] led: Indicator light behavior settings for this access point
-        :param pulumi.Input[_builtins.bool] locked: Whether this map is considered locked down
+        :param pulumi.Input[_builtins.bool] locked: Whether this AP is considered locked (placement / orientation has been vetted)
         :param pulumi.Input[_builtins.str] map_id: Map where the device belongs to
         :param pulumi.Input['ApMeshArgs'] mesh: Wireless mesh role and band settings for this access point
         :param pulumi.Input['ApMqttConfigArgs'] mqtt_config: MQTT broker publishing settings for this access point
@@ -94,6 +95,7 @@ class ApArgs:
         :param pulumi.Input['ApUsbConfigArgs'] usb_config: Legacy USB integration settings for this access point
         :param pulumi.Input['ApUwbConfigArgs'] uwb_config: UWB RTLS / OMLOX asset-visibility settings; overrides the device profile and site-level `uwb_config`
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] vars: Variable values that override site variables for this access point
+        :param pulumi.Input['ApVostioArgs'] vostio: Vostio (ASSA ABLOY) ZigBee network credentials. Only relevant when `zigbee_config.type`==`vostio`
         :param pulumi.Input[_builtins.float] x: Horizontal map position of the AP, in pixels
         :param pulumi.Input[_builtins.float] y: Vertical map position of the AP, in pixels
         :param pulumi.Input['ApZigbeeConfigArgs'] zigbee_config: Zigbee radio and network settings for this access point
@@ -164,6 +166,8 @@ class ApArgs:
             pulumi.set(__self__, "uwb_config", uwb_config)
         if vars is not None:
             pulumi.set(__self__, "vars", vars)
+        if vostio is not None:
+            pulumi.set(__self__, "vostio", vostio)
         if x is not None:
             pulumi.set(__self__, "x", x)
         if y is not None:
@@ -388,7 +392,7 @@ class ApArgs:
     @pulumi.getter
     def locked(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether this map is considered locked down
+        Whether this AP is considered locked (placement / orientation has been vetted)
         """
         return pulumi.get(self, "locked")
 
@@ -578,6 +582,18 @@ class ApArgs:
 
     @_builtins.property
     @pulumi.getter
+    def vostio(self) -> pulumi.Input[Optional['ApVostioArgs']]:
+        """
+        Vostio (ASSA ABLOY) ZigBee network credentials. Only relevant when `zigbee_config.type`==`vostio`
+        """
+        return pulumi.get(self, "vostio")
+
+    @vostio.setter
+    def vostio(self, value: pulumi.Input[Optional['ApVostioArgs']]):
+        pulumi.set(self, "vostio", value)
+
+    @_builtins.property
+    @pulumi.getter
     def x(self) -> pulumi.Input[Optional[_builtins.float]]:
         """
         Horizontal map position of the AP, in pixels
@@ -658,6 +674,7 @@ class _ApState:
                  usb_config: pulumi.Input[Optional['ApUsbConfigArgs']] = None,
                  uwb_config: pulumi.Input[Optional['ApUwbConfigArgs']] = None,
                  vars: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 vostio: pulumi.Input[Optional['ApVostioArgs']] = None,
                  x: pulumi.Input[Optional[_builtins.float]] = None,
                  y: pulumi.Input[Optional[_builtins.float]] = None,
                  zigbee_config: pulumi.Input[Optional['ApZigbeeConfigArgs']] = None):
@@ -683,7 +700,7 @@ class _ApState:
         :param pulumi.Input['ApIpConfigArgs'] ip_config: Management IP addressing settings for this access point
         :param pulumi.Input['ApLacpConfigArgs'] lacp_config: Link aggregation settings for supported AP Ethernet uplinks
         :param pulumi.Input['ApLedArgs'] led: Indicator light behavior settings for this access point
-        :param pulumi.Input[_builtins.bool] locked: Whether this map is considered locked down
+        :param pulumi.Input[_builtins.bool] locked: Whether this AP is considered locked (placement / orientation has been vetted)
         :param pulumi.Input[_builtins.str] mac: Access point MAC address used to identify the device
         :param pulumi.Input[_builtins.str] map_id: Map where the device belongs to
         :param pulumi.Input['ApMeshArgs'] mesh: Wireless mesh role and band settings for this access point
@@ -705,6 +722,7 @@ class _ApState:
         :param pulumi.Input['ApUsbConfigArgs'] usb_config: Legacy USB integration settings for this access point
         :param pulumi.Input['ApUwbConfigArgs'] uwb_config: UWB RTLS / OMLOX asset-visibility settings; overrides the device profile and site-level `uwb_config`
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] vars: Variable values that override site variables for this access point
+        :param pulumi.Input['ApVostioArgs'] vostio: Vostio (ASSA ABLOY) ZigBee network credentials. Only relevant when `zigbee_config.type`==`vostio`
         :param pulumi.Input[_builtins.float] x: Horizontal map position of the AP, in pixels
         :param pulumi.Input[_builtins.float] y: Vertical map position of the AP, in pixels
         :param pulumi.Input['ApZigbeeConfigArgs'] zigbee_config: Zigbee radio and network settings for this access point
@@ -793,6 +811,8 @@ class _ApState:
             pulumi.set(__self__, "uwb_config", uwb_config)
         if vars is not None:
             pulumi.set(__self__, "vars", vars)
+        if vostio is not None:
+            pulumi.set(__self__, "vostio", vostio)
         if x is not None:
             pulumi.set(__self__, "x", x)
         if y is not None:
@@ -1041,7 +1061,7 @@ class _ApState:
     @pulumi.getter
     def locked(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether this map is considered locked down
+        Whether this AP is considered locked (placement / orientation has been vetted)
         """
         return pulumi.get(self, "locked")
 
@@ -1303,6 +1323,18 @@ class _ApState:
 
     @_builtins.property
     @pulumi.getter
+    def vostio(self) -> pulumi.Input[Optional['ApVostioArgs']]:
+        """
+        Vostio (ASSA ABLOY) ZigBee network credentials. Only relevant when `zigbee_config.type`==`vostio`
+        """
+        return pulumi.get(self, "vostio")
+
+    @vostio.setter
+    def vostio(self, value: pulumi.Input[Optional['ApVostioArgs']]):
+        pulumi.set(self, "vostio", value)
+
+    @_builtins.property
+    @pulumi.getter
     def x(self) -> pulumi.Input[Optional[_builtins.float]]:
         """
         Horizontal map position of the AP, in pixels
@@ -1378,6 +1410,7 @@ class Ap(pulumi.CustomResource):
                  usb_config: pulumi.Input[Optional[Union['ApUsbConfigArgs', 'ApUsbConfigArgsDict', 'outputs.ApUsbConfig']]] = None,
                  uwb_config: pulumi.Input[Optional[Union['ApUwbConfigArgs', 'ApUwbConfigArgsDict', 'outputs.ApUwbConfig']]] = None,
                  vars: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 vostio: pulumi.Input[Optional[Union['ApVostioArgs', 'ApVostioArgsDict', 'outputs.ApVostio']]] = None,
                  x: pulumi.Input[Optional[_builtins.float]] = None,
                  y: pulumi.Input[Optional[_builtins.float]] = None,
                  zigbee_config: pulumi.Input[Optional[Union['ApZigbeeConfigArgs', 'ApZigbeeConfigArgsDict', 'outputs.ApZigbeeConfig']]] = None,
@@ -1415,7 +1448,7 @@ class Ap(pulumi.CustomResource):
         :param pulumi.Input[Union['ApIpConfigArgs', 'ApIpConfigArgsDict', 'outputs.ApIpConfig']] ip_config: Management IP addressing settings for this access point
         :param pulumi.Input[Union['ApLacpConfigArgs', 'ApLacpConfigArgsDict', 'outputs.ApLacpConfig']] lacp_config: Link aggregation settings for supported AP Ethernet uplinks
         :param pulumi.Input[Union['ApLedArgs', 'ApLedArgsDict', 'outputs.ApLed']] led: Indicator light behavior settings for this access point
-        :param pulumi.Input[_builtins.bool] locked: Whether this map is considered locked down
+        :param pulumi.Input[_builtins.bool] locked: Whether this AP is considered locked (placement / orientation has been vetted)
         :param pulumi.Input[_builtins.str] map_id: Map where the device belongs to
         :param pulumi.Input[Union['ApMeshArgs', 'ApMeshArgsDict', 'outputs.ApMesh']] mesh: Wireless mesh role and band settings for this access point
         :param pulumi.Input[Union['ApMqttConfigArgs', 'ApMqttConfigArgsDict', 'outputs.ApMqttConfig']] mqtt_config: MQTT broker publishing settings for this access point
@@ -1432,6 +1465,7 @@ class Ap(pulumi.CustomResource):
         :param pulumi.Input[Union['ApUsbConfigArgs', 'ApUsbConfigArgsDict', 'outputs.ApUsbConfig']] usb_config: Legacy USB integration settings for this access point
         :param pulumi.Input[Union['ApUwbConfigArgs', 'ApUwbConfigArgsDict', 'outputs.ApUwbConfig']] uwb_config: UWB RTLS / OMLOX asset-visibility settings; overrides the device profile and site-level `uwb_config`
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] vars: Variable values that override site variables for this access point
+        :param pulumi.Input[Union['ApVostioArgs', 'ApVostioArgsDict', 'outputs.ApVostio']] vostio: Vostio (ASSA ABLOY) ZigBee network credentials. Only relevant when `zigbee_config.type`==`vostio`
         :param pulumi.Input[_builtins.float] x: Horizontal map position of the AP, in pixels
         :param pulumi.Input[_builtins.float] y: Vertical map position of the AP, in pixels
         :param pulumi.Input[Union['ApZigbeeConfigArgs', 'ApZigbeeConfigArgsDict', 'outputs.ApZigbeeConfig']] zigbee_config: Zigbee radio and network settings for this access point
@@ -1506,6 +1540,7 @@ class Ap(pulumi.CustomResource):
                  usb_config: pulumi.Input[Optional[Union['ApUsbConfigArgs', 'ApUsbConfigArgsDict', 'outputs.ApUsbConfig']]] = None,
                  uwb_config: pulumi.Input[Optional[Union['ApUwbConfigArgs', 'ApUwbConfigArgsDict', 'outputs.ApUwbConfig']]] = None,
                  vars: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 vostio: pulumi.Input[Optional[Union['ApVostioArgs', 'ApVostioArgsDict', 'outputs.ApVostio']]] = None,
                  x: pulumi.Input[Optional[_builtins.float]] = None,
                  y: pulumi.Input[Optional[_builtins.float]] = None,
                  zigbee_config: pulumi.Input[Optional[Union['ApZigbeeConfigArgs', 'ApZigbeeConfigArgsDict', 'outputs.ApZigbeeConfig']]] = None,
@@ -1556,6 +1591,7 @@ class Ap(pulumi.CustomResource):
             __props__.__dict__["usb_config"] = usb_config
             __props__.__dict__["uwb_config"] = uwb_config
             __props__.__dict__["vars"] = vars
+            __props__.__dict__["vostio"] = vostio
             __props__.__dict__["x"] = x
             __props__.__dict__["y"] = y
             __props__.__dict__["zigbee_config"] = zigbee_config
@@ -1619,6 +1655,7 @@ class Ap(pulumi.CustomResource):
             usb_config: pulumi.Input[Optional[Union['ApUsbConfigArgs', 'ApUsbConfigArgsDict', 'outputs.ApUsbConfig']]] = None,
             uwb_config: pulumi.Input[Optional[Union['ApUwbConfigArgs', 'ApUwbConfigArgsDict', 'outputs.ApUwbConfig']]] = None,
             vars: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+            vostio: pulumi.Input[Optional[Union['ApVostioArgs', 'ApVostioArgsDict', 'outputs.ApVostio']]] = None,
             x: pulumi.Input[Optional[_builtins.float]] = None,
             y: pulumi.Input[Optional[_builtins.float]] = None,
             zigbee_config: pulumi.Input[Optional[Union['ApZigbeeConfigArgs', 'ApZigbeeConfigArgsDict', 'outputs.ApZigbeeConfig']]] = None) -> 'Ap':
@@ -1648,7 +1685,7 @@ class Ap(pulumi.CustomResource):
         :param pulumi.Input[Union['ApIpConfigArgs', 'ApIpConfigArgsDict', 'outputs.ApIpConfig']] ip_config: Management IP addressing settings for this access point
         :param pulumi.Input[Union['ApLacpConfigArgs', 'ApLacpConfigArgsDict', 'outputs.ApLacpConfig']] lacp_config: Link aggregation settings for supported AP Ethernet uplinks
         :param pulumi.Input[Union['ApLedArgs', 'ApLedArgsDict', 'outputs.ApLed']] led: Indicator light behavior settings for this access point
-        :param pulumi.Input[_builtins.bool] locked: Whether this map is considered locked down
+        :param pulumi.Input[_builtins.bool] locked: Whether this AP is considered locked (placement / orientation has been vetted)
         :param pulumi.Input[_builtins.str] mac: Access point MAC address used to identify the device
         :param pulumi.Input[_builtins.str] map_id: Map where the device belongs to
         :param pulumi.Input[Union['ApMeshArgs', 'ApMeshArgsDict', 'outputs.ApMesh']] mesh: Wireless mesh role and band settings for this access point
@@ -1670,6 +1707,7 @@ class Ap(pulumi.CustomResource):
         :param pulumi.Input[Union['ApUsbConfigArgs', 'ApUsbConfigArgsDict', 'outputs.ApUsbConfig']] usb_config: Legacy USB integration settings for this access point
         :param pulumi.Input[Union['ApUwbConfigArgs', 'ApUwbConfigArgsDict', 'outputs.ApUwbConfig']] uwb_config: UWB RTLS / OMLOX asset-visibility settings; overrides the device profile and site-level `uwb_config`
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] vars: Variable values that override site variables for this access point
+        :param pulumi.Input[Union['ApVostioArgs', 'ApVostioArgsDict', 'outputs.ApVostio']] vostio: Vostio (ASSA ABLOY) ZigBee network credentials. Only relevant when `zigbee_config.type`==`vostio`
         :param pulumi.Input[_builtins.float] x: Horizontal map position of the AP, in pixels
         :param pulumi.Input[_builtins.float] y: Vertical map position of the AP, in pixels
         :param pulumi.Input[Union['ApZigbeeConfigArgs', 'ApZigbeeConfigArgsDict', 'outputs.ApZigbeeConfig']] zigbee_config: Zigbee radio and network settings for this access point
@@ -1720,6 +1758,7 @@ class Ap(pulumi.CustomResource):
         __props__.__dict__["usb_config"] = usb_config
         __props__.__dict__["uwb_config"] = uwb_config
         __props__.__dict__["vars"] = vars
+        __props__.__dict__["vostio"] = vostio
         __props__.__dict__["x"] = x
         __props__.__dict__["y"] = y
         __props__.__dict__["zigbee_config"] = zigbee_config
@@ -1770,6 +1809,7 @@ class Ap(pulumi.CustomResource):
             usb_config: pulumi.Input[Optional[Union['ApUsbConfigArgs', 'ApUsbConfigArgsDict', 'outputs.ApUsbConfig']]] = None,
             uwb_config: pulumi.Input[Optional[Union['ApUwbConfigArgs', 'ApUwbConfigArgsDict', 'outputs.ApUwbConfig']]] = None,
             vars: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+            vostio: pulumi.Input[Optional[Union['ApVostioArgs', 'ApVostioArgsDict', 'outputs.ApVostio']]] = None,
             x: pulumi.Input[Optional[_builtins.float]] = None,
             y: pulumi.Input[Optional[_builtins.float]] = None,
             zigbee_config: pulumi.Input[Optional[Union['ApZigbeeConfigArgs', 'ApZigbeeConfigArgsDict', 'outputs.ApZigbeeConfig']]] = None) -> pulumi.Output[bool]:
@@ -1816,6 +1856,7 @@ class Ap(pulumi.CustomResource):
         __props__["usbConfig"] = usb_config
         __props__["uwbConfig"] = uwb_config
         __props__["vars"] = vars
+        __props__["vostio"] = vostio
         __props__["x"] = x
         __props__["y"] = y
         __props__["zigbeeConfig"] = zigbee_config
@@ -1982,7 +2023,7 @@ class Ap(pulumi.CustomResource):
     @pulumi.getter
     def locked(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        Whether this map is considered locked down
+        Whether this AP is considered locked (placement / orientation has been vetted)
         """
         return pulumi.get(self, "locked")
 
@@ -2153,6 +2194,14 @@ class Ap(pulumi.CustomResource):
         Variable values that override site variables for this access point
         """
         return pulumi.get(self, "vars")
+
+    @_builtins.property
+    @pulumi.getter
+    def vostio(self) -> pulumi.Output[Optional['outputs.ApVostio']]:
+        """
+        Vostio (ASSA ABLOY) ZigBee network credentials. Only relevant when `zigbee_config.type`==`vostio`
+        """
+        return pulumi.get(self, "vostio")
 
     @_builtins.property
     @pulumi.getter

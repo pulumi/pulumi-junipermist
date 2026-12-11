@@ -29,6 +29,10 @@ namespace Pulumi.JuniperMist.Org.Outputs
         /// enum: `Bgp`, `Direct`, `Evpn`, `Ospf`, `Static`
         /// </summary>
         public readonly ImmutableArray<string> Protocols;
+        /// <summary>
+        /// Optional route-tag values to match (1-4294967295), supported on AOS-CX. A route matches when its tag is any value in this list. `extra_routes.tag` remains a scalar integer that sets the tag on a static route
+        /// </summary>
+        public readonly ImmutableArray<int> Tags;
 
         [OutputConstructor]
         private NetworktemplateRoutingPoliciesTermMatching(
@@ -38,12 +42,15 @@ namespace Pulumi.JuniperMist.Org.Outputs
 
             ImmutableArray<string> prefixes,
 
-            ImmutableArray<string> protocols)
+            ImmutableArray<string> protocols,
+
+            ImmutableArray<int> tags)
         {
             AsPaths = asPaths;
             Communities = communities;
             Prefixes = prefixes;
             Protocols = protocols;
+            Tags = tags;
         }
     }
 }

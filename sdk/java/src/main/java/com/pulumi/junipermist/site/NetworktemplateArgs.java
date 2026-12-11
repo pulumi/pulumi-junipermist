@@ -12,6 +12,7 @@ import com.pulumi.junipermist.site.inputs.NetworktemplateDhcpSnoopingArgs;
 import com.pulumi.junipermist.site.inputs.NetworktemplateExtraRoutes6Args;
 import com.pulumi.junipermist.site.inputs.NetworktemplateExtraRoutesArgs;
 import com.pulumi.junipermist.site.inputs.NetworktemplateMistNacArgs;
+import com.pulumi.junipermist.site.inputs.NetworktemplateMnhaConfigArgs;
 import com.pulumi.junipermist.site.inputs.NetworktemplateNetworksArgs;
 import com.pulumi.junipermist.site.inputs.NetworktemplateOspfAreasArgs;
 import com.pulumi.junipermist.site.inputs.NetworktemplatePortMirroringArgs;
@@ -200,6 +201,21 @@ public final class NetworktemplateArgs extends com.pulumi.resources.ResourceArgs
      */
     public Optional<Output<NetworktemplateMistNacArgs>> mistNac() {
         return Optional.ofNullable(this.mistNac);
+    }
+
+    /**
+     * Multi-Node HA (MNHA) settings for SRX devices at the site, shared and inherited by both node device objects
+     * 
+     */
+    @Import(name="mnhaConfig")
+    private @Nullable Output<NetworktemplateMnhaConfigArgs> mnhaConfig;
+
+    /**
+     * @return Multi-Node HA (MNHA) settings for SRX devices at the site, shared and inherited by both node device objects
+     * 
+     */
+    public Optional<Output<NetworktemplateMnhaConfigArgs>> mnhaConfig() {
+        return Optional.ofNullable(this.mnhaConfig);
     }
 
     /**
@@ -441,6 +457,7 @@ public final class NetworktemplateArgs extends com.pulumi.resources.ResourceArgs
         this.extraRoutes = $.extraRoutes;
         this.extraRoutes6 = $.extraRoutes6;
         this.mistNac = $.mistNac;
+        this.mnhaConfig = $.mnhaConfig;
         this.networks = $.networks;
         this.ntpServers = $.ntpServers;
         this.ospfAreas = $.ospfAreas;
@@ -755,6 +772,27 @@ public final class NetworktemplateArgs extends com.pulumi.resources.ResourceArgs
          */
         public Builder mistNac(NetworktemplateMistNacArgs mistNac) {
             return mistNac(Output.of(mistNac));
+        }
+
+        /**
+         * @param mnhaConfig Multi-Node HA (MNHA) settings for SRX devices at the site, shared and inherited by both node device objects
+         * 
+         * @return builder
+         * 
+         */
+        public Builder mnhaConfig(@Nullable Output<NetworktemplateMnhaConfigArgs> mnhaConfig) {
+            $.mnhaConfig = mnhaConfig;
+            return this;
+        }
+
+        /**
+         * @param mnhaConfig Multi-Node HA (MNHA) settings for SRX devices at the site, shared and inherited by both node device objects
+         * 
+         * @return builder
+         * 
+         */
+        public Builder mnhaConfig(NetworktemplateMnhaConfigArgs mnhaConfig) {
+            return mnhaConfig(Output.of(mnhaConfig));
         }
 
         /**

@@ -17,11 +17,19 @@ namespace Pulumi.JuniperMist.Device.Outputs
         /// Whether to enable VRF (when supported on the device)
         /// </summary>
         public readonly bool? Enabled;
+        /// <summary>
+        /// Per-device settings for each VRF instance. Property key is the VRF instance name
+        /// </summary>
+        public readonly ImmutableDictionary<string, Outputs.SwitchVrfConfigVrfs>? Vrfs;
 
         [OutputConstructor]
-        private SwitchVrfConfig(bool? enabled)
+        private SwitchVrfConfig(
+            bool? enabled,
+
+            ImmutableDictionary<string, Outputs.SwitchVrfConfigVrfs>? vrfs)
         {
             Enabled = enabled;
+            Vrfs = vrfs;
         }
     }
 }

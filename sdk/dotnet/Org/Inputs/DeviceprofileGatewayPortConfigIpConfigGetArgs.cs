@@ -61,6 +61,12 @@ namespace Pulumi.JuniperMist.Org.Inputs
         public Input<string>? Ip6 { get; set; }
 
         /// <summary>
+        /// For SRX MNHA only. Virtual IP address shared by the two nodes on this interface
+        /// </summary>
+        [Input("mnhaVip")]
+        public Input<string>? MnhaVip { get; set; }
+
+        /// <summary>
         /// Used only if `Subnet` is not specified in `Networks`. Interface Netmask (i.e. "/24") or a Variable (i.e. "{{myvar}}")
         /// </summary>
         [Input("netmask")]

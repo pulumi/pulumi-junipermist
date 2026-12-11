@@ -73,9 +73,11 @@ import (
 type Wxtag struct {
 	pulumi.CustomResourceState
 
+	// If `type`==`gbpResource`, list of GBP tag numbers (1-65535) of the peer to match; empty/omitted matches any local peer
+	GbpTags pulumi.IntArrayOutput `pulumi:"gbpTags"`
 	// If `type`==`client`, Client MAC address
 	Mac pulumi.StringPtrOutput `pulumi:"mac"`
-	// Required if `type`==`match`; attribute compared against `values`. enum: `apId`, `app`, `assetMac`, `clientMac`, `hostname`, `ipRangeSubnet`, `port`, `pskName`, `pskRole`, `radiusAttr`, `radiusClass`, `radiusGroup`, `radiusUsername`, `sdkclientUuid`, `wlanId`.
+	// Required if `type`==`match`; attribute compared against `values`. enum: `apId`, `app`, `assetMac`, `clientMac`, `gbpTag`, `hostname`, `ipRangeSubnet`, `port`, `pskName`, `pskRole`, `radiusAttr`, `radiusClass`, `radiusGroup`, `radiusUsername`, `sdkclientUuid`, `wlanId`.
 	Match pulumi.StringPtrOutput `pulumi:"match"`
 	// Display name of the WxLAN tag
 	Name pulumi.StringOutput `pulumi:"name"`
@@ -83,9 +85,9 @@ type Wxtag struct {
 	Op pulumi.StringPtrOutput `pulumi:"op"`
 	// Owning organization associated with this WxLAN tag
 	OrgId pulumi.StringOutput `pulumi:"orgId"`
-	// Traffic match specifications used when `type`==`spec`
+	// Traffic match specifications used when `type`==`spec` or `type`==`gbpResource`
 	Specs WxtagSpecArrayOutput `pulumi:"specs"`
-	// Kind of WxLAN tag and how it is populated. enum: `client`, `match`, `resource`, `spec`, `subnet`, `vlan`.
+	// Kind of WxLAN tag and how it is populated. enum: `client`, `gbpResource`, `match`, `resource`, `spec`, `subnet`, `vlan`.
 	Type pulumi.StringOutput `pulumi:"type"`
 	// Comparison values for the selected `match` attribute when `type`==`match`
 	Values pulumi.StringArrayOutput `pulumi:"values"`
@@ -129,9 +131,11 @@ func GetWxtag(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Wxtag resources.
 type wxtagState struct {
+	// If `type`==`gbpResource`, list of GBP tag numbers (1-65535) of the peer to match; empty/omitted matches any local peer
+	GbpTags []int `pulumi:"gbpTags"`
 	// If `type`==`client`, Client MAC address
 	Mac *string `pulumi:"mac"`
-	// Required if `type`==`match`; attribute compared against `values`. enum: `apId`, `app`, `assetMac`, `clientMac`, `hostname`, `ipRangeSubnet`, `port`, `pskName`, `pskRole`, `radiusAttr`, `radiusClass`, `radiusGroup`, `radiusUsername`, `sdkclientUuid`, `wlanId`.
+	// Required if `type`==`match`; attribute compared against `values`. enum: `apId`, `app`, `assetMac`, `clientMac`, `gbpTag`, `hostname`, `ipRangeSubnet`, `port`, `pskName`, `pskRole`, `radiusAttr`, `radiusClass`, `radiusGroup`, `radiusUsername`, `sdkclientUuid`, `wlanId`.
 	Match *string `pulumi:"match"`
 	// Display name of the WxLAN tag
 	Name *string `pulumi:"name"`
@@ -139,9 +143,9 @@ type wxtagState struct {
 	Op *string `pulumi:"op"`
 	// Owning organization associated with this WxLAN tag
 	OrgId *string `pulumi:"orgId"`
-	// Traffic match specifications used when `type`==`spec`
+	// Traffic match specifications used when `type`==`spec` or `type`==`gbpResource`
 	Specs []WxtagSpec `pulumi:"specs"`
-	// Kind of WxLAN tag and how it is populated. enum: `client`, `match`, `resource`, `spec`, `subnet`, `vlan`.
+	// Kind of WxLAN tag and how it is populated. enum: `client`, `gbpResource`, `match`, `resource`, `spec`, `subnet`, `vlan`.
 	Type *string `pulumi:"type"`
 	// Comparison values for the selected `match` attribute when `type`==`match`
 	Values []string `pulumi:"values"`
@@ -150,9 +154,11 @@ type wxtagState struct {
 }
 
 type WxtagState struct {
+	// If `type`==`gbpResource`, list of GBP tag numbers (1-65535) of the peer to match; empty/omitted matches any local peer
+	GbpTags pulumi.IntArrayInput
 	// If `type`==`client`, Client MAC address
 	Mac pulumi.StringPtrInput
-	// Required if `type`==`match`; attribute compared against `values`. enum: `apId`, `app`, `assetMac`, `clientMac`, `hostname`, `ipRangeSubnet`, `port`, `pskName`, `pskRole`, `radiusAttr`, `radiusClass`, `radiusGroup`, `radiusUsername`, `sdkclientUuid`, `wlanId`.
+	// Required if `type`==`match`; attribute compared against `values`. enum: `apId`, `app`, `assetMac`, `clientMac`, `gbpTag`, `hostname`, `ipRangeSubnet`, `port`, `pskName`, `pskRole`, `radiusAttr`, `radiusClass`, `radiusGroup`, `radiusUsername`, `sdkclientUuid`, `wlanId`.
 	Match pulumi.StringPtrInput
 	// Display name of the WxLAN tag
 	Name pulumi.StringPtrInput
@@ -160,9 +166,9 @@ type WxtagState struct {
 	Op pulumi.StringPtrInput
 	// Owning organization associated with this WxLAN tag
 	OrgId pulumi.StringPtrInput
-	// Traffic match specifications used when `type`==`spec`
+	// Traffic match specifications used when `type`==`spec` or `type`==`gbpResource`
 	Specs WxtagSpecArrayInput
-	// Kind of WxLAN tag and how it is populated. enum: `client`, `match`, `resource`, `spec`, `subnet`, `vlan`.
+	// Kind of WxLAN tag and how it is populated. enum: `client`, `gbpResource`, `match`, `resource`, `spec`, `subnet`, `vlan`.
 	Type pulumi.StringPtrInput
 	// Comparison values for the selected `match` attribute when `type`==`match`
 	Values pulumi.StringArrayInput
@@ -181,9 +187,11 @@ func WxtagExists(ctx *pulumi.Context,
 }
 
 type wxtagArgs struct {
+	// If `type`==`gbpResource`, list of GBP tag numbers (1-65535) of the peer to match; empty/omitted matches any local peer
+	GbpTags []int `pulumi:"gbpTags"`
 	// If `type`==`client`, Client MAC address
 	Mac *string `pulumi:"mac"`
-	// Required if `type`==`match`; attribute compared against `values`. enum: `apId`, `app`, `assetMac`, `clientMac`, `hostname`, `ipRangeSubnet`, `port`, `pskName`, `pskRole`, `radiusAttr`, `radiusClass`, `radiusGroup`, `radiusUsername`, `sdkclientUuid`, `wlanId`.
+	// Required if `type`==`match`; attribute compared against `values`. enum: `apId`, `app`, `assetMac`, `clientMac`, `gbpTag`, `hostname`, `ipRangeSubnet`, `port`, `pskName`, `pskRole`, `radiusAttr`, `radiusClass`, `radiusGroup`, `radiusUsername`, `sdkclientUuid`, `wlanId`.
 	Match *string `pulumi:"match"`
 	// Display name of the WxLAN tag
 	Name *string `pulumi:"name"`
@@ -191,9 +199,9 @@ type wxtagArgs struct {
 	Op *string `pulumi:"op"`
 	// Owning organization associated with this WxLAN tag
 	OrgId string `pulumi:"orgId"`
-	// Traffic match specifications used when `type`==`spec`
+	// Traffic match specifications used when `type`==`spec` or `type`==`gbpResource`
 	Specs []WxtagSpec `pulumi:"specs"`
-	// Kind of WxLAN tag and how it is populated. enum: `client`, `match`, `resource`, `spec`, `subnet`, `vlan`.
+	// Kind of WxLAN tag and how it is populated. enum: `client`, `gbpResource`, `match`, `resource`, `spec`, `subnet`, `vlan`.
 	Type string `pulumi:"type"`
 	// Comparison values for the selected `match` attribute when `type`==`match`
 	Values []string `pulumi:"values"`
@@ -203,9 +211,11 @@ type wxtagArgs struct {
 
 // The set of arguments for constructing a Wxtag resource.
 type WxtagArgs struct {
+	// If `type`==`gbpResource`, list of GBP tag numbers (1-65535) of the peer to match; empty/omitted matches any local peer
+	GbpTags pulumi.IntArrayInput
 	// If `type`==`client`, Client MAC address
 	Mac pulumi.StringPtrInput
-	// Required if `type`==`match`; attribute compared against `values`. enum: `apId`, `app`, `assetMac`, `clientMac`, `hostname`, `ipRangeSubnet`, `port`, `pskName`, `pskRole`, `radiusAttr`, `radiusClass`, `radiusGroup`, `radiusUsername`, `sdkclientUuid`, `wlanId`.
+	// Required if `type`==`match`; attribute compared against `values`. enum: `apId`, `app`, `assetMac`, `clientMac`, `gbpTag`, `hostname`, `ipRangeSubnet`, `port`, `pskName`, `pskRole`, `radiusAttr`, `radiusClass`, `radiusGroup`, `radiusUsername`, `sdkclientUuid`, `wlanId`.
 	Match pulumi.StringPtrInput
 	// Display name of the WxLAN tag
 	Name pulumi.StringPtrInput
@@ -213,9 +223,9 @@ type WxtagArgs struct {
 	Op pulumi.StringPtrInput
 	// Owning organization associated with this WxLAN tag
 	OrgId pulumi.StringInput
-	// Traffic match specifications used when `type`==`spec`
+	// Traffic match specifications used when `type`==`spec` or `type`==`gbpResource`
 	Specs WxtagSpecArrayInput
-	// Kind of WxLAN tag and how it is populated. enum: `client`, `match`, `resource`, `spec`, `subnet`, `vlan`.
+	// Kind of WxLAN tag and how it is populated. enum: `client`, `gbpResource`, `match`, `resource`, `spec`, `subnet`, `vlan`.
 	Type pulumi.StringInput
 	// Comparison values for the selected `match` attribute when `type`==`match`
 	Values pulumi.StringArrayInput
@@ -310,12 +320,17 @@ func (o WxtagOutput) ToWxtagOutputWithContext(ctx context.Context) WxtagOutput {
 	return o
 }
 
+// If `type`==`gbpResource`, list of GBP tag numbers (1-65535) of the peer to match; empty/omitted matches any local peer
+func (o WxtagOutput) GbpTags() pulumi.IntArrayOutput {
+	return o.ApplyT(func(v *Wxtag) pulumi.IntArrayOutput { return v.GbpTags }).(pulumi.IntArrayOutput)
+}
+
 // If `type`==`client`, Client MAC address
 func (o WxtagOutput) Mac() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Wxtag) pulumi.StringPtrOutput { return v.Mac }).(pulumi.StringPtrOutput)
 }
 
-// Required if `type`==`match`; attribute compared against `values`. enum: `apId`, `app`, `assetMac`, `clientMac`, `hostname`, `ipRangeSubnet`, `port`, `pskName`, `pskRole`, `radiusAttr`, `radiusClass`, `radiusGroup`, `radiusUsername`, `sdkclientUuid`, `wlanId`.
+// Required if `type`==`match`; attribute compared against `values`. enum: `apId`, `app`, `assetMac`, `clientMac`, `gbpTag`, `hostname`, `ipRangeSubnet`, `port`, `pskName`, `pskRole`, `radiusAttr`, `radiusClass`, `radiusGroup`, `radiusUsername`, `sdkclientUuid`, `wlanId`.
 func (o WxtagOutput) Match() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Wxtag) pulumi.StringPtrOutput { return v.Match }).(pulumi.StringPtrOutput)
 }
@@ -335,12 +350,12 @@ func (o WxtagOutput) OrgId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Wxtag) pulumi.StringOutput { return v.OrgId }).(pulumi.StringOutput)
 }
 
-// Traffic match specifications used when `type`==`spec`
+// Traffic match specifications used when `type`==`spec` or `type`==`gbpResource`
 func (o WxtagOutput) Specs() WxtagSpecArrayOutput {
 	return o.ApplyT(func(v *Wxtag) WxtagSpecArrayOutput { return v.Specs }).(WxtagSpecArrayOutput)
 }
 
-// Kind of WxLAN tag and how it is populated. enum: `client`, `match`, `resource`, `spec`, `subnet`, `vlan`.
+// Kind of WxLAN tag and how it is populated. enum: `client`, `gbpResource`, `match`, `resource`, `spec`, `subnet`, `vlan`.
 func (o WxtagOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v *Wxtag) pulumi.StringOutput { return v.Type }).(pulumi.StringOutput)
 }

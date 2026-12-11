@@ -18,6 +18,18 @@ namespace Pulumi.JuniperMist.Device.Inputs
         [Input("enabled")]
         public Input<bool>? Enabled { get; set; }
 
+        [Input("vrfs")]
+        private InputMap<Inputs.SwitchVrfConfigVrfsGetArgs>? _vrfs;
+
+        /// <summary>
+        /// Per-device settings for each VRF instance. Property key is the VRF instance name
+        /// </summary>
+        public InputMap<Inputs.SwitchVrfConfigVrfsGetArgs> Vrfs
+        {
+            get => _vrfs ?? (_vrfs = new InputMap<Inputs.SwitchVrfConfigVrfsGetArgs>());
+            set => _vrfs = value;
+        }
+
         public SwitchVrfConfigGetArgs()
         {
         }

@@ -33,14 +33,14 @@ public final class ApUsbConfigArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Only if `type`==`imagotag`, channel selection, not needed by default, required for manual channel override only
+     * Only if `type`==`imagotag`, channel selection, 0-10, not needed by default, required for manual channel override only
      * 
      */
     @Import(name="channel")
     private @Nullable Output<Integer> channel;
 
     /**
-     * @return Only if `type`==`imagotag`, channel selection, not needed by default, required for manual channel override only
+     * @return Only if `type`==`imagotag`, channel selection, 0-10, not needed by default, required for manual channel override only
      * 
      */
     public Optional<Output<Integer>> channel() {
@@ -93,14 +93,14 @@ public final class ApUsbConfigArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * USB integration type for this legacy AP USB configuration. enum: `hanshow`, `imagotag`, `solum`.
+     * USB integration type for this legacy AP USB configuration. enum: `hanshow`, `imagotag`, `solum`, `vusion`.
      * 
      */
     @Import(name="type")
     private @Nullable Output<String> type;
 
     /**
-     * @return USB integration type for this legacy AP USB configuration. enum: `hanshow`, `imagotag`, `solum`.
+     * @return USB integration type for this legacy AP USB configuration. enum: `hanshow`, `imagotag`, `solum`, `vusion`.
      * 
      */
     public Optional<Output<String>> type() {
@@ -123,14 +123,14 @@ public final class ApUsbConfigArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Only if `type`==`solum` or `type`==`hanshow`
+     * Only if `type`==`solum`, `type`==`hanshow` or `type`==`vusion`
      * 
      */
     @Import(name="vlanId")
     private @Nullable Output<Integer> vlanId;
 
     /**
-     * @return Only if `type`==`solum` or `type`==`hanshow`
+     * @return Only if `type`==`solum`, `type`==`hanshow` or `type`==`vusion`
      * 
      */
     public Optional<Output<Integer>> vlanId() {
@@ -190,7 +190,7 @@ public final class ApUsbConfigArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param channel Only if `type`==`imagotag`, channel selection, not needed by default, required for manual channel override only
+         * @param channel Only if `type`==`imagotag`, channel selection, 0-10, not needed by default, required for manual channel override only
          * 
          * @return builder
          * 
@@ -201,7 +201,7 @@ public final class ApUsbConfigArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param channel Only if `type`==`imagotag`, channel selection, not needed by default, required for manual channel override only
+         * @param channel Only if `type`==`imagotag`, channel selection, 0-10, not needed by default, required for manual channel override only
          * 
          * @return builder
          * 
@@ -274,7 +274,7 @@ public final class ApUsbConfigArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param type USB integration type for this legacy AP USB configuration. enum: `hanshow`, `imagotag`, `solum`.
+         * @param type USB integration type for this legacy AP USB configuration. enum: `hanshow`, `imagotag`, `solum`, `vusion`.
          * 
          * @return builder
          * 
@@ -285,7 +285,7 @@ public final class ApUsbConfigArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param type USB integration type for this legacy AP USB configuration. enum: `hanshow`, `imagotag`, `solum`.
+         * @param type USB integration type for this legacy AP USB configuration. enum: `hanshow`, `imagotag`, `solum`, `vusion`.
          * 
          * @return builder
          * 
@@ -316,7 +316,7 @@ public final class ApUsbConfigArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param vlanId Only if `type`==`solum` or `type`==`hanshow`
+         * @param vlanId Only if `type`==`solum`, `type`==`hanshow` or `type`==`vusion`
          * 
          * @return builder
          * 
@@ -327,7 +327,7 @@ public final class ApUsbConfigArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param vlanId Only if `type`==`solum` or `type`==`hanshow`
+         * @param vlanId Only if `type`==`solum`, `type`==`hanshow` or `type`==`vusion`
          * 
          * @return builder
          * 

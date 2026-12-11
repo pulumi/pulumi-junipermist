@@ -23,6 +23,7 @@ import com.pulumi.junipermist.site.outputs.SettingIotproxy;
 import com.pulumi.junipermist.site.outputs.SettingJuniperSrx;
 import com.pulumi.junipermist.site.outputs.SettingLed;
 import com.pulumi.junipermist.site.outputs.SettingMarvis;
+import com.pulumi.junipermist.site.outputs.SettingMnhaConfig;
 import com.pulumi.junipermist.site.outputs.SettingMxedgeMgmt;
 import com.pulumi.junipermist.site.outputs.SettingMxtunnel;
 import com.pulumi.junipermist.site.outputs.SettingOccupancy;
@@ -437,6 +438,20 @@ public class Setting extends com.pulumi.resources.CustomResource {
      */
     public Output<Optional<SettingMarvis>> marvis() {
         return Codegen.optional(this.marvis);
+    }
+    /**
+     * Multi-Node HA (MNHA) settings for SRX devices at the site, shared and inherited by both node device objects
+     * 
+     */
+    @Export(name="mnhaConfig", refs={SettingMnhaConfig.class}, tree="[0]")
+    private Output</* @Nullable */ SettingMnhaConfig> mnhaConfig;
+
+    /**
+     * @return Multi-Node HA (MNHA) settings for SRX devices at the site, shared and inherited by both node device objects
+     * 
+     */
+    public Output<Optional<SettingMnhaConfig>> mnhaConfig() {
+        return Codegen.optional(this.mnhaConfig);
     }
     /**
      * Mist Edge management access settings for the site

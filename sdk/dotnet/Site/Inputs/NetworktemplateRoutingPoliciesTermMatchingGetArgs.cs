@@ -60,6 +60,18 @@ namespace Pulumi.JuniperMist.Site.Inputs
             set => _protocols = value;
         }
 
+        [Input("tags")]
+        private InputList<int>? _tags;
+
+        /// <summary>
+        /// Optional route-tag values to match (1-4294967295), supported on AOS-CX. A route matches when its tag is any value in this list. `extra_routes.tag` remains a scalar integer that sets the tag on a static route
+        /// </summary>
+        public InputList<int> Tags
+        {
+            get => _tags ?? (_tags = new InputList<int>());
+            set => _tags = value;
+        }
+
         public NetworktemplateRoutingPoliciesTermMatchingGetArgs()
         {
         }

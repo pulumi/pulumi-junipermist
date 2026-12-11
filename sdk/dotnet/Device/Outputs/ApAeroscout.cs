@@ -22,6 +22,10 @@ namespace Pulumi.JuniperMist.Device.Outputs
         /// </summary>
         public readonly string? Host;
         /// <summary>
+        /// Optional. Whether to forward BLE advertisements to the AES server for location calculation. Only Securitas Healthcare / AeroScout manufacturer data (company-id 935) is forwarded. Default is false
+        /// </summary>
+        public readonly bool? LocateBle;
+        /// <summary>
         /// Whether to enable the feature to allow wireless clients data received and sent to AES server for location calculation
         /// </summary>
         public readonly bool? LocateConnected;
@@ -36,12 +40,15 @@ namespace Pulumi.JuniperMist.Device.Outputs
 
             string? host,
 
+            bool? locateBle,
+
             bool? locateConnected,
 
             int? port)
         {
             Enabled = enabled;
             Host = host;
+            LocateBle = locateBle;
             LocateConnected = locateConnected;
             Port = port;
         }

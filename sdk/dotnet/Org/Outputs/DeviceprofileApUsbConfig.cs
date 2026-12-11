@@ -18,7 +18,7 @@ namespace Pulumi.JuniperMist.Org.Outputs
         /// </summary>
         public readonly string? Cacert;
         /// <summary>
-        /// Only if `Type`==`Imagotag`, channel selection, not needed by default, required for manual channel override only
+        /// Only if `Type`==`Imagotag`, channel selection, 0-10, not needed by default, required for manual channel override only
         /// </summary>
         public readonly int? Channel;
         /// <summary>
@@ -34,7 +34,7 @@ namespace Pulumi.JuniperMist.Org.Outputs
         /// </summary>
         public readonly int? Port;
         /// <summary>
-        /// USB integration type for this legacy AP USB configuration. enum: `Hanshow`, `Imagotag`, `Solum`.
+        /// USB integration type for this legacy AP USB configuration. enum: `Hanshow`, `Imagotag`, `Solum`, `Vusion`.
         /// </summary>
         public readonly string? Type;
         /// <summary>
@@ -42,7 +42,7 @@ namespace Pulumi.JuniperMist.Org.Outputs
         /// </summary>
         public readonly bool? VerifyCert;
         /// <summary>
-        /// Only if `Type`==`Solum` or `Type`==`Hanshow`
+        /// Only if `Type`==`Solum`, `Type`==`Hanshow` or `Type`==`Vusion`
         /// </summary>
         public readonly int? VlanId;
 

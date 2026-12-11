@@ -72,6 +72,11 @@ public final class SwitchRadiusConfig {
      */
     private @Nullable String network;
     /**
+     * @return By default, when a hostname is used for RADIUS, the hostname is resolved into an IP when generating configs, and failures to resolve prevent the config from being pushed. Set to `true` to not resolve the RADIUS hostname
+     * 
+     */
+    private @Nullable Boolean noResolveRadiusHostname;
+    /**
      * @return Use `network` or `sourceIp`. Explicit source IP address for RADIUS traffic
      * 
      */
@@ -156,6 +161,13 @@ public final class SwitchRadiusConfig {
         return Optional.ofNullable(this.network);
     }
     /**
+     * @return By default, when a hostname is used for RADIUS, the hostname is resolved into an IP when generating configs, and failures to resolve prevent the config from being pushed. Set to `true` to not resolve the RADIUS hostname
+     * 
+     */
+    public Optional<Boolean> noResolveRadiusHostname() {
+        return Optional.ofNullable(this.noResolveRadiusHostname);
+    }
+    /**
      * @return Use `network` or `sourceIp`. Explicit source IP address for RADIUS traffic
      * 
      */
@@ -183,6 +195,7 @@ public final class SwitchRadiusConfig {
         private @Nullable String coaPort;
         private @Nullable Boolean fastDot1xTimers;
         private @Nullable String network;
+        private @Nullable Boolean noResolveRadiusHostname;
         private @Nullable String sourceIp;
         public Builder() {}
         public Builder(SwitchRadiusConfig defaults) {
@@ -198,6 +211,7 @@ public final class SwitchRadiusConfig {
     	      this.coaPort = defaults.coaPort;
     	      this.fastDot1xTimers = defaults.fastDot1xTimers;
     	      this.network = defaults.network;
+    	      this.noResolveRadiusHostname = defaults.noResolveRadiusHostname;
     	      this.sourceIp = defaults.sourceIp;
         }
 
@@ -274,6 +288,12 @@ public final class SwitchRadiusConfig {
             return this;
         }
         @CustomType.Setter
+        public Builder noResolveRadiusHostname(@Nullable Boolean noResolveRadiusHostname) {
+
+            this.noResolveRadiusHostname = noResolveRadiusHostname;
+            return this;
+        }
+        @CustomType.Setter
         public Builder sourceIp(@Nullable String sourceIp) {
 
             this.sourceIp = sourceIp;
@@ -292,6 +312,7 @@ public final class SwitchRadiusConfig {
             _resultValue.coaPort = coaPort;
             _resultValue.fastDot1xTimers = fastDot1xTimers;
             _resultValue.network = network;
+            _resultValue.noResolveRadiusHostname = noResolveRadiusHostname;
             _resultValue.sourceIp = sourceIp;
             return _resultValue;
         }

@@ -25,7 +25,7 @@ public final class ApRadioConfigBand24 {
      */
     private @Nullable Integer antGain;
     /**
-     * @return Radio chain mode for the 2.4 GHz radio. enum: `1x1`, `2x2`, `3x3`, `4x4`, `default`.
+     * @return Radio chain mode for the 2.4 GHz radio. enum: `1x1`, `1x4`, `2x2`, `3x3`, `4x4`, `default`.
      * 
      */
     private @Nullable String antennaMode;
@@ -86,7 +86,7 @@ public final class ApRadioConfigBand24 {
         return Optional.ofNullable(this.antGain);
     }
     /**
-     * @return Radio chain mode for the 2.4 GHz radio. enum: `1x1`, `2x2`, `3x3`, `4x4`, `default`.
+     * @return Radio chain mode for the 2.4 GHz radio. enum: `1x1`, `1x4`, `2x2`, `3x3`, `4x4`, `default`.
      * 
      */
     public Optional<String> antennaMode() {

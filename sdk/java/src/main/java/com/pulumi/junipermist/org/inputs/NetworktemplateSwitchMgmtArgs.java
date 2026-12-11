@@ -113,6 +113,21 @@ public final class NetworktemplateSwitchMgmtArgs extends com.pulumi.resources.Re
     }
 
     /**
+     * Alarm before a switch forwarding table (MAC, routes, next-hops) fills up, instead of silently dropping traffic
+     * 
+     */
+    @Import(name="enableHwResourceMonitor")
+    private @Nullable Output<Boolean> enableHwResourceMonitor;
+
+    /**
+     * @return Alarm before a switch forwarding table (MAC, routes, next-hops) fills up, instead of silently dropping traffic
+     * 
+     */
+    public Optional<Output<Boolean>> enableHwResourceMonitor() {
+        return Optional.ofNullable(this.enableHwResourceMonitor);
+    }
+
+    /**
      * Whether FIPS mode is enabled on the switch
      * 
      */
@@ -271,6 +286,7 @@ public final class NetworktemplateSwitchMgmtArgs extends com.pulumi.resources.Re
         this.configRevertTimer = $.configRevertTimer;
         this.dhcpOptionFqdn = $.dhcpOptionFqdn;
         this.disableOobDownAlarm = $.disableOobDownAlarm;
+        this.enableHwResourceMonitor = $.enableHwResourceMonitor;
         this.fipsEnabled = $.fipsEnabled;
         this.localAccounts = $.localAccounts;
         this.mxedgeProxyHost = $.mxedgeProxyHost;
@@ -425,6 +441,27 @@ public final class NetworktemplateSwitchMgmtArgs extends com.pulumi.resources.Re
          */
         public Builder disableOobDownAlarm(Boolean disableOobDownAlarm) {
             return disableOobDownAlarm(Output.of(disableOobDownAlarm));
+        }
+
+        /**
+         * @param enableHwResourceMonitor Alarm before a switch forwarding table (MAC, routes, next-hops) fills up, instead of silently dropping traffic
+         * 
+         * @return builder
+         * 
+         */
+        public Builder enableHwResourceMonitor(@Nullable Output<Boolean> enableHwResourceMonitor) {
+            $.enableHwResourceMonitor = enableHwResourceMonitor;
+            return this;
+        }
+
+        /**
+         * @param enableHwResourceMonitor Alarm before a switch forwarding table (MAC, routes, next-hops) fills up, instead of silently dropping traffic
+         * 
+         * @return builder
+         * 
+         */
+        public Builder enableHwResourceMonitor(Boolean enableHwResourceMonitor) {
+            return enableHwResourceMonitor(Output.of(enableHwResourceMonitor));
         }
 
         /**

@@ -71,7 +71,7 @@ namespace Pulumi.JuniperMist.Site
         public Output<ImmutableArray<string>> AssetfilterIds { get; private set; } = null!;
 
         /// <summary>
-        /// Default action applied when none of the `Rules` match the incoming event. enum: `Permit`, `Block`.
+        /// Deprecated, replaced by per-topic `Rules`: when no rule matches a message it is accepted by default. enum: `Permit`, `Block`.
         /// </summary>
         [Output("defaultAction")]
         public Output<string?> DefaultAction { get; private set; } = null!;
@@ -143,10 +143,10 @@ namespace Pulumi.JuniperMist.Site
         public Output<string> OrgId { get; private set; } = null!;
 
         /// <summary>
-        /// Optional filtering rules to override `Topics`. Each rule permits or blocks events for a topic, optionally based on event payload matching criteria
+        /// Optional per-topic filtering rules, `map&lt;topic, list&lt;rule&gt;&gt;`. Each rule accepts or drops messages of the topic, optionally based on message matching criteria. The first matching rule's `Action` is applied, messages matching no rule are accepted
         /// </summary>
         [Output("rules")]
-        public Output<ImmutableArray<Outputs.WebhookRule>> Rules { get; private set; } = null!;
+        public Output<ImmutableDictionary<string, ImmutableArray<Outputs.WebhookRules>>?> Rules { get; private set; } = null!;
 
         /// <summary>
         /// Only if `Type`=`http-post`
@@ -263,7 +263,7 @@ namespace Pulumi.JuniperMist.Site
         }
 
         /// <summary>
-        /// Default action applied when none of the `Rules` match the incoming event. enum: `Permit`, `Block`.
+        /// Deprecated, replaced by per-topic `Rules`: when no rule matches a message it is accepted by default. enum: `Permit`, `Block`.
         /// </summary>
         [Input("defaultAction")]
         public Input<string>? DefaultAction { get; set; }
@@ -361,14 +361,14 @@ namespace Pulumi.JuniperMist.Site
         public Input<string>? Oauth2Username { get; set; }
 
         [Input("rules")]
-        private InputList<Inputs.WebhookRuleArgs>? _rules;
+        private InputMap<ImmutableArray<Inputs.WebhookRulesArgs>>? _rules;
 
         /// <summary>
-        /// Optional filtering rules to override `Topics`. Each rule permits or blocks events for a topic, optionally based on event payload matching criteria
+        /// Optional per-topic filtering rules, `map&lt;topic, list&lt;rule&gt;&gt;`. Each rule accepts or drops messages of the topic, optionally based on message matching criteria. The first matching rule's `Action` is applied, messages matching no rule are accepted
         /// </summary>
-        public InputList<Inputs.WebhookRuleArgs> Rules
+        public InputMap<ImmutableArray<Inputs.WebhookRulesArgs>> Rules
         {
-            get => _rules ?? (_rules = new InputList<Inputs.WebhookRuleArgs>());
+            get => _rules ?? (_rules = new InputMap<ImmutableArray<Inputs.WebhookRulesArgs>>());
             set => _rules = value;
         }
 
@@ -467,7 +467,7 @@ namespace Pulumi.JuniperMist.Site
         }
 
         /// <summary>
-        /// Default action applied when none of the `Rules` match the incoming event. enum: `Permit`, `Block`.
+        /// Deprecated, replaced by per-topic `Rules`: when no rule matches a message it is accepted by default. enum: `Permit`, `Block`.
         /// </summary>
         [Input("defaultAction")]
         public Input<string>? DefaultAction { get; set; }
@@ -571,14 +571,14 @@ namespace Pulumi.JuniperMist.Site
         public Input<string>? OrgId { get; set; }
 
         [Input("rules")]
-        private InputList<Inputs.WebhookRuleGetArgs>? _rules;
+        private InputMap<ImmutableArray<Inputs.WebhookRulesGetArgs>>? _rules;
 
         /// <summary>
-        /// Optional filtering rules to override `Topics`. Each rule permits or blocks events for a topic, optionally based on event payload matching criteria
+        /// Optional per-topic filtering rules, `map&lt;topic, list&lt;rule&gt;&gt;`. Each rule accepts or drops messages of the topic, optionally based on message matching criteria. The first matching rule's `Action` is applied, messages matching no rule are accepted
         /// </summary>
-        public InputList<Inputs.WebhookRuleGetArgs> Rules
+        public InputMap<ImmutableArray<Inputs.WebhookRulesGetArgs>> Rules
         {
-            get => _rules ?? (_rules = new InputList<Inputs.WebhookRuleGetArgs>());
+            get => _rules ?? (_rules = new InputMap<ImmutableArray<Inputs.WebhookRulesGetArgs>>());
             set => _rules = value;
         }
 

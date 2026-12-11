@@ -74,6 +74,10 @@ export class Switch extends pulumi.CustomResource {
      */
     declare public readonly additionalConfigCmds: pulumi.Output<string[] | undefined>;
     /**
+     * AOS-CX only. VLAN IDs reserved for routed-only ports/L3 LAGs; set when no range exists or to avoid data-VLAN conflicts. Format `N-M` (empty string means unset) with 2 <= N < M <= 4094 (M <= 4090 for 10000). Inclusive range size limits: at most 256 IDs for 8320, and at most 1280 IDs for 8325/8325H/10000. When unset/invalid, 6200 silently emits `4041-4094`; the `4041-4094` defaults of 8320/8325/8325H and `4019-4090` of 10000 are factory-only
+     */
+    declare public readonly aoscxInternalVlanRange: pulumi.Output<string | undefined>;
+    /**
      * BGP routing configuration for this switch. Property key is the BGP session name
      */
     declare public readonly bgpConfig: pulumi.Output<{[key: string]: outputs.device.SwitchBgpConfig} | undefined>;
@@ -303,6 +307,7 @@ export class Switch extends pulumi.CustomResource {
             resourceInputs["aclPolicies"] = state?.aclPolicies;
             resourceInputs["aclTags"] = state?.aclTags;
             resourceInputs["additionalConfigCmds"] = state?.additionalConfigCmds;
+            resourceInputs["aoscxInternalVlanRange"] = state?.aoscxInternalVlanRange;
             resourceInputs["bgpConfig"] = state?.bgpConfig;
             resourceInputs["defaultPortUsage"] = state?.defaultPortUsage;
             resourceInputs["deviceId"] = state?.deviceId;
@@ -367,6 +372,7 @@ export class Switch extends pulumi.CustomResource {
             resourceInputs["aclPolicies"] = args?.aclPolicies;
             resourceInputs["aclTags"] = args?.aclTags;
             resourceInputs["additionalConfigCmds"] = args?.additionalConfigCmds;
+            resourceInputs["aoscxInternalVlanRange"] = args?.aoscxInternalVlanRange;
             resourceInputs["bgpConfig"] = args?.bgpConfig;
             resourceInputs["defaultPortUsage"] = args?.defaultPortUsage;
             resourceInputs["deviceId"] = args?.deviceId;
@@ -442,6 +448,10 @@ export interface SwitchState {
      * Additional CLI configuration commands to apply to this switch
      */
     additionalConfigCmds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * AOS-CX only. VLAN IDs reserved for routed-only ports/L3 LAGs; set when no range exists or to avoid data-VLAN conflicts. Format `N-M` (empty string means unset) with 2 <= N < M <= 4094 (M <= 4090 for 10000). Inclusive range size limits: at most 256 IDs for 8320, and at most 1280 IDs for 8325/8325H/10000. When unset/invalid, 6200 silently emits `4041-4094`; the `4041-4094` defaults of 8320/8325/8325H and `4019-4090` of 10000 are factory-only
+     */
+    aoscxInternalVlanRange?: pulumi.Input<string | undefined>;
     /**
      * BGP routing configuration for this switch. Property key is the BGP session name
      */
@@ -673,6 +683,10 @@ export interface SwitchArgs {
      * Additional CLI configuration commands to apply to this switch
      */
     additionalConfigCmds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * AOS-CX only. VLAN IDs reserved for routed-only ports/L3 LAGs; set when no range exists or to avoid data-VLAN conflicts. Format `N-M` (empty string means unset) with 2 <= N < M <= 4094 (M <= 4090 for 10000). Inclusive range size limits: at most 256 IDs for 8320, and at most 1280 IDs for 8325/8325H/10000. When unset/invalid, 6200 silently emits `4041-4094`; the `4041-4094` defaults of 8320/8325/8325H and `4019-4090` of 10000 are factory-only
+     */
+    aoscxInternalVlanRange?: pulumi.Input<string | undefined>;
     /**
      * BGP routing configuration for this switch. Property key is the BGP session name
      */

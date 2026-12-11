@@ -43,6 +43,7 @@ class SettingArgs:
                  juniper_srx: pulumi.Input[Optional['SettingJuniperSrxArgs']] = None,
                  led: pulumi.Input[Optional['SettingLedArgs']] = None,
                  marvis: pulumi.Input[Optional['SettingMarvisArgs']] = None,
+                 mnha_config: pulumi.Input[Optional['SettingMnhaConfigArgs']] = None,
                  mxedge_mgmt: pulumi.Input[Optional['SettingMxedgeMgmtArgs']] = None,
                  mxtunnel: pulumi.Input[Optional['SettingMxtunnelArgs']] = None,
                  occupancy: pulumi.Input[Optional['SettingOccupancyArgs']] = None,
@@ -102,6 +103,7 @@ class SettingArgs:
         :param pulumi.Input['SettingJuniperSrxArgs'] juniper_srx: SRX integration settings for the site
         :param pulumi.Input['SettingLedArgs'] led: AP LED behavior configured for the site
         :param pulumi.Input['SettingMarvisArgs'] marvis: AI assistant settings for Marvis at the site
+        :param pulumi.Input['SettingMnhaConfigArgs'] mnha_config: Multi-Node HA (MNHA) settings for SRX devices at the site, shared and inherited by both node device objects
         :param pulumi.Input['SettingMxedgeMgmtArgs'] mxedge_mgmt: Mist Edge management access settings for the site
         :param pulumi.Input['SettingMxtunnelArgs'] mxtunnel: Site Mist Tunnel configuration
         :param pulumi.Input['SettingOccupancyArgs'] occupancy: Analytics settings for site occupancy
@@ -180,6 +182,8 @@ class SettingArgs:
             pulumi.set(__self__, "led", led)
         if marvis is not None:
             pulumi.set(__self__, "marvis", marvis)
+        if mnha_config is not None:
+            pulumi.set(__self__, "mnha_config", mnha_config)
         if mxedge_mgmt is not None:
             pulumi.set(__self__, "mxedge_mgmt", mxedge_mgmt)
         if mxtunnel is not None:
@@ -512,6 +516,18 @@ class SettingArgs:
     @marvis.setter
     def marvis(self, value: pulumi.Input[Optional['SettingMarvisArgs']]):
         pulumi.set(self, "marvis", value)
+
+    @_builtins.property
+    @pulumi.getter(name="mnhaConfig")
+    def mnha_config(self) -> pulumi.Input[Optional['SettingMnhaConfigArgs']]:
+        """
+        Multi-Node HA (MNHA) settings for SRX devices at the site, shared and inherited by both node device objects
+        """
+        return pulumi.get(self, "mnha_config")
+
+    @mnha_config.setter
+    def mnha_config(self, value: pulumi.Input[Optional['SettingMnhaConfigArgs']]):
+        pulumi.set(self, "mnha_config", value)
 
     @_builtins.property
     @pulumi.getter(name="mxedgeMgmt")
@@ -947,6 +963,7 @@ class _SettingState:
                  juniper_srx: pulumi.Input[Optional['SettingJuniperSrxArgs']] = None,
                  led: pulumi.Input[Optional['SettingLedArgs']] = None,
                  marvis: pulumi.Input[Optional['SettingMarvisArgs']] = None,
+                 mnha_config: pulumi.Input[Optional['SettingMnhaConfigArgs']] = None,
                  mxedge_mgmt: pulumi.Input[Optional['SettingMxedgeMgmtArgs']] = None,
                  mxtunnel: pulumi.Input[Optional['SettingMxtunnelArgs']] = None,
                  occupancy: pulumi.Input[Optional['SettingOccupancyArgs']] = None,
@@ -1009,6 +1026,7 @@ class _SettingState:
         :param pulumi.Input['SettingJuniperSrxArgs'] juniper_srx: SRX integration settings for the site
         :param pulumi.Input['SettingLedArgs'] led: AP LED behavior configured for the site
         :param pulumi.Input['SettingMarvisArgs'] marvis: AI assistant settings for Marvis at the site
+        :param pulumi.Input['SettingMnhaConfigArgs'] mnha_config: Multi-Node HA (MNHA) settings for SRX devices at the site, shared and inherited by both node device objects
         :param pulumi.Input['SettingMxedgeMgmtArgs'] mxedge_mgmt: Mist Edge management access settings for the site
         :param pulumi.Input['SettingMxtunnelArgs'] mxtunnel: Site Mist Tunnel configuration
         :param pulumi.Input['SettingOccupancyArgs'] occupancy: Analytics settings for site occupancy
@@ -1091,6 +1109,8 @@ class _SettingState:
             pulumi.set(__self__, "led", led)
         if marvis is not None:
             pulumi.set(__self__, "marvis", marvis)
+        if mnha_config is not None:
+            pulumi.set(__self__, "mnha_config", mnha_config)
         if mxedge_mgmt is not None:
             pulumi.set(__self__, "mxedge_mgmt", mxedge_mgmt)
         if mxtunnel is not None:
@@ -1429,6 +1449,18 @@ class _SettingState:
     @marvis.setter
     def marvis(self, value: pulumi.Input[Optional['SettingMarvisArgs']]):
         pulumi.set(self, "marvis", value)
+
+    @_builtins.property
+    @pulumi.getter(name="mnhaConfig")
+    def mnha_config(self) -> pulumi.Input[Optional['SettingMnhaConfigArgs']]:
+        """
+        Multi-Node HA (MNHA) settings for SRX devices at the site, shared and inherited by both node device objects
+        """
+        return pulumi.get(self, "mnha_config")
+
+    @mnha_config.setter
+    def mnha_config(self, value: pulumi.Input[Optional['SettingMnhaConfigArgs']]):
+        pulumi.set(self, "mnha_config", value)
 
     @_builtins.property
     @pulumi.getter(name="mxedgeMgmt")
@@ -1902,6 +1934,7 @@ class Setting(pulumi.CustomResource):
                  juniper_srx: pulumi.Input[Optional[Union['SettingJuniperSrxArgs', 'SettingJuniperSrxArgsDict', 'outputs.SettingJuniperSrx']]] = None,
                  led: pulumi.Input[Optional[Union['SettingLedArgs', 'SettingLedArgsDict', 'outputs.SettingLed']]] = None,
                  marvis: pulumi.Input[Optional[Union['SettingMarvisArgs', 'SettingMarvisArgsDict', 'outputs.SettingMarvis']]] = None,
+                 mnha_config: pulumi.Input[Optional[Union['SettingMnhaConfigArgs', 'SettingMnhaConfigArgsDict', 'outputs.SettingMnhaConfig']]] = None,
                  mxedge_mgmt: pulumi.Input[Optional[Union['SettingMxedgeMgmtArgs', 'SettingMxedgeMgmtArgsDict', 'outputs.SettingMxedgeMgmt']]] = None,
                  mxtunnel: pulumi.Input[Optional[Union['SettingMxtunnelArgs', 'SettingMxtunnelArgsDict', 'outputs.SettingMxtunnel']]] = None,
                  occupancy: pulumi.Input[Optional[Union['SettingOccupancyArgs', 'SettingOccupancyArgsDict', 'outputs.SettingOccupancy']]] = None,
@@ -2008,6 +2041,7 @@ class Setting(pulumi.CustomResource):
         :param pulumi.Input[Union['SettingJuniperSrxArgs', 'SettingJuniperSrxArgsDict', 'outputs.SettingJuniperSrx']] juniper_srx: SRX integration settings for the site
         :param pulumi.Input[Union['SettingLedArgs', 'SettingLedArgsDict', 'outputs.SettingLed']] led: AP LED behavior configured for the site
         :param pulumi.Input[Union['SettingMarvisArgs', 'SettingMarvisArgsDict', 'outputs.SettingMarvis']] marvis: AI assistant settings for Marvis at the site
+        :param pulumi.Input[Union['SettingMnhaConfigArgs', 'SettingMnhaConfigArgsDict', 'outputs.SettingMnhaConfig']] mnha_config: Multi-Node HA (MNHA) settings for SRX devices at the site, shared and inherited by both node device objects
         :param pulumi.Input[Union['SettingMxedgeMgmtArgs', 'SettingMxedgeMgmtArgsDict', 'outputs.SettingMxedgeMgmt']] mxedge_mgmt: Mist Edge management access settings for the site
         :param pulumi.Input[Union['SettingMxtunnelArgs', 'SettingMxtunnelArgsDict', 'outputs.SettingMxtunnel']] mxtunnel: Site Mist Tunnel configuration
         :param pulumi.Input[Union['SettingOccupancyArgs', 'SettingOccupancyArgsDict', 'outputs.SettingOccupancy']] occupancy: Analytics settings for site occupancy
@@ -2133,6 +2167,7 @@ class Setting(pulumi.CustomResource):
                  juniper_srx: pulumi.Input[Optional[Union['SettingJuniperSrxArgs', 'SettingJuniperSrxArgsDict', 'outputs.SettingJuniperSrx']]] = None,
                  led: pulumi.Input[Optional[Union['SettingLedArgs', 'SettingLedArgsDict', 'outputs.SettingLed']]] = None,
                  marvis: pulumi.Input[Optional[Union['SettingMarvisArgs', 'SettingMarvisArgsDict', 'outputs.SettingMarvis']]] = None,
+                 mnha_config: pulumi.Input[Optional[Union['SettingMnhaConfigArgs', 'SettingMnhaConfigArgsDict', 'outputs.SettingMnhaConfig']]] = None,
                  mxedge_mgmt: pulumi.Input[Optional[Union['SettingMxedgeMgmtArgs', 'SettingMxedgeMgmtArgsDict', 'outputs.SettingMxedgeMgmt']]] = None,
                  mxtunnel: pulumi.Input[Optional[Union['SettingMxtunnelArgs', 'SettingMxtunnelArgsDict', 'outputs.SettingMxtunnel']]] = None,
                  occupancy: pulumi.Input[Optional[Union['SettingOccupancyArgs', 'SettingOccupancyArgsDict', 'outputs.SettingOccupancy']]] = None,
@@ -2198,6 +2233,7 @@ class Setting(pulumi.CustomResource):
             __props__.__dict__["juniper_srx"] = juniper_srx
             __props__.__dict__["led"] = led
             __props__.__dict__["marvis"] = marvis
+            __props__.__dict__["mnha_config"] = mnha_config
             __props__.__dict__["mxedge_mgmt"] = mxedge_mgmt
             __props__.__dict__["mxtunnel"] = mxtunnel
             __props__.__dict__["occupancy"] = occupancy
@@ -2270,6 +2306,7 @@ class Setting(pulumi.CustomResource):
             juniper_srx: pulumi.Input[Optional[Union['SettingJuniperSrxArgs', 'SettingJuniperSrxArgsDict', 'outputs.SettingJuniperSrx']]] = None,
             led: pulumi.Input[Optional[Union['SettingLedArgs', 'SettingLedArgsDict', 'outputs.SettingLed']]] = None,
             marvis: pulumi.Input[Optional[Union['SettingMarvisArgs', 'SettingMarvisArgsDict', 'outputs.SettingMarvis']]] = None,
+            mnha_config: pulumi.Input[Optional[Union['SettingMnhaConfigArgs', 'SettingMnhaConfigArgsDict', 'outputs.SettingMnhaConfig']]] = None,
             mxedge_mgmt: pulumi.Input[Optional[Union['SettingMxedgeMgmtArgs', 'SettingMxedgeMgmtArgsDict', 'outputs.SettingMxedgeMgmt']]] = None,
             mxtunnel: pulumi.Input[Optional[Union['SettingMxtunnelArgs', 'SettingMxtunnelArgsDict', 'outputs.SettingMxtunnel']]] = None,
             occupancy: pulumi.Input[Optional[Union['SettingOccupancyArgs', 'SettingOccupancyArgsDict', 'outputs.SettingOccupancy']]] = None,
@@ -2336,6 +2373,7 @@ class Setting(pulumi.CustomResource):
         :param pulumi.Input[Union['SettingJuniperSrxArgs', 'SettingJuniperSrxArgsDict', 'outputs.SettingJuniperSrx']] juniper_srx: SRX integration settings for the site
         :param pulumi.Input[Union['SettingLedArgs', 'SettingLedArgsDict', 'outputs.SettingLed']] led: AP LED behavior configured for the site
         :param pulumi.Input[Union['SettingMarvisArgs', 'SettingMarvisArgsDict', 'outputs.SettingMarvis']] marvis: AI assistant settings for Marvis at the site
+        :param pulumi.Input[Union['SettingMnhaConfigArgs', 'SettingMnhaConfigArgsDict', 'outputs.SettingMnhaConfig']] mnha_config: Multi-Node HA (MNHA) settings for SRX devices at the site, shared and inherited by both node device objects
         :param pulumi.Input[Union['SettingMxedgeMgmtArgs', 'SettingMxedgeMgmtArgsDict', 'outputs.SettingMxedgeMgmt']] mxedge_mgmt: Mist Edge management access settings for the site
         :param pulumi.Input[Union['SettingMxtunnelArgs', 'SettingMxtunnelArgsDict', 'outputs.SettingMxtunnel']] mxtunnel: Site Mist Tunnel configuration
         :param pulumi.Input[Union['SettingOccupancyArgs', 'SettingOccupancyArgsDict', 'outputs.SettingOccupancy']] occupancy: Analytics settings for site occupancy
@@ -2400,6 +2438,7 @@ class Setting(pulumi.CustomResource):
         __props__.__dict__["juniper_srx"] = juniper_srx
         __props__.__dict__["led"] = led
         __props__.__dict__["marvis"] = marvis
+        __props__.__dict__["mnha_config"] = mnha_config
         __props__.__dict__["mxedge_mgmt"] = mxedge_mgmt
         __props__.__dict__["mxtunnel"] = mxtunnel
         __props__.__dict__["occupancy"] = occupancy
@@ -2464,6 +2503,7 @@ class Setting(pulumi.CustomResource):
             juniper_srx: pulumi.Input[Optional[Union['SettingJuniperSrxArgs', 'SettingJuniperSrxArgsDict', 'outputs.SettingJuniperSrx']]] = None,
             led: pulumi.Input[Optional[Union['SettingLedArgs', 'SettingLedArgsDict', 'outputs.SettingLed']]] = None,
             marvis: pulumi.Input[Optional[Union['SettingMarvisArgs', 'SettingMarvisArgsDict', 'outputs.SettingMarvis']]] = None,
+            mnha_config: pulumi.Input[Optional[Union['SettingMnhaConfigArgs', 'SettingMnhaConfigArgsDict', 'outputs.SettingMnhaConfig']]] = None,
             mxedge_mgmt: pulumi.Input[Optional[Union['SettingMxedgeMgmtArgs', 'SettingMxedgeMgmtArgsDict', 'outputs.SettingMxedgeMgmt']]] = None,
             mxtunnel: pulumi.Input[Optional[Union['SettingMxtunnelArgs', 'SettingMxtunnelArgsDict', 'outputs.SettingMxtunnel']]] = None,
             occupancy: pulumi.Input[Optional[Union['SettingOccupancyArgs', 'SettingOccupancyArgsDict', 'outputs.SettingOccupancy']]] = None,
@@ -2524,6 +2564,7 @@ class Setting(pulumi.CustomResource):
         __props__["juniperSrx"] = juniper_srx
         __props__["led"] = led
         __props__["marvis"] = marvis
+        __props__["mnhaConfig"] = mnha_config
         __props__["mxedgeMgmt"] = mxedge_mgmt
         __props__["mxtunnel"] = mxtunnel
         __props__["occupancy"] = occupancy
@@ -2738,6 +2779,14 @@ class Setting(pulumi.CustomResource):
         AI assistant settings for Marvis at the site
         """
         return pulumi.get(self, "marvis")
+
+    @_builtins.property
+    @pulumi.getter(name="mnhaConfig")
+    def mnha_config(self) -> pulumi.Output[Optional['outputs.SettingMnhaConfig']]:
+        """
+        Multi-Node HA (MNHA) settings for SRX devices at the site, shared and inherited by both node device objects
+        """
+        return pulumi.get(self, "mnha_config")
 
     @_builtins.property
     @pulumi.getter(name="mxedgeMgmt")

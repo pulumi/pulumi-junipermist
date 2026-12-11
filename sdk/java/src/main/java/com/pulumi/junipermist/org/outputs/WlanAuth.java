@@ -20,6 +20,11 @@ public final class WlanAuth {
      */
     private @Nullable Integer anticlogThreshold;
     /**
+     * @return Whether to disable GTK/GMK group rekey (for broadcast/multicast traffic). Only honored on AP firmware &lt; 0.15
+     * 
+     */
+    private @Nullable Boolean disableGtkRekey;
+    /**
      * @return Whether to trigger EAP reauth when the session ends
      * 
      */
@@ -92,6 +97,13 @@ public final class WlanAuth {
      */
     public Optional<Integer> anticlogThreshold() {
         return Optional.ofNullable(this.anticlogThreshold);
+    }
+    /**
+     * @return Whether to disable GTK/GMK group rekey (for broadcast/multicast traffic). Only honored on AP firmware &lt; 0.15
+     * 
+     */
+    public Optional<Boolean> disableGtkRekey() {
+        return Optional.ofNullable(this.disableGtkRekey);
     }
     /**
      * @return Whether to trigger EAP reauth when the session ends
@@ -195,6 +207,7 @@ public final class WlanAuth {
     @CustomType.Builder
     public static final class Builder {
         private @Nullable Integer anticlogThreshold;
+        private @Nullable Boolean disableGtkRekey;
         private @Nullable Boolean eapReauth;
         private @Nullable Boolean enableBeaconProtection;
         private @Nullable Boolean enableGcmp256;
@@ -212,6 +225,7 @@ public final class WlanAuth {
         public Builder(WlanAuth defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.anticlogThreshold = defaults.anticlogThreshold;
+    	      this.disableGtkRekey = defaults.disableGtkRekey;
     	      this.eapReauth = defaults.eapReauth;
     	      this.enableBeaconProtection = defaults.enableBeaconProtection;
     	      this.enableGcmp256 = defaults.enableGcmp256;
@@ -231,6 +245,12 @@ public final class WlanAuth {
         public Builder anticlogThreshold(@Nullable Integer anticlogThreshold) {
 
             this.anticlogThreshold = anticlogThreshold;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder disableGtkRekey(@Nullable Boolean disableGtkRekey) {
+
+            this.disableGtkRekey = disableGtkRekey;
             return this;
         }
         @CustomType.Setter
@@ -320,6 +340,7 @@ public final class WlanAuth {
         public WlanAuth build() {
             final var _resultValue = new WlanAuth();
             _resultValue.anticlogThreshold = anticlogThreshold;
+            _resultValue.disableGtkRekey = disableGtkRekey;
             _resultValue.eapReauth = eapReauth;
             _resultValue.enableBeaconProtection = enableBeaconProtection;
             _resultValue.enableGcmp256 = enableGcmp256;

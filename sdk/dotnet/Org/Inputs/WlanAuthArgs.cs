@@ -19,6 +19,12 @@ namespace Pulumi.JuniperMist.Org.Inputs
         public Input<int>? AnticlogThreshold { get; set; }
 
         /// <summary>
+        /// Whether to disable GTK/GMK group rekey (for broadcast/multicast traffic). Only honored on AP firmware &lt; 0.15
+        /// </summary>
+        [Input("disableGtkRekey")]
+        public Input<bool>? DisableGtkRekey { get; set; }
+
+        /// <summary>
         /// Whether to trigger EAP reauth when the session ends
         /// </summary>
         [Input("eapReauth")]

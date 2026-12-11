@@ -64,14 +64,14 @@ public final class ApRadioConfigBand5On24RadioArgs extends com.pulumi.resources.
     }
 
     /**
-     * Radio chain mode for the 5 GHz radio. enum: `1x1`, `2x2`, `3x3`, `4x4`, `default`.
+     * Radio chain mode for the 5 GHz radio. enum: `1x1`, `1x4`, `2x2`, `3x3`, `4x4`, `default`.
      * 
      */
     @Import(name="antennaMode")
     private @Nullable Output<String> antennaMode;
 
     /**
-     * @return Radio chain mode for the 5 GHz radio. enum: `1x1`, `2x2`, `3x3`, `4x4`, `default`.
+     * @return Radio chain mode for the 5 GHz radio. enum: `1x1`, `1x4`, `2x2`, `3x3`, `4x4`, `default`.
      * 
      */
     public Optional<Output<String>> antennaMode() {
@@ -297,7 +297,7 @@ public final class ApRadioConfigBand5On24RadioArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param antennaMode Radio chain mode for the 5 GHz radio. enum: `1x1`, `2x2`, `3x3`, `4x4`, `default`.
+         * @param antennaMode Radio chain mode for the 5 GHz radio. enum: `1x1`, `1x4`, `2x2`, `3x3`, `4x4`, `default`.
          * 
          * @return builder
          * 
@@ -308,7 +308,7 @@ public final class ApRadioConfigBand5On24RadioArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param antennaMode Radio chain mode for the 5 GHz radio. enum: `1x1`, `2x2`, `3x3`, `4x4`, `default`.
+         * @param antennaMode Radio chain mode for the 5 GHz radio. enum: `1x1`, `1x4`, `2x2`, `3x3`, `4x4`, `default`.
          * 
          * @return builder
          * 

@@ -233,7 +233,7 @@ namespace Pulumi.JuniperMist.Device.Inputs
         public Input<Inputs.GatewayPortConfigTrafficShapingGetArgs>? TrafficShaping { get; set; }
 
         /// <summary>
-        /// Logical usage assigned to the port. enum: `HaControl`, `HaData`, `Lan`, `Wan`.
+        /// Logical usage assigned to the port. `HaLink` is the MNHA link port. enum: `HaControl`, `HaData`, `HaLink`, `Lan`, `Wan`.
         /// </summary>
         [Input("usage", required: true)]
         public Input<string> Usage { get; set; } = null!;

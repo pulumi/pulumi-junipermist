@@ -411,14 +411,14 @@ public final class SwitchLocalPortConfigArgs extends com.pulumi.resources.Resour
     }
 
     /**
-     * Only `portAuth`=`dot1x`, reauthentication interval range between 10 and 65535 (default: 3600)
+     * Only `portAuth`=`dot1x`, reauthentication interval in seconds, `0` (disables reauthentication) or between 10 and 65535 (default: 3600)
      * 
      */
     @Import(name="reauthInterval")
     private @Nullable Output<String> reauthInterval;
 
     /**
-     * @return Only `portAuth`=`dot1x`, reauthentication interval range between 10 and 65535 (default: 3600)
+     * @return Only `portAuth`=`dot1x`, reauthentication interval in seconds, `0` (disables reauthentication) or between 10 and 65535 (default: 3600)
      * 
      */
     public Optional<Output<String>> reauthInterval() {
@@ -1202,7 +1202,7 @@ public final class SwitchLocalPortConfigArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param reauthInterval Only `portAuth`=`dot1x`, reauthentication interval range between 10 and 65535 (default: 3600)
+         * @param reauthInterval Only `portAuth`=`dot1x`, reauthentication interval in seconds, `0` (disables reauthentication) or between 10 and 65535 (default: 3600)
          * 
          * @return builder
          * 
@@ -1213,7 +1213,7 @@ public final class SwitchLocalPortConfigArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param reauthInterval Only `portAuth`=`dot1x`, reauthentication interval range between 10 and 65535 (default: 3600)
+         * @param reauthInterval Only `portAuth`=`dot1x`, reauthentication interval in seconds, `0` (disables reauthentication) or between 10 and 65535 (default: 3600)
          * 
          * @return builder
          * 

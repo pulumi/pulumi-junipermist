@@ -19,6 +19,7 @@ import com.pulumi.junipermist.org.inputs.GatewaytemplatePathPreferencesArgs;
 import com.pulumi.junipermist.org.inputs.GatewaytemplatePortConfigArgs;
 import com.pulumi.junipermist.org.inputs.GatewaytemplateRoutingPoliciesArgs;
 import com.pulumi.junipermist.org.inputs.GatewaytemplateServicePolicyArgs;
+import com.pulumi.junipermist.org.inputs.GatewaytemplateSnmpConfigArgs;
 import com.pulumi.junipermist.org.inputs.GatewaytemplateTunnelConfigsArgs;
 import com.pulumi.junipermist.org.inputs.GatewaytemplateTunnelProviderOptionsArgs;
 import com.pulumi.junipermist.org.inputs.GatewaytemplateVrfConfigArgs;
@@ -124,6 +125,21 @@ public final class GatewaytemplateState extends com.pulumi.resources.ResourceArg
      */
     public Optional<Output<List<String>>> dnsSuffixes() {
         return Optional.ofNullable(this.dnsSuffixes);
+    }
+
+    /**
+     * SRX only, optional. When enabled, the security policy is generated from the org zone policies (`zonepolicies`) and `servicePolicies` are no longer used to generate the security policy
+     * 
+     */
+    @Import(name="enableZoneBasedPolicies")
+    private @Nullable Output<Boolean> enableZoneBasedPolicies;
+
+    /**
+     * @return SRX only, optional. When enabled, the security policy is generated from the org zone policies (`zonepolicies`) and `servicePolicies` are no longer used to generate the security policy
+     * 
+     */
+    public Optional<Output<Boolean>> enableZoneBasedPolicies() {
+        return Optional.ofNullable(this.enableZoneBasedPolicies);
     }
 
     /**
@@ -382,6 +398,21 @@ public final class GatewaytemplateState extends com.pulumi.resources.ResourceArg
     }
 
     /**
+     * SNMP configuration applied by this gateway template, SRX only. Authorization is always read-only
+     * 
+     */
+    @Import(name="snmpConfig")
+    private @Nullable Output<GatewaytemplateSnmpConfigArgs> snmpConfig;
+
+    /**
+     * @return SNMP configuration applied by this gateway template, SRX only. Authorization is always read-only
+     * 
+     */
+    public Optional<Output<GatewaytemplateSnmpConfigArgs>> snmpConfig() {
+        return Optional.ofNullable(this.snmpConfig);
+    }
+
+    /**
      * additional CLI commands to append to the generated SSR config. **Note**: no check is done
      * 
      */
@@ -495,6 +526,7 @@ public final class GatewaytemplateState extends com.pulumi.resources.ResourceArg
         this.dnsOverride = $.dnsOverride;
         this.dnsServers = $.dnsServers;
         this.dnsSuffixes = $.dnsSuffixes;
+        this.enableZoneBasedPolicies = $.enableZoneBasedPolicies;
         this.extraRoutes = $.extraRoutes;
         this.extraRoutes6 = $.extraRoutes6;
         this.gatewayMgmt = $.gatewayMgmt;
@@ -512,6 +544,7 @@ public final class GatewaytemplateState extends com.pulumi.resources.ResourceArg
         this.routerId = $.routerId;
         this.routingPolicies = $.routingPolicies;
         this.servicePolicies = $.servicePolicies;
+        this.snmpConfig = $.snmpConfig;
         this.ssrAdditionalConfigCmds = $.ssrAdditionalConfigCmds;
         this.tunnelConfigs = $.tunnelConfigs;
         this.tunnelProviderOptions = $.tunnelProviderOptions;
@@ -693,6 +726,27 @@ public final class GatewaytemplateState extends com.pulumi.resources.ResourceArg
          */
         public Builder dnsSuffixes(String... dnsSuffixes) {
             return dnsSuffixes(List.of(dnsSuffixes));
+        }
+
+        /**
+         * @param enableZoneBasedPolicies SRX only, optional. When enabled, the security policy is generated from the org zone policies (`zonepolicies`) and `servicePolicies` are no longer used to generate the security policy
+         * 
+         * @return builder
+         * 
+         */
+        public Builder enableZoneBasedPolicies(@Nullable Output<Boolean> enableZoneBasedPolicies) {
+            $.enableZoneBasedPolicies = enableZoneBasedPolicies;
+            return this;
+        }
+
+        /**
+         * @param enableZoneBasedPolicies SRX only, optional. When enabled, the security policy is generated from the org zone policies (`zonepolicies`) and `servicePolicies` are no longer used to generate the security policy
+         * 
+         * @return builder
+         * 
+         */
+        public Builder enableZoneBasedPolicies(Boolean enableZoneBasedPolicies) {
+            return enableZoneBasedPolicies(Output.of(enableZoneBasedPolicies));
         }
 
         /**
@@ -1080,6 +1134,27 @@ public final class GatewaytemplateState extends com.pulumi.resources.ResourceArg
          */
         public Builder servicePolicies(GatewaytemplateServicePolicyArgs... servicePolicies) {
             return servicePolicies(List.of(servicePolicies));
+        }
+
+        /**
+         * @param snmpConfig SNMP configuration applied by this gateway template, SRX only. Authorization is always read-only
+         * 
+         * @return builder
+         * 
+         */
+        public Builder snmpConfig(@Nullable Output<GatewaytemplateSnmpConfigArgs> snmpConfig) {
+            $.snmpConfig = snmpConfig;
+            return this;
+        }
+
+        /**
+         * @param snmpConfig SNMP configuration applied by this gateway template, SRX only. Authorization is always read-only
+         * 
+         * @return builder
+         * 
+         */
+        public Builder snmpConfig(GatewaytemplateSnmpConfigArgs snmpConfig) {
+            return snmpConfig(Output.of(snmpConfig));
         }
 
         /**

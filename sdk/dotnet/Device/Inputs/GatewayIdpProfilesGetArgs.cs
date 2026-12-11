@@ -19,12 +19,6 @@ namespace Pulumi.JuniperMist.Device.Inputs
         public Input<string>? BaseProfile { get; set; }
 
         /// <summary>
-        /// Unique identifier of the IDP profile
-        /// </summary>
-        [Input("id")]
-        public Input<string>? Id { get; set; }
-
-        /// <summary>
         /// Display name of the IDP profile
         /// </summary>
         [Input("name")]

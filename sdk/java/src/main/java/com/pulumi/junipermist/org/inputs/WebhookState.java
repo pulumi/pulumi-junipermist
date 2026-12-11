@@ -5,7 +5,7 @@ package com.pulumi.junipermist.org.inputs;
 
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
-import com.pulumi.junipermist.org.inputs.WebhookRuleArgs;
+import com.pulumi.junipermist.org.inputs.WebhookRulesArgs;
 import java.lang.Boolean;
 import java.lang.String;
 import java.util.List;
@@ -20,14 +20,14 @@ public final class WebhookState extends com.pulumi.resources.ResourceArgs {
     public static final WebhookState Empty = new WebhookState();
 
     /**
-     * Default action applied when none of the `rules` match the incoming event. enum: `permit`, `block`.
+     * Deprecated, replaced by per-topic `rules`: when no rule matches a message it is accepted by default. enum: `permit`, `block`.
      * 
      */
     @Import(name="defaultAction")
     private @Nullable Output<String> defaultAction;
 
     /**
-     * @return Default action applied when none of the `rules` match the incoming event. enum: `permit`, `block`.
+     * @return Deprecated, replaced by per-topic `rules`: when no rule matches a message it is accepted by default. enum: `permit`, `block`.
      * 
      */
     public Optional<Output<String>> defaultAction() {
@@ -200,17 +200,17 @@ public final class WebhookState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Optional filtering rules to override `topics`. Each rule permits or blocks events for a topic, optionally based on event payload matching criteria
+     * Optional per-topic filtering rules, `map&lt;topic, list&lt;rule&gt;&gt;`. Each rule accepts or drops messages of the topic, optionally based on message matching criteria. The first matching rule&#39;s `action` is applied, messages matching no rule are accepted
      * 
      */
     @Import(name="rules")
-    private @Nullable Output<List<WebhookRuleArgs>> rules;
+    private @Nullable Output<Map<String,List<WebhookRulesArgs>>> rules;
 
     /**
-     * @return Optional filtering rules to override `topics`. Each rule permits or blocks events for a topic, optionally based on event payload matching criteria
+     * @return Optional per-topic filtering rules, `map&lt;topic, list&lt;rule&gt;&gt;`. Each rule accepts or drops messages of the topic, optionally based on message matching criteria. The first matching rule&#39;s `action` is applied, messages matching no rule are accepted
      * 
      */
-    public Optional<Output<List<WebhookRuleArgs>>> rules() {
+    public Optional<Output<Map<String,List<WebhookRulesArgs>>>> rules() {
         return Optional.ofNullable(this.rules);
     }
 
@@ -363,7 +363,7 @@ public final class WebhookState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param defaultAction Default action applied when none of the `rules` match the incoming event. enum: `permit`, `block`.
+         * @param defaultAction Deprecated, replaced by per-topic `rules`: when no rule matches a message it is accepted by default. enum: `permit`, `block`.
          * 
          * @return builder
          * 
@@ -374,7 +374,7 @@ public final class WebhookState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param defaultAction Default action applied when none of the `rules` match the incoming event. enum: `permit`, `block`.
+         * @param defaultAction Deprecated, replaced by per-topic `rules`: when no rule matches a message it is accepted by default. enum: `permit`, `block`.
          * 
          * @return builder
          * 
@@ -625,34 +625,24 @@ public final class WebhookState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param rules Optional filtering rules to override `topics`. Each rule permits or blocks events for a topic, optionally based on event payload matching criteria
+         * @param rules Optional per-topic filtering rules, `map&lt;topic, list&lt;rule&gt;&gt;`. Each rule accepts or drops messages of the topic, optionally based on message matching criteria. The first matching rule&#39;s `action` is applied, messages matching no rule are accepted
          * 
          * @return builder
          * 
          */
-        public Builder rules(@Nullable Output<List<WebhookRuleArgs>> rules) {
+        public Builder rules(@Nullable Output<Map<String,List<WebhookRulesArgs>>> rules) {
             $.rules = rules;
             return this;
         }
 
         /**
-         * @param rules Optional filtering rules to override `topics`. Each rule permits or blocks events for a topic, optionally based on event payload matching criteria
+         * @param rules Optional per-topic filtering rules, `map&lt;topic, list&lt;rule&gt;&gt;`. Each rule accepts or drops messages of the topic, optionally based on message matching criteria. The first matching rule&#39;s `action` is applied, messages matching no rule are accepted
          * 
          * @return builder
          * 
          */
-        public Builder rules(List<WebhookRuleArgs> rules) {
+        public Builder rules(Map<String,List<WebhookRulesArgs>> rules) {
             return rules(Output.of(rules));
-        }
-
-        /**
-         * @param rules Optional filtering rules to override `topics`. Each rule permits or blocks events for a topic, optionally based on event payload matching criteria
-         * 
-         * @return builder
-         * 
-         */
-        public Builder rules(WebhookRuleArgs... rules) {
-            return rules(List.of(rules));
         }
 
         /**

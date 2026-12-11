@@ -16,6 +16,13 @@ public final class SwitchNetworksMulticastArgs extends com.pulumi.resources.Reso
 
     public static final SwitchNetworksMulticastArgs Empty = new SwitchNetworksMulticastArgs();
 
+    @Import(name="disablePim")
+    private @Nullable Output<String> disablePim;
+
+    public Optional<Output<String>> disablePim() {
+        return Optional.ofNullable(this.disablePim);
+    }
+
     /**
      * Whether to enable IGMP snooping on this VLAN
      * 
@@ -49,6 +56,7 @@ public final class SwitchNetworksMulticastArgs extends com.pulumi.resources.Reso
     private SwitchNetworksMulticastArgs() {}
 
     private SwitchNetworksMulticastArgs(SwitchNetworksMulticastArgs $) {
+        this.disablePim = $.disablePim;
         this.enabled = $.enabled;
         this.igmpVersion = $.igmpVersion;
     }
@@ -69,6 +77,15 @@ public final class SwitchNetworksMulticastArgs extends com.pulumi.resources.Reso
 
         public Builder(SwitchNetworksMulticastArgs defaults) {
             $ = new SwitchNetworksMulticastArgs(Objects.requireNonNull(defaults));
+        }
+
+        public Builder disablePim(@Nullable Output<String> disablePim) {
+            $.disablePim = disablePim;
+            return this;
+        }
+
+        public Builder disablePim(String disablePim) {
+            return disablePim(Output.of(disablePim));
         }
 
         /**

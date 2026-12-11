@@ -178,6 +178,12 @@ namespace Pulumi.JuniperMist.Org
         public Output<ImmutableArray<string>> DnsSuffixes { get; private set; } = null!;
 
         /// <summary>
+        /// SRX only, optional. When enabled, the security policy is generated from the org zone policies (`Zonepolicies`) and `ServicePolicies` are no longer used to generate the security policy
+        /// </summary>
+        [Output("enableZoneBasedPolicies")]
+        public Output<bool?> EnableZoneBasedPolicies { get; private set; } = null!;
+
+        /// <summary>
         /// Additional IPv4 route defaults in this gateway template
         /// </summary>
         [Output("extraRoutes")]
@@ -278,6 +284,12 @@ namespace Pulumi.JuniperMist.Org
         /// </summary>
         [Output("servicePolicies")]
         public Output<ImmutableArray<Outputs.GatewaytemplateServicePolicy>> ServicePolicies { get; private set; } = null!;
+
+        /// <summary>
+        /// SNMP configuration applied by this gateway template, SRX only. Authorization is always read-only
+        /// </summary>
+        [Output("snmpConfig")]
+        public Output<Outputs.GatewaytemplateSnmpConfig?> SnmpConfig { get; private set; } = null!;
 
         /// <summary>
         /// additional CLI commands to append to the generated SSR config. **Note**: no check is done
@@ -427,6 +439,12 @@ namespace Pulumi.JuniperMist.Org
             get => _dnsSuffixes ?? (_dnsSuffixes = new InputList<string>());
             set => _dnsSuffixes = value;
         }
+
+        /// <summary>
+        /// SRX only, optional. When enabled, the security policy is generated from the org zone policies (`Zonepolicies`) and `ServicePolicies` are no longer used to generate the security policy
+        /// </summary>
+        [Input("enableZoneBasedPolicies")]
+        public Input<bool>? EnableZoneBasedPolicies { get; set; }
 
         [Input("extraRoutes")]
         private InputMap<Inputs.GatewaytemplateExtraRoutesArgs>? _extraRoutes;
@@ -590,6 +608,12 @@ namespace Pulumi.JuniperMist.Org
             set => _servicePolicies = value;
         }
 
+        /// <summary>
+        /// SNMP configuration applied by this gateway template, SRX only. Authorization is always read-only
+        /// </summary>
+        [Input("snmpConfig")]
+        public Input<Inputs.GatewaytemplateSnmpConfigArgs>? SnmpConfig { get; set; }
+
         [Input("ssrAdditionalConfigCmds")]
         private InputList<string>? _ssrAdditionalConfigCmds;
 
@@ -717,6 +741,12 @@ namespace Pulumi.JuniperMist.Org
             get => _dnsSuffixes ?? (_dnsSuffixes = new InputList<string>());
             set => _dnsSuffixes = value;
         }
+
+        /// <summary>
+        /// SRX only, optional. When enabled, the security policy is generated from the org zone policies (`Zonepolicies`) and `ServicePolicies` are no longer used to generate the security policy
+        /// </summary>
+        [Input("enableZoneBasedPolicies")]
+        public Input<bool>? EnableZoneBasedPolicies { get; set; }
 
         [Input("extraRoutes")]
         private InputMap<Inputs.GatewaytemplateExtraRoutesGetArgs>? _extraRoutes;
@@ -879,6 +909,12 @@ namespace Pulumi.JuniperMist.Org
             get => _servicePolicies ?? (_servicePolicies = new InputList<Inputs.GatewaytemplateServicePolicyGetArgs>());
             set => _servicePolicies = value;
         }
+
+        /// <summary>
+        /// SNMP configuration applied by this gateway template, SRX only. Authorization is always read-only
+        /// </summary>
+        [Input("snmpConfig")]
+        public Input<Inputs.GatewaytemplateSnmpConfigGetArgs>? SnmpConfig { get; set; }
 
         [Input("ssrAdditionalConfigCmds")]
         private InputList<string>? _ssrAdditionalConfigCmds;

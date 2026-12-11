@@ -33,6 +33,22 @@ namespace Pulumi.JuniperMist.Org.Outputs
         /// PAN ID in hex string format; if not specified, assigned automatically
         /// </summary>
         public readonly string? PanId;
+        /// <summary>
+        /// Zigbee transmit power. Only if `PowerMode`==`Custom`
+        /// </summary>
+        public readonly int? Power;
+        /// <summary>
+        /// Zigbee transmit power mode. enum: `Custom`, `Default`.
+        /// </summary>
+        public readonly string? PowerMode;
+        /// <summary>
+        /// Zigbee integration type. enum: `Visionline` (default), `Vostio`.
+        /// </summary>
+        public readonly string? Type;
+        /// <summary>
+        /// If `Type`==`Vostio`, which `vostio.networks` entry (netId) this AP belongs to
+        /// </summary>
+        public readonly string? VostioNetworkId;
 
         [OutputConstructor]
         private DeviceprofileApZigbeeConfig(
@@ -44,13 +60,25 @@ namespace Pulumi.JuniperMist.Org.Outputs
 
             string? extendedPanId,
 
-            string? panId)
+            string? panId,
+
+            int? power,
+
+            string? powerMode,
+
+            string? type,
+
+            string? vostioNetworkId)
         {
             AllowJoin = allowJoin;
             Channel = channel;
             Enabled = enabled;
             ExtendedPanId = extendedPanId;
             PanId = panId;
+            Power = power;
+            PowerMode = powerMode;
+            Type = type;
+            VostioNetworkId = vostioNetworkId;
         }
     }
 }

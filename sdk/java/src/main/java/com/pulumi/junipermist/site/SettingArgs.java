@@ -19,6 +19,7 @@ import com.pulumi.junipermist.site.inputs.SettingIotproxyArgs;
 import com.pulumi.junipermist.site.inputs.SettingJuniperSrxArgs;
 import com.pulumi.junipermist.site.inputs.SettingLedArgs;
 import com.pulumi.junipermist.site.inputs.SettingMarvisArgs;
+import com.pulumi.junipermist.site.inputs.SettingMnhaConfigArgs;
 import com.pulumi.junipermist.site.inputs.SettingMxedgeMgmtArgs;
 import com.pulumi.junipermist.site.inputs.SettingMxtunnelArgs;
 import com.pulumi.junipermist.site.inputs.SettingOccupancyArgs;
@@ -370,6 +371,21 @@ public final class SettingArgs extends com.pulumi.resources.ResourceArgs {
      */
     public Optional<Output<SettingMarvisArgs>> marvis() {
         return Optional.ofNullable(this.marvis);
+    }
+
+    /**
+     * Multi-Node HA (MNHA) settings for SRX devices at the site, shared and inherited by both node device objects
+     * 
+     */
+    @Import(name="mnhaConfig")
+    private @Nullable Output<SettingMnhaConfigArgs> mnhaConfig;
+
+    /**
+     * @return Multi-Node HA (MNHA) settings for SRX devices at the site, shared and inherited by both node device objects
+     * 
+     */
+    public Optional<Output<SettingMnhaConfigArgs>> mnhaConfig() {
+        return Optional.ofNullable(this.mnhaConfig);
     }
 
     /**
@@ -921,6 +937,7 @@ public final class SettingArgs extends com.pulumi.resources.ResourceArgs {
         this.juniperSrx = $.juniperSrx;
         this.led = $.led;
         this.marvis = $.marvis;
+        this.mnhaConfig = $.mnhaConfig;
         this.mxedgeMgmt = $.mxedgeMgmt;
         this.mxtunnel = $.mxtunnel;
         this.occupancy = $.occupancy;
@@ -1415,6 +1432,27 @@ public final class SettingArgs extends com.pulumi.resources.ResourceArgs {
          */
         public Builder marvis(SettingMarvisArgs marvis) {
             return marvis(Output.of(marvis));
+        }
+
+        /**
+         * @param mnhaConfig Multi-Node HA (MNHA) settings for SRX devices at the site, shared and inherited by both node device objects
+         * 
+         * @return builder
+         * 
+         */
+        public Builder mnhaConfig(@Nullable Output<SettingMnhaConfigArgs> mnhaConfig) {
+            $.mnhaConfig = mnhaConfig;
+            return this;
+        }
+
+        /**
+         * @param mnhaConfig Multi-Node HA (MNHA) settings for SRX devices at the site, shared and inherited by both node device objects
+         * 
+         * @return builder
+         * 
+         */
+        public Builder mnhaConfig(SettingMnhaConfigArgs mnhaConfig) {
+            return mnhaConfig(Output.of(mnhaConfig));
         }
 
         /**

@@ -4,7 +4,12 @@
 package com.pulumi.junipermist.org.outputs;
 
 import com.pulumi.core.annotations.CustomType;
+import com.pulumi.junipermist.org.outputs.GatewaytemplateMnhaConfigIcl;
+import com.pulumi.junipermist.org.outputs.GatewaytemplateMnhaConfigRedundancyGroups;
 import java.lang.Boolean;
+import java.lang.String;
+import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -16,6 +21,21 @@ public final class GatewaytemplateMnhaConfig {
      * 
      */
     private @Nullable Boolean enabled;
+    /**
+     * @return Inter-Chassis Link (ICL) settings between the two MNHA nodes
+     * 
+     */
+    private @Nullable GatewaytemplateMnhaConfigIcl icl;
+    /**
+     * @return Cluster membership, positional. Index 0 is `node0`, index 1 is `node1`
+     * 
+     */
+    private @Nullable List<String> nodeMacs;
+    /**
+     * @return Redundancy groups (SRGs) overrides, keyed by the redundancy group number. Override-only: by default the primary node derives from the group number (odd &gt; `node0`, even &gt; `node1`, mirroring the chassis cluster RG1-node0/RG2-node1 convention, so active/active is SRG1 on `node0` and SRG2 on `node1`). Only list a group to override the default primary node or to set its shared `probeHost`
+     * 
+     */
+    private @Nullable Map<String,GatewaytemplateMnhaConfigRedundancyGroups> redundancyGroups;
 
     private GatewaytemplateMnhaConfig() {}
     /**
@@ -24,6 +44,27 @@ public final class GatewaytemplateMnhaConfig {
      */
     public Optional<Boolean> enabled() {
         return Optional.ofNullable(this.enabled);
+    }
+    /**
+     * @return Inter-Chassis Link (ICL) settings between the two MNHA nodes
+     * 
+     */
+    public Optional<GatewaytemplateMnhaConfigIcl> icl() {
+        return Optional.ofNullable(this.icl);
+    }
+    /**
+     * @return Cluster membership, positional. Index 0 is `node0`, index 1 is `node1`
+     * 
+     */
+    public List<String> nodeMacs() {
+        return this.nodeMacs == null ? List.of() : this.nodeMacs;
+    }
+    /**
+     * @return Redundancy groups (SRGs) overrides, keyed by the redundancy group number. Override-only: by default the primary node derives from the group number (odd &gt; `node0`, even &gt; `node1`, mirroring the chassis cluster RG1-node0/RG2-node1 convention, so active/active is SRG1 on `node0` and SRG2 on `node1`). Only list a group to override the default primary node or to set its shared `probeHost`
+     * 
+     */
+    public Map<String,GatewaytemplateMnhaConfigRedundancyGroups> redundancyGroups() {
+        return this.redundancyGroups == null ? Map.of() : this.redundancyGroups;
     }
 
     public static Builder builder() {
@@ -36,10 +77,16 @@ public final class GatewaytemplateMnhaConfig {
     @CustomType.Builder
     public static final class Builder {
         private @Nullable Boolean enabled;
+        private @Nullable GatewaytemplateMnhaConfigIcl icl;
+        private @Nullable List<String> nodeMacs;
+        private @Nullable Map<String,GatewaytemplateMnhaConfigRedundancyGroups> redundancyGroups;
         public Builder() {}
         public Builder(GatewaytemplateMnhaConfig defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.enabled = defaults.enabled;
+    	      this.icl = defaults.icl;
+    	      this.nodeMacs = defaults.nodeMacs;
+    	      this.redundancyGroups = defaults.redundancyGroups;
         }
 
         @CustomType.Setter
@@ -48,9 +95,33 @@ public final class GatewaytemplateMnhaConfig {
             this.enabled = enabled;
             return this;
         }
+        @CustomType.Setter
+        public Builder icl(@Nullable GatewaytemplateMnhaConfigIcl icl) {
+
+            this.icl = icl;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder nodeMacs(@Nullable List<String> nodeMacs) {
+
+            this.nodeMacs = nodeMacs;
+            return this;
+        }
+        public Builder nodeMacs(String... nodeMacs) {
+            return nodeMacs(List.of(nodeMacs));
+        }
+        @CustomType.Setter
+        public Builder redundancyGroups(@Nullable Map<String,GatewaytemplateMnhaConfigRedundancyGroups> redundancyGroups) {
+
+            this.redundancyGroups = redundancyGroups;
+            return this;
+        }
         public GatewaytemplateMnhaConfig build() {
             final var _resultValue = new GatewaytemplateMnhaConfig();
             _resultValue.enabled = enabled;
+            _resultValue.icl = icl;
+            _resultValue.nodeMacs = nodeMacs;
+            _resultValue.redundancyGroups = redundancyGroups;
             return _resultValue;
         }
     }

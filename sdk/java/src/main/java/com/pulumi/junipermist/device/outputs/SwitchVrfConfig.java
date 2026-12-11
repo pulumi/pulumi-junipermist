@@ -4,7 +4,10 @@
 package com.pulumi.junipermist.device.outputs;
 
 import com.pulumi.core.annotations.CustomType;
+import com.pulumi.junipermist.device.outputs.SwitchVrfConfigVrfs;
 import java.lang.Boolean;
+import java.lang.String;
+import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -16,6 +19,11 @@ public final class SwitchVrfConfig {
      * 
      */
     private @Nullable Boolean enabled;
+    /**
+     * @return Per-device settings for each VRF instance. Property key is the VRF instance name
+     * 
+     */
+    private @Nullable Map<String,SwitchVrfConfigVrfs> vrfs;
 
     private SwitchVrfConfig() {}
     /**
@@ -24,6 +32,13 @@ public final class SwitchVrfConfig {
      */
     public Optional<Boolean> enabled() {
         return Optional.ofNullable(this.enabled);
+    }
+    /**
+     * @return Per-device settings for each VRF instance. Property key is the VRF instance name
+     * 
+     */
+    public Map<String,SwitchVrfConfigVrfs> vrfs() {
+        return this.vrfs == null ? Map.of() : this.vrfs;
     }
 
     public static Builder builder() {
@@ -36,10 +51,12 @@ public final class SwitchVrfConfig {
     @CustomType.Builder
     public static final class Builder {
         private @Nullable Boolean enabled;
+        private @Nullable Map<String,SwitchVrfConfigVrfs> vrfs;
         public Builder() {}
         public Builder(SwitchVrfConfig defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.enabled = defaults.enabled;
+    	      this.vrfs = defaults.vrfs;
         }
 
         @CustomType.Setter
@@ -48,9 +65,16 @@ public final class SwitchVrfConfig {
             this.enabled = enabled;
             return this;
         }
+        @CustomType.Setter
+        public Builder vrfs(@Nullable Map<String,SwitchVrfConfigVrfs> vrfs) {
+
+            this.vrfs = vrfs;
+            return this;
+        }
         public SwitchVrfConfig build() {
             final var _resultValue = new SwitchVrfConfig();
             _resultValue.enabled = enabled;
+            _resultValue.vrfs = vrfs;
             return _resultValue;
         }
     }

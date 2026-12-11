@@ -12,6 +12,9 @@ namespace Pulumi.JuniperMist.Site.Inputs
 
     public sealed class NetworktemplateNetworksMulticastGetArgs : global::Pulumi.ResourceArgs
     {
+        [Input("disablePim")]
+        public Input<string>? DisablePim { get; set; }
+
         /// <summary>
         /// Whether to enable IGMP snooping on this VLAN
         /// </summary>

@@ -202,6 +202,12 @@ namespace Pulumi.JuniperMist.Site
         public Output<Outputs.SettingMarvis?> Marvis { get; private set; } = null!;
 
         /// <summary>
+        /// Multi-Node HA (MNHA) settings for SRX devices at the site, shared and inherited by both node device objects
+        /// </summary>
+        [Output("mnhaConfig")]
+        public Output<Outputs.SettingMnhaConfig?> MnhaConfig { get; private set; } = null!;
+
+        /// <summary>
         /// Mist Edge management access settings for the site
         /// </summary>
         [Output("mxedgeMgmt")]
@@ -597,6 +603,12 @@ namespace Pulumi.JuniperMist.Site
         public Input<Inputs.SettingMarvisArgs>? Marvis { get; set; }
 
         /// <summary>
+        /// Multi-Node HA (MNHA) settings for SRX devices at the site, shared and inherited by both node device objects
+        /// </summary>
+        [Input("mnhaConfig")]
+        public Input<Inputs.SettingMnhaConfigArgs>? MnhaConfig { get; set; }
+
+        /// <summary>
         /// Mist Edge management access settings for the site
         /// </summary>
         [Input("mxedgeMgmt")]
@@ -975,6 +987,12 @@ namespace Pulumi.JuniperMist.Site
         /// </summary>
         [Input("marvis")]
         public Input<Inputs.SettingMarvisGetArgs>? Marvis { get; set; }
+
+        /// <summary>
+        /// Multi-Node HA (MNHA) settings for SRX devices at the site, shared and inherited by both node device objects
+        /// </summary>
+        [Input("mnhaConfig")]
+        public Input<Inputs.SettingMnhaConfigGetArgs>? MnhaConfig { get; set; }
 
         /// <summary>
         /// Mist Edge management access settings for the site

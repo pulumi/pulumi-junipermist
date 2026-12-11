@@ -121,6 +121,12 @@ namespace Pulumi.JuniperMist.Org.Inputs
         public Input<bool>? InterSwitchLink { get; set; }
 
         /// <summary>
+        /// When `PortAuth`==`Dot1x`, enabling no-mac-table-binding keeps the authentication session active even after the client MAC ages out of the Ethernet switching table. Default is false
+        /// </summary>
+        [Input("keepSessionForIdleClient")]
+        public Input<bool>? KeepSessionForIdleClient { get; set; }
+
+        /// <summary>
         /// Only if `Mode`!=`Dynamic` and `EnableMacAuth`==`True`
         /// </summary>
         [Input("macAuthOnly")]
@@ -143,6 +149,12 @@ namespace Pulumi.JuniperMist.Org.Inputs
         /// </summary>
         [Input("macLimit")]
         public Input<string>? MacLimit { get; set; }
+
+        /// <summary>
+        /// For a bridged-overlay fabric (no PIM/eOISM), flag a port (ESI-LAG or plain trunk) that faces an external PIM router. Every multicast-enabled network carried on the port gets `igmp-snooping &lt;vlan&gt; interface &lt;intf&gt; multicast-router-interface`, so IGMP reports and multicast traffic forward toward that external router
+        /// </summary>
+        [Input("mcastRouterLink")]
+        public Input<bool>? McastRouterLink { get; set; }
 
         /// <summary>
         /// Switching mode for this port usage. enum: `Access`, `Dynamic`, `Inet`, `Trunk`.
@@ -211,7 +223,7 @@ namespace Pulumi.JuniperMist.Org.Inputs
         public Input<string>? PortNetwork { get; set; }
 
         /// <summary>
-        /// Only if `Mode`!=`Dynamic` and `PortAuth`=`Dot1x` reauthentication interval range between 10 and 65535 (default: 3600)
+        /// Only if `Mode`!=`Dynamic` and `PortAuth`=`Dot1x` reauthentication interval in seconds, `0` (disables reauthentication) or between 10 and 65535 (default: 3600)
         /// </summary>
         [Input("reauthInterval")]
         public Input<string>? ReauthInterval { get; set; }

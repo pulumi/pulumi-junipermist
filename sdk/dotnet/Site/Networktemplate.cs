@@ -197,6 +197,12 @@ namespace Pulumi.JuniperMist.Site
         public Output<Outputs.NetworktemplateMistNac?> MistNac { get; private set; } = null!;
 
         /// <summary>
+        /// Multi-Node HA (MNHA) settings for SRX devices at the site, shared and inherited by both node device objects
+        /// </summary>
+        [Output("mnhaConfig")]
+        public Output<Outputs.NetworktemplateMnhaConfig?> MnhaConfig { get; private set; } = null!;
+
+        /// <summary>
         /// Switch network definitions configured for the site
         /// </summary>
         [Output("networks")]
@@ -446,6 +452,12 @@ namespace Pulumi.JuniperMist.Site
         /// </summary>
         [Input("mistNac")]
         public Input<Inputs.NetworktemplateMistNacArgs>? MistNac { get; set; }
+
+        /// <summary>
+        /// Multi-Node HA (MNHA) settings for SRX devices at the site, shared and inherited by both node device objects
+        /// </summary>
+        [Input("mnhaConfig")]
+        public Input<Inputs.NetworktemplateMnhaConfigArgs>? MnhaConfig { get; set; }
 
         [Input("networks")]
         private InputMap<Inputs.NetworktemplateNetworksArgs>? _networks;
@@ -700,6 +712,12 @@ namespace Pulumi.JuniperMist.Site
         /// </summary>
         [Input("mistNac")]
         public Input<Inputs.NetworktemplateMistNacGetArgs>? MistNac { get; set; }
+
+        /// <summary>
+        /// Multi-Node HA (MNHA) settings for SRX devices at the site, shared and inherited by both node device objects
+        /// </summary>
+        [Input("mnhaConfig")]
+        public Input<Inputs.NetworktemplateMnhaConfigGetArgs>? MnhaConfig { get; set; }
 
         [Input("networks")]
         private InputMap<Inputs.NetworktemplateNetworksGetArgs>? _networks;

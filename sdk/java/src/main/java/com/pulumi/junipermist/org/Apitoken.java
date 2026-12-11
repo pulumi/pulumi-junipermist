@@ -11,6 +11,8 @@ import com.pulumi.junipermist.Utilities;
 import com.pulumi.junipermist.org.ApitokenArgs;
 import com.pulumi.junipermist.org.inputs.ApitokenState;
 import com.pulumi.junipermist.org.outputs.ApitokenPrivilege;
+import java.lang.Boolean;
+import java.lang.Integer;
 import java.lang.String;
 import java.util.List;
 import java.util.Optional;
@@ -114,6 +116,76 @@ public class Apitoken extends com.pulumi.resources.CustomResource {
      */
     public Output<String> name() {
         return this.name;
+    }
+    /**
+     * Composite OAuth2 `clientId` (`&lt;org_id&gt;.&lt;token_id&gt;`) to use when the token is used as an OAuth2 client. Only present when `oauthEnabled`==`true`
+     * 
+     */
+    @Export(name="oauthClientId", refs={String.class}, tree="[0]")
+    private Output<String> oauthClientId;
+
+    /**
+     * @return Composite OAuth2 `clientId` (`&lt;org_id&gt;.&lt;token_id&gt;`) to use when the token is used as an OAuth2 client. Only present when `oauthEnabled`==`true`
+     * 
+     */
+    public Output<String> oauthClientId() {
+        return this.oauthClientId;
+    }
+    /**
+     * Whether this token can be used as an OAuth2 client. When enabled, the response includes an `oauthClientId` to use as the OAuth2 `clientId`, and the token `key` is the `clientSecret`
+     * 
+     */
+    @Export(name="oauthEnabled", refs={Boolean.class}, tree="[0]")
+    private Output<Boolean> oauthEnabled;
+
+    /**
+     * @return Whether this token can be used as an OAuth2 client. When enabled, the response includes an `oauthClientId` to use as the OAuth2 `clientId`, and the token `key` is the `clientSecret`
+     * 
+     */
+    public Output<Boolean> oauthEnabled() {
+        return this.oauthEnabled;
+    }
+    /**
+     * Require PKCE (`codeChallenge` with `S256`) on the authorize request for all redirect URIs. PKCE is always enforced for loopback (`http://127.0.0.1[:port]`) redirects regardless of this flag; set this to also mandate it for the pre-registered `https` redirect URIs
+     * 
+     */
+    @Export(name="oauthPkceRequired", refs={Boolean.class}, tree="[0]")
+    private Output<Boolean> oauthPkceRequired;
+
+    /**
+     * @return Require PKCE (`codeChallenge` with `S256`) on the authorize request for all redirect URIs. PKCE is always enforced for loopback (`http://127.0.0.1[:port]`) redirects regardless of this flag; set this to also mandate it for the pre-registered `https` redirect URIs
+     * 
+     */
+    public Output<Boolean> oauthPkceRequired() {
+        return this.oauthPkceRequired;
+    }
+    /**
+     * Pre-registered OAuth2 redirect URIs. Each must be an absolute `https` URL and is matched exactly at `/orgs/oauth/authorize`. The loopback URL `http://127.0.0.1[:port]` is always allowed for native/CLI clients and need not be listed
+     * 
+     */
+    @Export(name="oauthRedirectUris", refs={List.class,String.class}, tree="[0,1]")
+    private Output<List<String>> oauthRedirectUris;
+
+    /**
+     * @return Pre-registered OAuth2 redirect URIs. Each must be an absolute `https` URL and is matched exactly at `/orgs/oauth/authorize`. The loopback URL `http://127.0.0.1[:port]` is always allowed for native/CLI clients and need not be listed
+     * 
+     */
+    public Output<List<String>> oauthRedirectUris() {
+        return this.oauthRedirectUris;
+    }
+    /**
+     * Access token TTL in seconds when the token is used as an OAuth2 client
+     * 
+     */
+    @Export(name="oauthTtl", refs={Integer.class}, tree="[0]")
+    private Output<Integer> oauthTtl;
+
+    /**
+     * @return Access token TTL in seconds when the token is used as an OAuth2 client
+     * 
+     */
+    public Output<Integer> oauthTtl() {
+        return this.oauthTtl;
     }
     /**
      * Organization that owns this API token

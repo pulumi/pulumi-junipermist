@@ -276,6 +276,21 @@ public final class NetworktemplatePortUsagesArgs extends com.pulumi.resources.Re
     }
 
     /**
+     * When `portAuth`==`dot1x`, enabling no-mac-table-binding keeps the authentication session active even after the client MAC ages out of the Ethernet switching table. Default is false
+     * 
+     */
+    @Import(name="keepSessionForIdleClient")
+    private @Nullable Output<Boolean> keepSessionForIdleClient;
+
+    /**
+     * @return When `portAuth`==`dot1x`, enabling no-mac-table-binding keeps the authentication session active even after the client MAC ages out of the Ethernet switching table. Default is false
+     * 
+     */
+    public Optional<Output<Boolean>> keepSessionForIdleClient() {
+        return Optional.ofNullable(this.keepSessionForIdleClient);
+    }
+
+    /**
      * Only if `mode`!=`dynamic` and `enableMacAuth`==`true`
      * 
      */
@@ -333,6 +348,21 @@ public final class NetworktemplatePortUsagesArgs extends com.pulumi.resources.Re
      */
     public Optional<Output<String>> macLimit() {
         return Optional.ofNullable(this.macLimit);
+    }
+
+    /**
+     * For a bridged-overlay fabric (no PIM/eOISM), flag a port (ESI-LAG or plain trunk) that faces an external PIM router. Every multicast-enabled network carried on the port gets `igmp-snooping &lt;vlan&gt; interface &lt;intf&gt; multicast-router-interface`, so IGMP reports and multicast traffic forward toward that external router
+     * 
+     */
+    @Import(name="mcastRouterLink")
+    private @Nullable Output<Boolean> mcastRouterLink;
+
+    /**
+     * @return For a bridged-overlay fabric (no PIM/eOISM), flag a port (ESI-LAG or plain trunk) that faces an external PIM router. Every multicast-enabled network carried on the port gets `igmp-snooping &lt;vlan&gt; interface &lt;intf&gt; multicast-router-interface`, so IGMP reports and multicast traffic forward toward that external router
+     * 
+     */
+    public Optional<Output<Boolean>> mcastRouterLink() {
+        return Optional.ofNullable(this.mcastRouterLink);
     }
 
     /**
@@ -486,14 +516,14 @@ public final class NetworktemplatePortUsagesArgs extends com.pulumi.resources.Re
     }
 
     /**
-     * Only if `mode`!=`dynamic` and `portAuth`=`dot1x` reauthentication interval range between 10 and 65535 (default: 3600)
+     * Only if `mode`!=`dynamic` and `portAuth`=`dot1x` reauthentication interval in seconds, `0` (disables reauthentication) or between 10 and 65535 (default: 3600)
      * 
      */
     @Import(name="reauthInterval")
     private @Nullable Output<String> reauthInterval;
 
     /**
-     * @return Only if `mode`!=`dynamic` and `portAuth`=`dot1x` reauthentication interval range between 10 and 65535 (default: 3600)
+     * @return Only if `mode`!=`dynamic` and `portAuth`=`dot1x` reauthentication interval in seconds, `0` (disables reauthentication) or between 10 and 65535 (default: 3600)
      * 
      */
     public Optional<Output<String>> reauthInterval() {
@@ -745,10 +775,12 @@ public final class NetworktemplatePortUsagesArgs extends com.pulumi.resources.Re
         this.guestNetwork = $.guestNetwork;
         this.interIsolationNetworkLink = $.interIsolationNetworkLink;
         this.interSwitchLink = $.interSwitchLink;
+        this.keepSessionForIdleClient = $.keepSessionForIdleClient;
         this.macAuthOnly = $.macAuthOnly;
         this.macAuthPreferred = $.macAuthPreferred;
         this.macAuthProtocol = $.macAuthProtocol;
         this.macLimit = $.macLimit;
+        this.mcastRouterLink = $.mcastRouterLink;
         this.mode = $.mode;
         this.mtu = $.mtu;
         this.networks = $.networks;
@@ -1163,6 +1195,27 @@ public final class NetworktemplatePortUsagesArgs extends com.pulumi.resources.Re
         }
 
         /**
+         * @param keepSessionForIdleClient When `portAuth`==`dot1x`, enabling no-mac-table-binding keeps the authentication session active even after the client MAC ages out of the Ethernet switching table. Default is false
+         * 
+         * @return builder
+         * 
+         */
+        public Builder keepSessionForIdleClient(@Nullable Output<Boolean> keepSessionForIdleClient) {
+            $.keepSessionForIdleClient = keepSessionForIdleClient;
+            return this;
+        }
+
+        /**
+         * @param keepSessionForIdleClient When `portAuth`==`dot1x`, enabling no-mac-table-binding keeps the authentication session active even after the client MAC ages out of the Ethernet switching table. Default is false
+         * 
+         * @return builder
+         * 
+         */
+        public Builder keepSessionForIdleClient(Boolean keepSessionForIdleClient) {
+            return keepSessionForIdleClient(Output.of(keepSessionForIdleClient));
+        }
+
+        /**
          * @param macAuthOnly Only if `mode`!=`dynamic` and `enableMacAuth`==`true`
          * 
          * @return builder
@@ -1244,6 +1297,27 @@ public final class NetworktemplatePortUsagesArgs extends com.pulumi.resources.Re
          */
         public Builder macLimit(String macLimit) {
             return macLimit(Output.of(macLimit));
+        }
+
+        /**
+         * @param mcastRouterLink For a bridged-overlay fabric (no PIM/eOISM), flag a port (ESI-LAG or plain trunk) that faces an external PIM router. Every multicast-enabled network carried on the port gets `igmp-snooping &lt;vlan&gt; interface &lt;intf&gt; multicast-router-interface`, so IGMP reports and multicast traffic forward toward that external router
+         * 
+         * @return builder
+         * 
+         */
+        public Builder mcastRouterLink(@Nullable Output<Boolean> mcastRouterLink) {
+            $.mcastRouterLink = mcastRouterLink;
+            return this;
+        }
+
+        /**
+         * @param mcastRouterLink For a bridged-overlay fabric (no PIM/eOISM), flag a port (ESI-LAG or plain trunk) that faces an external PIM router. Every multicast-enabled network carried on the port gets `igmp-snooping &lt;vlan&gt; interface &lt;intf&gt; multicast-router-interface`, so IGMP reports and multicast traffic forward toward that external router
+         * 
+         * @return builder
+         * 
+         */
+        public Builder mcastRouterLink(Boolean mcastRouterLink) {
+            return mcastRouterLink(Output.of(mcastRouterLink));
         }
 
         /**
@@ -1467,7 +1541,7 @@ public final class NetworktemplatePortUsagesArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param reauthInterval Only if `mode`!=`dynamic` and `portAuth`=`dot1x` reauthentication interval range between 10 and 65535 (default: 3600)
+         * @param reauthInterval Only if `mode`!=`dynamic` and `portAuth`=`dot1x` reauthentication interval in seconds, `0` (disables reauthentication) or between 10 and 65535 (default: 3600)
          * 
          * @return builder
          * 
@@ -1478,7 +1552,7 @@ public final class NetworktemplatePortUsagesArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param reauthInterval Only if `mode`!=`dynamic` and `portAuth`=`dot1x` reauthentication interval range between 10 and 65535 (default: 3600)
+         * @param reauthInterval Only if `mode`!=`dynamic` and `portAuth`=`dot1x` reauthentication interval in seconds, `0` (disables reauthentication) or between 10 and 65535 (default: 3600)
          * 
          * @return builder
          * 

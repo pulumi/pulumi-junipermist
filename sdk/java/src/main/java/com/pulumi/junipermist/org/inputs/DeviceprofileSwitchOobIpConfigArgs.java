@@ -5,6 +5,7 @@ package com.pulumi.junipermist.org.inputs;
 
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
+import com.pulumi.junipermist.org.inputs.DeviceprofileSwitchOobIpConfigNode1Args;
 import java.lang.Boolean;
 import java.lang.String;
 import java.util.Objects;
@@ -77,6 +78,21 @@ public final class DeviceprofileSwitchOobIpConfigArgs extends com.pulumi.resourc
     }
 
     /**
+     * Out-of-band management IP configuration override for node1 in an HA cluster
+     * 
+     */
+    @Import(name="node1")
+    private @Nullable Output<DeviceprofileSwitchOobIpConfigNode1Args> node1;
+
+    /**
+     * @return Out-of-band management IP configuration override for node1 in an HA cluster
+     * 
+     */
+    public Optional<Output<DeviceprofileSwitchOobIpConfigNode1Args>> node1() {
+        return Optional.ofNullable(this.node1);
+    }
+
+    /**
      * IP assignment mode for the out-of-band management interface. enum: `dhcp`, `static`.
      * 
      */
@@ -92,14 +108,14 @@ public final class DeviceprofileSwitchOobIpConfigArgs extends com.pulumi.resourc
     }
 
     /**
-     * If supported on the platform. If enabled, DNS will be using this routing-instance, too
+     * If supported on the platform. If enabled, DNS will be using this routing-instance, too. EX/Junos switches, user-configurable (default `false`). AOS-CX, driven by the model&#39;s OOB mgmt port (true when present) and this field is ignored
      * 
      */
     @Import(name="useMgmtVrf")
     private @Nullable Output<Boolean> useMgmtVrf;
 
     /**
-     * @return If supported on the platform. If enabled, DNS will be using this routing-instance, too
+     * @return If supported on the platform. If enabled, DNS will be using this routing-instance, too. EX/Junos switches, user-configurable (default `false`). AOS-CX, driven by the model&#39;s OOB mgmt port (true when present) and this field is ignored
      * 
      */
     public Optional<Output<Boolean>> useMgmtVrf() {
@@ -107,14 +123,14 @@ public final class DeviceprofileSwitchOobIpConfigArgs extends com.pulumi.resourc
     }
 
     /**
-     * For host-out traffic (NTP/TACPLUS/RADIUS/SYSLOG/SNMP), if alternative source network/ip is desired
+     * Whether to use `mgmtJunos` for host-out traffic (NTP/TACPLUS/RADIUS/SYSLOG/SNMP), if alternative source network/ip is desired
      * 
      */
     @Import(name="useMgmtVrfForHostOut")
     private @Nullable Output<Boolean> useMgmtVrfForHostOut;
 
     /**
-     * @return For host-out traffic (NTP/TACPLUS/RADIUS/SYSLOG/SNMP), if alternative source network/ip is desired
+     * @return Whether to use `mgmtJunos` for host-out traffic (NTP/TACPLUS/RADIUS/SYSLOG/SNMP), if alternative source network/ip is desired
      * 
      */
     public Optional<Output<Boolean>> useMgmtVrfForHostOut() {
@@ -128,6 +144,7 @@ public final class DeviceprofileSwitchOobIpConfigArgs extends com.pulumi.resourc
         this.ip = $.ip;
         this.netmask = $.netmask;
         this.network = $.network;
+        this.node1 = $.node1;
         this.type = $.type;
         this.useMgmtVrf = $.useMgmtVrf;
         this.useMgmtVrfForHostOut = $.useMgmtVrfForHostOut;
@@ -236,6 +253,27 @@ public final class DeviceprofileSwitchOobIpConfigArgs extends com.pulumi.resourc
         }
 
         /**
+         * @param node1 Out-of-band management IP configuration override for node1 in an HA cluster
+         * 
+         * @return builder
+         * 
+         */
+        public Builder node1(@Nullable Output<DeviceprofileSwitchOobIpConfigNode1Args> node1) {
+            $.node1 = node1;
+            return this;
+        }
+
+        /**
+         * @param node1 Out-of-band management IP configuration override for node1 in an HA cluster
+         * 
+         * @return builder
+         * 
+         */
+        public Builder node1(DeviceprofileSwitchOobIpConfigNode1Args node1) {
+            return node1(Output.of(node1));
+        }
+
+        /**
          * @param type IP assignment mode for the out-of-band management interface. enum: `dhcp`, `static`.
          * 
          * @return builder
@@ -257,7 +295,7 @@ public final class DeviceprofileSwitchOobIpConfigArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param useMgmtVrf If supported on the platform. If enabled, DNS will be using this routing-instance, too
+         * @param useMgmtVrf If supported on the platform. If enabled, DNS will be using this routing-instance, too. EX/Junos switches, user-configurable (default `false`). AOS-CX, driven by the model&#39;s OOB mgmt port (true when present) and this field is ignored
          * 
          * @return builder
          * 
@@ -268,7 +306,7 @@ public final class DeviceprofileSwitchOobIpConfigArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param useMgmtVrf If supported on the platform. If enabled, DNS will be using this routing-instance, too
+         * @param useMgmtVrf If supported on the platform. If enabled, DNS will be using this routing-instance, too. EX/Junos switches, user-configurable (default `false`). AOS-CX, driven by the model&#39;s OOB mgmt port (true when present) and this field is ignored
          * 
          * @return builder
          * 
@@ -278,7 +316,7 @@ public final class DeviceprofileSwitchOobIpConfigArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param useMgmtVrfForHostOut For host-out traffic (NTP/TACPLUS/RADIUS/SYSLOG/SNMP), if alternative source network/ip is desired
+         * @param useMgmtVrfForHostOut Whether to use `mgmtJunos` for host-out traffic (NTP/TACPLUS/RADIUS/SYSLOG/SNMP), if alternative source network/ip is desired
          * 
          * @return builder
          * 
@@ -289,7 +327,7 @@ public final class DeviceprofileSwitchOobIpConfigArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param useMgmtVrfForHostOut For host-out traffic (NTP/TACPLUS/RADIUS/SYSLOG/SNMP), if alternative source network/ip is desired
+         * @param useMgmtVrfForHostOut Whether to use `mgmtJunos` for host-out traffic (NTP/TACPLUS/RADIUS/SYSLOG/SNMP), if alternative source network/ip is desired
          * 
          * @return builder
          * 

@@ -17,11 +17,33 @@ namespace Pulumi.JuniperMist.Device.Outputs
         /// Whether MNHA mode is enabled
         /// </summary>
         public readonly bool? Enabled;
+        /// <summary>
+        /// Inter-Chassis Link (ICL) settings between the two MNHA nodes
+        /// </summary>
+        public readonly Outputs.GatewayMnhaConfigIcl? Icl;
+        /// <summary>
+        /// Cluster membership, positional. Index 0 is `Node0`, index 1 is `Node1`
+        /// </summary>
+        public readonly ImmutableArray<string> NodeMacs;
+        /// <summary>
+        /// Redundancy groups (SRGs) overrides, keyed by the redundancy group number. Override-only: by default the primary node derives from the group number (odd &gt; `Node0`, even &gt; `Node1`, mirroring the chassis cluster RG1-node0/RG2-node1 convention, so active/active is SRG1 on `Node0` and SRG2 on `Node1`). Only list a group to override the default primary node or to set its shared `ProbeHost`
+        /// </summary>
+        public readonly ImmutableDictionary<string, Outputs.GatewayMnhaConfigRedundancyGroups>? RedundancyGroups;
 
         [OutputConstructor]
-        private GatewayMnhaConfig(bool? enabled)
+        private GatewayMnhaConfig(
+            bool? enabled,
+
+            Outputs.GatewayMnhaConfigIcl? icl,
+
+            ImmutableArray<string> nodeMacs,
+
+            ImmutableDictionary<string, Outputs.GatewayMnhaConfigRedundancyGroups>? redundancyGroups)
         {
             Enabled = enabled;
+            Icl = icl;
+            NodeMacs = nodeMacs;
+            RedundancyGroups = redundancyGroups;
         }
     }
 }

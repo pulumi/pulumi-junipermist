@@ -70,6 +70,7 @@ class WlanArgs:
                  dynamic_vlan: pulumi.Input[Optional['WlanDynamicVlanArgs']] = None,
                  enable_ftm: pulumi.Input[Optional[_builtins.bool]] = None,
                  enable_local_keycaching: pulumi.Input[Optional[_builtins.bool]] = None,
+                 enable_mlo: pulumi.Input[Optional[_builtins.bool]] = None,
                  enable_wireless_bridging: pulumi.Input[Optional[_builtins.bool]] = None,
                  enable_wireless_bridging_dhcp_tracking: pulumi.Input[Optional[_builtins.bool]] = None,
                  enabled: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -102,6 +103,7 @@ class WlanArgs:
                  roam_mode: pulumi.Input[Optional[_builtins.str]] = None,
                  schedule: pulumi.Input[Optional['WlanScheduleArgs']] = None,
                  sle_excluded: pulumi.Input[Optional[_builtins.bool]] = None,
+                 timezone_ie: pulumi.Input[Optional[_builtins.bool]] = None,
                  use_eapol_v1: pulumi.Input[Optional[_builtins.bool]] = None,
                  vlan_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  vlan_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -169,6 +171,7 @@ class WlanArgs:
         :param pulumi.Input['WlanDynamicVlanArgs'] dynamic_vlan: VLAN assignment settings for 802.1X dynamic VLANs
         :param pulumi.Input[_builtins.bool] enable_ftm: Enable FTM (Fine-Time Measurement, 802.11mc); configures the AP as an FTM Responder (target), allowing clients to perform ranging requests against it
         :param pulumi.Input[_builtins.bool] enable_local_keycaching: Enable AP-AP keycaching via multicast
+        :param pulumi.Input[_builtins.bool] enable_mlo: Enable Multi-Link Operation (MLO)
         :param pulumi.Input[_builtins.bool] enable_wireless_bridging: By default, we'd inspect all DHCP packets and drop those unrelated to the wireless client itself in the case where client is a wireless bridge (DHCP packets for other MACs will need to be forwarded), wireless_bridging can be enabled
         :param pulumi.Input[_builtins.bool] enable_wireless_bridging_dhcp_tracking: If the client bridge is doing DHCP on behalf of other devices (L2-NAT), enable dhcp_tracking will cut down DHCP response packets to be forwarded to wireless
         :param pulumi.Input[_builtins.bool] enabled: If this wlan is enabled
@@ -201,6 +204,7 @@ class WlanArgs:
         :param pulumi.Input[_builtins.str] roam_mode: Fast roaming mode configured for this WLAN. enum: `11r`, `NONE`, `OKC`.
         :param pulumi.Input['WlanScheduleArgs'] schedule: Operating schedule controlling when this WLAN is active
         :param pulumi.Input[_builtins.bool] sle_excluded: Whether to exclude this WLAN from SLE metrics
+        :param pulumi.Input[_builtins.bool] timezone_ie: Whether to include the Time Zone information element in beacons and probe responses
         :param pulumi.Input[_builtins.bool] use_eapol_v1: If `auth.type`==`eap` or `auth.type`==`psk`, should only be set for legacy client, such as pre-2004, 802.11b devices
         :param pulumi.Input[_builtins.bool] vlan_enabled: If vlan tagging is enabled
         :param pulumi.Input[_builtins.str] vlan_id: Default VLAN ID, range, or variable used when `vlan_enabled`==`true`
@@ -309,6 +313,8 @@ class WlanArgs:
             pulumi.set(__self__, "enable_ftm", enable_ftm)
         if enable_local_keycaching is not None:
             pulumi.set(__self__, "enable_local_keycaching", enable_local_keycaching)
+        if enable_mlo is not None:
+            pulumi.set(__self__, "enable_mlo", enable_mlo)
         if enable_wireless_bridging is not None:
             pulumi.set(__self__, "enable_wireless_bridging", enable_wireless_bridging)
         if enable_wireless_bridging_dhcp_tracking is not None:
@@ -373,6 +379,8 @@ class WlanArgs:
             pulumi.set(__self__, "schedule", schedule)
         if sle_excluded is not None:
             pulumi.set(__self__, "sle_excluded", sle_excluded)
+        if timezone_ie is not None:
+            pulumi.set(__self__, "timezone_ie", timezone_ie)
         if use_eapol_v1 is not None:
             pulumi.set(__self__, "use_eapol_v1", use_eapol_v1)
         if vlan_enabled is not None:
@@ -990,6 +998,18 @@ class WlanArgs:
         pulumi.set(self, "enable_local_keycaching", value)
 
     @_builtins.property
+    @pulumi.getter(name="enableMlo")
+    def enable_mlo(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Enable Multi-Link Operation (MLO)
+        """
+        return pulumi.get(self, "enable_mlo")
+
+    @enable_mlo.setter
+    def enable_mlo(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "enable_mlo", value)
+
+    @_builtins.property
     @pulumi.getter(name="enableWirelessBridging")
     def enable_wireless_bridging(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
@@ -1374,6 +1394,18 @@ class WlanArgs:
         pulumi.set(self, "sle_excluded", value)
 
     @_builtins.property
+    @pulumi.getter(name="timezoneIe")
+    def timezone_ie(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether to include the Time Zone information element in beacons and probe responses
+        """
+        return pulumi.get(self, "timezone_ie")
+
+    @timezone_ie.setter
+    def timezone_ie(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "timezone_ie", value)
+
+    @_builtins.property
     @pulumi.getter(name="useEapolV1")
     def use_eapol_v1(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
@@ -1567,6 +1599,7 @@ class _WlanState:
                  dynamic_vlan: pulumi.Input[Optional['WlanDynamicVlanArgs']] = None,
                  enable_ftm: pulumi.Input[Optional[_builtins.bool]] = None,
                  enable_local_keycaching: pulumi.Input[Optional[_builtins.bool]] = None,
+                 enable_mlo: pulumi.Input[Optional[_builtins.bool]] = None,
                  enable_wireless_bridging: pulumi.Input[Optional[_builtins.bool]] = None,
                  enable_wireless_bridging_dhcp_tracking: pulumi.Input[Optional[_builtins.bool]] = None,
                  enabled: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -1606,6 +1639,7 @@ class _WlanState:
                  sle_excluded: pulumi.Input[Optional[_builtins.bool]] = None,
                  ssid: pulumi.Input[Optional[_builtins.str]] = None,
                  template_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 timezone_ie: pulumi.Input[Optional[_builtins.bool]] = None,
                  use_eapol_v1: pulumi.Input[Optional[_builtins.bool]] = None,
                  vlan_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  vlan_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1670,6 +1704,7 @@ class _WlanState:
         :param pulumi.Input['WlanDynamicVlanArgs'] dynamic_vlan: VLAN assignment settings for 802.1X dynamic VLANs
         :param pulumi.Input[_builtins.bool] enable_ftm: Enable FTM (Fine-Time Measurement, 802.11mc); configures the AP as an FTM Responder (target), allowing clients to perform ranging requests against it
         :param pulumi.Input[_builtins.bool] enable_local_keycaching: Enable AP-AP keycaching via multicast
+        :param pulumi.Input[_builtins.bool] enable_mlo: Enable Multi-Link Operation (MLO)
         :param pulumi.Input[_builtins.bool] enable_wireless_bridging: By default, we'd inspect all DHCP packets and drop those unrelated to the wireless client itself in the case where client is a wireless bridge (DHCP packets for other MACs will need to be forwarded), wireless_bridging can be enabled
         :param pulumi.Input[_builtins.bool] enable_wireless_bridging_dhcp_tracking: If the client bridge is doing DHCP on behalf of other devices (L2-NAT), enable dhcp_tracking will cut down DHCP response packets to be forwarded to wireless
         :param pulumi.Input[_builtins.bool] enabled: If this wlan is enabled
@@ -1709,6 +1744,7 @@ class _WlanState:
         :param pulumi.Input[_builtins.bool] sle_excluded: Whether to exclude this WLAN from SLE metrics
         :param pulumi.Input[_builtins.str] ssid: Name of the SSID
         :param pulumi.Input[_builtins.str] template_id: Identifier of the WLAN template associated with this WLAN
+        :param pulumi.Input[_builtins.bool] timezone_ie: Whether to include the Time Zone information element in beacons and probe responses
         :param pulumi.Input[_builtins.bool] use_eapol_v1: If `auth.type`==`eap` or `auth.type`==`psk`, should only be set for legacy client, such as pre-2004, 802.11b devices
         :param pulumi.Input[_builtins.bool] vlan_enabled: If vlan tagging is enabled
         :param pulumi.Input[_builtins.str] vlan_id: Default VLAN ID, range, or variable used when `vlan_enabled`==`true`
@@ -1814,6 +1850,8 @@ class _WlanState:
             pulumi.set(__self__, "enable_ftm", enable_ftm)
         if enable_local_keycaching is not None:
             pulumi.set(__self__, "enable_local_keycaching", enable_local_keycaching)
+        if enable_mlo is not None:
+            pulumi.set(__self__, "enable_mlo", enable_mlo)
         if enable_wireless_bridging is not None:
             pulumi.set(__self__, "enable_wireless_bridging", enable_wireless_bridging)
         if enable_wireless_bridging_dhcp_tracking is not None:
@@ -1892,6 +1930,8 @@ class _WlanState:
             pulumi.set(__self__, "ssid", ssid)
         if template_id is not None:
             pulumi.set(__self__, "template_id", template_id)
+        if timezone_ie is not None:
+            pulumi.set(__self__, "timezone_ie", timezone_ie)
         if use_eapol_v1 is not None:
             pulumi.set(__self__, "use_eapol_v1", use_eapol_v1)
         if vlan_enabled is not None:
@@ -2473,6 +2513,18 @@ class _WlanState:
         pulumi.set(self, "enable_local_keycaching", value)
 
     @_builtins.property
+    @pulumi.getter(name="enableMlo")
+    def enable_mlo(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Enable Multi-Link Operation (MLO)
+        """
+        return pulumi.get(self, "enable_mlo")
+
+    @enable_mlo.setter
+    def enable_mlo(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "enable_mlo", value)
+
+    @_builtins.property
     @pulumi.getter(name="enableWirelessBridging")
     def enable_wireless_bridging(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
@@ -2941,6 +2993,18 @@ class _WlanState:
         pulumi.set(self, "template_id", value)
 
     @_builtins.property
+    @pulumi.getter(name="timezoneIe")
+    def timezone_ie(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether to include the Time Zone information element in beacons and probe responses
+        """
+        return pulumi.get(self, "timezone_ie")
+
+    @timezone_ie.setter
+    def timezone_ie(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "timezone_ie", value)
+
+    @_builtins.property
     @pulumi.getter(name="useEapolV1")
     def use_eapol_v1(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
@@ -3137,6 +3201,7 @@ class Wlan(pulumi.CustomResource):
                  dynamic_vlan: pulumi.Input[Optional[Union['WlanDynamicVlanArgs', 'WlanDynamicVlanArgsDict', 'outputs.WlanDynamicVlan']]] = None,
                  enable_ftm: pulumi.Input[Optional[_builtins.bool]] = None,
                  enable_local_keycaching: pulumi.Input[Optional[_builtins.bool]] = None,
+                 enable_mlo: pulumi.Input[Optional[_builtins.bool]] = None,
                  enable_wireless_bridging: pulumi.Input[Optional[_builtins.bool]] = None,
                  enable_wireless_bridging_dhcp_tracking: pulumi.Input[Optional[_builtins.bool]] = None,
                  enabled: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -3172,6 +3237,7 @@ class Wlan(pulumi.CustomResource):
                  sle_excluded: pulumi.Input[Optional[_builtins.bool]] = None,
                  ssid: pulumi.Input[Optional[_builtins.str]] = None,
                  template_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 timezone_ie: pulumi.Input[Optional[_builtins.bool]] = None,
                  use_eapol_v1: pulumi.Input[Optional[_builtins.bool]] = None,
                  vlan_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  vlan_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -3278,6 +3344,7 @@ class Wlan(pulumi.CustomResource):
         :param pulumi.Input[Union['WlanDynamicVlanArgs', 'WlanDynamicVlanArgsDict', 'outputs.WlanDynamicVlan']] dynamic_vlan: VLAN assignment settings for 802.1X dynamic VLANs
         :param pulumi.Input[_builtins.bool] enable_ftm: Enable FTM (Fine-Time Measurement, 802.11mc); configures the AP as an FTM Responder (target), allowing clients to perform ranging requests against it
         :param pulumi.Input[_builtins.bool] enable_local_keycaching: Enable AP-AP keycaching via multicast
+        :param pulumi.Input[_builtins.bool] enable_mlo: Enable Multi-Link Operation (MLO)
         :param pulumi.Input[_builtins.bool] enable_wireless_bridging: By default, we'd inspect all DHCP packets and drop those unrelated to the wireless client itself in the case where client is a wireless bridge (DHCP packets for other MACs will need to be forwarded), wireless_bridging can be enabled
         :param pulumi.Input[_builtins.bool] enable_wireless_bridging_dhcp_tracking: If the client bridge is doing DHCP on behalf of other devices (L2-NAT), enable dhcp_tracking will cut down DHCP response packets to be forwarded to wireless
         :param pulumi.Input[_builtins.bool] enabled: If this wlan is enabled
@@ -3313,6 +3380,7 @@ class Wlan(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] sle_excluded: Whether to exclude this WLAN from SLE metrics
         :param pulumi.Input[_builtins.str] ssid: Name of the SSID
         :param pulumi.Input[_builtins.str] template_id: Identifier of the WLAN template associated with this WLAN
+        :param pulumi.Input[_builtins.bool] timezone_ie: Whether to include the Time Zone information element in beacons and probe responses
         :param pulumi.Input[_builtins.bool] use_eapol_v1: If `auth.type`==`eap` or `auth.type`==`psk`, should only be set for legacy client, such as pre-2004, 802.11b devices
         :param pulumi.Input[_builtins.bool] vlan_enabled: If vlan tagging is enabled
         :param pulumi.Input[_builtins.str] vlan_id: Default VLAN ID, range, or variable used when `vlan_enabled`==`true`
@@ -3435,6 +3503,7 @@ class Wlan(pulumi.CustomResource):
                  dynamic_vlan: pulumi.Input[Optional[Union['WlanDynamicVlanArgs', 'WlanDynamicVlanArgsDict', 'outputs.WlanDynamicVlan']]] = None,
                  enable_ftm: pulumi.Input[Optional[_builtins.bool]] = None,
                  enable_local_keycaching: pulumi.Input[Optional[_builtins.bool]] = None,
+                 enable_mlo: pulumi.Input[Optional[_builtins.bool]] = None,
                  enable_wireless_bridging: pulumi.Input[Optional[_builtins.bool]] = None,
                  enable_wireless_bridging_dhcp_tracking: pulumi.Input[Optional[_builtins.bool]] = None,
                  enabled: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -3470,6 +3539,7 @@ class Wlan(pulumi.CustomResource):
                  sle_excluded: pulumi.Input[Optional[_builtins.bool]] = None,
                  ssid: pulumi.Input[Optional[_builtins.str]] = None,
                  template_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 timezone_ie: pulumi.Input[Optional[_builtins.bool]] = None,
                  use_eapol_v1: pulumi.Input[Optional[_builtins.bool]] = None,
                  vlan_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  vlan_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -3537,6 +3607,7 @@ class Wlan(pulumi.CustomResource):
             __props__.__dict__["dynamic_vlan"] = dynamic_vlan
             __props__.__dict__["enable_ftm"] = enable_ftm
             __props__.__dict__["enable_local_keycaching"] = enable_local_keycaching
+            __props__.__dict__["enable_mlo"] = enable_mlo
             __props__.__dict__["enable_wireless_bridging"] = enable_wireless_bridging
             __props__.__dict__["enable_wireless_bridging_dhcp_tracking"] = enable_wireless_bridging_dhcp_tracking
             __props__.__dict__["enabled"] = enabled
@@ -3578,6 +3649,7 @@ class Wlan(pulumi.CustomResource):
             if template_id is None and not opts.urn:
                 raise TypeError("Missing required property 'template_id'")
             __props__.__dict__["template_id"] = template_id
+            __props__.__dict__["timezone_ie"] = timezone_ie
             __props__.__dict__["use_eapol_v1"] = use_eapol_v1
             __props__.__dict__["vlan_enabled"] = vlan_enabled
             __props__.__dict__["vlan_id"] = vlan_id
@@ -3650,6 +3722,7 @@ class Wlan(pulumi.CustomResource):
             dynamic_vlan: pulumi.Input[Optional[Union['WlanDynamicVlanArgs', 'WlanDynamicVlanArgsDict', 'outputs.WlanDynamicVlan']]] = None,
             enable_ftm: pulumi.Input[Optional[_builtins.bool]] = None,
             enable_local_keycaching: pulumi.Input[Optional[_builtins.bool]] = None,
+            enable_mlo: pulumi.Input[Optional[_builtins.bool]] = None,
             enable_wireless_bridging: pulumi.Input[Optional[_builtins.bool]] = None,
             enable_wireless_bridging_dhcp_tracking: pulumi.Input[Optional[_builtins.bool]] = None,
             enabled: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -3689,6 +3762,7 @@ class Wlan(pulumi.CustomResource):
             sle_excluded: pulumi.Input[Optional[_builtins.bool]] = None,
             ssid: pulumi.Input[Optional[_builtins.str]] = None,
             template_id: pulumi.Input[Optional[_builtins.str]] = None,
+            timezone_ie: pulumi.Input[Optional[_builtins.bool]] = None,
             use_eapol_v1: pulumi.Input[Optional[_builtins.bool]] = None,
             vlan_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
             vlan_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -3757,6 +3831,7 @@ class Wlan(pulumi.CustomResource):
         :param pulumi.Input[Union['WlanDynamicVlanArgs', 'WlanDynamicVlanArgsDict', 'outputs.WlanDynamicVlan']] dynamic_vlan: VLAN assignment settings for 802.1X dynamic VLANs
         :param pulumi.Input[_builtins.bool] enable_ftm: Enable FTM (Fine-Time Measurement, 802.11mc); configures the AP as an FTM Responder (target), allowing clients to perform ranging requests against it
         :param pulumi.Input[_builtins.bool] enable_local_keycaching: Enable AP-AP keycaching via multicast
+        :param pulumi.Input[_builtins.bool] enable_mlo: Enable Multi-Link Operation (MLO)
         :param pulumi.Input[_builtins.bool] enable_wireless_bridging: By default, we'd inspect all DHCP packets and drop those unrelated to the wireless client itself in the case where client is a wireless bridge (DHCP packets for other MACs will need to be forwarded), wireless_bridging can be enabled
         :param pulumi.Input[_builtins.bool] enable_wireless_bridging_dhcp_tracking: If the client bridge is doing DHCP on behalf of other devices (L2-NAT), enable dhcp_tracking will cut down DHCP response packets to be forwarded to wireless
         :param pulumi.Input[_builtins.bool] enabled: If this wlan is enabled
@@ -3796,6 +3871,7 @@ class Wlan(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] sle_excluded: Whether to exclude this WLAN from SLE metrics
         :param pulumi.Input[_builtins.str] ssid: Name of the SSID
         :param pulumi.Input[_builtins.str] template_id: Identifier of the WLAN template associated with this WLAN
+        :param pulumi.Input[_builtins.bool] timezone_ie: Whether to include the Time Zone information element in beacons and probe responses
         :param pulumi.Input[_builtins.bool] use_eapol_v1: If `auth.type`==`eap` or `auth.type`==`psk`, should only be set for legacy client, such as pre-2004, 802.11b devices
         :param pulumi.Input[_builtins.bool] vlan_enabled: If vlan tagging is enabled
         :param pulumi.Input[_builtins.str] vlan_id: Default VLAN ID, range, or variable used when `vlan_enabled`==`true`
@@ -3859,6 +3935,7 @@ class Wlan(pulumi.CustomResource):
         __props__.__dict__["dynamic_vlan"] = dynamic_vlan
         __props__.__dict__["enable_ftm"] = enable_ftm
         __props__.__dict__["enable_local_keycaching"] = enable_local_keycaching
+        __props__.__dict__["enable_mlo"] = enable_mlo
         __props__.__dict__["enable_wireless_bridging"] = enable_wireless_bridging
         __props__.__dict__["enable_wireless_bridging_dhcp_tracking"] = enable_wireless_bridging_dhcp_tracking
         __props__.__dict__["enabled"] = enabled
@@ -3898,6 +3975,7 @@ class Wlan(pulumi.CustomResource):
         __props__.__dict__["sle_excluded"] = sle_excluded
         __props__.__dict__["ssid"] = ssid
         __props__.__dict__["template_id"] = template_id
+        __props__.__dict__["timezone_ie"] = timezone_ie
         __props__.__dict__["use_eapol_v1"] = use_eapol_v1
         __props__.__dict__["vlan_enabled"] = vlan_enabled
         __props__.__dict__["vlan_id"] = vlan_id
@@ -3961,6 +4039,7 @@ class Wlan(pulumi.CustomResource):
             dynamic_vlan: pulumi.Input[Optional[Union['WlanDynamicVlanArgs', 'WlanDynamicVlanArgsDict', 'outputs.WlanDynamicVlan']]] = None,
             enable_ftm: pulumi.Input[Optional[_builtins.bool]] = None,
             enable_local_keycaching: pulumi.Input[Optional[_builtins.bool]] = None,
+            enable_mlo: pulumi.Input[Optional[_builtins.bool]] = None,
             enable_wireless_bridging: pulumi.Input[Optional[_builtins.bool]] = None,
             enable_wireless_bridging_dhcp_tracking: pulumi.Input[Optional[_builtins.bool]] = None,
             enabled: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -4000,6 +4079,7 @@ class Wlan(pulumi.CustomResource):
             sle_excluded: pulumi.Input[Optional[_builtins.bool]] = None,
             ssid: pulumi.Input[Optional[_builtins.str]] = None,
             template_id: pulumi.Input[Optional[_builtins.str]] = None,
+            timezone_ie: pulumi.Input[Optional[_builtins.bool]] = None,
             use_eapol_v1: pulumi.Input[Optional[_builtins.bool]] = None,
             vlan_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
             vlan_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -4059,6 +4139,7 @@ class Wlan(pulumi.CustomResource):
         __props__["dynamicVlan"] = dynamic_vlan
         __props__["enableFtm"] = enable_ftm
         __props__["enableLocalKeycaching"] = enable_local_keycaching
+        __props__["enableMlo"] = enable_mlo
         __props__["enableWirelessBridging"] = enable_wireless_bridging
         __props__["enableWirelessBridgingDhcpTracking"] = enable_wireless_bridging_dhcp_tracking
         __props__["enabled"] = enabled
@@ -4098,6 +4179,7 @@ class Wlan(pulumi.CustomResource):
         __props__["sleExcluded"] = sle_excluded
         __props__["ssid"] = ssid
         __props__["templateId"] = template_id
+        __props__["timezoneIe"] = timezone_ie
         __props__["useEapolV1"] = use_eapol_v1
         __props__["vlanEnabled"] = vlan_enabled
         __props__["vlanId"] = vlan_id
@@ -4484,6 +4566,14 @@ class Wlan(pulumi.CustomResource):
         return pulumi.get(self, "enable_local_keycaching")
 
     @_builtins.property
+    @pulumi.getter(name="enableMlo")
+    def enable_mlo(self) -> pulumi.Output[Optional[_builtins.bool]]:
+        """
+        Enable Multi-Link Operation (MLO)
+        """
+        return pulumi.get(self, "enable_mlo")
+
+    @_builtins.property
     @pulumi.getter(name="enableWirelessBridging")
     def enable_wireless_bridging(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
@@ -4794,6 +4884,14 @@ class Wlan(pulumi.CustomResource):
         Identifier of the WLAN template associated with this WLAN
         """
         return pulumi.get(self, "template_id")
+
+    @_builtins.property
+    @pulumi.getter(name="timezoneIe")
+    def timezone_ie(self) -> pulumi.Output[Optional[_builtins.bool]]:
+        """
+        Whether to include the Time Zone information element in beacons and probe responses
+        """
+        return pulumi.get(self, "timezone_ie")
 
     @_builtins.property
     @pulumi.getter(name="useEapolV1")

@@ -19,11 +19,6 @@ public final class GatewayIdpProfiles {
      */
     private @Nullable String baseProfile;
     /**
-     * @return Unique identifier of the IDP profile
-     * 
-     */
-    private @Nullable String id;
-    /**
      * @return Display name of the IDP profile
      * 
      */
@@ -46,13 +41,6 @@ public final class GatewayIdpProfiles {
      */
     public Optional<String> baseProfile() {
         return Optional.ofNullable(this.baseProfile);
-    }
-    /**
-     * @return Unique identifier of the IDP profile
-     * 
-     */
-    public Optional<String> id() {
-        return Optional.ofNullable(this.id);
     }
     /**
      * @return Display name of the IDP profile
@@ -86,7 +74,6 @@ public final class GatewayIdpProfiles {
     @CustomType.Builder
     public static final class Builder {
         private @Nullable String baseProfile;
-        private @Nullable String id;
         private @Nullable String name;
         private @Nullable String orgId;
         private @Nullable List<GatewayIdpProfilesOverwrite> overwrites;
@@ -94,7 +81,6 @@ public final class GatewayIdpProfiles {
         public Builder(GatewayIdpProfiles defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.baseProfile = defaults.baseProfile;
-    	      this.id = defaults.id;
     	      this.name = defaults.name;
     	      this.orgId = defaults.orgId;
     	      this.overwrites = defaults.overwrites;
@@ -104,12 +90,6 @@ public final class GatewayIdpProfiles {
         public Builder baseProfile(@Nullable String baseProfile) {
 
             this.baseProfile = baseProfile;
-            return this;
-        }
-        @CustomType.Setter
-        public Builder id(@Nullable String id) {
-
-            this.id = id;
             return this;
         }
         @CustomType.Setter
@@ -136,7 +116,6 @@ public final class GatewayIdpProfiles {
         public GatewayIdpProfiles build() {
             final var _resultValue = new GatewayIdpProfiles();
             _resultValue.baseProfile = baseProfile;
-            _resultValue.id = id;
             _resultValue.name = name;
             _resultValue.orgId = orgId;
             _resultValue.overwrites = overwrites;

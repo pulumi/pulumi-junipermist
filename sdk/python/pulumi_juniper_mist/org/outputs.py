@@ -144,6 +144,7 @@ __all__ = [
     'DeviceprofileSwitchNetworks',
     'DeviceprofileSwitchNetworksMulticast',
     'DeviceprofileSwitchOobIpConfig',
+    'DeviceprofileSwitchOobIpConfigNode1',
     'DeviceprofileSwitchOspfAreas',
     'DeviceprofileSwitchOspfAreasNetworks',
     'DeviceprofileSwitchOtherIpConfigs',
@@ -230,6 +231,8 @@ __all__ = [
     'GatewaytemplateIdpProfilesOverwriteMatching',
     'GatewaytemplateIpConfigs',
     'GatewaytemplateMnhaConfig',
+    'GatewaytemplateMnhaConfigIcl',
+    'GatewaytemplateMnhaConfigRedundancyGroups',
     'GatewaytemplateNetwork',
     'GatewaytemplateNetworkInternalAccess',
     'GatewaytemplateNetworkInternetAccess',
@@ -274,6 +277,24 @@ __all__ = [
     'GatewaytemplateServicePolicySkyatpIotDevicePolicy',
     'GatewaytemplateServicePolicySslProxy',
     'GatewaytemplateServicePolicySyslog',
+    'GatewaytemplateSnmpConfig',
+    'GatewaytemplateSnmpConfigClientList',
+    'GatewaytemplateSnmpConfigTrapGroup',
+    'GatewaytemplateSnmpConfigV2cConfig',
+    'GatewaytemplateSnmpConfigV3Config',
+    'GatewaytemplateSnmpConfigV3ConfigNotify',
+    'GatewaytemplateSnmpConfigV3ConfigNotifyFilter',
+    'GatewaytemplateSnmpConfigV3ConfigNotifyFilterContent',
+    'GatewaytemplateSnmpConfigV3ConfigTargetAddress',
+    'GatewaytemplateSnmpConfigV3ConfigTargetParameter',
+    'GatewaytemplateSnmpConfigV3ConfigUsm',
+    'GatewaytemplateSnmpConfigV3ConfigUsmUser',
+    'GatewaytemplateSnmpConfigV3ConfigVacm',
+    'GatewaytemplateSnmpConfigV3ConfigVacmAccess',
+    'GatewaytemplateSnmpConfigV3ConfigVacmAccessPrefixList',
+    'GatewaytemplateSnmpConfigV3ConfigVacmSecurityToGroup',
+    'GatewaytemplateSnmpConfigV3ConfigVacmSecurityToGroupContent',
+    'GatewaytemplateSnmpConfigView',
     'GatewaytemplateTunnelConfigs',
     'GatewaytemplateTunnelConfigsAutoProvision',
     'GatewaytemplateTunnelConfigsAutoProvisionLatlng',
@@ -489,7 +510,7 @@ __all__ = [
     'VpnPaths',
     'VpnPathsPeerPaths',
     'VpnPathsTrafficShaping',
-    'WebhookRule',
+    'WebhookRules',
     'WlanAcctServer',
     'WlanAirwatch',
     'WlanAppLimit',
@@ -862,7 +883,9 @@ class DeviceprofileApAeroscout(dict):
     @staticmethod
     def __key_warning(key: str):
         suggest = None
-        if key == "locateConnected":
+        if key == "locateBle":
+            suggest = "locate_ble"
+        elif key == "locateConnected":
             suggest = "locate_connected"
 
         if suggest:
@@ -879,11 +902,13 @@ class DeviceprofileApAeroscout(dict):
     def __init__(__self__, *,
                  enabled: Optional[_builtins.bool] = None,
                  host: Optional[_builtins.str] = None,
+                 locate_ble: Optional[_builtins.bool] = None,
                  locate_connected: Optional[_builtins.bool] = None,
                  port: Optional[_builtins.int] = None):
         """
         :param _builtins.bool enabled: Whether to enable aeroscout config
         :param _builtins.str host: Required if enabled, aeroscout server host
+        :param _builtins.bool locate_ble: Optional. Whether to forward BLE advertisements to the AES server for location calculation. Only Securitas Healthcare / AeroScout manufacturer data (company-id 935) is forwarded. Default is false
         :param _builtins.bool locate_connected: Whether to enable the feature to allow wireless clients data received and sent to AES server for location calculation
         :param _builtins.int port: Optional if enabled, Aeroscout server port. Defaults to 1144
         """
@@ -891,6 +916,8 @@ class DeviceprofileApAeroscout(dict):
             pulumi.set(__self__, "enabled", enabled)
         if host is not None:
             pulumi.set(__self__, "host", host)
+        if locate_ble is not None:
+            pulumi.set(__self__, "locate_ble", locate_ble)
         if locate_connected is not None:
             pulumi.set(__self__, "locate_connected", locate_connected)
         if port is not None:
@@ -911,6 +938,14 @@ class DeviceprofileApAeroscout(dict):
         Required if enabled, aeroscout server host
         """
         return pulumi.get(self, "host")
+
+    @_builtins.property
+    @pulumi.getter(name="locateBle")
+    def locate_ble(self) -> Optional[_builtins.bool]:
+        """
+        Optional. Whether to forward BLE advertisements to the AES server for location calculation. Only Securitas Healthcare / AeroScout manufacturer data (company-id 935) is forwarded. Default is false
+        """
+        return pulumi.get(self, "locate_ble")
 
     @_builtins.property
     @pulumi.getter(name="locateConnected")
@@ -1402,13 +1437,13 @@ class DeviceprofileApEslConfig(dict):
                  vlan_id: Optional[_builtins.int] = None):
         """
         :param _builtins.str cacert: Only if `type`==`imagotag` or `type`==`native`
-        :param _builtins.int channel: Only if `type`==`imagotag` or `type`==`native`
+        :param _builtins.int channel: Only if `type`==`imagotag` or `type`==`native`. Channel selection, 0-10, not needed by default, required for manual channel override only
         :param _builtins.bool enabled: usb_config is ignored if esl_config enabled
         :param _builtins.str host: Only if `type`==`imagotag` or `type`==`native`
-        :param _builtins.int port: Only if `type`==`imagotag` or `type`==`native`
-        :param _builtins.str type: ESL integration type to enable on the AP. enum: `hanshow`, `imagotag`, `native`, `solum`.
+        :param _builtins.int port: Only if `type`==`imagotag` or `type`==`native`. Defaults to 0
+        :param _builtins.str type: ESL integration type to enable on the AP. enum: `hanshow`, `imagotag`, `native`, `solum`, `vusion`.
         :param _builtins.bool verify_cert: Only if `type`==`imagotag` or `type`==`native`
-        :param _builtins.int vlan_id: Only if `type`==`solum` or `type`==`hanshow`
+        :param _builtins.int vlan_id: Only if `type`==`solum`, `type`==`hanshow` or `type`==`vusion`
         """
         if cacert is not None:
             pulumi.set(__self__, "cacert", cacert)
@@ -1439,7 +1474,7 @@ class DeviceprofileApEslConfig(dict):
     @pulumi.getter
     def channel(self) -> Optional[_builtins.int]:
         """
-        Only if `type`==`imagotag` or `type`==`native`
+        Only if `type`==`imagotag` or `type`==`native`. Channel selection, 0-10, not needed by default, required for manual channel override only
         """
         return pulumi.get(self, "channel")
 
@@ -1463,7 +1498,7 @@ class DeviceprofileApEslConfig(dict):
     @pulumi.getter
     def port(self) -> Optional[_builtins.int]:
         """
-        Only if `type`==`imagotag` or `type`==`native`
+        Only if `type`==`imagotag` or `type`==`native`. Defaults to 0
         """
         return pulumi.get(self, "port")
 
@@ -1471,7 +1506,7 @@ class DeviceprofileApEslConfig(dict):
     @pulumi.getter
     def type(self) -> Optional[_builtins.str]:
         """
-        ESL integration type to enable on the AP. enum: `hanshow`, `imagotag`, `native`, `solum`.
+        ESL integration type to enable on the AP. enum: `hanshow`, `imagotag`, `native`, `solum`, `vusion`.
         """
         return pulumi.get(self, "type")
 
@@ -1487,7 +1522,7 @@ class DeviceprofileApEslConfig(dict):
     @pulumi.getter(name="vlanId")
     def vlan_id(self) -> Optional[_builtins.int]:
         """
-        Only if `type`==`solum` or `type`==`hanshow`
+        Only if `type`==`solum`, `type`==`hanshow` or `type`==`vusion`
         """
         return pulumi.get(self, "vlan_id")
 
@@ -3077,7 +3112,7 @@ class DeviceprofileApRadioConfig(dict):
         :param _builtins.int ant_gain24: Antenna gain for 2.4G - for models with external antenna only
         :param _builtins.int ant_gain5: Antenna gain for 5G - for models with external antenna only
         :param _builtins.int ant_gain6: Antenna gain for 6G - for models with external antenna only
-        :param _builtins.str antenna_mode: Selected radio chain mode for AP models that support antenna mode control. enum: `1x1`, `2x2`, `3x3`, `4x4`, `default`.
+        :param _builtins.str antenna_mode: Selected radio chain mode for AP models that support antenna mode control. enum: `1x1`, `1x4`, `2x2`, `3x3`, `4x4`, `default`.
         :param _builtins.str antenna_select: Internal or external antenna selection for AP models with selectable antennas. enum: ``, `external`, `internal`.
         :param 'DeviceprofileApRadioConfigBand24Args' band24: 2.4 GHz radio settings for this access point
         :param _builtins.str band24_usage: Radio usage mode for the 2.4 GHz-capable radio. enum: `24`, `5`, `6`, `auto`.
@@ -3156,7 +3191,7 @@ class DeviceprofileApRadioConfig(dict):
     @pulumi.getter(name="antennaMode")
     def antenna_mode(self) -> Optional[_builtins.str]:
         """
-        Selected radio chain mode for AP models that support antenna mode control. enum: `1x1`, `2x2`, `3x3`, `4x4`, `default`.
+        Selected radio chain mode for AP models that support antenna mode control. enum: `1x1`, `1x4`, `2x2`, `3x3`, `4x4`, `default`.
         """
         return pulumi.get(self, "antenna_mode")
 
@@ -3283,7 +3318,7 @@ class DeviceprofileApRadioConfigBand24(dict):
         """
         :param _builtins.bool allow_rrm_disable: Whether RRM may disable the 2.4 GHz radio when optimizing RF settings
         :param _builtins.int ant_gain: External antenna gain for the 2.4 GHz radio
-        :param _builtins.str antenna_mode: Radio chain mode for the 2.4 GHz radio. enum: `1x1`, `2x2`, `3x3`, `4x4`, `default`.
+        :param _builtins.str antenna_mode: Radio chain mode for the 2.4 GHz radio. enum: `1x1`, `1x4`, `2x2`, `3x3`, `4x4`, `default`.
         :param _builtins.int bandwidth: Channel width configured for the 2.4 GHz radio. enum: `0`, `20`, `40`.
         :param _builtins.int channel: For Device. (primary) channel for the band, 0 means using the Site Setting
         :param Sequence[_builtins.int] channels: Allowed channel list for the 2.4 GHz radio; null or an empty array uses automatic selection
@@ -3336,7 +3371,7 @@ class DeviceprofileApRadioConfigBand24(dict):
     @pulumi.getter(name="antennaMode")
     def antenna_mode(self) -> Optional[_builtins.str]:
         """
-        Radio chain mode for the 2.4 GHz radio. enum: `1x1`, `2x2`, `3x3`, `4x4`, `default`.
+        Radio chain mode for the 2.4 GHz radio. enum: `1x1`, `1x4`, `2x2`, `3x3`, `4x4`, `default`.
         """
         return pulumi.get(self, "antenna_mode")
 
@@ -3451,7 +3486,7 @@ class DeviceprofileApRadioConfigBand5(dict):
         :param _builtins.bool allow_rrm_disable: Whether RRM may disable the 5 GHz radio when optimizing RF settings
         :param _builtins.int ant_gain: External antenna gain for the 5 GHz radio
         :param _builtins.str antenna_beam_pattern: Beam pattern used by the 5 GHz radio antenna. enum: `narrow`, `medium`, `wide`.
-        :param _builtins.str antenna_mode: Radio chain mode for the 5 GHz radio. enum: `1x1`, `2x2`, `3x3`, `4x4`, `default`.
+        :param _builtins.str antenna_mode: Radio chain mode for the 5 GHz radio. enum: `1x1`, `1x4`, `2x2`, `3x3`, `4x4`, `default`.
         :param _builtins.int bandwidth: Channel width configured for the 5 GHz radio. enum: `0`, `20`, `40`, `80`.
         :param _builtins.int channel: For Device. (primary) channel for the band, 0 means using the Site Setting
         :param Sequence[_builtins.int] channels: Allowed channel list for the 5 GHz radio; null or an empty array uses automatic selection
@@ -3514,7 +3549,7 @@ class DeviceprofileApRadioConfigBand5(dict):
     @pulumi.getter(name="antennaMode")
     def antenna_mode(self) -> Optional[_builtins.str]:
         """
-        Radio chain mode for the 5 GHz radio. enum: `1x1`, `2x2`, `3x3`, `4x4`, `default`.
+        Radio chain mode for the 5 GHz radio. enum: `1x1`, `1x4`, `2x2`, `3x3`, `4x4`, `default`.
         """
         return pulumi.get(self, "antenna_mode")
 
@@ -3629,7 +3664,7 @@ class DeviceprofileApRadioConfigBand5On24Radio(dict):
         :param _builtins.bool allow_rrm_disable: Whether RRM may disable the 5 GHz radio when optimizing RF settings
         :param _builtins.int ant_gain: External antenna gain for the 5 GHz radio
         :param _builtins.str antenna_beam_pattern: Beam pattern used by the 5 GHz radio antenna. enum: `narrow`, `medium`, `wide`.
-        :param _builtins.str antenna_mode: Radio chain mode for the 5 GHz radio. enum: `1x1`, `2x2`, `3x3`, `4x4`, `default`.
+        :param _builtins.str antenna_mode: Radio chain mode for the 5 GHz radio. enum: `1x1`, `1x4`, `2x2`, `3x3`, `4x4`, `default`.
         :param _builtins.int bandwidth: Channel width configured for the 5 GHz radio. enum: `0`, `20`, `40`, `80`.
         :param _builtins.int channel: For Device. (primary) channel for the band, 0 means using the Site Setting
         :param Sequence[_builtins.int] channels: Allowed channel list for the 5 GHz radio; null or an empty array uses automatic selection
@@ -3692,7 +3727,7 @@ class DeviceprofileApRadioConfigBand5On24Radio(dict):
     @pulumi.getter(name="antennaMode")
     def antenna_mode(self) -> Optional[_builtins.str]:
         """
-        Radio chain mode for the 5 GHz radio. enum: `1x1`, `2x2`, `3x3`, `4x4`, `default`.
+        Radio chain mode for the 5 GHz radio. enum: `1x1`, `1x4`, `2x2`, `3x3`, `4x4`, `default`.
         """
         return pulumi.get(self, "antenna_mode")
 
@@ -3810,7 +3845,7 @@ class DeviceprofileApRadioConfigBand6(dict):
         :param _builtins.bool allow_rrm_disable: Whether RRM may disable the 6 GHz radio when optimizing RF settings
         :param _builtins.int ant_gain: External antenna gain for the 6 GHz radio
         :param _builtins.str antenna_beam_pattern: Beam pattern used by the 6 GHz radio antenna. enum: `narrow`, `medium`, `wide`.
-        :param _builtins.str antenna_mode: Radio chain mode for the 6 GHz radio. enum: `1x1`, `2x2`, `3x3`, `4x4`, `default`.
+        :param _builtins.str antenna_mode: Radio chain mode for the 6 GHz radio. enum: `1x1`, `1x4`, `2x2`, `3x3`, `4x4`, `default`.
         :param _builtins.int bandwidth: Channel width configured for the 6 GHz radio. enum: `0`, `20`, `40`, `80`, `160`.
         :param _builtins.int channel: For Device. (primary) channel for the band, 0 means using the Site Setting
         :param Sequence[_builtins.int] channels: Allowed channel list for the 6 GHz radio; null or an empty array uses automatic selection
@@ -3876,7 +3911,7 @@ class DeviceprofileApRadioConfigBand6(dict):
     @pulumi.getter(name="antennaMode")
     def antenna_mode(self) -> Optional[_builtins.str]:
         """
-        Radio chain mode for the 6 GHz radio. enum: `1x1`, `2x2`, `3x3`, `4x4`, `default`.
+        Radio chain mode for the 6 GHz radio. enum: `1x1`, `1x4`, `2x2`, `3x3`, `4x4`, `default`.
         """
         return pulumi.get(self, "antenna_mode")
 
@@ -4033,13 +4068,13 @@ class DeviceprofileApUsbConfig(dict):
                  vlan_id: Optional[_builtins.int] = None):
         """
         :param _builtins.str cacert: Only if `type`==`imagotag`. CA certificate used to validate the Imagotag service certificate
-        :param _builtins.int channel: Only if `type`==`imagotag`, channel selection, not needed by default, required for manual channel override only
+        :param _builtins.int channel: Only if `type`==`imagotag`, channel selection, 0-10, not needed by default, required for manual channel override only
         :param _builtins.bool enabled: Whether to enable any usb config
         :param _builtins.str host: Only if `type`==`imagotag`. Imagotag service host or IP address contacted by the AP
         :param _builtins.int port: Only if `type`==`imagotag`. TCP port used to reach the Imagotag service
-        :param _builtins.str type: USB integration type for this legacy AP USB configuration. enum: `hanshow`, `imagotag`, `solum`.
+        :param _builtins.str type: USB integration type for this legacy AP USB configuration. enum: `hanshow`, `imagotag`, `solum`, `vusion`.
         :param _builtins.bool verify_cert: Only if `type`==`imagotag`, whether to turn on SSL verification
-        :param _builtins.int vlan_id: Only if `type`==`solum` or `type`==`hanshow`
+        :param _builtins.int vlan_id: Only if `type`==`solum`, `type`==`hanshow` or `type`==`vusion`
         """
         if cacert is not None:
             pulumi.set(__self__, "cacert", cacert)
@@ -4070,7 +4105,7 @@ class DeviceprofileApUsbConfig(dict):
     @pulumi.getter
     def channel(self) -> Optional[_builtins.int]:
         """
-        Only if `type`==`imagotag`, channel selection, not needed by default, required for manual channel override only
+        Only if `type`==`imagotag`, channel selection, 0-10, not needed by default, required for manual channel override only
         """
         return pulumi.get(self, "channel")
 
@@ -4102,7 +4137,7 @@ class DeviceprofileApUsbConfig(dict):
     @pulumi.getter
     def type(self) -> Optional[_builtins.str]:
         """
-        USB integration type for this legacy AP USB configuration. enum: `hanshow`, `imagotag`, `solum`.
+        USB integration type for this legacy AP USB configuration. enum: `hanshow`, `imagotag`, `solum`, `vusion`.
         """
         return pulumi.get(self, "type")
 
@@ -4118,7 +4153,7 @@ class DeviceprofileApUsbConfig(dict):
     @pulumi.getter(name="vlanId")
     def vlan_id(self) -> Optional[_builtins.int]:
         """
-        Only if `type`==`solum` or `type`==`hanshow`
+        Only if `type`==`solum`, `type`==`hanshow` or `type`==`vusion`
         """
         return pulumi.get(self, "vlan_id")
 
@@ -4201,6 +4236,10 @@ class DeviceprofileApZigbeeConfig(dict):
             suggest = "extended_pan_id"
         elif key == "panId":
             suggest = "pan_id"
+        elif key == "powerMode":
+            suggest = "power_mode"
+        elif key == "vostioNetworkId":
+            suggest = "vostio_network_id"
 
         if suggest:
             pulumi.log.warn(f"Key '{key}' not found in DeviceprofileApZigbeeConfig. Access the value via the '{suggest}' property getter instead.")
@@ -4218,13 +4257,21 @@ class DeviceprofileApZigbeeConfig(dict):
                  channel: Optional[_builtins.int] = None,
                  enabled: Optional[_builtins.bool] = None,
                  extended_pan_id: Optional[_builtins.str] = None,
-                 pan_id: Optional[_builtins.str] = None):
+                 pan_id: Optional[_builtins.str] = None,
+                 power: Optional[_builtins.int] = None,
+                 power_mode: Optional[_builtins.str] = None,
+                 type: Optional[_builtins.str] = None,
+                 vostio_network_id: Optional[_builtins.str] = None):
         """
         :param _builtins.str allow_join: Join policy for new Zigbee devices on this AP. enum: `always`, `manual`.
         :param _builtins.int channel: Zigbee channel (2.4 GHz). `0` means auto; valid fixed values are 11–26
         :param _builtins.bool enabled: Whether to enable Zigbee on this AP
         :param _builtins.str extended_pan_id: Extended PAN ID in hex string format; only applicable when `pan_id` is also specified
         :param _builtins.str pan_id: PAN ID in hex string format; if not specified, assigned automatically
+        :param _builtins.int power: Zigbee transmit power. Only if `power_mode`==`custom`
+        :param _builtins.str power_mode: Zigbee transmit power mode. enum: `custom`, `default`.
+        :param _builtins.str type: Zigbee integration type. enum: `visionline` (default), `vostio`.
+        :param _builtins.str vostio_network_id: If `type`==`vostio`, which `vostio.networks` entry (netId) this AP belongs to
         """
         if allow_join is not None:
             pulumi.set(__self__, "allow_join", allow_join)
@@ -4236,6 +4283,14 @@ class DeviceprofileApZigbeeConfig(dict):
             pulumi.set(__self__, "extended_pan_id", extended_pan_id)
         if pan_id is not None:
             pulumi.set(__self__, "pan_id", pan_id)
+        if power is not None:
+            pulumi.set(__self__, "power", power)
+        if power_mode is not None:
+            pulumi.set(__self__, "power_mode", power_mode)
+        if type is not None:
+            pulumi.set(__self__, "type", type)
+        if vostio_network_id is not None:
+            pulumi.set(__self__, "vostio_network_id", vostio_network_id)
 
     @_builtins.property
     @pulumi.getter(name="allowJoin")
@@ -4276,6 +4331,38 @@ class DeviceprofileApZigbeeConfig(dict):
         PAN ID in hex string format; if not specified, assigned automatically
         """
         return pulumi.get(self, "pan_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def power(self) -> Optional[_builtins.int]:
+        """
+        Zigbee transmit power. Only if `power_mode`==`custom`
+        """
+        return pulumi.get(self, "power")
+
+    @_builtins.property
+    @pulumi.getter(name="powerMode")
+    def power_mode(self) -> Optional[_builtins.str]:
+        """
+        Zigbee transmit power mode. enum: `custom`, `default`.
+        """
+        return pulumi.get(self, "power_mode")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> Optional[_builtins.str]:
+        """
+        Zigbee integration type. enum: `visionline` (default), `vostio`.
+        """
+        return pulumi.get(self, "type")
+
+    @_builtins.property
+    @pulumi.getter(name="vostioNetworkId")
+    def vostio_network_id(self) -> Optional[_builtins.str]:
+        """
+        If `type`==`vostio`, which `vostio.networks` entry (netId) this AP belongs to
+        """
+        return pulumi.get(self, "vostio_network_id")
 
 
 @pulumi.output_type
@@ -6888,7 +6975,7 @@ class DeviceprofileGatewayPortConfig(dict):
                  wan_speedtest_mode: Optional[_builtins.str] = None,
                  wan_type: Optional[_builtins.str] = None):
         """
-        :param _builtins.str usage: Logical usage assigned to the port. enum: `ha_control`, `ha_data`, `lan`, `wan`.
+        :param _builtins.str usage: Logical usage assigned to the port. `ha_link` is the MNHA link port. enum: `ha_control`, `ha_data`, `ha_link`, `lan`, `wan`.
         :param _builtins.bool ae_disable_lacp: If `aggregated`==`true`. To disable LCP support for the AE interface
         :param _builtins.str ae_idx: If `aggregated`==`true`. Users could force to use the designated AE name (must be an integer between 0 and 127)
         :param _builtins.bool ae_lacp_force_up: For SRX only, if `aggregated`==`true`.Sets the state of the interface as UP when the peer has limited LACP capability. Use case: When a device connected to this AE port is ZTPing for the first time, it will not have LACP configured on the other end. **Note:** Turning this on will enable force-up on one of the interfaces in the bundle only
@@ -7034,7 +7121,7 @@ class DeviceprofileGatewayPortConfig(dict):
     @pulumi.getter
     def usage(self) -> _builtins.str:
         """
-        Logical usage assigned to the port. enum: `ha_control`, `ha_data`, `lan`, `wan`.
+        Logical usage assigned to the port. `ha_link` is the MNHA link port. enum: `ha_control`, `ha_data`, `ha_link`, `lan`, `wan`.
         """
         return pulumi.get(self, "usage")
 
@@ -7414,6 +7501,8 @@ class DeviceprofileGatewayPortConfigIpConfig(dict):
         suggest = None
         if key == "dnsSuffixes":
             suggest = "dns_suffixes"
+        elif key == "mnhaVip":
+            suggest = "mnha_vip"
         elif key == "poserPassword":
             suggest = "poser_password"
         elif key == "pppoeAuth":
@@ -7439,6 +7528,7 @@ class DeviceprofileGatewayPortConfigIpConfig(dict):
                  gateway6: Optional[_builtins.str] = None,
                  ip: Optional[_builtins.str] = None,
                  ip6: Optional[_builtins.str] = None,
+                 mnha_vip: Optional[_builtins.str] = None,
                  netmask: Optional[_builtins.str] = None,
                  netmask6: Optional[_builtins.str] = None,
                  network: Optional[_builtins.str] = None,
@@ -7454,6 +7544,7 @@ class DeviceprofileGatewayPortConfigIpConfig(dict):
         :param _builtins.str gateway6: Except for out-of_band interface (vme/em0/fxp0). Interface Default Gateway IPv6 Address (i.e. "2001:db8::1") or a Variable (i.e. "{{myvar}}")
         :param _builtins.str ip: Interface IP address (i.e. "192.168.1.8") or a Variable (i.e. "{{myvar}}")
         :param _builtins.str ip6: Interface IPv6 Address (i.e. "2001:db8::123") or a Variable (i.e. "{{myvar}}")
+        :param _builtins.str mnha_vip: For SRX MNHA only. Virtual IP address shared by the two nodes on this interface
         :param _builtins.str netmask: Used only if `subnet` is not specified in `networks`. Interface Netmask (i.e. "/24") or a Variable (i.e. "{{myvar}}")
         :param _builtins.str netmask6: Used only if `subnet` is not specified in `networks`. Interface IPv6 Netmask (i.e. "/64") or a Variable (i.e. "{{myvar}}")
         :param _builtins.str network: Optional, the network to be used for mgmt
@@ -7475,6 +7566,8 @@ class DeviceprofileGatewayPortConfigIpConfig(dict):
             pulumi.set(__self__, "ip", ip)
         if ip6 is not None:
             pulumi.set(__self__, "ip6", ip6)
+        if mnha_vip is not None:
+            pulumi.set(__self__, "mnha_vip", mnha_vip)
         if netmask is not None:
             pulumi.set(__self__, "netmask", netmask)
         if netmask6 is not None:
@@ -7539,6 +7632,14 @@ class DeviceprofileGatewayPortConfigIpConfig(dict):
         Interface IPv6 Address (i.e. "2001:db8::123") or a Variable (i.e. "{{myvar}}")
         """
         return pulumi.get(self, "ip6")
+
+    @_builtins.property
+    @pulumi.getter(name="mnhaVip")
+    def mnha_vip(self) -> Optional[_builtins.str]:
+        """
+        For SRX MNHA only. Virtual IP address shared by the two nodes on this interface
+        """
+        return pulumi.get(self, "mnha_vip")
 
     @_builtins.property
     @pulumi.getter
@@ -11882,7 +11983,8 @@ class DeviceprofileSwitchExtraRoutes(dict):
                  metric: Optional[_builtins.int] = None,
                  next_qualified: Optional[Mapping[str, 'outputs.DeviceprofileSwitchExtraRoutesNextQualified']] = None,
                  no_resolve: Optional[_builtins.bool] = None,
-                 preference: Optional[_builtins.int] = None):
+                 preference: Optional[_builtins.int] = None,
+                 tag: Optional[_builtins.int] = None):
         """
         :param _builtins.str via: Next-hop IPv4 address or ECMP next-hop IPv4 addresses for the route
         :param _builtins.bool discard: Whether to install a discard route; this takes precedence over next-hop settings
@@ -11890,6 +11992,7 @@ class DeviceprofileSwitchExtraRoutes(dict):
         :param Mapping[str, 'DeviceprofileSwitchExtraRoutesNextQualifiedArgs'] next_qualified: Qualified next-hop settings keyed by IPv4 next-hop address
         :param _builtins.bool no_resolve: Whether to prevent recursive next-hop resolution for the IPv4 static route
         :param _builtins.int preference: Route preference for the IPv4 static route
+        :param _builtins.int tag: Optional route tag usable by routing policy. AOS-CX supports `1-4294967295`
         """
         pulumi.set(__self__, "via", via)
         if discard is not None:
@@ -11902,6 +12005,8 @@ class DeviceprofileSwitchExtraRoutes(dict):
             pulumi.set(__self__, "no_resolve", no_resolve)
         if preference is not None:
             pulumi.set(__self__, "preference", preference)
+        if tag is not None:
+            pulumi.set(__self__, "tag", tag)
 
     @_builtins.property
     @pulumi.getter
@@ -11950,6 +12055,14 @@ class DeviceprofileSwitchExtraRoutes(dict):
         Route preference for the IPv4 static route
         """
         return pulumi.get(self, "preference")
+
+    @_builtins.property
+    @pulumi.getter
+    def tag(self) -> Optional[_builtins.int]:
+        """
+        Optional route tag usable by routing policy. AOS-CX supports `1-4294967295`
+        """
+        return pulumi.get(self, "tag")
 
 
 @pulumi.output_type
@@ -12322,7 +12435,9 @@ class DeviceprofileSwitchNetworksMulticast(dict):
     @staticmethod
     def __key_warning(key: str):
         suggest = None
-        if key == "igmpVersion":
+        if key == "disablePim":
+            suggest = "disable_pim"
+        elif key == "igmpVersion":
             suggest = "igmp_version"
 
         if suggest:
@@ -12337,16 +12452,24 @@ class DeviceprofileSwitchNetworksMulticast(dict):
         return super().get(key, default)
 
     def __init__(__self__, *,
+                 disable_pim: Optional[_builtins.str] = None,
                  enabled: Optional[_builtins.bool] = None,
                  igmp_version: Optional[_builtins.str] = None):
         """
         :param _builtins.bool enabled: Whether to enable IGMP snooping on this VLAN
         :param _builtins.str igmp_version: IGMP version. '2' (default, ASM/IGMPv2) / '3' (SSM/IGMPv3)
         """
+        if disable_pim is not None:
+            pulumi.set(__self__, "disable_pim", disable_pim)
         if enabled is not None:
             pulumi.set(__self__, "enabled", enabled)
         if igmp_version is not None:
             pulumi.set(__self__, "igmp_version", igmp_version)
+
+    @_builtins.property
+    @pulumi.getter(name="disablePim")
+    def disable_pim(self) -> Optional[_builtins.str]:
+        return pulumi.get(self, "disable_pim")
 
     @_builtins.property
     @pulumi.getter
@@ -12391,6 +12514,7 @@ class DeviceprofileSwitchOobIpConfig(dict):
                  ip: Optional[_builtins.str] = None,
                  netmask: Optional[_builtins.str] = None,
                  network: Optional[_builtins.str] = None,
+                 node1: Optional['outputs.DeviceprofileSwitchOobIpConfigNode1'] = None,
                  type: Optional[_builtins.str] = None,
                  use_mgmt_vrf: Optional[_builtins.bool] = None,
                  use_mgmt_vrf_for_host_out: Optional[_builtins.bool] = None):
@@ -12399,9 +12523,10 @@ class DeviceprofileSwitchOobIpConfig(dict):
         :param _builtins.str ip: Static IPv4 address for the out-of-band management interface when `type`==`static`
         :param _builtins.str netmask: Used only if `subnet` is not specified in `networks`
         :param _builtins.str network: Optional, the network to be used for mgmt
+        :param 'DeviceprofileSwitchOobIpConfigNode1Args' node1: Out-of-band management IP configuration override for node1 in an HA cluster
         :param _builtins.str type: IP assignment mode for the out-of-band management interface. enum: `dhcp`, `static`.
-        :param _builtins.bool use_mgmt_vrf: If supported on the platform. If enabled, DNS will be using this routing-instance, too
-        :param _builtins.bool use_mgmt_vrf_for_host_out: For host-out traffic (NTP/TACPLUS/RADIUS/SYSLOG/SNMP), if alternative source network/ip is desired
+        :param _builtins.bool use_mgmt_vrf: If supported on the platform. If enabled, DNS will be using this routing-instance, too. EX/Junos switches, user-configurable (default `false`). AOS-CX, driven by the model's OOB mgmt port (true when present) and this field is ignored
+        :param _builtins.bool use_mgmt_vrf_for_host_out: Whether to use `mgmt_junos` for host-out traffic (NTP/TACPLUS/RADIUS/SYSLOG/SNMP), if alternative source network/ip is desired
         """
         if gateway is not None:
             pulumi.set(__self__, "gateway", gateway)
@@ -12411,6 +12536,8 @@ class DeviceprofileSwitchOobIpConfig(dict):
             pulumi.set(__self__, "netmask", netmask)
         if network is not None:
             pulumi.set(__self__, "network", network)
+        if node1 is not None:
+            pulumi.set(__self__, "node1", node1)
         if type is not None:
             pulumi.set(__self__, "type", type)
         if use_mgmt_vrf is not None:
@@ -12452,6 +12579,14 @@ class DeviceprofileSwitchOobIpConfig(dict):
 
     @_builtins.property
     @pulumi.getter
+    def node1(self) -> Optional['outputs.DeviceprofileSwitchOobIpConfigNode1']:
+        """
+        Out-of-band management IP configuration override for node1 in an HA cluster
+        """
+        return pulumi.get(self, "node1")
+
+    @_builtins.property
+    @pulumi.getter
     def type(self) -> Optional[_builtins.str]:
         """
         IP assignment mode for the out-of-band management interface. enum: `dhcp`, `static`.
@@ -12462,7 +12597,7 @@ class DeviceprofileSwitchOobIpConfig(dict):
     @pulumi.getter(name="useMgmtVrf")
     def use_mgmt_vrf(self) -> Optional[_builtins.bool]:
         """
-        If supported on the platform. If enabled, DNS will be using this routing-instance, too
+        If supported on the platform. If enabled, DNS will be using this routing-instance, too. EX/Junos switches, user-configurable (default `false`). AOS-CX, driven by the model's OOB mgmt port (true when present) and this field is ignored
         """
         return pulumi.get(self, "use_mgmt_vrf")
 
@@ -12470,7 +12605,117 @@ class DeviceprofileSwitchOobIpConfig(dict):
     @pulumi.getter(name="useMgmtVrfForHostOut")
     def use_mgmt_vrf_for_host_out(self) -> Optional[_builtins.bool]:
         """
-        For host-out traffic (NTP/TACPLUS/RADIUS/SYSLOG/SNMP), if alternative source network/ip is desired
+        Whether to use `mgmt_junos` for host-out traffic (NTP/TACPLUS/RADIUS/SYSLOG/SNMP), if alternative source network/ip is desired
+        """
+        return pulumi.get(self, "use_mgmt_vrf_for_host_out")
+
+
+@pulumi.output_type
+class DeviceprofileSwitchOobIpConfigNode1(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "useMgmtVrf":
+            suggest = "use_mgmt_vrf"
+        elif key == "useMgmtVrfForHostOut":
+            suggest = "use_mgmt_vrf_for_host_out"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DeviceprofileSwitchOobIpConfigNode1. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DeviceprofileSwitchOobIpConfigNode1.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DeviceprofileSwitchOobIpConfigNode1.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 gateway: Optional[_builtins.str] = None,
+                 ip: Optional[_builtins.str] = None,
+                 netmask: Optional[_builtins.str] = None,
+                 network: Optional[_builtins.str] = None,
+                 type: Optional[_builtins.str] = None,
+                 use_mgmt_vrf: Optional[_builtins.bool] = None,
+                 use_mgmt_vrf_for_host_out: Optional[_builtins.bool] = None):
+        """
+        :param _builtins.str gateway: Default gateway for the node1 out-of-band management interface when `type`==`static`
+        :param _builtins.str ip: Static IPv4 address for the node1 out-of-band management interface when `type`==`static`
+        :param _builtins.str netmask: Used only if `subnet` is not specified in `networks`
+        :param _builtins.str network: Optional, the network to be used for mgmt
+        :param _builtins.str type: IP assignment mode for the node1 out-of-band management interface. enum: `dhcp`, `static`.
+        :param _builtins.bool use_mgmt_vrf: If supported on the platform. If enabled, DNS will be using this routing-instance, too. Ignored on AOS-CX
+        :param _builtins.bool use_mgmt_vrf_for_host_out: Whether to use `mgmt_junos` for host-out traffic (NTP/TACPLUS/RADIUS/SYSLOG/SNMP), if alternative source network/ip is desired
+        """
+        if gateway is not None:
+            pulumi.set(__self__, "gateway", gateway)
+        if ip is not None:
+            pulumi.set(__self__, "ip", ip)
+        if netmask is not None:
+            pulumi.set(__self__, "netmask", netmask)
+        if network is not None:
+            pulumi.set(__self__, "network", network)
+        if type is not None:
+            pulumi.set(__self__, "type", type)
+        if use_mgmt_vrf is not None:
+            pulumi.set(__self__, "use_mgmt_vrf", use_mgmt_vrf)
+        if use_mgmt_vrf_for_host_out is not None:
+            pulumi.set(__self__, "use_mgmt_vrf_for_host_out", use_mgmt_vrf_for_host_out)
+
+    @_builtins.property
+    @pulumi.getter
+    def gateway(self) -> Optional[_builtins.str]:
+        """
+        Default gateway for the node1 out-of-band management interface when `type`==`static`
+        """
+        return pulumi.get(self, "gateway")
+
+    @_builtins.property
+    @pulumi.getter
+    def ip(self) -> Optional[_builtins.str]:
+        """
+        Static IPv4 address for the node1 out-of-band management interface when `type`==`static`
+        """
+        return pulumi.get(self, "ip")
+
+    @_builtins.property
+    @pulumi.getter
+    def netmask(self) -> Optional[_builtins.str]:
+        """
+        Used only if `subnet` is not specified in `networks`
+        """
+        return pulumi.get(self, "netmask")
+
+    @_builtins.property
+    @pulumi.getter
+    def network(self) -> Optional[_builtins.str]:
+        """
+        Optional, the network to be used for mgmt
+        """
+        return pulumi.get(self, "network")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> Optional[_builtins.str]:
+        """
+        IP assignment mode for the node1 out-of-band management interface. enum: `dhcp`, `static`.
+        """
+        return pulumi.get(self, "type")
+
+    @_builtins.property
+    @pulumi.getter(name="useMgmtVrf")
+    def use_mgmt_vrf(self) -> Optional[_builtins.bool]:
+        """
+        If supported on the platform. If enabled, DNS will be using this routing-instance, too. Ignored on AOS-CX
+        """
+        return pulumi.get(self, "use_mgmt_vrf")
+
+    @_builtins.property
+    @pulumi.getter(name="useMgmtVrfForHostOut")
+    def use_mgmt_vrf_for_host_out(self) -> Optional[_builtins.bool]:
+        """
+        Whether to use `mgmt_junos` for host-out traffic (NTP/TACPLUS/RADIUS/SYSLOG/SNMP), if alternative source network/ip is desired
         """
         return pulumi.get(self, "use_mgmt_vrf_for_host_out")
 
@@ -13236,6 +13481,8 @@ class DeviceprofileSwitchPortUsages(dict):
             suggest = "inter_isolation_network_link"
         elif key == "interSwitchLink":
             suggest = "inter_switch_link"
+        elif key == "keepSessionForIdleClient":
+            suggest = "keep_session_for_idle_client"
         elif key == "macAuthOnly":
             suggest = "mac_auth_only"
         elif key == "macAuthPreferred":
@@ -13244,6 +13491,8 @@ class DeviceprofileSwitchPortUsages(dict):
             suggest = "mac_auth_protocol"
         elif key == "macLimit":
             suggest = "mac_limit"
+        elif key == "mcastRouterLink":
+            suggest = "mcast_router_link"
         elif key == "noLocalPortConfig":
             suggest = "no_local_port_config"
         elif key == "persistMac":
@@ -13314,10 +13563,12 @@ class DeviceprofileSwitchPortUsages(dict):
                  guest_network: Optional[_builtins.str] = None,
                  inter_isolation_network_link: Optional[_builtins.bool] = None,
                  inter_switch_link: Optional[_builtins.bool] = None,
+                 keep_session_for_idle_client: Optional[_builtins.bool] = None,
                  mac_auth_only: Optional[_builtins.bool] = None,
                  mac_auth_preferred: Optional[_builtins.bool] = None,
                  mac_auth_protocol: Optional[_builtins.str] = None,
                  mac_limit: Optional[_builtins.str] = None,
+                 mcast_router_link: Optional[_builtins.bool] = None,
                  mode: Optional[_builtins.str] = None,
                  mtu: Optional[_builtins.str] = None,
                  networks: Optional[Sequence[_builtins.str]] = None,
@@ -13361,10 +13612,12 @@ class DeviceprofileSwitchPortUsages(dict):
         :param _builtins.str guest_network: Only if `mode`!=`dynamic` and `port_auth`==`dot1x`. Which network to put the device into if the device cannot do dot1x. default is null (i.e. not allowed)
         :param _builtins.bool inter_isolation_network_link: Only if `mode`!=`dynamic`. `inter_isolation_network_link` is used together with `isolation` under networks, signaling that this port connects to isolated networks
         :param _builtins.bool inter_switch_link: Only if `mode`!=`dynamic`. `inter_switch_link` is used together with `isolation` under networks. NOTE: `inter_switch_link` works only between Juniper devices. This has to be applied to both ports connected together
+        :param _builtins.bool keep_session_for_idle_client: When `port_auth`==`dot1x`, enabling no-mac-table-binding keeps the authentication session active even after the client MAC ages out of the Ethernet switching table. Default is false
         :param _builtins.bool mac_auth_only: Only if `mode`!=`dynamic` and `enable_mac_auth`==`true`
         :param _builtins.bool mac_auth_preferred: Only if `mode`!=`dynamic` + `enable_mac_auth`==`true` + `mac_auth_only`==`false`, dot1x will be given priority then mac_auth. Enable this to prefer mac_auth over dot1x.
         :param _builtins.str mac_auth_protocol: Only if `mode`!=`dynamic` and `enable_mac_auth`==`true`. Select `pap`, `eap-peap`, or `eap-md5`. When Mist NAC is enabled, this is forced to `pap`, unless `mist_nac.enable_eap_md5_for_mab` is enabled; then `eap-md5` is kept and the port performs MAB (mac-radius) while sending EAP-MD5. enum: `eap-md5`, `eap-peap`, `pap`.
         :param _builtins.str mac_limit: Only if `mode`!=`dynamic` max number of mac addresses, default is 0 for unlimited, otherwise range is 1 to 16383 (upper bound constrained by platform)
+        :param _builtins.bool mcast_router_link: For a bridged-overlay fabric (no PIM/eOISM), flag a port (ESI-LAG or plain trunk) that faces an external PIM router. Every multicast-enabled network carried on the port gets `igmp-snooping <vlan> interface <intf> multicast-router-interface`, so IGMP reports and multicast traffic forward toward that external router
         :param _builtins.str mode: Switching mode for this port usage. enum: `access`, `dynamic`, `inet`, `trunk`.
         :param _builtins.str mtu: Only if `mode`!=`dynamic` media maximum transmission unit (MTU) is the largest data unit that can be forwarded without fragmentation. Value between 256 and 9216, default value is 1514.
         :param Sequence[_builtins.str] networks: Only if `mode`==`trunk`. Network or VLAN names to trunk
@@ -13375,7 +13628,7 @@ class DeviceprofileSwitchPortUsages(dict):
         :param _builtins.str poe_priority: Only if `mode`!=`dynamic`. PoE priority for ports using this port usage. enum: `low`, `high`.
         :param _builtins.str port_auth: Only if `mode`!=`dynamic`. 802.1X authentication mode for this port usage. enum: `dot1x`.
         :param _builtins.str port_network: Only if `mode`!=`dynamic`. Native network/vlan for untagged traffic
-        :param _builtins.str reauth_interval: Only if `mode`!=`dynamic` and `port_auth`=`dot1x` reauthentication interval range between 10 and 65535 (default: 3600)
+        :param _builtins.str reauth_interval: Only if `mode`!=`dynamic` and `port_auth`=`dot1x` reauthentication interval in seconds, `0` (disables reauthentication) or between 10 and 65535 (default: 3600)
         :param _builtins.str reset_default_when: Only if `mode`==`dynamic`. Condition that resets a dynamic port to the default port usage. enum: `link_down`, `none`.
         :param Sequence['DeviceprofileSwitchPortUsagesRuleArgs'] rules: Only if `mode`==`dynamic`. Dynamic matching rules that select the port usage to apply
         :param _builtins.str server_fail_network: Only if `mode`!=`dynamic` and `port_auth`==`dot1x`. Sets server fail fallback vlan
@@ -13425,6 +13678,8 @@ class DeviceprofileSwitchPortUsages(dict):
             pulumi.set(__self__, "inter_isolation_network_link", inter_isolation_network_link)
         if inter_switch_link is not None:
             pulumi.set(__self__, "inter_switch_link", inter_switch_link)
+        if keep_session_for_idle_client is not None:
+            pulumi.set(__self__, "keep_session_for_idle_client", keep_session_for_idle_client)
         if mac_auth_only is not None:
             pulumi.set(__self__, "mac_auth_only", mac_auth_only)
         if mac_auth_preferred is not None:
@@ -13433,6 +13688,8 @@ class DeviceprofileSwitchPortUsages(dict):
             pulumi.set(__self__, "mac_auth_protocol", mac_auth_protocol)
         if mac_limit is not None:
             pulumi.set(__self__, "mac_limit", mac_limit)
+        if mcast_router_link is not None:
+            pulumi.set(__self__, "mcast_router_link", mcast_router_link)
         if mode is not None:
             pulumi.set(__self__, "mode", mode)
         if mtu is not None:
@@ -13621,6 +13878,14 @@ class DeviceprofileSwitchPortUsages(dict):
         return pulumi.get(self, "inter_switch_link")
 
     @_builtins.property
+    @pulumi.getter(name="keepSessionForIdleClient")
+    def keep_session_for_idle_client(self) -> Optional[_builtins.bool]:
+        """
+        When `port_auth`==`dot1x`, enabling no-mac-table-binding keeps the authentication session active even after the client MAC ages out of the Ethernet switching table. Default is false
+        """
+        return pulumi.get(self, "keep_session_for_idle_client")
+
+    @_builtins.property
     @pulumi.getter(name="macAuthOnly")
     def mac_auth_only(self) -> Optional[_builtins.bool]:
         """
@@ -13651,6 +13916,14 @@ class DeviceprofileSwitchPortUsages(dict):
         Only if `mode`!=`dynamic` max number of mac addresses, default is 0 for unlimited, otherwise range is 1 to 16383 (upper bound constrained by platform)
         """
         return pulumi.get(self, "mac_limit")
+
+    @_builtins.property
+    @pulumi.getter(name="mcastRouterLink")
+    def mcast_router_link(self) -> Optional[_builtins.bool]:
+        """
+        For a bridged-overlay fabric (no PIM/eOISM), flag a port (ESI-LAG or plain trunk) that faces an external PIM router. Every multicast-enabled network carried on the port gets `igmp-snooping <vlan> interface <intf> multicast-router-interface`, so IGMP reports and multicast traffic forward toward that external router
+        """
+        return pulumi.get(self, "mcast_router_link")
 
     @_builtins.property
     @pulumi.getter
@@ -13736,7 +14009,7 @@ class DeviceprofileSwitchPortUsages(dict):
     @pulumi.getter(name="reauthInterval")
     def reauth_interval(self) -> Optional[_builtins.str]:
         """
-        Only if `mode`!=`dynamic` and `port_auth`=`dot1x` reauthentication interval range between 10 and 65535 (default: 3600)
+        Only if `mode`!=`dynamic` and `port_auth`=`dot1x` reauthentication interval in seconds, `0` (disables reauthentication) or between 10 and 65535 (default: 3600)
         """
         return pulumi.get(self, "reauth_interval")
 
@@ -14081,6 +14354,8 @@ class DeviceprofileSwitchRadiusConfig(dict):
             suggest = "coa_port"
         elif key == "fastDot1xTimers":
             suggest = "fast_dot1x_timers"
+        elif key == "noResolveRadiusHostname":
+            suggest = "no_resolve_radius_hostname"
         elif key == "sourceIp":
             suggest = "source_ip"
 
@@ -14107,6 +14382,7 @@ class DeviceprofileSwitchRadiusConfig(dict):
                  coa_port: Optional[_builtins.str] = None,
                  fast_dot1x_timers: Optional[_builtins.bool] = None,
                  network: Optional[_builtins.str] = None,
+                 no_resolve_radius_hostname: Optional[_builtins.bool] = None,
                  source_ip: Optional[_builtins.str] = None):
         """
         :param _builtins.bool acct_immediate_update: Whether immediate RADIUS accounting updates are sent
@@ -14120,6 +14396,7 @@ class DeviceprofileSwitchRadiusConfig(dict):
         :param _builtins.str coa_port: UDP port used for RADIUS Change of Authorization (CoA)
         :param _builtins.bool fast_dot1x_timers: Whether fast 802.1X timers are enabled for RADIUS authentication
         :param _builtins.str network: Use `network`or `source_ip`. Which network the RADIUS server resides, if there's static IP for this network, we'd use it as source-ip
+        :param _builtins.bool no_resolve_radius_hostname: By default, when a hostname is used for RADIUS, the hostname is resolved into an IP when generating configs, and failures to resolve prevent the config from being pushed. Set to `true` to not resolve the RADIUS hostname
         :param _builtins.str source_ip: Use `network` or `source_ip`. Explicit source IP address for RADIUS traffic
         """
         if acct_immediate_update is not None:
@@ -14144,6 +14421,8 @@ class DeviceprofileSwitchRadiusConfig(dict):
             pulumi.set(__self__, "fast_dot1x_timers", fast_dot1x_timers)
         if network is not None:
             pulumi.set(__self__, "network", network)
+        if no_resolve_radius_hostname is not None:
+            pulumi.set(__self__, "no_resolve_radius_hostname", no_resolve_radius_hostname)
         if source_ip is not None:
             pulumi.set(__self__, "source_ip", source_ip)
 
@@ -14234,6 +14513,14 @@ class DeviceprofileSwitchRadiusConfig(dict):
         Use `network`or `source_ip`. Which network the RADIUS server resides, if there's static IP for this network, we'd use it as source-ip
         """
         return pulumi.get(self, "network")
+
+    @_builtins.property
+    @pulumi.getter(name="noResolveRadiusHostname")
+    def no_resolve_radius_hostname(self) -> Optional[_builtins.bool]:
+        """
+        By default, when a hostname is used for RADIUS, the hostname is resolved into an IP when generating configs, and failures to resolve prevent the config from being pushed. Set to `true` to not resolve the RADIUS hostname
+        """
+        return pulumi.get(self, "no_resolve_radius_hostname")
 
     @_builtins.property
     @pulumi.getter(name="sourceIp")
@@ -15277,12 +15564,14 @@ class DeviceprofileSwitchRoutingPoliciesTermMatching(dict):
                  as_paths: Optional[Sequence[_builtins.str]] = None,
                  communities: Optional[Sequence[_builtins.str]] = None,
                  prefixes: Optional[Sequence[_builtins.str]] = None,
-                 protocols: Optional[Sequence[_builtins.str]] = None):
+                 protocols: Optional[Sequence[_builtins.str]] = None,
+                 tags: Optional[Sequence[_builtins.int]] = None):
         """
         :param Sequence[_builtins.str] as_paths: BGP AS, value in range 1-4294967294. Can be a Variable (e.g. `{{bgp_as}}`)
         :param Sequence[_builtins.str] communities: BGP communities that routes must match
         :param Sequence[_builtins.str] prefixes: Route prefixes that routes must match
         :param Sequence[_builtins.str] protocols: enum: `bgp`, `direct`, `evpn`, `ospf`, `static`
+        :param Sequence[_builtins.int] tags: Optional route-tag values to match (1-4294967295), supported on AOS-CX. A route matches when its tag is any value in this list. `extra_routes.tag` remains a scalar integer that sets the tag on a static route
         """
         if as_paths is not None:
             pulumi.set(__self__, "as_paths", as_paths)
@@ -15292,6 +15581,8 @@ class DeviceprofileSwitchRoutingPoliciesTermMatching(dict):
             pulumi.set(__self__, "prefixes", prefixes)
         if protocols is not None:
             pulumi.set(__self__, "protocols", protocols)
+        if tags is not None:
+            pulumi.set(__self__, "tags", tags)
 
     @_builtins.property
     @pulumi.getter(name="asPaths")
@@ -15324,6 +15615,14 @@ class DeviceprofileSwitchRoutingPoliciesTermMatching(dict):
         enum: `bgp`, `direct`, `evpn`, `ospf`, `static`
         """
         return pulumi.get(self, "protocols")
+
+    @_builtins.property
+    @pulumi.getter
+    def tags(self) -> Optional[Sequence[_builtins.int]]:
+        """
+        Optional route-tag values to match (1-4294967295), supported on AOS-CX. A route matches when its tag is any value in this list. `extra_routes.tag` remains a scalar integer that sets the tag on a static route
+        """
+        return pulumi.get(self, "tags")
 
 
 @pulumi.output_type
@@ -16791,6 +17090,8 @@ class DeviceprofileSwitchSwitchMgmt(dict):
             suggest = "dhcp_option_fqdn"
         elif key == "disableOobDownAlarm":
             suggest = "disable_oob_down_alarm"
+        elif key == "enableHwResourceMonitor":
+            suggest = "enable_hw_resource_monitor"
         elif key == "fipsEnabled":
             suggest = "fips_enabled"
         elif key == "localAccounts":
@@ -16826,6 +17127,7 @@ class DeviceprofileSwitchSwitchMgmt(dict):
                  config_revert_timer: Optional[_builtins.int] = None,
                  dhcp_option_fqdn: Optional[_builtins.bool] = None,
                  disable_oob_down_alarm: Optional[_builtins.bool] = None,
+                 enable_hw_resource_monitor: Optional[_builtins.bool] = None,
                  fips_enabled: Optional[_builtins.bool] = None,
                  local_accounts: Optional[Mapping[str, 'outputs.DeviceprofileSwitchSwitchMgmtLocalAccounts']] = None,
                  mxedge_proxy_host: Optional[_builtins.str] = None,
@@ -16843,6 +17145,7 @@ class DeviceprofileSwitchSwitchMgmt(dict):
         :param _builtins.int config_revert_timer: Rollback timer for commit confirmed
         :param _builtins.bool dhcp_option_fqdn: Enable to provide the FQDN with DHCP option 81
         :param _builtins.bool disable_oob_down_alarm: Whether to suppress alarms when the switch out-of-band management interface is down
+        :param _builtins.bool enable_hw_resource_monitor: Alarm before a switch forwarding table (MAC, routes, next-hops) fills up, instead of silently dropping traffic
         :param _builtins.bool fips_enabled: Whether FIPS mode is enabled on the switch
         :param Mapping[str, 'DeviceprofileSwitchSwitchMgmtLocalAccountsArgs'] local_accounts: Local switch user accounts keyed by username
         :param _builtins.str mxedge_proxy_host: IP address or FQDN of the Mist Edge used to proxy the switch management traffic to the Mist Cloud
@@ -16866,6 +17169,8 @@ class DeviceprofileSwitchSwitchMgmt(dict):
             pulumi.set(__self__, "dhcp_option_fqdn", dhcp_option_fqdn)
         if disable_oob_down_alarm is not None:
             pulumi.set(__self__, "disable_oob_down_alarm", disable_oob_down_alarm)
+        if enable_hw_resource_monitor is not None:
+            pulumi.set(__self__, "enable_hw_resource_monitor", enable_hw_resource_monitor)
         if fips_enabled is not None:
             pulumi.set(__self__, "fips_enabled", fips_enabled)
         if local_accounts is not None:
@@ -16934,6 +17239,14 @@ class DeviceprofileSwitchSwitchMgmt(dict):
         Whether to suppress alarms when the switch out-of-band management interface is down
         """
         return pulumi.get(self, "disable_oob_down_alarm")
+
+    @_builtins.property
+    @pulumi.getter(name="enableHwResourceMonitor")
+    def enable_hw_resource_monitor(self) -> Optional[_builtins.bool]:
+        """
+        Alarm before a switch forwarding table (MAC, routes, next-hops) fills up, instead of silently dropping traffic
+        """
+        return pulumi.get(self, "enable_hw_resource_monitor")
 
     @_builtins.property
     @pulumi.getter(name="fipsEnabled")
@@ -18226,22 +18539,105 @@ class EvpnTopologyEvpnOptionsVsInstances(dict):
 
 @pulumi.output_type
 class EvpnTopologySwitches(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "deviceprofileId":
+            suggest = "deviceprofile_id"
+        elif key == "downlinkIps":
+            suggest = "downlink_ips"
+        elif key == "evpnId":
+            suggest = "evpn_id"
+        elif key == "routerId":
+            suggest = "router_id"
+        elif key == "siteId":
+            suggest = "site_id"
+        elif key == "suggestedDownlinks":
+            suggest = "suggested_downlinks"
+        elif key == "suggestedEsilaglinks":
+            suggest = "suggested_esilaglinks"
+        elif key == "suggestedUplinks":
+            suggest = "suggested_uplinks"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in EvpnTopologySwitches. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        EvpnTopologySwitches.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        EvpnTopologySwitches.__key_warning(key)
+        return super().get(key, default)
+
     def __init__(__self__, *,
                  role: _builtins.str,
+                 deviceprofile_id: Optional[_builtins.str] = None,
+                 downlink_ips: Optional[Sequence[_builtins.str]] = None,
+                 downlinks: Optional[Sequence[_builtins.str]] = None,
+                 esilaglinks: Optional[Sequence[_builtins.str]] = None,
+                 evpn_id: Optional[_builtins.int] = None,
+                 mac: Optional[_builtins.str] = None,
+                 model: Optional[_builtins.str] = None,
                  pod: Optional[_builtins.int] = None,
-                 pods: Optional[Sequence[_builtins.int]] = None):
+                 pods: Optional[Sequence[_builtins.int]] = None,
+                 router_id: Optional[_builtins.str] = None,
+                 site_id: Optional[_builtins.str] = None,
+                 suggested_downlinks: Optional[Sequence[_builtins.str]] = None,
+                 suggested_esilaglinks: Optional[Sequence[_builtins.str]] = None,
+                 suggested_uplinks: Optional[Sequence[_builtins.str]] = None,
+                 uplinks: Optional[Sequence[_builtins.str]] = None):
         """
         :param _builtins.str role: EVPN topology role for this switch. enum: `access`, `border`, `collapsed-core`, `core`, `distribution`, `esilag-access`, `none`.
+        :param _builtins.str deviceprofile_id: Associated device profile identifier for the switch. Use the Assign Org Device Profile endpoint to assign a Device Profile to the switch.
+        :param Sequence[_builtins.str] downlink_ips: IP addresses used by this switch for EVPN downlinks
+        :param Sequence[_builtins.str] downlinks: Switch MAC addresses connected as downlinks from this topology member
+        :param Sequence[_builtins.str] esilaglinks: Switch MAC addresses connected through ESI-LAG from this topology member
+        :param _builtins.int evpn_id: Topology identifier number for this EVPN switch member
+        :param _builtins.str mac: Switch MAC address used to identify the topology member
+        :param _builtins.str model: Switch model for this topology member
         :param _builtins.int pod: Optionally, for distribution / access / esilag-access, they can be placed into different pods. e.g.
                  * for CLOS, to group dist / access switches into pods
                  * for ERB/CRB, to group dist / esilag-access into pods
         :param Sequence[_builtins.int] pods: List of pod numbers this switch participates in
+        :param _builtins.str router_id: Routing identifier used by this switch for EVPN routing
+        :param _builtins.str site_id: Associated site for this EVPN topology switch
+        :param Sequence[_builtins.str] suggested_downlinks: Builder-suggested downlink switch MAC addresses
+        :param Sequence[_builtins.str] suggested_esilaglinks: Builder-suggested ESI-LAG switch MAC addresses
+        :param Sequence[_builtins.str] suggested_uplinks: Builder-suggested uplink switch MAC addresses
+        :param Sequence[_builtins.str] uplinks: Switch MAC addresses connected as uplinks from this topology member
         """
         pulumi.set(__self__, "role", role)
+        if deviceprofile_id is not None:
+            pulumi.set(__self__, "deviceprofile_id", deviceprofile_id)
+        if downlink_ips is not None:
+            pulumi.set(__self__, "downlink_ips", downlink_ips)
+        if downlinks is not None:
+            pulumi.set(__self__, "downlinks", downlinks)
+        if esilaglinks is not None:
+            pulumi.set(__self__, "esilaglinks", esilaglinks)
+        if evpn_id is not None:
+            pulumi.set(__self__, "evpn_id", evpn_id)
+        if mac is not None:
+            pulumi.set(__self__, "mac", mac)
+        if model is not None:
+            pulumi.set(__self__, "model", model)
         if pod is not None:
             pulumi.set(__self__, "pod", pod)
         if pods is not None:
             pulumi.set(__self__, "pods", pods)
+        if router_id is not None:
+            pulumi.set(__self__, "router_id", router_id)
+        if site_id is not None:
+            pulumi.set(__self__, "site_id", site_id)
+        if suggested_downlinks is not None:
+            pulumi.set(__self__, "suggested_downlinks", suggested_downlinks)
+        if suggested_esilaglinks is not None:
+            pulumi.set(__self__, "suggested_esilaglinks", suggested_esilaglinks)
+        if suggested_uplinks is not None:
+            pulumi.set(__self__, "suggested_uplinks", suggested_uplinks)
+        if uplinks is not None:
+            pulumi.set(__self__, "uplinks", uplinks)
 
     @_builtins.property
     @pulumi.getter
@@ -18250,6 +18646,62 @@ class EvpnTopologySwitches(dict):
         EVPN topology role for this switch. enum: `access`, `border`, `collapsed-core`, `core`, `distribution`, `esilag-access`, `none`.
         """
         return pulumi.get(self, "role")
+
+    @_builtins.property
+    @pulumi.getter(name="deviceprofileId")
+    def deviceprofile_id(self) -> Optional[_builtins.str]:
+        """
+        Associated device profile identifier for the switch. Use the Assign Org Device Profile endpoint to assign a Device Profile to the switch.
+        """
+        return pulumi.get(self, "deviceprofile_id")
+
+    @_builtins.property
+    @pulumi.getter(name="downlinkIps")
+    def downlink_ips(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        IP addresses used by this switch for EVPN downlinks
+        """
+        return pulumi.get(self, "downlink_ips")
+
+    @_builtins.property
+    @pulumi.getter
+    def downlinks(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Switch MAC addresses connected as downlinks from this topology member
+        """
+        return pulumi.get(self, "downlinks")
+
+    @_builtins.property
+    @pulumi.getter
+    def esilaglinks(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Switch MAC addresses connected through ESI-LAG from this topology member
+        """
+        return pulumi.get(self, "esilaglinks")
+
+    @_builtins.property
+    @pulumi.getter(name="evpnId")
+    def evpn_id(self) -> Optional[_builtins.int]:
+        """
+        Topology identifier number for this EVPN switch member
+        """
+        return pulumi.get(self, "evpn_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def mac(self) -> Optional[_builtins.str]:
+        """
+        Switch MAC address used to identify the topology member
+        """
+        return pulumi.get(self, "mac")
+
+    @_builtins.property
+    @pulumi.getter
+    def model(self) -> Optional[_builtins.str]:
+        """
+        Switch model for this topology member
+        """
+        return pulumi.get(self, "model")
 
     @_builtins.property
     @pulumi.getter
@@ -18268,6 +18720,54 @@ class EvpnTopologySwitches(dict):
         List of pod numbers this switch participates in
         """
         return pulumi.get(self, "pods")
+
+    @_builtins.property
+    @pulumi.getter(name="routerId")
+    def router_id(self) -> Optional[_builtins.str]:
+        """
+        Routing identifier used by this switch for EVPN routing
+        """
+        return pulumi.get(self, "router_id")
+
+    @_builtins.property
+    @pulumi.getter(name="siteId")
+    def site_id(self) -> Optional[_builtins.str]:
+        """
+        Associated site for this EVPN topology switch
+        """
+        return pulumi.get(self, "site_id")
+
+    @_builtins.property
+    @pulumi.getter(name="suggestedDownlinks")
+    def suggested_downlinks(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Builder-suggested downlink switch MAC addresses
+        """
+        return pulumi.get(self, "suggested_downlinks")
+
+    @_builtins.property
+    @pulumi.getter(name="suggestedEsilaglinks")
+    def suggested_esilaglinks(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Builder-suggested ESI-LAG switch MAC addresses
+        """
+        return pulumi.get(self, "suggested_esilaglinks")
+
+    @_builtins.property
+    @pulumi.getter(name="suggestedUplinks")
+    def suggested_uplinks(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Builder-suggested uplink switch MAC addresses
+        """
+        return pulumi.get(self, "suggested_uplinks")
+
+    @_builtins.property
+    @pulumi.getter
+    def uplinks(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Switch MAC addresses connected as uplinks from this topology member
+        """
+        return pulumi.get(self, "uplinks")
 
 
 @pulumi.output_type
@@ -20074,13 +20574,44 @@ class GatewaytemplateIpConfigs(dict):
 
 @pulumi.output_type
 class GatewaytemplateMnhaConfig(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "nodeMacs":
+            suggest = "node_macs"
+        elif key == "redundancyGroups":
+            suggest = "redundancy_groups"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in GatewaytemplateMnhaConfig. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        GatewaytemplateMnhaConfig.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        GatewaytemplateMnhaConfig.__key_warning(key)
+        return super().get(key, default)
+
     def __init__(__self__, *,
-                 enabled: Optional[_builtins.bool] = None):
+                 enabled: Optional[_builtins.bool] = None,
+                 icl: Optional['outputs.GatewaytemplateMnhaConfigIcl'] = None,
+                 node_macs: Optional[Sequence[_builtins.str]] = None,
+                 redundancy_groups: Optional[Mapping[str, 'outputs.GatewaytemplateMnhaConfigRedundancyGroups']] = None):
         """
         :param _builtins.bool enabled: Whether MNHA mode is enabled
+        :param 'GatewaytemplateMnhaConfigIclArgs' icl: Inter-Chassis Link (ICL) settings between the two MNHA nodes
+        :param Sequence[_builtins.str] node_macs: Cluster membership, positional. Index 0 is `node0`, index 1 is `node1`
+        :param Mapping[str, 'GatewaytemplateMnhaConfigRedundancyGroupsArgs'] redundancy_groups: Redundancy groups (SRGs) overrides, keyed by the redundancy group number. Override-only: by default the primary node derives from the group number (odd > `node0`, even > `node1`, mirroring the chassis cluster RG1-node0/RG2-node1 convention, so active/active is SRG1 on `node0` and SRG2 on `node1`). Only list a group to override the default primary node or to set its shared `probe_host`
         """
         if enabled is not None:
             pulumi.set(__self__, "enabled", enabled)
+        if icl is not None:
+            pulumi.set(__self__, "icl", icl)
+        if node_macs is not None:
+            pulumi.set(__self__, "node_macs", node_macs)
+        if redundancy_groups is not None:
+            pulumi.set(__self__, "redundancy_groups", redundancy_groups)
 
     @_builtins.property
     @pulumi.getter
@@ -20089,6 +20620,128 @@ class GatewaytemplateMnhaConfig(dict):
         Whether MNHA mode is enabled
         """
         return pulumi.get(self, "enabled")
+
+    @_builtins.property
+    @pulumi.getter
+    def icl(self) -> Optional['outputs.GatewaytemplateMnhaConfigIcl']:
+        """
+        Inter-Chassis Link (ICL) settings between the two MNHA nodes
+        """
+        return pulumi.get(self, "icl")
+
+    @_builtins.property
+    @pulumi.getter(name="nodeMacs")
+    def node_macs(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Cluster membership, positional. Index 0 is `node0`, index 1 is `node1`
+        """
+        return pulumi.get(self, "node_macs")
+
+    @_builtins.property
+    @pulumi.getter(name="redundancyGroups")
+    def redundancy_groups(self) -> Optional[Mapping[str, 'outputs.GatewaytemplateMnhaConfigRedundancyGroups']]:
+        """
+        Redundancy groups (SRGs) overrides, keyed by the redundancy group number. Override-only: by default the primary node derives from the group number (odd > `node0`, even > `node1`, mirroring the chassis cluster RG1-node0/RG2-node1 convention, so active/active is SRG1 on `node0` and SRG2 on `node1`). Only list a group to override the default primary node or to set its shared `probe_host`
+        """
+        return pulumi.get(self, "redundancy_groups")
+
+
+@pulumi.output_type
+class GatewaytemplateMnhaConfigIcl(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "backToBack":
+            suggest = "back_to_back"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in GatewaytemplateMnhaConfigIcl. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        GatewaytemplateMnhaConfigIcl.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        GatewaytemplateMnhaConfigIcl.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 back_to_back: Optional[_builtins.bool] = None,
+                 encrypted: Optional[_builtins.bool] = None):
+        """
+        :param _builtins.bool back_to_back: Whether the ICL is directly wired between the two nodes
+        :param _builtins.bool encrypted: Whether the ICL is encrypted (IPsec)
+        """
+        if back_to_back is not None:
+            pulumi.set(__self__, "back_to_back", back_to_back)
+        if encrypted is not None:
+            pulumi.set(__self__, "encrypted", encrypted)
+
+    @_builtins.property
+    @pulumi.getter(name="backToBack")
+    def back_to_back(self) -> Optional[_builtins.bool]:
+        """
+        Whether the ICL is directly wired between the two nodes
+        """
+        return pulumi.get(self, "back_to_back")
+
+    @_builtins.property
+    @pulumi.getter
+    def encrypted(self) -> Optional[_builtins.bool]:
+        """
+        Whether the ICL is encrypted (IPsec)
+        """
+        return pulumi.get(self, "encrypted")
+
+
+@pulumi.output_type
+class GatewaytemplateMnhaConfigRedundancyGroups(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "primaryNode":
+            suggest = "primary_node"
+        elif key == "probeHost":
+            suggest = "probe_host"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in GatewaytemplateMnhaConfigRedundancyGroups. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        GatewaytemplateMnhaConfigRedundancyGroups.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        GatewaytemplateMnhaConfigRedundancyGroups.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 primary_node: Optional[_builtins.str] = None,
+                 probe_host: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str primary_node: Node that is primary for this redundancy group. enum: `node0`, `node1`.
+        :param _builtins.str probe_host: SRG activeness-probe destination IP, the same for all nodes. Defaults to the port's gateway. The source IP is automatically the node loopback router-id
+        """
+        if primary_node is not None:
+            pulumi.set(__self__, "primary_node", primary_node)
+        if probe_host is not None:
+            pulumi.set(__self__, "probe_host", probe_host)
+
+    @_builtins.property
+    @pulumi.getter(name="primaryNode")
+    def primary_node(self) -> Optional[_builtins.str]:
+        """
+        Node that is primary for this redundancy group. enum: `node0`, `node1`.
+        """
+        return pulumi.get(self, "primary_node")
+
+    @_builtins.property
+    @pulumi.getter(name="probeHost")
+    def probe_host(self) -> Optional[_builtins.str]:
+        """
+        SRG activeness-probe destination IP, the same for all nodes. Defaults to the port's gateway. The source IP is automatically the node loopback router-id
+        """
+        return pulumi.get(self, "probe_host")
 
 
 @pulumi.output_type
@@ -21565,7 +22218,7 @@ class GatewaytemplatePortConfig(dict):
                  wan_speedtest_mode: Optional[_builtins.str] = None,
                  wan_type: Optional[_builtins.str] = None):
         """
-        :param _builtins.str usage: Logical usage assigned to the port. enum: `ha_control`, `ha_data`, `lan`, `wan`.
+        :param _builtins.str usage: Logical usage assigned to the port. `ha_link` is the MNHA link port. enum: `ha_control`, `ha_data`, `ha_link`, `lan`, `wan`.
         :param _builtins.bool ae_disable_lacp: If `aggregated`==`true`. To disable LCP support for the AE interface
         :param _builtins.str ae_idx: If `aggregated`==`true`. Users could force to use the designated AE name (must be an integer between 0 and 127)
         :param _builtins.bool ae_lacp_force_up: For SRX only, if `aggregated`==`true`.Sets the state of the interface as UP when the peer has limited LACP capability. Use case: When a device connected to this AE port is ZTPing for the first time, it will not have LACP configured on the other end. **Note:** Turning this on will enable force-up on one of the interfaces in the bundle only
@@ -21711,7 +22364,7 @@ class GatewaytemplatePortConfig(dict):
     @pulumi.getter
     def usage(self) -> _builtins.str:
         """
-        Logical usage assigned to the port. enum: `ha_control`, `ha_data`, `lan`, `wan`.
+        Logical usage assigned to the port. `ha_link` is the MNHA link port. enum: `ha_control`, `ha_data`, `ha_link`, `lan`, `wan`.
         """
         return pulumi.get(self, "usage")
 
@@ -22091,6 +22744,8 @@ class GatewaytemplatePortConfigIpConfig(dict):
         suggest = None
         if key == "dnsSuffixes":
             suggest = "dns_suffixes"
+        elif key == "mnhaVip":
+            suggest = "mnha_vip"
         elif key == "poserPassword":
             suggest = "poser_password"
         elif key == "pppoeAuth":
@@ -22116,6 +22771,7 @@ class GatewaytemplatePortConfigIpConfig(dict):
                  gateway6: Optional[_builtins.str] = None,
                  ip: Optional[_builtins.str] = None,
                  ip6: Optional[_builtins.str] = None,
+                 mnha_vip: Optional[_builtins.str] = None,
                  netmask: Optional[_builtins.str] = None,
                  netmask6: Optional[_builtins.str] = None,
                  network: Optional[_builtins.str] = None,
@@ -22131,6 +22787,7 @@ class GatewaytemplatePortConfigIpConfig(dict):
         :param _builtins.str gateway6: Except for out-of_band interface (vme/em0/fxp0). Interface Default Gateway IPv6 Address (i.e. "2001:db8::1") or a Variable (i.e. "{{myvar}}")
         :param _builtins.str ip: Interface IP address (i.e. "192.168.1.8") or a Variable (i.e. "{{myvar}}")
         :param _builtins.str ip6: Interface IPv6 Address (i.e. "2001:db8::123") or a Variable (i.e. "{{myvar}}")
+        :param _builtins.str mnha_vip: For SRX MNHA only. Virtual IP address shared by the two nodes on this interface
         :param _builtins.str netmask: Used only if `subnet` is not specified in `networks`. Interface Netmask (i.e. "/24") or a Variable (i.e. "{{myvar}}")
         :param _builtins.str netmask6: Used only if `subnet` is not specified in `networks`. Interface IPv6 Netmask (i.e. "/64") or a Variable (i.e. "{{myvar}}")
         :param _builtins.str network: Optional, the network to be used for mgmt
@@ -22152,6 +22809,8 @@ class GatewaytemplatePortConfigIpConfig(dict):
             pulumi.set(__self__, "ip", ip)
         if ip6 is not None:
             pulumi.set(__self__, "ip6", ip6)
+        if mnha_vip is not None:
+            pulumi.set(__self__, "mnha_vip", mnha_vip)
         if netmask is not None:
             pulumi.set(__self__, "netmask", netmask)
         if netmask6 is not None:
@@ -22216,6 +22875,14 @@ class GatewaytemplatePortConfigIpConfig(dict):
         Interface IPv6 Address (i.e. "2001:db8::123") or a Variable (i.e. "{{myvar}}")
         """
         return pulumi.get(self, "ip6")
+
+    @_builtins.property
+    @pulumi.getter(name="mnhaVip")
+    def mnha_vip(self) -> Optional[_builtins.str]:
+        """
+        For SRX MNHA only. Virtual IP address shared by the two nodes on this interface
+        """
+        return pulumi.get(self, "mnha_vip")
 
     @_builtins.property
     @pulumi.getter
@@ -23909,6 +24576,1354 @@ class GatewaytemplateServicePolicySyslog(dict):
         Names of syslog servers that receive logs for this service policy
         """
         return pulumi.get(self, "server_names")
+
+
+@pulumi.output_type
+class GatewaytemplateSnmpConfig(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "clientLists":
+            suggest = "client_lists"
+        elif key == "engineId":
+            suggest = "engine_id"
+        elif key == "engineIdType":
+            suggest = "engine_id_type"
+        elif key == "trapGroups":
+            suggest = "trap_groups"
+        elif key == "v2cConfigs":
+            suggest = "v2c_configs"
+        elif key == "v3Config":
+            suggest = "v3_config"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in GatewaytemplateSnmpConfig. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        GatewaytemplateSnmpConfig.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        GatewaytemplateSnmpConfig.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 client_lists: Optional[Sequence['outputs.GatewaytemplateSnmpConfigClientList']] = None,
+                 contact: Optional[_builtins.str] = None,
+                 description: Optional[_builtins.str] = None,
+                 enabled: Optional[_builtins.bool] = None,
+                 engine_id: Optional[_builtins.str] = None,
+                 engine_id_type: Optional[_builtins.str] = None,
+                 location: Optional[_builtins.str] = None,
+                 name: Optional[_builtins.str] = None,
+                 network: Optional[_builtins.str] = None,
+                 trap_groups: Optional[Sequence['outputs.GatewaytemplateSnmpConfigTrapGroup']] = None,
+                 v2c_configs: Optional[Sequence['outputs.GatewaytemplateSnmpConfigV2cConfig']] = None,
+                 v3_config: Optional['outputs.GatewaytemplateSnmpConfigV3Config'] = None,
+                 views: Optional[Sequence['outputs.GatewaytemplateSnmpConfigView']] = None):
+        """
+        :param Sequence['GatewaytemplateSnmpConfigClientListArgs'] client_lists: SNMP client allowlists that can be referenced by communities
+        :param _builtins.str contact: Administrative contact string advertised through SNMP
+        :param _builtins.str description: Device description string advertised through SNMP
+        :param _builtins.bool enabled: Whether SNMP is enabled
+        :param _builtins.str engine_id: SNMP engine ID used for SNMPv3
+        :param _builtins.str engine_id_type: Method used to derive the SNMP engine ID. enum: `local`, `use_mac_address`.
+        :param _builtins.str location: Physical location string advertised through SNMP
+        :param _builtins.str name: System name advertised through SNMP
+        :param _builtins.str network: Management network used for SNMP traffic
+        :param Sequence['GatewaytemplateSnmpConfigTrapGroupArgs'] trap_groups: SNMP trap group definitions
+        :param Sequence['GatewaytemplateSnmpConfigV2cConfigArgs'] v2c_configs: SNMPv2c community configuration entries for this SNMP profile
+        :param 'GatewaytemplateSnmpConfigV3ConfigArgs' v3_config: SNMPv3 user, VACM, notify, and target configuration
+        :param Sequence['GatewaytemplateSnmpConfigViewArgs'] views: SNMP MIB view definitions
+        """
+        if client_lists is not None:
+            pulumi.set(__self__, "client_lists", client_lists)
+        if contact is not None:
+            pulumi.set(__self__, "contact", contact)
+        if description is not None:
+            pulumi.set(__self__, "description", description)
+        if enabled is not None:
+            pulumi.set(__self__, "enabled", enabled)
+        if engine_id is not None:
+            pulumi.set(__self__, "engine_id", engine_id)
+        if engine_id_type is not None:
+            pulumi.set(__self__, "engine_id_type", engine_id_type)
+        if location is not None:
+            pulumi.set(__self__, "location", location)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if network is not None:
+            pulumi.set(__self__, "network", network)
+        if trap_groups is not None:
+            pulumi.set(__self__, "trap_groups", trap_groups)
+        if v2c_configs is not None:
+            pulumi.set(__self__, "v2c_configs", v2c_configs)
+        if v3_config is not None:
+            pulumi.set(__self__, "v3_config", v3_config)
+        if views is not None:
+            pulumi.set(__self__, "views", views)
+
+    @_builtins.property
+    @pulumi.getter(name="clientLists")
+    def client_lists(self) -> Optional[Sequence['outputs.GatewaytemplateSnmpConfigClientList']]:
+        """
+        SNMP client allowlists that can be referenced by communities
+        """
+        return pulumi.get(self, "client_lists")
+
+    @_builtins.property
+    @pulumi.getter
+    def contact(self) -> Optional[_builtins.str]:
+        """
+        Administrative contact string advertised through SNMP
+        """
+        return pulumi.get(self, "contact")
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> Optional[_builtins.str]:
+        """
+        Device description string advertised through SNMP
+        """
+        return pulumi.get(self, "description")
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> Optional[_builtins.bool]:
+        """
+        Whether SNMP is enabled
+        """
+        return pulumi.get(self, "enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="engineId")
+    def engine_id(self) -> Optional[_builtins.str]:
+        """
+        SNMP engine ID used for SNMPv3
+        """
+        return pulumi.get(self, "engine_id")
+
+    @_builtins.property
+    @pulumi.getter(name="engineIdType")
+    def engine_id_type(self) -> Optional[_builtins.str]:
+        """
+        Method used to derive the SNMP engine ID. enum: `local`, `use_mac_address`.
+        """
+        return pulumi.get(self, "engine_id_type")
+
+    @_builtins.property
+    @pulumi.getter
+    def location(self) -> Optional[_builtins.str]:
+        """
+        Physical location string advertised through SNMP
+        """
+        return pulumi.get(self, "location")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> Optional[_builtins.str]:
+        """
+        System name advertised through SNMP
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def network(self) -> Optional[_builtins.str]:
+        """
+        Management network used for SNMP traffic
+        """
+        return pulumi.get(self, "network")
+
+    @_builtins.property
+    @pulumi.getter(name="trapGroups")
+    def trap_groups(self) -> Optional[Sequence['outputs.GatewaytemplateSnmpConfigTrapGroup']]:
+        """
+        SNMP trap group definitions
+        """
+        return pulumi.get(self, "trap_groups")
+
+    @_builtins.property
+    @pulumi.getter(name="v2cConfigs")
+    def v2c_configs(self) -> Optional[Sequence['outputs.GatewaytemplateSnmpConfigV2cConfig']]:
+        """
+        SNMPv2c community configuration entries for this SNMP profile
+        """
+        return pulumi.get(self, "v2c_configs")
+
+    @_builtins.property
+    @pulumi.getter(name="v3Config")
+    def v3_config(self) -> Optional['outputs.GatewaytemplateSnmpConfigV3Config']:
+        """
+        SNMPv3 user, VACM, notify, and target configuration
+        """
+        return pulumi.get(self, "v3_config")
+
+    @_builtins.property
+    @pulumi.getter
+    def views(self) -> Optional[Sequence['outputs.GatewaytemplateSnmpConfigView']]:
+        """
+        SNMP MIB view definitions
+        """
+        return pulumi.get(self, "views")
+
+
+@pulumi.output_type
+class GatewaytemplateSnmpConfigClientList(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "clientListName":
+            suggest = "client_list_name"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in GatewaytemplateSnmpConfigClientList. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        GatewaytemplateSnmpConfigClientList.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        GatewaytemplateSnmpConfigClientList.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 client_list_name: Optional[_builtins.str] = None,
+                 clients: Optional[Sequence[_builtins.str]] = None):
+        """
+        :param _builtins.str client_list_name: Name of the SNMP client list
+        :param Sequence[_builtins.str] clients: SNMP client IP addresses or CIDR ranges allowed by this list
+        """
+        if client_list_name is not None:
+            pulumi.set(__self__, "client_list_name", client_list_name)
+        if clients is not None:
+            pulumi.set(__self__, "clients", clients)
+
+    @_builtins.property
+    @pulumi.getter(name="clientListName")
+    def client_list_name(self) -> Optional[_builtins.str]:
+        """
+        Name of the SNMP client list
+        """
+        return pulumi.get(self, "client_list_name")
+
+    @_builtins.property
+    @pulumi.getter
+    def clients(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        SNMP client IP addresses or CIDR ranges allowed by this list
+        """
+        return pulumi.get(self, "clients")
+
+
+@pulumi.output_type
+class GatewaytemplateSnmpConfigTrapGroup(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "groupName":
+            suggest = "group_name"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in GatewaytemplateSnmpConfigTrapGroup. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        GatewaytemplateSnmpConfigTrapGroup.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        GatewaytemplateSnmpConfigTrapGroup.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 categories: Optional[Sequence[_builtins.str]] = None,
+                 group_name: Optional[_builtins.str] = None,
+                 targets: Optional[Sequence[_builtins.str]] = None,
+                 version: Optional[_builtins.str] = None):
+        """
+        :param Sequence[_builtins.str] categories: Trap categories included in this SNMP trap group
+        :param _builtins.str group_name: Trap group name for this SNMP trap group
+        :param Sequence[_builtins.str] targets: Trap target addresses for this SNMP trap group
+        :param _builtins.str version: SNMP trap protocol version used by this group. enum: `all`, `v1`, `v2`.
+        """
+        if categories is not None:
+            pulumi.set(__self__, "categories", categories)
+        if group_name is not None:
+            pulumi.set(__self__, "group_name", group_name)
+        if targets is not None:
+            pulumi.set(__self__, "targets", targets)
+        if version is not None:
+            pulumi.set(__self__, "version", version)
+
+    @_builtins.property
+    @pulumi.getter
+    def categories(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Trap categories included in this SNMP trap group
+        """
+        return pulumi.get(self, "categories")
+
+    @_builtins.property
+    @pulumi.getter(name="groupName")
+    def group_name(self) -> Optional[_builtins.str]:
+        """
+        Trap group name for this SNMP trap group
+        """
+        return pulumi.get(self, "group_name")
+
+    @_builtins.property
+    @pulumi.getter
+    def targets(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Trap target addresses for this SNMP trap group
+        """
+        return pulumi.get(self, "targets")
+
+    @_builtins.property
+    @pulumi.getter
+    def version(self) -> Optional[_builtins.str]:
+        """
+        SNMP trap protocol version used by this group. enum: `all`, `v1`, `v2`.
+        """
+        return pulumi.get(self, "version")
+
+
+@pulumi.output_type
+class GatewaytemplateSnmpConfigV2cConfig(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "clientListName":
+            suggest = "client_list_name"
+        elif key == "communityName":
+            suggest = "community_name"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in GatewaytemplateSnmpConfigV2cConfig. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        GatewaytemplateSnmpConfigV2cConfig.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        GatewaytemplateSnmpConfigV2cConfig.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 authorization: Optional[_builtins.str] = None,
+                 client_list_name: Optional[_builtins.str] = None,
+                 community_name: Optional[_builtins.str] = None,
+                 view: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str authorization: Access level for the SNMPv2c community
+        :param _builtins.str client_list_name: SNMP client list name referenced by this community
+        :param _builtins.str community_name: SNMPv2c community string name
+        :param _builtins.str view: SNMP view name that must be defined in the views list
+        """
+        if authorization is not None:
+            pulumi.set(__self__, "authorization", authorization)
+        if client_list_name is not None:
+            pulumi.set(__self__, "client_list_name", client_list_name)
+        if community_name is not None:
+            pulumi.set(__self__, "community_name", community_name)
+        if view is not None:
+            pulumi.set(__self__, "view", view)
+
+    @_builtins.property
+    @pulumi.getter
+    def authorization(self) -> Optional[_builtins.str]:
+        """
+        Access level for the SNMPv2c community
+        """
+        return pulumi.get(self, "authorization")
+
+    @_builtins.property
+    @pulumi.getter(name="clientListName")
+    def client_list_name(self) -> Optional[_builtins.str]:
+        """
+        SNMP client list name referenced by this community
+        """
+        return pulumi.get(self, "client_list_name")
+
+    @_builtins.property
+    @pulumi.getter(name="communityName")
+    def community_name(self) -> Optional[_builtins.str]:
+        """
+        SNMPv2c community string name
+        """
+        return pulumi.get(self, "community_name")
+
+    @_builtins.property
+    @pulumi.getter
+    def view(self) -> Optional[_builtins.str]:
+        """
+        SNMP view name that must be defined in the views list
+        """
+        return pulumi.get(self, "view")
+
+
+@pulumi.output_type
+class GatewaytemplateSnmpConfigV3Config(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "notifyFilters":
+            suggest = "notify_filters"
+        elif key == "targetAddresses":
+            suggest = "target_addresses"
+        elif key == "targetParameters":
+            suggest = "target_parameters"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in GatewaytemplateSnmpConfigV3Config. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        GatewaytemplateSnmpConfigV3Config.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        GatewaytemplateSnmpConfigV3Config.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 notifies: Optional[Sequence['outputs.GatewaytemplateSnmpConfigV3ConfigNotify']] = None,
+                 notify_filters: Optional[Sequence['outputs.GatewaytemplateSnmpConfigV3ConfigNotifyFilter']] = None,
+                 target_addresses: Optional[Sequence['outputs.GatewaytemplateSnmpConfigV3ConfigTargetAddress']] = None,
+                 target_parameters: Optional[Sequence['outputs.GatewaytemplateSnmpConfigV3ConfigTargetParameter']] = None,
+                 usms: Optional[Sequence['outputs.GatewaytemplateSnmpConfigV3ConfigUsm']] = None,
+                 vacm: Optional['outputs.GatewaytemplateSnmpConfigV3ConfigVacm'] = None):
+        """
+        :param Sequence['GatewaytemplateSnmpConfigV3ConfigNotifyArgs'] notifies: SNMPv3 notification definitions used for traps and informs
+        :param Sequence['GatewaytemplateSnmpConfigV3ConfigNotifyFilterArgs'] notify_filters: SNMPv3 notification filter profiles
+        :param Sequence['GatewaytemplateSnmpConfigV3ConfigTargetAddressArgs'] target_addresses: SNMPv3 notification target addresses
+        :param Sequence['GatewaytemplateSnmpConfigV3ConfigTargetParameterArgs'] target_parameters: SNMPv3 target parameter profiles
+        :param Sequence['GatewaytemplateSnmpConfigV3ConfigUsmArgs'] usms: SNMPv3 USM engine configurations
+        :param 'GatewaytemplateSnmpConfigV3ConfigVacmArgs' vacm: SNMPv3 VACM access control configuration
+        """
+        if notifies is not None:
+            pulumi.set(__self__, "notifies", notifies)
+        if notify_filters is not None:
+            pulumi.set(__self__, "notify_filters", notify_filters)
+        if target_addresses is not None:
+            pulumi.set(__self__, "target_addresses", target_addresses)
+        if target_parameters is not None:
+            pulumi.set(__self__, "target_parameters", target_parameters)
+        if usms is not None:
+            pulumi.set(__self__, "usms", usms)
+        if vacm is not None:
+            pulumi.set(__self__, "vacm", vacm)
+
+    @_builtins.property
+    @pulumi.getter
+    def notifies(self) -> Optional[Sequence['outputs.GatewaytemplateSnmpConfigV3ConfigNotify']]:
+        """
+        SNMPv3 notification definitions used for traps and informs
+        """
+        return pulumi.get(self, "notifies")
+
+    @_builtins.property
+    @pulumi.getter(name="notifyFilters")
+    def notify_filters(self) -> Optional[Sequence['outputs.GatewaytemplateSnmpConfigV3ConfigNotifyFilter']]:
+        """
+        SNMPv3 notification filter profiles
+        """
+        return pulumi.get(self, "notify_filters")
+
+    @_builtins.property
+    @pulumi.getter(name="targetAddresses")
+    def target_addresses(self) -> Optional[Sequence['outputs.GatewaytemplateSnmpConfigV3ConfigTargetAddress']]:
+        """
+        SNMPv3 notification target addresses
+        """
+        return pulumi.get(self, "target_addresses")
+
+    @_builtins.property
+    @pulumi.getter(name="targetParameters")
+    def target_parameters(self) -> Optional[Sequence['outputs.GatewaytemplateSnmpConfigV3ConfigTargetParameter']]:
+        """
+        SNMPv3 target parameter profiles
+        """
+        return pulumi.get(self, "target_parameters")
+
+    @_builtins.property
+    @pulumi.getter
+    def usms(self) -> Optional[Sequence['outputs.GatewaytemplateSnmpConfigV3ConfigUsm']]:
+        """
+        SNMPv3 USM engine configurations
+        """
+        return pulumi.get(self, "usms")
+
+    @_builtins.property
+    @pulumi.getter
+    def vacm(self) -> Optional['outputs.GatewaytemplateSnmpConfigV3ConfigVacm']:
+        """
+        SNMPv3 VACM access control configuration
+        """
+        return pulumi.get(self, "vacm")
+
+
+@pulumi.output_type
+class GatewaytemplateSnmpConfigV3ConfigNotify(dict):
+    def __init__(__self__, *,
+                 name: Optional[_builtins.str] = None,
+                 tag: Optional[_builtins.str] = None,
+                 type: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str name: Identifier for this SNMPv3 notification definition
+        :param _builtins.str tag: Notification tag used to select target addresses
+        :param _builtins.str type: Delivery mode for this SNMPv3 notification, such as trap or inform
+        """
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if tag is not None:
+            pulumi.set(__self__, "tag", tag)
+        if type is not None:
+            pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> Optional[_builtins.str]:
+        """
+        Identifier for this SNMPv3 notification definition
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def tag(self) -> Optional[_builtins.str]:
+        """
+        Notification tag used to select target addresses
+        """
+        return pulumi.get(self, "tag")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> Optional[_builtins.str]:
+        """
+        Delivery mode for this SNMPv3 notification, such as trap or inform
+        """
+        return pulumi.get(self, "type")
+
+
+@pulumi.output_type
+class GatewaytemplateSnmpConfigV3ConfigNotifyFilter(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "profileName":
+            suggest = "profile_name"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in GatewaytemplateSnmpConfigV3ConfigNotifyFilter. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        GatewaytemplateSnmpConfigV3ConfigNotifyFilter.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        GatewaytemplateSnmpConfigV3ConfigNotifyFilter.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 categories: Optional[Sequence[_builtins.str]] = None,
+                 contents: Optional[Sequence['outputs.GatewaytemplateSnmpConfigV3ConfigNotifyFilterContent']] = None,
+                 profile_name: Optional[_builtins.str] = None):
+        """
+        :param Sequence[_builtins.str] categories: CX only. List of SNMP trap group categories included in this filter profile. See https://www.juniper.net/documentation/software/topics/task/configuration/snmp-trap-groups-configuring-junos-nm.html for valid category names.
+        :param Sequence['GatewaytemplateSnmpConfigV3ConfigNotifyFilterContentArgs'] contents: OID filter rules in this notification filter profile
+        :param _builtins.str profile_name: Notification filter profile name
+        """
+        if categories is not None:
+            pulumi.set(__self__, "categories", categories)
+        if contents is not None:
+            pulumi.set(__self__, "contents", contents)
+        if profile_name is not None:
+            pulumi.set(__self__, "profile_name", profile_name)
+
+    @_builtins.property
+    @pulumi.getter
+    def categories(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        CX only. List of SNMP trap group categories included in this filter profile. See https://www.juniper.net/documentation/software/topics/task/configuration/snmp-trap-groups-configuring-junos-nm.html for valid category names.
+        """
+        return pulumi.get(self, "categories")
+
+    @_builtins.property
+    @pulumi.getter
+    def contents(self) -> Optional[Sequence['outputs.GatewaytemplateSnmpConfigV3ConfigNotifyFilterContent']]:
+        """
+        OID filter rules in this notification filter profile
+        """
+        return pulumi.get(self, "contents")
+
+    @_builtins.property
+    @pulumi.getter(name="profileName")
+    def profile_name(self) -> Optional[_builtins.str]:
+        """
+        Notification filter profile name
+        """
+        return pulumi.get(self, "profile_name")
+
+
+@pulumi.output_type
+class GatewaytemplateSnmpConfigV3ConfigNotifyFilterContent(dict):
+    def __init__(__self__, *,
+                 include: Optional[_builtins.bool] = None,
+                 oid: Optional[_builtins.str] = None):
+        """
+        :param _builtins.bool include: Whether the matching OID subtree is included
+        :param _builtins.str oid: Matched OID subtree for this notification filter rule
+        """
+        if include is not None:
+            pulumi.set(__self__, "include", include)
+        if oid is not None:
+            pulumi.set(__self__, "oid", oid)
+
+    @_builtins.property
+    @pulumi.getter
+    def include(self) -> Optional[_builtins.bool]:
+        """
+        Whether the matching OID subtree is included
+        """
+        return pulumi.get(self, "include")
+
+    @_builtins.property
+    @pulumi.getter
+    def oid(self) -> Optional[_builtins.str]:
+        """
+        Matched OID subtree for this notification filter rule
+        """
+        return pulumi.get(self, "oid")
+
+
+@pulumi.output_type
+class GatewaytemplateSnmpConfigV3ConfigTargetAddress(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "addressMask":
+            suggest = "address_mask"
+        elif key == "tagList":
+            suggest = "tag_list"
+        elif key == "targetAddressName":
+            suggest = "target_address_name"
+        elif key == "targetParameters":
+            suggest = "target_parameters"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in GatewaytemplateSnmpConfigV3ConfigTargetAddress. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        GatewaytemplateSnmpConfigV3ConfigTargetAddress.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        GatewaytemplateSnmpConfigV3ConfigTargetAddress.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 address: Optional[_builtins.str] = None,
+                 address_mask: Optional[_builtins.str] = None,
+                 port: Optional[_builtins.str] = None,
+                 tag_list: Optional[_builtins.str] = None,
+                 target_address_name: Optional[_builtins.str] = None,
+                 target_parameters: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str address: IP address or hostname of the SNMP target
+        :param _builtins.str address_mask: Mask applied to the SNMP target address
+        :param _builtins.str port: UDP port used by the SNMP target
+        :param _builtins.str tag_list: Set of notification tags for this target address; use spaces between multiple tags
+        :param _builtins.str target_address_name: Name of the SNMP target address entry
+        :param _builtins.str target_parameters: Target parameter profile referenced by this target address
+        """
+        if address is not None:
+            pulumi.set(__self__, "address", address)
+        if address_mask is not None:
+            pulumi.set(__self__, "address_mask", address_mask)
+        if port is not None:
+            pulumi.set(__self__, "port", port)
+        if tag_list is not None:
+            pulumi.set(__self__, "tag_list", tag_list)
+        if target_address_name is not None:
+            pulumi.set(__self__, "target_address_name", target_address_name)
+        if target_parameters is not None:
+            pulumi.set(__self__, "target_parameters", target_parameters)
+
+    @_builtins.property
+    @pulumi.getter
+    def address(self) -> Optional[_builtins.str]:
+        """
+        IP address or hostname of the SNMP target
+        """
+        return pulumi.get(self, "address")
+
+    @_builtins.property
+    @pulumi.getter(name="addressMask")
+    def address_mask(self) -> Optional[_builtins.str]:
+        """
+        Mask applied to the SNMP target address
+        """
+        return pulumi.get(self, "address_mask")
+
+    @_builtins.property
+    @pulumi.getter
+    def port(self) -> Optional[_builtins.str]:
+        """
+        UDP port used by the SNMP target
+        """
+        return pulumi.get(self, "port")
+
+    @_builtins.property
+    @pulumi.getter(name="tagList")
+    def tag_list(self) -> Optional[_builtins.str]:
+        """
+        Set of notification tags for this target address; use spaces between multiple tags
+        """
+        return pulumi.get(self, "tag_list")
+
+    @_builtins.property
+    @pulumi.getter(name="targetAddressName")
+    def target_address_name(self) -> Optional[_builtins.str]:
+        """
+        Name of the SNMP target address entry
+        """
+        return pulumi.get(self, "target_address_name")
+
+    @_builtins.property
+    @pulumi.getter(name="targetParameters")
+    def target_parameters(self) -> Optional[_builtins.str]:
+        """
+        Target parameter profile referenced by this target address
+        """
+        return pulumi.get(self, "target_parameters")
+
+
+@pulumi.output_type
+class GatewaytemplateSnmpConfigV3ConfigTargetParameter(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "messageProcessingModel":
+            suggest = "message_processing_model"
+        elif key == "notifyFilter":
+            suggest = "notify_filter"
+        elif key == "securityLevel":
+            suggest = "security_level"
+        elif key == "securityModel":
+            suggest = "security_model"
+        elif key == "securityName":
+            suggest = "security_name"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in GatewaytemplateSnmpConfigV3ConfigTargetParameter. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        GatewaytemplateSnmpConfigV3ConfigTargetParameter.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        GatewaytemplateSnmpConfigV3ConfigTargetParameter.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 message_processing_model: Optional[_builtins.str] = None,
+                 name: Optional[_builtins.str] = None,
+                 notify_filter: Optional[_builtins.str] = None,
+                 security_level: Optional[_builtins.str] = None,
+                 security_model: Optional[_builtins.str] = None,
+                 security_name: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str message_processing_model: SNMP message processing model used by this target parameter profile. enum: `v1`, `v2c`, `v3`.
+        :param _builtins.str name: Target parameter profile name
+        :param _builtins.str notify_filter: Notification filter profile referenced by this target parameter profile
+        :param _builtins.str security_level: Required security level for this target parameter profile. enum: `authentication`, `none`, `privacy`.
+        :param _builtins.str security_model: Required security model for this target parameter profile. enum: `usm`, `v1`, `v2c`.
+        :param _builtins.str security_name: USM security name referenced by this target parameter profile
+        """
+        if message_processing_model is not None:
+            pulumi.set(__self__, "message_processing_model", message_processing_model)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if notify_filter is not None:
+            pulumi.set(__self__, "notify_filter", notify_filter)
+        if security_level is not None:
+            pulumi.set(__self__, "security_level", security_level)
+        if security_model is not None:
+            pulumi.set(__self__, "security_model", security_model)
+        if security_name is not None:
+            pulumi.set(__self__, "security_name", security_name)
+
+    @_builtins.property
+    @pulumi.getter(name="messageProcessingModel")
+    def message_processing_model(self) -> Optional[_builtins.str]:
+        """
+        SNMP message processing model used by this target parameter profile. enum: `v1`, `v2c`, `v3`.
+        """
+        return pulumi.get(self, "message_processing_model")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> Optional[_builtins.str]:
+        """
+        Target parameter profile name
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter(name="notifyFilter")
+    def notify_filter(self) -> Optional[_builtins.str]:
+        """
+        Notification filter profile referenced by this target parameter profile
+        """
+        return pulumi.get(self, "notify_filter")
+
+    @_builtins.property
+    @pulumi.getter(name="securityLevel")
+    def security_level(self) -> Optional[_builtins.str]:
+        """
+        Required security level for this target parameter profile. enum: `authentication`, `none`, `privacy`.
+        """
+        return pulumi.get(self, "security_level")
+
+    @_builtins.property
+    @pulumi.getter(name="securityModel")
+    def security_model(self) -> Optional[_builtins.str]:
+        """
+        Required security model for this target parameter profile. enum: `usm`, `v1`, `v2c`.
+        """
+        return pulumi.get(self, "security_model")
+
+    @_builtins.property
+    @pulumi.getter(name="securityName")
+    def security_name(self) -> Optional[_builtins.str]:
+        """
+        USM security name referenced by this target parameter profile
+        """
+        return pulumi.get(self, "security_name")
+
+
+@pulumi.output_type
+class GatewaytemplateSnmpConfigV3ConfigUsm(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "engineType":
+            suggest = "engine_type"
+        elif key == "remoteEngineId":
+            suggest = "remote_engine_id"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in GatewaytemplateSnmpConfigV3ConfigUsm. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        GatewaytemplateSnmpConfigV3ConfigUsm.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        GatewaytemplateSnmpConfigV3ConfigUsm.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 engine_type: Optional[_builtins.str] = None,
+                 remote_engine_id: Optional[_builtins.str] = None,
+                 users: Optional[Sequence['outputs.GatewaytemplateSnmpConfigV3ConfigUsmUser']] = None):
+        """
+        :param _builtins.str engine_type: SNMP engine type used for this USM configuration. enum: `local_engine`, `remote_engine`.
+        :param _builtins.str remote_engine_id: Required only if `engine_type`==`remote_engine`
+        :param Sequence['GatewaytemplateSnmpConfigV3ConfigUsmUserArgs'] users: SNMPv3 USM users for this engine
+        """
+        if engine_type is not None:
+            pulumi.set(__self__, "engine_type", engine_type)
+        if remote_engine_id is not None:
+            pulumi.set(__self__, "remote_engine_id", remote_engine_id)
+        if users is not None:
+            pulumi.set(__self__, "users", users)
+
+    @_builtins.property
+    @pulumi.getter(name="engineType")
+    def engine_type(self) -> Optional[_builtins.str]:
+        """
+        SNMP engine type used for this USM configuration. enum: `local_engine`, `remote_engine`.
+        """
+        return pulumi.get(self, "engine_type")
+
+    @_builtins.property
+    @pulumi.getter(name="remoteEngineId")
+    def remote_engine_id(self) -> Optional[_builtins.str]:
+        """
+        Required only if `engine_type`==`remote_engine`
+        """
+        return pulumi.get(self, "remote_engine_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def users(self) -> Optional[Sequence['outputs.GatewaytemplateSnmpConfigV3ConfigUsmUser']]:
+        """
+        SNMPv3 USM users for this engine
+        """
+        return pulumi.get(self, "users")
+
+
+@pulumi.output_type
+class GatewaytemplateSnmpConfigV3ConfigUsmUser(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "authenticationPassword":
+            suggest = "authentication_password"
+        elif key == "authenticationType":
+            suggest = "authentication_type"
+        elif key == "encryptionPassword":
+            suggest = "encryption_password"
+        elif key == "encryptionType":
+            suggest = "encryption_type"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in GatewaytemplateSnmpConfigV3ConfigUsmUser. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        GatewaytemplateSnmpConfigV3ConfigUsmUser.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        GatewaytemplateSnmpConfigV3ConfigUsmUser.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 authentication_password: Optional[_builtins.str] = None,
+                 authentication_type: Optional[_builtins.str] = None,
+                 encryption_password: Optional[_builtins.str] = None,
+                 encryption_type: Optional[_builtins.str] = None,
+                 name: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str authentication_password: Not required if `authentication_type`==`authentication-none`. Include alphabetic, numeric, and special characters, but it cannot include control characters.
+        :param _builtins.str authentication_type: Authentication protocol used by this SNMPv3 USM user. enum: `authentication-md5`, `authentication-none`, `authentication-sha`, `authentication-sha224`, `authentication-sha256`, `authentication-sha384`, `authentication-sha512`.
+        :param _builtins.str encryption_password: Not required if `encryption_type`==`privacy-none`. Include alphabetic, numeric, and special characters, but it cannot include control characters
+        :param _builtins.str encryption_type: Privacy protocol used by this SNMPv3 USM user. enum: `privacy-3des`, `privacy-aes128`, `privacy-des`, `privacy-none`.
+        :param _builtins.str name: Username for the SNMPv3 USM user
+        """
+        if authentication_password is not None:
+            pulumi.set(__self__, "authentication_password", authentication_password)
+        if authentication_type is not None:
+            pulumi.set(__self__, "authentication_type", authentication_type)
+        if encryption_password is not None:
+            pulumi.set(__self__, "encryption_password", encryption_password)
+        if encryption_type is not None:
+            pulumi.set(__self__, "encryption_type", encryption_type)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+
+    @_builtins.property
+    @pulumi.getter(name="authenticationPassword")
+    def authentication_password(self) -> Optional[_builtins.str]:
+        """
+        Not required if `authentication_type`==`authentication-none`. Include alphabetic, numeric, and special characters, but it cannot include control characters.
+        """
+        return pulumi.get(self, "authentication_password")
+
+    @_builtins.property
+    @pulumi.getter(name="authenticationType")
+    def authentication_type(self) -> Optional[_builtins.str]:
+        """
+        Authentication protocol used by this SNMPv3 USM user. enum: `authentication-md5`, `authentication-none`, `authentication-sha`, `authentication-sha224`, `authentication-sha256`, `authentication-sha384`, `authentication-sha512`.
+        """
+        return pulumi.get(self, "authentication_type")
+
+    @_builtins.property
+    @pulumi.getter(name="encryptionPassword")
+    def encryption_password(self) -> Optional[_builtins.str]:
+        """
+        Not required if `encryption_type`==`privacy-none`. Include alphabetic, numeric, and special characters, but it cannot include control characters
+        """
+        return pulumi.get(self, "encryption_password")
+
+    @_builtins.property
+    @pulumi.getter(name="encryptionType")
+    def encryption_type(self) -> Optional[_builtins.str]:
+        """
+        Privacy protocol used by this SNMPv3 USM user. enum: `privacy-3des`, `privacy-aes128`, `privacy-des`, `privacy-none`.
+        """
+        return pulumi.get(self, "encryption_type")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> Optional[_builtins.str]:
+        """
+        Username for the SNMPv3 USM user
+        """
+        return pulumi.get(self, "name")
+
+
+@pulumi.output_type
+class GatewaytemplateSnmpConfigV3ConfigVacm(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "securityToGroup":
+            suggest = "security_to_group"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in GatewaytemplateSnmpConfigV3ConfigVacm. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        GatewaytemplateSnmpConfigV3ConfigVacm.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        GatewaytemplateSnmpConfigV3ConfigVacm.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 accesses: Optional[Sequence['outputs.GatewaytemplateSnmpConfigV3ConfigVacmAccess']] = None,
+                 security_to_group: Optional['outputs.GatewaytemplateSnmpConfigV3ConfigVacmSecurityToGroup'] = None):
+        """
+        :param Sequence['GatewaytemplateSnmpConfigV3ConfigVacmAccessArgs'] accesses: VACM access rules for SNMPv3
+        :param 'GatewaytemplateSnmpConfigV3ConfigVacmSecurityToGroupArgs' security_to_group: VACM security-name to group mappings
+        """
+        if accesses is not None:
+            pulumi.set(__self__, "accesses", accesses)
+        if security_to_group is not None:
+            pulumi.set(__self__, "security_to_group", security_to_group)
+
+    @_builtins.property
+    @pulumi.getter
+    def accesses(self) -> Optional[Sequence['outputs.GatewaytemplateSnmpConfigV3ConfigVacmAccess']]:
+        """
+        VACM access rules for SNMPv3
+        """
+        return pulumi.get(self, "accesses")
+
+    @_builtins.property
+    @pulumi.getter(name="securityToGroup")
+    def security_to_group(self) -> Optional['outputs.GatewaytemplateSnmpConfigV3ConfigVacmSecurityToGroup']:
+        """
+        VACM security-name to group mappings
+        """
+        return pulumi.get(self, "security_to_group")
+
+
+@pulumi.output_type
+class GatewaytemplateSnmpConfigV3ConfigVacmAccess(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "groupName":
+            suggest = "group_name"
+        elif key == "prefixLists":
+            suggest = "prefix_lists"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in GatewaytemplateSnmpConfigV3ConfigVacmAccess. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        GatewaytemplateSnmpConfigV3ConfigVacmAccess.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        GatewaytemplateSnmpConfigV3ConfigVacmAccess.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 group_name: Optional[_builtins.str] = None,
+                 prefix_lists: Optional[Sequence['outputs.GatewaytemplateSnmpConfigV3ConfigVacmAccessPrefixList']] = None):
+        """
+        :param _builtins.str group_name: SNMP VACM group name
+        :param Sequence['GatewaytemplateSnmpConfigV3ConfigVacmAccessPrefixListArgs'] prefix_lists: Context prefix rules for this VACM group
+        """
+        if group_name is not None:
+            pulumi.set(__self__, "group_name", group_name)
+        if prefix_lists is not None:
+            pulumi.set(__self__, "prefix_lists", prefix_lists)
+
+    @_builtins.property
+    @pulumi.getter(name="groupName")
+    def group_name(self) -> Optional[_builtins.str]:
+        """
+        SNMP VACM group name
+        """
+        return pulumi.get(self, "group_name")
+
+    @_builtins.property
+    @pulumi.getter(name="prefixLists")
+    def prefix_lists(self) -> Optional[Sequence['outputs.GatewaytemplateSnmpConfigV3ConfigVacmAccessPrefixList']]:
+        """
+        Context prefix rules for this VACM group
+        """
+        return pulumi.get(self, "prefix_lists")
+
+
+@pulumi.output_type
+class GatewaytemplateSnmpConfigV3ConfigVacmAccessPrefixList(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "contextPrefix":
+            suggest = "context_prefix"
+        elif key == "notifyView":
+            suggest = "notify_view"
+        elif key == "readView":
+            suggest = "read_view"
+        elif key == "securityLevel":
+            suggest = "security_level"
+        elif key == "securityModel":
+            suggest = "security_model"
+        elif key == "writeView":
+            suggest = "write_view"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in GatewaytemplateSnmpConfigV3ConfigVacmAccessPrefixList. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        GatewaytemplateSnmpConfigV3ConfigVacmAccessPrefixList.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        GatewaytemplateSnmpConfigV3ConfigVacmAccessPrefixList.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 context_prefix: Optional[_builtins.str] = None,
+                 notify_view: Optional[_builtins.str] = None,
+                 read_view: Optional[_builtins.str] = None,
+                 security_level: Optional[_builtins.str] = None,
+                 security_model: Optional[_builtins.str] = None,
+                 type: Optional[_builtins.str] = None,
+                 write_view: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str context_prefix: Context prefix for this VACM access rule. Required only if `type`==`context_prefix`
+        :param _builtins.str notify_view: Notify view name referenced by this VACM access rule
+        :param _builtins.str read_view: Read view name referenced by this VACM access rule
+        :param _builtins.str security_level: Required security level for this VACM access rule. enum: `authentication`, `none`, `privacy`.
+        :param _builtins.str security_model: Required security model for this VACM access rule. enum: `any`, `usm`, `v1`, `v2c`.
+        :param _builtins.str type: VACM context matching type for this access rule. enum: `context_prefix`, `default_context_prefix`.
+        :param _builtins.str write_view: Write view name referenced by this VACM access rule
+        """
+        if context_prefix is not None:
+            pulumi.set(__self__, "context_prefix", context_prefix)
+        if notify_view is not None:
+            pulumi.set(__self__, "notify_view", notify_view)
+        if read_view is not None:
+            pulumi.set(__self__, "read_view", read_view)
+        if security_level is not None:
+            pulumi.set(__self__, "security_level", security_level)
+        if security_model is not None:
+            pulumi.set(__self__, "security_model", security_model)
+        if type is not None:
+            pulumi.set(__self__, "type", type)
+        if write_view is not None:
+            pulumi.set(__self__, "write_view", write_view)
+
+    @_builtins.property
+    @pulumi.getter(name="contextPrefix")
+    def context_prefix(self) -> Optional[_builtins.str]:
+        """
+        Context prefix for this VACM access rule. Required only if `type`==`context_prefix`
+        """
+        return pulumi.get(self, "context_prefix")
+
+    @_builtins.property
+    @pulumi.getter(name="notifyView")
+    def notify_view(self) -> Optional[_builtins.str]:
+        """
+        Notify view name referenced by this VACM access rule
+        """
+        return pulumi.get(self, "notify_view")
+
+    @_builtins.property
+    @pulumi.getter(name="readView")
+    def read_view(self) -> Optional[_builtins.str]:
+        """
+        Read view name referenced by this VACM access rule
+        """
+        return pulumi.get(self, "read_view")
+
+    @_builtins.property
+    @pulumi.getter(name="securityLevel")
+    def security_level(self) -> Optional[_builtins.str]:
+        """
+        Required security level for this VACM access rule. enum: `authentication`, `none`, `privacy`.
+        """
+        return pulumi.get(self, "security_level")
+
+    @_builtins.property
+    @pulumi.getter(name="securityModel")
+    def security_model(self) -> Optional[_builtins.str]:
+        """
+        Required security model for this VACM access rule. enum: `any`, `usm`, `v1`, `v2c`.
+        """
+        return pulumi.get(self, "security_model")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> Optional[_builtins.str]:
+        """
+        VACM context matching type for this access rule. enum: `context_prefix`, `default_context_prefix`.
+        """
+        return pulumi.get(self, "type")
+
+    @_builtins.property
+    @pulumi.getter(name="writeView")
+    def write_view(self) -> Optional[_builtins.str]:
+        """
+        Write view name referenced by this VACM access rule
+        """
+        return pulumi.get(self, "write_view")
+
+
+@pulumi.output_type
+class GatewaytemplateSnmpConfigV3ConfigVacmSecurityToGroup(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "securityModel":
+            suggest = "security_model"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in GatewaytemplateSnmpConfigV3ConfigVacmSecurityToGroup. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        GatewaytemplateSnmpConfigV3ConfigVacmSecurityToGroup.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        GatewaytemplateSnmpConfigV3ConfigVacmSecurityToGroup.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 contents: Optional[Sequence['outputs.GatewaytemplateSnmpConfigV3ConfigVacmSecurityToGroupContent']] = None,
+                 security_model: Optional[_builtins.str] = None):
+        """
+        :param Sequence['GatewaytemplateSnmpConfigV3ConfigVacmSecurityToGroupContentArgs'] contents: VACM security-name to group mapping entries
+        :param _builtins.str security_model: Required security model for these VACM group mappings. enum: `usm`, `v1`, `v2c`.
+        """
+        if contents is not None:
+            pulumi.set(__self__, "contents", contents)
+        if security_model is not None:
+            pulumi.set(__self__, "security_model", security_model)
+
+    @_builtins.property
+    @pulumi.getter
+    def contents(self) -> Optional[Sequence['outputs.GatewaytemplateSnmpConfigV3ConfigVacmSecurityToGroupContent']]:
+        """
+        VACM security-name to group mapping entries
+        """
+        return pulumi.get(self, "contents")
+
+    @_builtins.property
+    @pulumi.getter(name="securityModel")
+    def security_model(self) -> Optional[_builtins.str]:
+        """
+        Required security model for these VACM group mappings. enum: `usm`, `v1`, `v2c`.
+        """
+        return pulumi.get(self, "security_model")
+
+
+@pulumi.output_type
+class GatewaytemplateSnmpConfigV3ConfigVacmSecurityToGroupContent(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "securityName":
+            suggest = "security_name"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in GatewaytemplateSnmpConfigV3ConfigVacmSecurityToGroupContent. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        GatewaytemplateSnmpConfigV3ConfigVacmSecurityToGroupContent.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        GatewaytemplateSnmpConfigV3ConfigVacmSecurityToGroupContent.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 group: Optional[_builtins.str] = None,
+                 security_name: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str group: VACM group name referenced by this mapping
+        :param _builtins.str security_name: Name of the SNMP security principal mapped to a VACM group
+        """
+        if group is not None:
+            pulumi.set(__self__, "group", group)
+        if security_name is not None:
+            pulumi.set(__self__, "security_name", security_name)
+
+    @_builtins.property
+    @pulumi.getter
+    def group(self) -> Optional[_builtins.str]:
+        """
+        VACM group name referenced by this mapping
+        """
+        return pulumi.get(self, "group")
+
+    @_builtins.property
+    @pulumi.getter(name="securityName")
+    def security_name(self) -> Optional[_builtins.str]:
+        """
+        Name of the SNMP security principal mapped to a VACM group
+        """
+        return pulumi.get(self, "security_name")
+
+
+@pulumi.output_type
+class GatewaytemplateSnmpConfigView(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "viewName":
+            suggest = "view_name"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in GatewaytemplateSnmpConfigView. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        GatewaytemplateSnmpConfigView.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        GatewaytemplateSnmpConfigView.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 include: Optional[_builtins.bool] = None,
+                 oid: Optional[_builtins.str] = None,
+                 view_name: Optional[_builtins.str] = None):
+        """
+        :param _builtins.bool include: Whether the root OID is included in this SNMP view
+        :param _builtins.str oid: Root OID for this SNMP view
+        :param _builtins.str view_name: Name of the SNMP MIB view definition
+        """
+        if include is not None:
+            pulumi.set(__self__, "include", include)
+        if oid is not None:
+            pulumi.set(__self__, "oid", oid)
+        if view_name is not None:
+            pulumi.set(__self__, "view_name", view_name)
+
+    @_builtins.property
+    @pulumi.getter
+    def include(self) -> Optional[_builtins.bool]:
+        """
+        Whether the root OID is included in this SNMP view
+        """
+        return pulumi.get(self, "include")
+
+    @_builtins.property
+    @pulumi.getter
+    def oid(self) -> Optional[_builtins.str]:
+        """
+        Root OID for this SNMP view
+        """
+        return pulumi.get(self, "oid")
+
+    @_builtins.property
+    @pulumi.getter(name="viewName")
+    def view_name(self) -> Optional[_builtins.str]:
+        """
+        Name of the SNMP MIB view definition
+        """
+        return pulumi.get(self, "view_name")
 
 
 @pulumi.output_type
@@ -29800,7 +31815,7 @@ class NetworktemplateBgpConfigNeighbors(dict):
         """
         :param _builtins.str neighbor_as: Autonomous System (AS) number of the BGP neighbor. For internal BGP, this must match `local_as`. For external BGP, this must differ from `local_as`.
         :param _builtins.str export_policy: Export policy must match one of the policy names defined in the `routing_policies` property.
-        :param _builtins.int hold_time: BGP hold time for this neighbor.
+        :param _builtins.int hold_time: BGP hold time for this neighbor. enum: `0`.
         :param _builtins.str import_policy: Import policy must match one of the policy names defined in the `routing_policies` property.
         :param _builtins.int multihop_ttl: Time-to-live value for multihop BGP sessions to this neighbor
         """
@@ -29834,7 +31849,7 @@ class NetworktemplateBgpConfigNeighbors(dict):
     @pulumi.getter(name="holdTime")
     def hold_time(self) -> Optional[_builtins.int]:
         """
-        BGP hold time for this neighbor.
+        BGP hold time for this neighbor. enum: `0`.
         """
         return pulumi.get(self, "hold_time")
 
@@ -30098,7 +32113,8 @@ class NetworktemplateExtraRoutes(dict):
                  metric: Optional[_builtins.int] = None,
                  next_qualified: Optional[Mapping[str, 'outputs.NetworktemplateExtraRoutesNextQualified']] = None,
                  no_resolve: Optional[_builtins.bool] = None,
-                 preference: Optional[_builtins.int] = None):
+                 preference: Optional[_builtins.int] = None,
+                 tag: Optional[_builtins.int] = None):
         """
         :param _builtins.str via: Next-hop IPv4 address or ECMP next-hop IPv4 addresses for the route
         :param _builtins.bool discard: Whether to install a discard route; this takes precedence over next-hop settings
@@ -30106,6 +32122,7 @@ class NetworktemplateExtraRoutes(dict):
         :param Mapping[str, 'NetworktemplateExtraRoutesNextQualifiedArgs'] next_qualified: Qualified next-hop settings keyed by IPv4 next-hop address
         :param _builtins.bool no_resolve: Whether to prevent recursive next-hop resolution for the IPv4 static route
         :param _builtins.int preference: Route preference for the IPv4 static route
+        :param _builtins.int tag: Optional route tag usable by routing policy. AOS-CX supports `1-4294967295`
         """
         pulumi.set(__self__, "via", via)
         if discard is not None:
@@ -30118,6 +32135,8 @@ class NetworktemplateExtraRoutes(dict):
             pulumi.set(__self__, "no_resolve", no_resolve)
         if preference is not None:
             pulumi.set(__self__, "preference", preference)
+        if tag is not None:
+            pulumi.set(__self__, "tag", tag)
 
     @_builtins.property
     @pulumi.getter
@@ -30166,6 +32185,14 @@ class NetworktemplateExtraRoutes(dict):
         Route preference for the IPv4 static route
         """
         return pulumi.get(self, "preference")
+
+    @_builtins.property
+    @pulumi.getter
+    def tag(self) -> Optional[_builtins.int]:
+        """
+        Optional route tag usable by routing policy. AOS-CX supports `1-4294967295`
+        """
+        return pulumi.get(self, "tag")
 
 
 @pulumi.output_type
@@ -30476,7 +32503,9 @@ class NetworktemplateNetworksMulticast(dict):
     @staticmethod
     def __key_warning(key: str):
         suggest = None
-        if key == "igmpVersion":
+        if key == "disablePim":
+            suggest = "disable_pim"
+        elif key == "igmpVersion":
             suggest = "igmp_version"
 
         if suggest:
@@ -30491,16 +32520,24 @@ class NetworktemplateNetworksMulticast(dict):
         return super().get(key, default)
 
     def __init__(__self__, *,
+                 disable_pim: Optional[_builtins.str] = None,
                  enabled: Optional[_builtins.bool] = None,
                  igmp_version: Optional[_builtins.str] = None):
         """
         :param _builtins.bool enabled: Whether to enable IGMP snooping on this VLAN
         :param _builtins.str igmp_version: IGMP version. '2' (default, ASM/IGMPv2) / '3' (SSM/IGMPv3)
         """
+        if disable_pim is not None:
+            pulumi.set(__self__, "disable_pim", disable_pim)
         if enabled is not None:
             pulumi.set(__self__, "enabled", enabled)
         if igmp_version is not None:
             pulumi.set(__self__, "igmp_version", igmp_version)
+
+    @_builtins.property
+    @pulumi.getter(name="disablePim")
+    def disable_pim(self) -> Optional[_builtins.str]:
+        return pulumi.get(self, "disable_pim")
 
     @_builtins.property
     @pulumi.getter
@@ -30903,6 +32940,8 @@ class NetworktemplatePortUsages(dict):
             suggest = "inter_isolation_network_link"
         elif key == "interSwitchLink":
             suggest = "inter_switch_link"
+        elif key == "keepSessionForIdleClient":
+            suggest = "keep_session_for_idle_client"
         elif key == "macAuthOnly":
             suggest = "mac_auth_only"
         elif key == "macAuthPreferred":
@@ -30911,6 +32950,8 @@ class NetworktemplatePortUsages(dict):
             suggest = "mac_auth_protocol"
         elif key == "macLimit":
             suggest = "mac_limit"
+        elif key == "mcastRouterLink":
+            suggest = "mcast_router_link"
         elif key == "noLocalPortConfig":
             suggest = "no_local_port_config"
         elif key == "persistMac":
@@ -30983,10 +33024,12 @@ class NetworktemplatePortUsages(dict):
                  guest_network: Optional[_builtins.str] = None,
                  inter_isolation_network_link: Optional[_builtins.bool] = None,
                  inter_switch_link: Optional[_builtins.bool] = None,
+                 keep_session_for_idle_client: Optional[_builtins.bool] = None,
                  mac_auth_only: Optional[_builtins.bool] = None,
                  mac_auth_preferred: Optional[_builtins.bool] = None,
                  mac_auth_protocol: Optional[_builtins.str] = None,
                  mac_limit: Optional[_builtins.str] = None,
+                 mcast_router_link: Optional[_builtins.bool] = None,
                  mode: Optional[_builtins.str] = None,
                  mtu: Optional[_builtins.str] = None,
                  networks: Optional[Sequence[_builtins.str]] = None,
@@ -31031,10 +33074,12 @@ class NetworktemplatePortUsages(dict):
         :param _builtins.str guest_network: Only if `mode`!=`dynamic` and `port_auth`==`dot1x`. Which network to put the device into if the device cannot do dot1x. default is null (i.e. not allowed)
         :param _builtins.bool inter_isolation_network_link: Only if `mode`!=`dynamic`. `inter_isolation_network_link` is used together with `isolation` under networks, signaling that this port connects to isolated networks
         :param _builtins.bool inter_switch_link: Only if `mode`!=`dynamic`. `inter_switch_link` is used together with `isolation` under networks. NOTE: `inter_switch_link` works only between Juniper devices. This has to be applied to both ports connected together
+        :param _builtins.bool keep_session_for_idle_client: When `port_auth`==`dot1x`, enabling no-mac-table-binding keeps the authentication session active even after the client MAC ages out of the Ethernet switching table. Default is false
         :param _builtins.bool mac_auth_only: Only if `mode`!=`dynamic` and `enable_mac_auth`==`true`
         :param _builtins.bool mac_auth_preferred: Only if `mode`!=`dynamic` + `enable_mac_auth`==`true` + `mac_auth_only`==`false`, dot1x will be given priority then mac_auth. Enable this to prefer mac_auth over dot1x.
         :param _builtins.str mac_auth_protocol: Only if `mode`!=`dynamic` and `enable_mac_auth`==`true`. Select `pap`, `eap-peap`, or `eap-md5`. When Mist NAC is enabled, this is forced to `pap`, unless `mist_nac.enable_eap_md5_for_mab` is enabled; then `eap-md5` is kept and the port performs MAB (mac-radius) while sending EAP-MD5. enum: `eap-md5`, `eap-peap`, `pap`.
         :param _builtins.str mac_limit: Only if `mode`!=`dynamic` max number of mac addresses, default is 0 for unlimited, otherwise range is 1 to 16383 (upper bound constrained by platform)
+        :param _builtins.bool mcast_router_link: For a bridged-overlay fabric (no PIM/eOISM), flag a port (ESI-LAG or plain trunk) that faces an external PIM router. Every multicast-enabled network carried on the port gets `igmp-snooping <vlan> interface <intf> multicast-router-interface`, so IGMP reports and multicast traffic forward toward that external router
         :param _builtins.str mode: Switching mode for this port usage. enum: `access`, `dynamic`, `inet`, `trunk`.
         :param _builtins.str mtu: Only if `mode`!=`dynamic` media maximum transmission unit (MTU) is the largest data unit that can be forwarded without fragmentation. Value between 256 and 9216, default value is 1514.
         :param Sequence[_builtins.str] networks: Only if `mode`==`trunk`. Network or VLAN names to trunk
@@ -31045,7 +33090,7 @@ class NetworktemplatePortUsages(dict):
         :param _builtins.str poe_priority: Only if `mode`!=`dynamic`. PoE priority for ports using this port usage. enum: `low`, `high`.
         :param _builtins.str port_auth: Only if `mode`!=`dynamic`. 802.1X authentication mode for this port usage. enum: `dot1x`.
         :param _builtins.str port_network: Only if `mode`!=`dynamic`. Native network/vlan for untagged traffic
-        :param _builtins.str reauth_interval: Only if `mode`!=`dynamic` and `port_auth`=`dot1x` reauthentication interval range between 10 and 65535 (default: 3600)
+        :param _builtins.str reauth_interval: Only if `mode`!=`dynamic` and `port_auth`=`dot1x` reauthentication interval in seconds, `0` (disables reauthentication) or between 10 and 65535 (default: 3600)
         :param _builtins.str reset_default_when: Only if `mode`==`dynamic`. Condition that resets a dynamic port to the default port usage. enum: `link_down`, `none`.
         :param Sequence['NetworktemplatePortUsagesRuleArgs'] rules: Only if `mode`==`dynamic`. Dynamic matching rules that select the port usage to apply
         :param _builtins.str server_fail_network: Only if `mode`!=`dynamic` and `port_auth`==`dot1x`. Sets server fail fallback vlan
@@ -31096,6 +33141,8 @@ class NetworktemplatePortUsages(dict):
             pulumi.set(__self__, "inter_isolation_network_link", inter_isolation_network_link)
         if inter_switch_link is not None:
             pulumi.set(__self__, "inter_switch_link", inter_switch_link)
+        if keep_session_for_idle_client is not None:
+            pulumi.set(__self__, "keep_session_for_idle_client", keep_session_for_idle_client)
         if mac_auth_only is not None:
             pulumi.set(__self__, "mac_auth_only", mac_auth_only)
         if mac_auth_preferred is not None:
@@ -31104,6 +33151,8 @@ class NetworktemplatePortUsages(dict):
             pulumi.set(__self__, "mac_auth_protocol", mac_auth_protocol)
         if mac_limit is not None:
             pulumi.set(__self__, "mac_limit", mac_limit)
+        if mcast_router_link is not None:
+            pulumi.set(__self__, "mcast_router_link", mcast_router_link)
         if mode is not None:
             pulumi.set(__self__, "mode", mode)
         if mtu is not None:
@@ -31294,6 +33343,14 @@ class NetworktemplatePortUsages(dict):
         return pulumi.get(self, "inter_switch_link")
 
     @_builtins.property
+    @pulumi.getter(name="keepSessionForIdleClient")
+    def keep_session_for_idle_client(self) -> Optional[_builtins.bool]:
+        """
+        When `port_auth`==`dot1x`, enabling no-mac-table-binding keeps the authentication session active even after the client MAC ages out of the Ethernet switching table. Default is false
+        """
+        return pulumi.get(self, "keep_session_for_idle_client")
+
+    @_builtins.property
     @pulumi.getter(name="macAuthOnly")
     def mac_auth_only(self) -> Optional[_builtins.bool]:
         """
@@ -31324,6 +33381,14 @@ class NetworktemplatePortUsages(dict):
         Only if `mode`!=`dynamic` max number of mac addresses, default is 0 for unlimited, otherwise range is 1 to 16383 (upper bound constrained by platform)
         """
         return pulumi.get(self, "mac_limit")
+
+    @_builtins.property
+    @pulumi.getter(name="mcastRouterLink")
+    def mcast_router_link(self) -> Optional[_builtins.bool]:
+        """
+        For a bridged-overlay fabric (no PIM/eOISM), flag a port (ESI-LAG or plain trunk) that faces an external PIM router. Every multicast-enabled network carried on the port gets `igmp-snooping <vlan> interface <intf> multicast-router-interface`, so IGMP reports and multicast traffic forward toward that external router
+        """
+        return pulumi.get(self, "mcast_router_link")
 
     @_builtins.property
     @pulumi.getter
@@ -31409,7 +33474,7 @@ class NetworktemplatePortUsages(dict):
     @pulumi.getter(name="reauthInterval")
     def reauth_interval(self) -> Optional[_builtins.str]:
         """
-        Only if `mode`!=`dynamic` and `port_auth`=`dot1x` reauthentication interval range between 10 and 65535 (default: 3600)
+        Only if `mode`!=`dynamic` and `port_auth`=`dot1x` reauthentication interval in seconds, `0` (disables reauthentication) or between 10 and 65535 (default: 3600)
         """
         return pulumi.get(self, "reauth_interval")
 
@@ -31762,6 +33827,8 @@ class NetworktemplateRadiusConfig(dict):
             suggest = "coa_port"
         elif key == "fastDot1xTimers":
             suggest = "fast_dot1x_timers"
+        elif key == "noResolveRadiusHostname":
+            suggest = "no_resolve_radius_hostname"
         elif key == "sourceIp":
             suggest = "source_ip"
 
@@ -31788,6 +33855,7 @@ class NetworktemplateRadiusConfig(dict):
                  coa_port: Optional[_builtins.str] = None,
                  fast_dot1x_timers: Optional[_builtins.bool] = None,
                  network: Optional[_builtins.str] = None,
+                 no_resolve_radius_hostname: Optional[_builtins.bool] = None,
                  source_ip: Optional[_builtins.str] = None):
         """
         :param _builtins.bool acct_immediate_update: Whether immediate RADIUS accounting updates are sent
@@ -31801,6 +33869,7 @@ class NetworktemplateRadiusConfig(dict):
         :param _builtins.str coa_port: UDP port used for RADIUS Change of Authorization (CoA)
         :param _builtins.bool fast_dot1x_timers: Whether fast 802.1X timers are enabled for RADIUS authentication
         :param _builtins.str network: Use `network`or `source_ip`. Which network the RADIUS server resides, if there's static IP for this network, we'd use it as source-ip
+        :param _builtins.bool no_resolve_radius_hostname: By default, when a hostname is used for RADIUS, the hostname is resolved into an IP when generating configs, and failures to resolve prevent the config from being pushed. Set to `true` to not resolve the RADIUS hostname
         :param _builtins.str source_ip: Use `network` or `source_ip`. Explicit source IP address for RADIUS traffic
         """
         if acct_immediate_update is not None:
@@ -31825,6 +33894,8 @@ class NetworktemplateRadiusConfig(dict):
             pulumi.set(__self__, "fast_dot1x_timers", fast_dot1x_timers)
         if network is not None:
             pulumi.set(__self__, "network", network)
+        if no_resolve_radius_hostname is not None:
+            pulumi.set(__self__, "no_resolve_radius_hostname", no_resolve_radius_hostname)
         if source_ip is not None:
             pulumi.set(__self__, "source_ip", source_ip)
 
@@ -31915,6 +33986,14 @@ class NetworktemplateRadiusConfig(dict):
         Use `network`or `source_ip`. Which network the RADIUS server resides, if there's static IP for this network, we'd use it as source-ip
         """
         return pulumi.get(self, "network")
+
+    @_builtins.property
+    @pulumi.getter(name="noResolveRadiusHostname")
+    def no_resolve_radius_hostname(self) -> Optional[_builtins.bool]:
+        """
+        By default, when a hostname is used for RADIUS, the hostname is resolved into an IP when generating configs, and failures to resolve prevent the config from being pushed. Set to `true` to not resolve the RADIUS hostname
+        """
+        return pulumi.get(self, "no_resolve_radius_hostname")
 
     @_builtins.property
     @pulumi.getter(name="sourceIp")
@@ -33015,12 +35094,14 @@ class NetworktemplateRoutingPoliciesTermMatching(dict):
                  as_paths: Optional[Sequence[_builtins.str]] = None,
                  communities: Optional[Sequence[_builtins.str]] = None,
                  prefixes: Optional[Sequence[_builtins.str]] = None,
-                 protocols: Optional[Sequence[_builtins.str]] = None):
+                 protocols: Optional[Sequence[_builtins.str]] = None,
+                 tags: Optional[Sequence[_builtins.int]] = None):
         """
         :param Sequence[_builtins.str] as_paths: BGP AS, value in range 1-4294967294. Can be a Variable (e.g. `{{bgp_as}}`)
         :param Sequence[_builtins.str] communities: BGP communities that routes must match
         :param Sequence[_builtins.str] prefixes: Route prefixes that routes must match
         :param Sequence[_builtins.str] protocols: enum: `bgp`, `direct`, `evpn`, `ospf`, `static`
+        :param Sequence[_builtins.int] tags: Optional route-tag values to match (1-4294967295), supported on AOS-CX. A route matches when its tag is any value in this list. `extra_routes.tag` remains a scalar integer that sets the tag on a static route
         """
         if as_paths is not None:
             pulumi.set(__self__, "as_paths", as_paths)
@@ -33030,6 +35111,8 @@ class NetworktemplateRoutingPoliciesTermMatching(dict):
             pulumi.set(__self__, "prefixes", prefixes)
         if protocols is not None:
             pulumi.set(__self__, "protocols", protocols)
+        if tags is not None:
+            pulumi.set(__self__, "tags", tags)
 
     @_builtins.property
     @pulumi.getter(name="asPaths")
@@ -33062,6 +35145,14 @@ class NetworktemplateRoutingPoliciesTermMatching(dict):
         enum: `bgp`, `direct`, `evpn`, `ospf`, `static`
         """
         return pulumi.get(self, "protocols")
+
+    @_builtins.property
+    @pulumi.getter
+    def tags(self) -> Optional[Sequence[_builtins.int]]:
+        """
+        Optional route-tag values to match (1-4294967295), supported on AOS-CX. A route matches when its tag is any value in this list. `extra_routes.tag` remains a scalar integer that sets the tag on a static route
+        """
+        return pulumi.get(self, "tags")
 
 
 @pulumi.output_type
@@ -34440,6 +36531,8 @@ class NetworktemplateSwitchMatchingRule(dict):
         suggest = None
         if key == "additionalConfigCmds":
             suggest = "additional_config_cmds"
+        elif key == "aoscxInternalVlanRange":
+            suggest = "aoscx_internal_vlan_range"
         elif key == "defaultPortUsage":
             suggest = "default_port_usage"
         elif key == "ipConfig":
@@ -34474,6 +36567,7 @@ class NetworktemplateSwitchMatchingRule(dict):
 
     def __init__(__self__, *,
                  additional_config_cmds: Optional[Sequence[_builtins.str]] = None,
+                 aoscx_internal_vlan_range: Optional[_builtins.str] = None,
                  default_port_usage: Optional[_builtins.str] = None,
                  ip_config: Optional['outputs.NetworktemplateSwitchMatchingRuleIpConfig'] = None,
                  match_model: Optional[_builtins.str] = None,
@@ -34487,6 +36581,7 @@ class NetworktemplateSwitchMatchingRule(dict):
                  stp_config: Optional['outputs.NetworktemplateSwitchMatchingRuleStpConfig'] = None):
         """
         :param Sequence[_builtins.str] additional_config_cmds: Additional Junos CLI commands applied when this matching rule matches
+        :param _builtins.str aoscx_internal_vlan_range: AOS-CX only. VLAN IDs reserved for routed-only ports/L3 LAGs; set when no range exists or to avoid data-VLAN conflicts. Format `N-M` (empty string means unset) with 2 <= N < M <= 4094 (M <= 4090 for 10000). Inclusive range size limits: at most 256 IDs for 8320, and at most 1280 IDs for 8325/8325H/10000. When unset/invalid, 6200 silently emits `4041-4094`; the `4041-4094` defaults of 8320/8325/8325H and `4019-4090` of 10000 are factory-only
         :param _builtins.str default_port_usage: Port usage to assign to switch ports without any port usage assigned. Default: `default` to preserve default behavior
         :param 'NetworktemplateSwitchMatchingRuleIpConfigArgs' ip_config: In-band management IP configuration applied when this matching rule matches
         :param _builtins.str match_model: string the switch model must start with to use this rule. It is possible to combine with the `match_name` and `match_role` attributes
@@ -34501,6 +36596,8 @@ class NetworktemplateSwitchMatchingRule(dict):
         """
         if additional_config_cmds is not None:
             pulumi.set(__self__, "additional_config_cmds", additional_config_cmds)
+        if aoscx_internal_vlan_range is not None:
+            pulumi.set(__self__, "aoscx_internal_vlan_range", aoscx_internal_vlan_range)
         if default_port_usage is not None:
             pulumi.set(__self__, "default_port_usage", default_port_usage)
         if ip_config is not None:
@@ -34531,6 +36628,14 @@ class NetworktemplateSwitchMatchingRule(dict):
         Additional Junos CLI commands applied when this matching rule matches
         """
         return pulumi.get(self, "additional_config_cmds")
+
+    @_builtins.property
+    @pulumi.getter(name="aoscxInternalVlanRange")
+    def aoscx_internal_vlan_range(self) -> Optional[_builtins.str]:
+        """
+        AOS-CX only. VLAN IDs reserved for routed-only ports/L3 LAGs; set when no range exists or to avoid data-VLAN conflicts. Format `N-M` (empty string means unset) with 2 <= N < M <= 4094 (M <= 4090 for 10000). Inclusive range size limits: at most 256 IDs for 8320, and at most 1280 IDs for 8325/8325H/10000. When unset/invalid, 6200 silently emits `4041-4094`; the `4041-4094` defaults of 8320/8325/8325H and `4019-4090` of 10000 are factory-only
+        """
+        return pulumi.get(self, "aoscx_internal_vlan_range")
 
     @_builtins.property
     @pulumi.getter(name="defaultPortUsage")
@@ -35142,6 +37247,8 @@ class NetworktemplateSwitchMgmt(dict):
             suggest = "dhcp_option_fqdn"
         elif key == "disableOobDownAlarm":
             suggest = "disable_oob_down_alarm"
+        elif key == "enableHwResourceMonitor":
+            suggest = "enable_hw_resource_monitor"
         elif key == "fipsEnabled":
             suggest = "fips_enabled"
         elif key == "localAccounts":
@@ -35177,6 +37284,7 @@ class NetworktemplateSwitchMgmt(dict):
                  config_revert_timer: Optional[_builtins.int] = None,
                  dhcp_option_fqdn: Optional[_builtins.bool] = None,
                  disable_oob_down_alarm: Optional[_builtins.bool] = None,
+                 enable_hw_resource_monitor: Optional[_builtins.bool] = None,
                  fips_enabled: Optional[_builtins.bool] = None,
                  local_accounts: Optional[Mapping[str, 'outputs.NetworktemplateSwitchMgmtLocalAccounts']] = None,
                  mxedge_proxy_host: Optional[_builtins.str] = None,
@@ -35194,6 +37302,7 @@ class NetworktemplateSwitchMgmt(dict):
         :param _builtins.int config_revert_timer: Rollback timer for commit confirmed
         :param _builtins.bool dhcp_option_fqdn: Enable to provide the FQDN with DHCP option 81
         :param _builtins.bool disable_oob_down_alarm: Whether to suppress alarms when the switch out-of-band management interface is down
+        :param _builtins.bool enable_hw_resource_monitor: Alarm before a switch forwarding table (MAC, routes, next-hops) fills up, instead of silently dropping traffic
         :param _builtins.bool fips_enabled: Whether FIPS mode is enabled on the switch
         :param Mapping[str, 'NetworktemplateSwitchMgmtLocalAccountsArgs'] local_accounts: Local switch user accounts keyed by username
         :param _builtins.str mxedge_proxy_host: IP address or FQDN of the Mist Edge used to proxy the switch management traffic to the Mist Cloud
@@ -35217,6 +37326,8 @@ class NetworktemplateSwitchMgmt(dict):
             pulumi.set(__self__, "dhcp_option_fqdn", dhcp_option_fqdn)
         if disable_oob_down_alarm is not None:
             pulumi.set(__self__, "disable_oob_down_alarm", disable_oob_down_alarm)
+        if enable_hw_resource_monitor is not None:
+            pulumi.set(__self__, "enable_hw_resource_monitor", enable_hw_resource_monitor)
         if fips_enabled is not None:
             pulumi.set(__self__, "fips_enabled", fips_enabled)
         if local_accounts is not None:
@@ -35285,6 +37396,14 @@ class NetworktemplateSwitchMgmt(dict):
         Whether to suppress alarms when the switch out-of-band management interface is down
         """
         return pulumi.get(self, "disable_oob_down_alarm")
+
+    @_builtins.property
+    @pulumi.getter(name="enableHwResourceMonitor")
+    def enable_hw_resource_monitor(self) -> Optional[_builtins.bool]:
+        """
+        Alarm before a switch forwarding table (MAC, routes, next-hops) fills up, instead of silently dropping traffic
+        """
+        return pulumi.get(self, "enable_hw_resource_monitor")
 
     @_builtins.property
     @pulumi.getter(name="fipsEnabled")
@@ -36223,7 +38342,7 @@ class RftemplateBand24(dict):
         """
         :param _builtins.bool allow_rrm_disable: Whether RRM may disable the 2.4 GHz radio when optimizing RF settings
         :param _builtins.int ant_gain: External antenna gain for the 2.4 GHz radio
-        :param _builtins.str antenna_mode: Radio chain mode for the 2.4 GHz radio. enum: `1x1`, `2x2`, `3x3`, `4x4`, `default`.
+        :param _builtins.str antenna_mode: Radio chain mode for the 2.4 GHz radio. enum: `1x1`, `1x4`, `2x2`, `3x3`, `4x4`, `default`.
         :param _builtins.int bandwidth: Channel width configured for the 2.4 GHz radio. enum: `0`, `20`, `40`.
         :param Sequence[_builtins.int] channels: Allowed channel list for the 2.4 GHz radio; null or an empty array uses automatic selection
         :param _builtins.bool disabled: Whether to disable the radio
@@ -36273,7 +38392,7 @@ class RftemplateBand24(dict):
     @pulumi.getter(name="antennaMode")
     def antenna_mode(self) -> Optional[_builtins.str]:
         """
-        Radio chain mode for the 2.4 GHz radio. enum: `1x1`, `2x2`, `3x3`, `4x4`, `default`.
+        Radio chain mode for the 2.4 GHz radio. enum: `1x1`, `1x4`, `2x2`, `3x3`, `4x4`, `default`.
         """
         return pulumi.get(self, "antenna_mode")
 
@@ -36375,7 +38494,7 @@ class RftemplateBand5(dict):
         """
         :param _builtins.bool allow_rrm_disable: Whether RRM may disable the 5 GHz radio when optimizing RF settings
         :param _builtins.int ant_gain: External antenna gain for the 5 GHz radio
-        :param _builtins.str antenna_mode: Radio chain mode for the 5 GHz radio. enum: `1x1`, `2x2`, `3x3`, `4x4`, `default`.
+        :param _builtins.str antenna_mode: Radio chain mode for the 5 GHz radio. enum: `1x1`, `1x4`, `2x2`, `3x3`, `4x4`, `default`.
         :param _builtins.int bandwidth: Channel width configured for the 5 GHz radio. enum: `0`, `20`, `40`, `80`.
         :param Sequence[_builtins.int] channels: Allowed channel list for the 5 GHz radio; null or an empty array uses automatic selection
         :param _builtins.bool disabled: Whether to disable the radio
@@ -36425,7 +38544,7 @@ class RftemplateBand5(dict):
     @pulumi.getter(name="antennaMode")
     def antenna_mode(self) -> Optional[_builtins.str]:
         """
-        Radio chain mode for the 5 GHz radio. enum: `1x1`, `2x2`, `3x3`, `4x4`, `default`.
+        Radio chain mode for the 5 GHz radio. enum: `1x1`, `1x4`, `2x2`, `3x3`, `4x4`, `default`.
         """
         return pulumi.get(self, "antenna_mode")
 
@@ -36527,7 +38646,7 @@ class RftemplateBand5On24Radio(dict):
         """
         :param _builtins.bool allow_rrm_disable: Whether RRM may disable the 5 GHz radio when optimizing RF settings
         :param _builtins.int ant_gain: External antenna gain for the 5 GHz radio
-        :param _builtins.str antenna_mode: Radio chain mode for the 5 GHz radio. enum: `1x1`, `2x2`, `3x3`, `4x4`, `default`.
+        :param _builtins.str antenna_mode: Radio chain mode for the 5 GHz radio. enum: `1x1`, `1x4`, `2x2`, `3x3`, `4x4`, `default`.
         :param _builtins.int bandwidth: Channel width configured for the 5 GHz radio. enum: `0`, `20`, `40`, `80`.
         :param Sequence[_builtins.int] channels: Allowed channel list for the 5 GHz radio; null or an empty array uses automatic selection
         :param _builtins.bool disabled: Whether to disable the radio
@@ -36577,7 +38696,7 @@ class RftemplateBand5On24Radio(dict):
     @pulumi.getter(name="antennaMode")
     def antenna_mode(self) -> Optional[_builtins.str]:
         """
-        Radio chain mode for the 5 GHz radio. enum: `1x1`, `2x2`, `3x3`, `4x4`, `default`.
+        Radio chain mode for the 5 GHz radio. enum: `1x1`, `1x4`, `2x2`, `3x3`, `4x4`, `default`.
         """
         return pulumi.get(self, "antenna_mode")
 
@@ -36682,7 +38801,7 @@ class RftemplateBand6(dict):
         """
         :param _builtins.bool allow_rrm_disable: Whether RRM may disable the 6 GHz radio when optimizing RF settings
         :param _builtins.int ant_gain: External antenna gain for the 6 GHz radio
-        :param _builtins.str antenna_mode: Radio chain mode for the 6 GHz radio. enum: `1x1`, `2x2`, `3x3`, `4x4`, `default`.
+        :param _builtins.str antenna_mode: Radio chain mode for the 6 GHz radio. enum: `1x1`, `1x4`, `2x2`, `3x3`, `4x4`, `default`.
         :param _builtins.int bandwidth: Channel width configured for the 6 GHz radio. enum: `0`, `20`, `40`, `80`, `160`.
         :param Sequence[_builtins.int] channels: Allowed channel list for the 6 GHz radio; null or an empty array uses automatic selection
         :param _builtins.bool disabled: Whether to disable the radio
@@ -36735,7 +38854,7 @@ class RftemplateBand6(dict):
     @pulumi.getter(name="antennaMode")
     def antenna_mode(self) -> Optional[_builtins.str]:
         """
-        Radio chain mode for the 6 GHz radio. enum: `1x1`, `2x2`, `3x3`, `4x4`, `default`.
+        Radio chain mode for the 6 GHz radio. enum: `1x1`, `1x4`, `2x2`, `3x3`, `4x4`, `default`.
         """
         return pulumi.get(self, "antenna_mode")
 
@@ -36973,7 +39092,7 @@ class RftemplateModelSpecificBand24(dict):
         """
         :param _builtins.bool allow_rrm_disable: Whether RRM may disable the 2.4 GHz radio when optimizing RF settings
         :param _builtins.int ant_gain: External antenna gain for the 2.4 GHz radio
-        :param _builtins.str antenna_mode: Radio chain mode for the 2.4 GHz radio. enum: `1x1`, `2x2`, `3x3`, `4x4`, `default`.
+        :param _builtins.str antenna_mode: Radio chain mode for the 2.4 GHz radio. enum: `1x1`, `1x4`, `2x2`, `3x3`, `4x4`, `default`.
         :param _builtins.int bandwidth: Channel width configured for the 2.4 GHz radio. enum: `0`, `20`, `40`.
         :param Sequence[_builtins.int] channels: Allowed channel list for the 2.4 GHz radio; null or an empty array uses automatic selection
         :param _builtins.bool disabled: Whether to disable the radio
@@ -37023,7 +39142,7 @@ class RftemplateModelSpecificBand24(dict):
     @pulumi.getter(name="antennaMode")
     def antenna_mode(self) -> Optional[_builtins.str]:
         """
-        Radio chain mode for the 2.4 GHz radio. enum: `1x1`, `2x2`, `3x3`, `4x4`, `default`.
+        Radio chain mode for the 2.4 GHz radio. enum: `1x1`, `1x4`, `2x2`, `3x3`, `4x4`, `default`.
         """
         return pulumi.get(self, "antenna_mode")
 
@@ -37125,7 +39244,7 @@ class RftemplateModelSpecificBand5(dict):
         """
         :param _builtins.bool allow_rrm_disable: Whether RRM may disable the 5 GHz radio when optimizing RF settings
         :param _builtins.int ant_gain: External antenna gain for the 5 GHz radio
-        :param _builtins.str antenna_mode: Radio chain mode for the 5 GHz radio. enum: `1x1`, `2x2`, `3x3`, `4x4`, `default`.
+        :param _builtins.str antenna_mode: Radio chain mode for the 5 GHz radio. enum: `1x1`, `1x4`, `2x2`, `3x3`, `4x4`, `default`.
         :param _builtins.int bandwidth: Channel width configured for the 5 GHz radio. enum: `0`, `20`, `40`, `80`.
         :param Sequence[_builtins.int] channels: Allowed channel list for the 5 GHz radio; null or an empty array uses automatic selection
         :param _builtins.bool disabled: Whether to disable the radio
@@ -37175,7 +39294,7 @@ class RftemplateModelSpecificBand5(dict):
     @pulumi.getter(name="antennaMode")
     def antenna_mode(self) -> Optional[_builtins.str]:
         """
-        Radio chain mode for the 5 GHz radio. enum: `1x1`, `2x2`, `3x3`, `4x4`, `default`.
+        Radio chain mode for the 5 GHz radio. enum: `1x1`, `1x4`, `2x2`, `3x3`, `4x4`, `default`.
         """
         return pulumi.get(self, "antenna_mode")
 
@@ -37277,7 +39396,7 @@ class RftemplateModelSpecificBand5On24Radio(dict):
         """
         :param _builtins.bool allow_rrm_disable: Whether RRM may disable the 5 GHz radio when optimizing RF settings
         :param _builtins.int ant_gain: External antenna gain for the 5 GHz radio
-        :param _builtins.str antenna_mode: Radio chain mode for the 5 GHz radio. enum: `1x1`, `2x2`, `3x3`, `4x4`, `default`.
+        :param _builtins.str antenna_mode: Radio chain mode for the 5 GHz radio. enum: `1x1`, `1x4`, `2x2`, `3x3`, `4x4`, `default`.
         :param _builtins.int bandwidth: Channel width configured for the 5 GHz radio. enum: `0`, `20`, `40`, `80`.
         :param Sequence[_builtins.int] channels: Allowed channel list for the 5 GHz radio; null or an empty array uses automatic selection
         :param _builtins.bool disabled: Whether to disable the radio
@@ -37327,7 +39446,7 @@ class RftemplateModelSpecificBand5On24Radio(dict):
     @pulumi.getter(name="antennaMode")
     def antenna_mode(self) -> Optional[_builtins.str]:
         """
-        Radio chain mode for the 5 GHz radio. enum: `1x1`, `2x2`, `3x3`, `4x4`, `default`.
+        Radio chain mode for the 5 GHz radio. enum: `1x1`, `1x4`, `2x2`, `3x3`, `4x4`, `default`.
         """
         return pulumi.get(self, "antenna_mode")
 
@@ -37432,7 +39551,7 @@ class RftemplateModelSpecificBand6(dict):
         """
         :param _builtins.bool allow_rrm_disable: Whether RRM may disable the 6 GHz radio when optimizing RF settings
         :param _builtins.int ant_gain: External antenna gain for the 6 GHz radio
-        :param _builtins.str antenna_mode: Radio chain mode for the 6 GHz radio. enum: `1x1`, `2x2`, `3x3`, `4x4`, `default`.
+        :param _builtins.str antenna_mode: Radio chain mode for the 6 GHz radio. enum: `1x1`, `1x4`, `2x2`, `3x3`, `4x4`, `default`.
         :param _builtins.int bandwidth: Channel width configured for the 6 GHz radio. enum: `0`, `20`, `40`, `80`, `160`.
         :param Sequence[_builtins.int] channels: Allowed channel list for the 6 GHz radio; null or an empty array uses automatic selection
         :param _builtins.bool disabled: Whether to disable the radio
@@ -37485,7 +39604,7 @@ class RftemplateModelSpecificBand6(dict):
     @pulumi.getter(name="antennaMode")
     def antenna_mode(self) -> Optional[_builtins.str]:
         """
-        Radio chain mode for the 6 GHz radio. enum: `1x1`, `2x2`, `3x3`, `4x4`, `default`.
+        Radio chain mode for the 6 GHz radio. enum: `1x1`, `1x4`, `2x2`, `3x3`, `4x4`, `default`.
         """
         return pulumi.get(self, "antenna_mode")
 
@@ -40784,44 +42903,21 @@ class VpnPathsTrafficShaping(dict):
 
 
 @pulumi.output_type
-class WebhookRule(dict):
+class WebhookRules(dict):
     def __init__(__self__, *,
-                 topic: _builtins.str,
-                 action: Optional[_builtins.str] = None,
-                 matching: Optional[Mapping[str, Sequence[_builtins.str]]] = None):
-        """
-        :param _builtins.str topic: Webhook topic this rule applies to
-        :param _builtins.str action: Action applied when the rule matches the incoming event. enum: `permit`, `block`.
-        :param Mapping[str, Sequence[_builtins.str]] matching: Optional event payload matching criteria. Property key is the event field name and the value is the list of accepted values
-        """
-        pulumi.set(__self__, "topic", topic)
-        if action is not None:
-            pulumi.set(__self__, "action", action)
-        if matching is not None:
-            pulumi.set(__self__, "matching", matching)
+                 action: _builtins.str,
+                 matching: Mapping[str, Sequence[_builtins.str]]):
+        pulumi.set(__self__, "action", action)
+        pulumi.set(__self__, "matching", matching)
 
     @_builtins.property
     @pulumi.getter
-    def topic(self) -> _builtins.str:
-        """
-        Webhook topic this rule applies to
-        """
-        return pulumi.get(self, "topic")
-
-    @_builtins.property
-    @pulumi.getter
-    def action(self) -> Optional[_builtins.str]:
-        """
-        Action applied when the rule matches the incoming event. enum: `permit`, `block`.
-        """
+    def action(self) -> _builtins.str:
         return pulumi.get(self, "action")
 
     @_builtins.property
     @pulumi.getter
-    def matching(self) -> Optional[Mapping[str, Sequence[_builtins.str]]]:
-        """
-        Optional event payload matching criteria. Property key is the event field name and the value is the list of accepted values
-        """
+    def matching(self) -> Mapping[str, Sequence[_builtins.str]]:
         return pulumi.get(self, "matching")
 
 
@@ -41285,6 +43381,8 @@ class WlanAuth(dict):
         suggest = None
         if key == "anticlogThreshold":
             suggest = "anticlog_threshold"
+        elif key == "disableGtkRekey":
+            suggest = "disable_gtk_rekey"
         elif key == "eapReauth":
             suggest = "eap_reauth"
         elif key == "enableBeaconProtection":
@@ -41315,6 +43413,7 @@ class WlanAuth(dict):
 
     def __init__(__self__, *,
                  anticlog_threshold: Optional[_builtins.int] = None,
+                 disable_gtk_rekey: Optional[_builtins.bool] = None,
                  eap_reauth: Optional[_builtins.bool] = None,
                  enable_beacon_protection: Optional[_builtins.bool] = None,
                  enable_gcmp256: Optional[_builtins.bool] = None,
@@ -41330,6 +43429,7 @@ class WlanAuth(dict):
                  wep_as_secondary_auth: Optional[_builtins.bool] = None):
         """
         :param _builtins.int anticlog_threshold: SAE anti-clogging token threshold
+        :param _builtins.bool disable_gtk_rekey: Whether to disable GTK/GMK group rekey (for broadcast/multicast traffic). Only honored on AP firmware < 0.15
         :param _builtins.bool eap_reauth: Whether to trigger EAP reauth when the session ends
         :param _builtins.bool enable_beacon_protection: Enable Beacon Protection; default is false for better compatibility
         :param _builtins.bool enable_gcmp256: Enable GCMP-256 encryption suite; default is false for better compatibility
@@ -41346,6 +43446,8 @@ class WlanAuth(dict):
         """
         if anticlog_threshold is not None:
             pulumi.set(__self__, "anticlog_threshold", anticlog_threshold)
+        if disable_gtk_rekey is not None:
+            pulumi.set(__self__, "disable_gtk_rekey", disable_gtk_rekey)
         if eap_reauth is not None:
             pulumi.set(__self__, "eap_reauth", eap_reauth)
         if enable_beacon_protection is not None:
@@ -41380,6 +43482,14 @@ class WlanAuth(dict):
         SAE anti-clogging token threshold
         """
         return pulumi.get(self, "anticlog_threshold")
+
+    @_builtins.property
+    @pulumi.getter(name="disableGtkRekey")
+    def disable_gtk_rekey(self) -> Optional[_builtins.bool]:
+        """
+        Whether to disable GTK/GMK group rekey (for broadcast/multicast traffic). Only honored on AP firmware < 0.15
+        """
+        return pulumi.get(self, "disable_gtk_rekey")
 
     @_builtins.property
     @pulumi.getter(name="eapReauth")

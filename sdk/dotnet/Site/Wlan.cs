@@ -341,6 +341,12 @@ namespace Pulumi.JuniperMist.Site
         public Output<bool?> EnableLocalKeycaching { get; private set; } = null!;
 
         /// <summary>
+        /// Enable Multi-Link Operation (MLO)
+        /// </summary>
+        [Output("enableMlo")]
+        public Output<bool?> EnableMlo { get; private set; } = null!;
+
+        /// <summary>
         /// By default, we'd inspect all DHCP packets and drop those unrelated to the wireless client itself in the case where client is a wireless bridge (DHCP packets for other MACs will need to be forwarded), WirelessBridging can be enabled
         /// </summary>
         [Output("enableWirelessBridging")]
@@ -573,6 +579,12 @@ namespace Pulumi.JuniperMist.Site
         /// </summary>
         [Output("ssid")]
         public Output<string> Ssid { get; private set; } = null!;
+
+        /// <summary>
+        /// Whether to include the Time Zone information element in beacons and probe responses
+        /// </summary>
+        [Output("timezoneIe")]
+        public Output<bool?> TimezoneIe { get; private set; } = null!;
 
         /// <summary>
         /// If `auth.type`==`Eap` or `auth.type`==`Psk`, should only be set for legacy client, such as pre-2004, 802.11b devices
@@ -1003,6 +1015,12 @@ namespace Pulumi.JuniperMist.Site
         public Input<bool>? EnableLocalKeycaching { get; set; }
 
         /// <summary>
+        /// Enable Multi-Link Operation (MLO)
+        /// </summary>
+        [Input("enableMlo")]
+        public Input<bool>? EnableMlo { get; set; }
+
+        /// <summary>
         /// By default, we'd inspect all DHCP packets and drop those unrelated to the wireless client itself in the case where client is a wireless bridge (DHCP packets for other MACs will need to be forwarded), WirelessBridging can be enabled
         /// </summary>
         [Input("enableWirelessBridging")]
@@ -1241,6 +1259,12 @@ namespace Pulumi.JuniperMist.Site
         /// </summary>
         [Input("ssid", required: true)]
         public Input<string> Ssid { get; set; } = null!;
+
+        /// <summary>
+        /// Whether to include the Time Zone information element in beacons and probe responses
+        /// </summary>
+        [Input("timezoneIe")]
+        public Input<bool>? TimezoneIe { get; set; }
 
         /// <summary>
         /// If `auth.type`==`Eap` or `auth.type`==`Psk`, should only be set for legacy client, such as pre-2004, 802.11b devices
@@ -1644,6 +1668,12 @@ namespace Pulumi.JuniperMist.Site
         public Input<bool>? EnableLocalKeycaching { get; set; }
 
         /// <summary>
+        /// Enable Multi-Link Operation (MLO)
+        /// </summary>
+        [Input("enableMlo")]
+        public Input<bool>? EnableMlo { get; set; }
+
+        /// <summary>
         /// By default, we'd inspect all DHCP packets and drop those unrelated to the wireless client itself in the case where client is a wireless bridge (DHCP packets for other MACs will need to be forwarded), WirelessBridging can be enabled
         /// </summary>
         [Input("enableWirelessBridging")]
@@ -1912,6 +1942,12 @@ namespace Pulumi.JuniperMist.Site
         /// </summary>
         [Input("ssid")]
         public Input<string>? Ssid { get; set; }
+
+        /// <summary>
+        /// Whether to include the Time Zone information element in beacons and probe responses
+        /// </summary>
+        [Input("timezoneIe")]
+        public Input<bool>? TimezoneIe { get; set; }
 
         /// <summary>
         /// If `auth.type`==`Eap` or `auth.type`==`Psk`, should only be set for legacy client, such as pre-2004, 802.11b devices

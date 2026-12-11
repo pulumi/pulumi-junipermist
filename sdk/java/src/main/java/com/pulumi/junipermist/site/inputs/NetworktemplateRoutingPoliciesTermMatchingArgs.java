@@ -5,6 +5,7 @@ package com.pulumi.junipermist.site.inputs;
 
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
+import java.lang.Integer;
 import java.lang.String;
 import java.util.List;
 import java.util.Objects;
@@ -76,6 +77,21 @@ public final class NetworktemplateRoutingPoliciesTermMatchingArgs extends com.pu
         return Optional.ofNullable(this.protocols);
     }
 
+    /**
+     * Optional route-tag values to match (1-4294967295), supported on AOS-CX. A route matches when its tag is any value in this list. `extra_routes.tag` remains a scalar integer that sets the tag on a static route
+     * 
+     */
+    @Import(name="tags")
+    private @Nullable Output<List<Integer>> tags;
+
+    /**
+     * @return Optional route-tag values to match (1-4294967295), supported on AOS-CX. A route matches when its tag is any value in this list. `extra_routes.tag` remains a scalar integer that sets the tag on a static route
+     * 
+     */
+    public Optional<Output<List<Integer>>> tags() {
+        return Optional.ofNullable(this.tags);
+    }
+
     private NetworktemplateRoutingPoliciesTermMatchingArgs() {}
 
     private NetworktemplateRoutingPoliciesTermMatchingArgs(NetworktemplateRoutingPoliciesTermMatchingArgs $) {
@@ -83,6 +99,7 @@ public final class NetworktemplateRoutingPoliciesTermMatchingArgs extends com.pu
         this.communities = $.communities;
         this.prefixes = $.prefixes;
         this.protocols = $.protocols;
+        this.tags = $.tags;
     }
 
     public static Builder builder() {
@@ -225,6 +242,37 @@ public final class NetworktemplateRoutingPoliciesTermMatchingArgs extends com.pu
          */
         public Builder protocols(String... protocols) {
             return protocols(List.of(protocols));
+        }
+
+        /**
+         * @param tags Optional route-tag values to match (1-4294967295), supported on AOS-CX. A route matches when its tag is any value in this list. `extra_routes.tag` remains a scalar integer that sets the tag on a static route
+         * 
+         * @return builder
+         * 
+         */
+        public Builder tags(@Nullable Output<List<Integer>> tags) {
+            $.tags = tags;
+            return this;
+        }
+
+        /**
+         * @param tags Optional route-tag values to match (1-4294967295), supported on AOS-CX. A route matches when its tag is any value in this list. `extra_routes.tag` remains a scalar integer that sets the tag on a static route
+         * 
+         * @return builder
+         * 
+         */
+        public Builder tags(List<Integer> tags) {
+            return tags(Output.of(tags));
+        }
+
+        /**
+         * @param tags Optional route-tag values to match (1-4294967295), supported on AOS-CX. A route matches when its tag is any value in this list. `extra_routes.tag` remains a scalar integer that sets the tag on a static route
+         * 
+         * @return builder
+         * 
+         */
+        public Builder tags(Integer... tags) {
+            return tags(List.of(tags));
         }
 
         public NetworktemplateRoutingPoliciesTermMatchingArgs build() {

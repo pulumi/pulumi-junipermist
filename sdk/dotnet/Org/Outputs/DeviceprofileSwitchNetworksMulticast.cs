@@ -13,6 +13,7 @@ namespace Pulumi.JuniperMist.Org.Outputs
     [OutputType]
     public sealed class DeviceprofileSwitchNetworksMulticast
     {
+        public readonly string? DisablePim;
         /// <summary>
         /// Whether to enable IGMP snooping on this VLAN
         /// </summary>
@@ -24,10 +25,13 @@ namespace Pulumi.JuniperMist.Org.Outputs
 
         [OutputConstructor]
         private DeviceprofileSwitchNetworksMulticast(
+            string? disablePim,
+
             bool? enabled,
 
             string? igmpVersion)
         {
+            DisablePim = disablePim;
             Enabled = enabled;
             IgmpVersion = igmpVersion;
         }

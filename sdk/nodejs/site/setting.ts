@@ -181,6 +181,10 @@ export class Setting extends pulumi.CustomResource {
      */
     declare public readonly marvis: pulumi.Output<outputs.site.SettingMarvis | undefined>;
     /**
+     * Multi-Node HA (MNHA) settings for SRX devices at the site, shared and inherited by both node device objects
+     */
+    declare public readonly mnhaConfig: pulumi.Output<outputs.site.SettingMnhaConfig | undefined>;
+    /**
      * Mist Edge management access settings for the site
      */
     declare public readonly mxedgeMgmt: pulumi.Output<outputs.site.SettingMxedgeMgmt | undefined>;
@@ -364,6 +368,7 @@ export class Setting extends pulumi.CustomResource {
             resourceInputs["juniperSrx"] = state?.juniperSrx;
             resourceInputs["led"] = state?.led;
             resourceInputs["marvis"] = state?.marvis;
+            resourceInputs["mnhaConfig"] = state?.mnhaConfig;
             resourceInputs["mxedgeMgmt"] = state?.mxedgeMgmt;
             resourceInputs["mxtunnel"] = state?.mxtunnel;
             resourceInputs["occupancy"] = state?.occupancy;
@@ -427,6 +432,7 @@ export class Setting extends pulumi.CustomResource {
             resourceInputs["juniperSrx"] = args?.juniperSrx;
             resourceInputs["led"] = args?.led;
             resourceInputs["marvis"] = args?.marvis;
+            resourceInputs["mnhaConfig"] = args?.mnhaConfig;
             resourceInputs["mxedgeMgmt"] = args?.mxedgeMgmt;
             resourceInputs["mxtunnel"] = args?.mxtunnel;
             resourceInputs["occupancy"] = args?.occupancy;
@@ -563,6 +569,10 @@ export interface SettingState {
      * AI assistant settings for Marvis at the site
      */
     marvis?: pulumi.Input<inputs.site.SettingMarvis | undefined>;
+    /**
+     * Multi-Node HA (MNHA) settings for SRX devices at the site, shared and inherited by both node device objects
+     */
+    mnhaConfig?: pulumi.Input<inputs.site.SettingMnhaConfig | undefined>;
     /**
      * Mist Edge management access settings for the site
      */
@@ -801,6 +811,10 @@ export interface SettingArgs {
      * AI assistant settings for Marvis at the site
      */
     marvis?: pulumi.Input<inputs.site.SettingMarvis | undefined>;
+    /**
+     * Multi-Node HA (MNHA) settings for SRX devices at the site, shared and inherited by both node device objects
+     */
+    mnhaConfig?: pulumi.Input<inputs.site.SettingMnhaConfig | undefined>;
     /**
      * Mist Edge management access settings for the site
      */

@@ -86,11 +86,15 @@ export class Wxtag extends pulumi.CustomResource {
     }
 
     /**
+     * If `type`==`gbpResource`, list of GBP tag numbers (1-65535) of the peer to match; empty/omitted matches any local peer
+     */
+    declare public readonly gbpTags: pulumi.Output<number[] | undefined>;
+    /**
      * If `type`==`client`, Client MAC address
      */
     declare public readonly mac: pulumi.Output<string | undefined>;
     /**
-     * Required if `type`==`match`; attribute compared against `values`. enum: `apId`, `app`, `assetMac`, `clientMac`, `hostname`, `ipRangeSubnet`, `port`, `pskName`, `pskRole`, `radiusAttr`, `radiusClass`, `radiusGroup`, `radiusUsername`, `sdkclientUuid`, `wlanId`.
+     * Required if `type`==`match`; attribute compared against `values`. enum: `apId`, `app`, `assetMac`, `clientMac`, `gbpTag`, `hostname`, `ipRangeSubnet`, `port`, `pskName`, `pskRole`, `radiusAttr`, `radiusClass`, `radiusGroup`, `radiusUsername`, `sdkclientUuid`, `wlanId`.
      */
     declare public readonly match: pulumi.Output<string | undefined>;
     /**
@@ -106,11 +110,11 @@ export class Wxtag extends pulumi.CustomResource {
      */
     declare public readonly orgId: pulumi.Output<string>;
     /**
-     * Traffic match specifications used when `type`==`spec`
+     * Traffic match specifications used when `type`==`spec` or `type`==`gbpResource`
      */
     declare public readonly specs: pulumi.Output<outputs.org.WxtagSpec[] | undefined>;
     /**
-     * Kind of WxLAN tag and how it is populated. enum: `client`, `match`, `resource`, `spec`, `subnet`, `vlan`.
+     * Kind of WxLAN tag and how it is populated. enum: `client`, `gbpResource`, `match`, `resource`, `spec`, `subnet`, `vlan`.
      */
     declare public readonly type: pulumi.Output<string>;
     /**
@@ -135,6 +139,7 @@ export class Wxtag extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as WxtagState | undefined;
+            resourceInputs["gbpTags"] = state?.gbpTags;
             resourceInputs["mac"] = state?.mac;
             resourceInputs["match"] = state?.match;
             resourceInputs["name"] = state?.name;
@@ -152,6 +157,7 @@ export class Wxtag extends pulumi.CustomResource {
             if (args?.type === undefined && !opts.urn) {
                 throw new Error("Missing required property 'type'");
             }
+            resourceInputs["gbpTags"] = args?.gbpTags;
             resourceInputs["mac"] = args?.mac;
             resourceInputs["match"] = args?.match;
             resourceInputs["name"] = args?.name;
@@ -172,11 +178,15 @@ export class Wxtag extends pulumi.CustomResource {
  */
 export interface WxtagState {
     /**
+     * If `type`==`gbpResource`, list of GBP tag numbers (1-65535) of the peer to match; empty/omitted matches any local peer
+     */
+    gbpTags?: pulumi.Input<pulumi.Input<number>[] | undefined>;
+    /**
      * If `type`==`client`, Client MAC address
      */
     mac?: pulumi.Input<string | undefined>;
     /**
-     * Required if `type`==`match`; attribute compared against `values`. enum: `apId`, `app`, `assetMac`, `clientMac`, `hostname`, `ipRangeSubnet`, `port`, `pskName`, `pskRole`, `radiusAttr`, `radiusClass`, `radiusGroup`, `radiusUsername`, `sdkclientUuid`, `wlanId`.
+     * Required if `type`==`match`; attribute compared against `values`. enum: `apId`, `app`, `assetMac`, `clientMac`, `gbpTag`, `hostname`, `ipRangeSubnet`, `port`, `pskName`, `pskRole`, `radiusAttr`, `radiusClass`, `radiusGroup`, `radiusUsername`, `sdkclientUuid`, `wlanId`.
      */
     match?: pulumi.Input<string | undefined>;
     /**
@@ -192,11 +202,11 @@ export interface WxtagState {
      */
     orgId?: pulumi.Input<string | undefined>;
     /**
-     * Traffic match specifications used when `type`==`spec`
+     * Traffic match specifications used when `type`==`spec` or `type`==`gbpResource`
      */
     specs?: pulumi.Input<pulumi.Input<inputs.org.WxtagSpec>[] | undefined>;
     /**
-     * Kind of WxLAN tag and how it is populated. enum: `client`, `match`, `resource`, `spec`, `subnet`, `vlan`.
+     * Kind of WxLAN tag and how it is populated. enum: `client`, `gbpResource`, `match`, `resource`, `spec`, `subnet`, `vlan`.
      */
     type?: pulumi.Input<string | undefined>;
     /**
@@ -214,11 +224,15 @@ export interface WxtagState {
  */
 export interface WxtagArgs {
     /**
+     * If `type`==`gbpResource`, list of GBP tag numbers (1-65535) of the peer to match; empty/omitted matches any local peer
+     */
+    gbpTags?: pulumi.Input<pulumi.Input<number>[] | undefined>;
+    /**
      * If `type`==`client`, Client MAC address
      */
     mac?: pulumi.Input<string | undefined>;
     /**
-     * Required if `type`==`match`; attribute compared against `values`. enum: `apId`, `app`, `assetMac`, `clientMac`, `hostname`, `ipRangeSubnet`, `port`, `pskName`, `pskRole`, `radiusAttr`, `radiusClass`, `radiusGroup`, `radiusUsername`, `sdkclientUuid`, `wlanId`.
+     * Required if `type`==`match`; attribute compared against `values`. enum: `apId`, `app`, `assetMac`, `clientMac`, `gbpTag`, `hostname`, `ipRangeSubnet`, `port`, `pskName`, `pskRole`, `radiusAttr`, `radiusClass`, `radiusGroup`, `radiusUsername`, `sdkclientUuid`, `wlanId`.
      */
     match?: pulumi.Input<string | undefined>;
     /**
@@ -234,11 +248,11 @@ export interface WxtagArgs {
      */
     orgId: pulumi.Input<string>;
     /**
-     * Traffic match specifications used when `type`==`spec`
+     * Traffic match specifications used when `type`==`spec` or `type`==`gbpResource`
      */
     specs?: pulumi.Input<pulumi.Input<inputs.org.WxtagSpec>[] | undefined>;
     /**
-     * Kind of WxLAN tag and how it is populated. enum: `client`, `match`, `resource`, `spec`, `subnet`, `vlan`.
+     * Kind of WxLAN tag and how it is populated. enum: `client`, `gbpResource`, `match`, `resource`, `spec`, `subnet`, `vlan`.
      */
     type: pulumi.Input<string>;
     /**

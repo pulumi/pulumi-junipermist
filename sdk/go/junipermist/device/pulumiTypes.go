@@ -18,6 +18,8 @@ type ApAeroscout struct {
 	Enabled *bool `pulumi:"enabled"`
 	// Required if enabled, aeroscout server host
 	Host *string `pulumi:"host"`
+	// Optional. Whether to forward BLE advertisements to the AES server for location calculation. Only Securitas Healthcare / AeroScout manufacturer data (company-id 935) is forwarded. Default is false
+	LocateBle *bool `pulumi:"locateBle"`
 	// Whether to enable the feature to allow wireless clients data received and sent to AES server for location calculation
 	LocateConnected *bool `pulumi:"locateConnected"`
 	// Optional if enabled, Aeroscout server port. Defaults to 1144
@@ -40,6 +42,8 @@ type ApAeroscoutArgs struct {
 	Enabled pulumi.BoolPtrInput `pulumi:"enabled"`
 	// Required if enabled, aeroscout server host
 	Host pulumi.StringPtrInput `pulumi:"host"`
+	// Optional. Whether to forward BLE advertisements to the AES server for location calculation. Only Securitas Healthcare / AeroScout manufacturer data (company-id 935) is forwarded. Default is false
+	LocateBle pulumi.BoolPtrInput `pulumi:"locateBle"`
 	// Whether to enable the feature to allow wireless clients data received and sent to AES server for location calculation
 	LocateConnected pulumi.BoolPtrInput `pulumi:"locateConnected"`
 	// Optional if enabled, Aeroscout server port. Defaults to 1144
@@ -133,6 +137,11 @@ func (o ApAeroscoutOutput) Host() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ApAeroscout) *string { return v.Host }).(pulumi.StringPtrOutput)
 }
 
+// Optional. Whether to forward BLE advertisements to the AES server for location calculation. Only Securitas Healthcare / AeroScout manufacturer data (company-id 935) is forwarded. Default is false
+func (o ApAeroscoutOutput) LocateBle() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v ApAeroscout) *bool { return v.LocateBle }).(pulumi.BoolPtrOutput)
+}
+
 // Whether to enable the feature to allow wireless clients data received and sent to AES server for location calculation
 func (o ApAeroscoutOutput) LocateConnected() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v ApAeroscout) *bool { return v.LocateConnected }).(pulumi.BoolPtrOutput)
@@ -185,6 +194,16 @@ func (o ApAeroscoutPtrOutput) Host() pulumi.StringPtrOutput {
 		}
 		return v.Host
 	}).(pulumi.StringPtrOutput)
+}
+
+// Optional. Whether to forward BLE advertisements to the AES server for location calculation. Only Securitas Healthcare / AeroScout manufacturer data (company-id 935) is forwarded. Default is false
+func (o ApAeroscoutPtrOutput) LocateBle() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *ApAeroscout) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.LocateBle
+	}).(pulumi.BoolPtrOutput)
 }
 
 // Whether to enable the feature to allow wireless clients data received and sent to AES server for location calculation
@@ -1492,19 +1511,19 @@ func (o ApClientBridgeAuthPtrOutput) Type() pulumi.StringPtrOutput {
 type ApEslConfig struct {
 	// Only if `type`==`imagotag` or `type`==`native`
 	Cacert *string `pulumi:"cacert"`
-	// Only if `type`==`imagotag` or `type`==`native`
+	// Only if `type`==`imagotag` or `type`==`native`. Channel selection, 0-10, not needed by default, required for manual channel override only
 	Channel *int `pulumi:"channel"`
 	// usb_config is ignored if eslConfig enabled
 	Enabled *bool `pulumi:"enabled"`
 	// Only if `type`==`imagotag` or `type`==`native`
 	Host *string `pulumi:"host"`
-	// Only if `type`==`imagotag` or `type`==`native`
+	// Only if `type`==`imagotag` or `type`==`native`. Defaults to 0
 	Port *int `pulumi:"port"`
-	// ESL integration type to enable on the AP. enum: `hanshow`, `imagotag`, `native`, `solum`.
+	// ESL integration type to enable on the AP. enum: `hanshow`, `imagotag`, `native`, `solum`, `vusion`.
 	Type *string `pulumi:"type"`
 	// Only if `type`==`imagotag` or `type`==`native`
 	VerifyCert *bool `pulumi:"verifyCert"`
-	// Only if `type`==`solum` or `type`==`hanshow`
+	// Only if `type`==`solum`, `type`==`hanshow` or `type`==`vusion`
 	VlanId *int `pulumi:"vlanId"`
 }
 
@@ -1522,19 +1541,19 @@ type ApEslConfigInput interface {
 type ApEslConfigArgs struct {
 	// Only if `type`==`imagotag` or `type`==`native`
 	Cacert pulumi.StringPtrInput `pulumi:"cacert"`
-	// Only if `type`==`imagotag` or `type`==`native`
+	// Only if `type`==`imagotag` or `type`==`native`. Channel selection, 0-10, not needed by default, required for manual channel override only
 	Channel pulumi.IntPtrInput `pulumi:"channel"`
 	// usb_config is ignored if eslConfig enabled
 	Enabled pulumi.BoolPtrInput `pulumi:"enabled"`
 	// Only if `type`==`imagotag` or `type`==`native`
 	Host pulumi.StringPtrInput `pulumi:"host"`
-	// Only if `type`==`imagotag` or `type`==`native`
+	// Only if `type`==`imagotag` or `type`==`native`. Defaults to 0
 	Port pulumi.IntPtrInput `pulumi:"port"`
-	// ESL integration type to enable on the AP. enum: `hanshow`, `imagotag`, `native`, `solum`.
+	// ESL integration type to enable on the AP. enum: `hanshow`, `imagotag`, `native`, `solum`, `vusion`.
 	Type pulumi.StringPtrInput `pulumi:"type"`
 	// Only if `type`==`imagotag` or `type`==`native`
 	VerifyCert pulumi.BoolPtrInput `pulumi:"verifyCert"`
-	// Only if `type`==`solum` or `type`==`hanshow`
+	// Only if `type`==`solum`, `type`==`hanshow` or `type`==`vusion`
 	VlanId pulumi.IntPtrInput `pulumi:"vlanId"`
 }
 
@@ -1620,7 +1639,7 @@ func (o ApEslConfigOutput) Cacert() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ApEslConfig) *string { return v.Cacert }).(pulumi.StringPtrOutput)
 }
 
-// Only if `type`==`imagotag` or `type`==`native`
+// Only if `type`==`imagotag` or `type`==`native`. Channel selection, 0-10, not needed by default, required for manual channel override only
 func (o ApEslConfigOutput) Channel() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v ApEslConfig) *int { return v.Channel }).(pulumi.IntPtrOutput)
 }
@@ -1635,12 +1654,12 @@ func (o ApEslConfigOutput) Host() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ApEslConfig) *string { return v.Host }).(pulumi.StringPtrOutput)
 }
 
-// Only if `type`==`imagotag` or `type`==`native`
+// Only if `type`==`imagotag` or `type`==`native`. Defaults to 0
 func (o ApEslConfigOutput) Port() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v ApEslConfig) *int { return v.Port }).(pulumi.IntPtrOutput)
 }
 
-// ESL integration type to enable on the AP. enum: `hanshow`, `imagotag`, `native`, `solum`.
+// ESL integration type to enable on the AP. enum: `hanshow`, `imagotag`, `native`, `solum`, `vusion`.
 func (o ApEslConfigOutput) Type() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ApEslConfig) *string { return v.Type }).(pulumi.StringPtrOutput)
 }
@@ -1650,7 +1669,7 @@ func (o ApEslConfigOutput) VerifyCert() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v ApEslConfig) *bool { return v.VerifyCert }).(pulumi.BoolPtrOutput)
 }
 
-// Only if `type`==`solum` or `type`==`hanshow`
+// Only if `type`==`solum`, `type`==`hanshow` or `type`==`vusion`
 func (o ApEslConfigOutput) VlanId() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v ApEslConfig) *int { return v.VlanId }).(pulumi.IntPtrOutput)
 }
@@ -1689,7 +1708,7 @@ func (o ApEslConfigPtrOutput) Cacert() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// Only if `type`==`imagotag` or `type`==`native`
+// Only if `type`==`imagotag` or `type`==`native`. Channel selection, 0-10, not needed by default, required for manual channel override only
 func (o ApEslConfigPtrOutput) Channel() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *ApEslConfig) *int {
 		if v == nil {
@@ -1719,7 +1738,7 @@ func (o ApEslConfigPtrOutput) Host() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// Only if `type`==`imagotag` or `type`==`native`
+// Only if `type`==`imagotag` or `type`==`native`. Defaults to 0
 func (o ApEslConfigPtrOutput) Port() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *ApEslConfig) *int {
 		if v == nil {
@@ -1729,7 +1748,7 @@ func (o ApEslConfigPtrOutput) Port() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
-// ESL integration type to enable on the AP. enum: `hanshow`, `imagotag`, `native`, `solum`.
+// ESL integration type to enable on the AP. enum: `hanshow`, `imagotag`, `native`, `solum`, `vusion`.
 func (o ApEslConfigPtrOutput) Type() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ApEslConfig) *string {
 		if v == nil {
@@ -1749,7 +1768,7 @@ func (o ApEslConfigPtrOutput) VerifyCert() pulumi.BoolPtrOutput {
 	}).(pulumi.BoolPtrOutput)
 }
 
-// Only if `type`==`solum` or `type`==`hanshow`
+// Only if `type`==`solum`, `type`==`hanshow` or `type`==`vusion`
 func (o ApEslConfigPtrOutput) VlanId() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *ApEslConfig) *int {
 		if v == nil {
@@ -4795,7 +4814,7 @@ type ApRadioConfig struct {
 	AntGain5 *int `pulumi:"antGain5"`
 	// Antenna gain for 6G - for models with external antenna only
 	AntGain6 *int `pulumi:"antGain6"`
-	// Selected radio chain mode for AP models that support antenna mode control. enum: `1x1`, `2x2`, `3x3`, `4x4`, `default`.
+	// Selected radio chain mode for AP models that support antenna mode control. enum: `1x1`, `1x4`, `2x2`, `3x3`, `4x4`, `default`.
 	AntennaMode *string `pulumi:"antennaMode"`
 	// Internal or external antenna selection for AP models with selectable antennas. enum: ``, `external`, `internal`.
 	AntennaSelect *string `pulumi:"antennaSelect"`
@@ -4839,7 +4858,7 @@ type ApRadioConfigArgs struct {
 	AntGain5 pulumi.IntPtrInput `pulumi:"antGain5"`
 	// Antenna gain for 6G - for models with external antenna only
 	AntGain6 pulumi.IntPtrInput `pulumi:"antGain6"`
-	// Selected radio chain mode for AP models that support antenna mode control. enum: `1x1`, `2x2`, `3x3`, `4x4`, `default`.
+	// Selected radio chain mode for AP models that support antenna mode control. enum: `1x1`, `1x4`, `2x2`, `3x3`, `4x4`, `default`.
 	AntennaMode pulumi.StringPtrInput `pulumi:"antennaMode"`
 	// Internal or external antenna selection for AP models with selectable antennas. enum: ``, `external`, `internal`.
 	AntennaSelect pulumi.StringPtrInput `pulumi:"antennaSelect"`
@@ -4960,7 +4979,7 @@ func (o ApRadioConfigOutput) AntGain6() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v ApRadioConfig) *int { return v.AntGain6 }).(pulumi.IntPtrOutput)
 }
 
-// Selected radio chain mode for AP models that support antenna mode control. enum: `1x1`, `2x2`, `3x3`, `4x4`, `default`.
+// Selected radio chain mode for AP models that support antenna mode control. enum: `1x1`, `1x4`, `2x2`, `3x3`, `4x4`, `default`.
 func (o ApRadioConfigOutput) AntennaMode() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ApRadioConfig) *string { return v.AntennaMode }).(pulumi.StringPtrOutput)
 }
@@ -5079,7 +5098,7 @@ func (o ApRadioConfigPtrOutput) AntGain6() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
-// Selected radio chain mode for AP models that support antenna mode control. enum: `1x1`, `2x2`, `3x3`, `4x4`, `default`.
+// Selected radio chain mode for AP models that support antenna mode control. enum: `1x1`, `1x4`, `2x2`, `3x3`, `4x4`, `default`.
 func (o ApRadioConfigPtrOutput) AntennaMode() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ApRadioConfig) *string {
 		if v == nil {
@@ -5194,7 +5213,7 @@ type ApRadioConfigBand24 struct {
 	AllowRrmDisable *bool `pulumi:"allowRrmDisable"`
 	// External antenna gain for the 2.4 GHz radio
 	AntGain *int `pulumi:"antGain"`
-	// Radio chain mode for the 2.4 GHz radio. enum: `1x1`, `2x2`, `3x3`, `4x4`, `default`.
+	// Radio chain mode for the 2.4 GHz radio. enum: `1x1`, `1x4`, `2x2`, `3x3`, `4x4`, `default`.
 	AntennaMode *string `pulumi:"antennaMode"`
 	// Channel width configured for the 2.4 GHz radio. enum: `0`, `20`, `40`.
 	Bandwidth *int `pulumi:"bandwidth"`
@@ -5230,7 +5249,7 @@ type ApRadioConfigBand24Args struct {
 	AllowRrmDisable pulumi.BoolPtrInput `pulumi:"allowRrmDisable"`
 	// External antenna gain for the 2.4 GHz radio
 	AntGain pulumi.IntPtrInput `pulumi:"antGain"`
-	// Radio chain mode for the 2.4 GHz radio. enum: `1x1`, `2x2`, `3x3`, `4x4`, `default`.
+	// Radio chain mode for the 2.4 GHz radio. enum: `1x1`, `1x4`, `2x2`, `3x3`, `4x4`, `default`.
 	AntennaMode pulumi.StringPtrInput `pulumi:"antennaMode"`
 	// Channel width configured for the 2.4 GHz radio. enum: `0`, `20`, `40`.
 	Bandwidth pulumi.IntPtrInput `pulumi:"bandwidth"`
@@ -5337,7 +5356,7 @@ func (o ApRadioConfigBand24Output) AntGain() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v ApRadioConfigBand24) *int { return v.AntGain }).(pulumi.IntPtrOutput)
 }
 
-// Radio chain mode for the 2.4 GHz radio. enum: `1x1`, `2x2`, `3x3`, `4x4`, `default`.
+// Radio chain mode for the 2.4 GHz radio. enum: `1x1`, `1x4`, `2x2`, `3x3`, `4x4`, `default`.
 func (o ApRadioConfigBand24Output) AntennaMode() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ApRadioConfigBand24) *string { return v.AntennaMode }).(pulumi.StringPtrOutput)
 }
@@ -5426,7 +5445,7 @@ func (o ApRadioConfigBand24PtrOutput) AntGain() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
-// Radio chain mode for the 2.4 GHz radio. enum: `1x1`, `2x2`, `3x3`, `4x4`, `default`.
+// Radio chain mode for the 2.4 GHz radio. enum: `1x1`, `1x4`, `2x2`, `3x3`, `4x4`, `default`.
 func (o ApRadioConfigBand24PtrOutput) AntennaMode() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ApRadioConfigBand24) *string {
 		if v == nil {
@@ -5523,7 +5542,7 @@ type ApRadioConfigBand5 struct {
 	AntGain *int `pulumi:"antGain"`
 	// Beam pattern used by the 5 GHz radio antenna. enum: `narrow`, `medium`, `wide`.
 	AntennaBeamPattern *string `pulumi:"antennaBeamPattern"`
-	// Radio chain mode for the 5 GHz radio. enum: `1x1`, `2x2`, `3x3`, `4x4`, `default`.
+	// Radio chain mode for the 5 GHz radio. enum: `1x1`, `1x4`, `2x2`, `3x3`, `4x4`, `default`.
 	AntennaMode *string `pulumi:"antennaMode"`
 	// Channel width configured for the 5 GHz radio. enum: `0`, `20`, `40`, `80`.
 	Bandwidth *int `pulumi:"bandwidth"`
@@ -5561,7 +5580,7 @@ type ApRadioConfigBand5Args struct {
 	AntGain pulumi.IntPtrInput `pulumi:"antGain"`
 	// Beam pattern used by the 5 GHz radio antenna. enum: `narrow`, `medium`, `wide`.
 	AntennaBeamPattern pulumi.StringPtrInput `pulumi:"antennaBeamPattern"`
-	// Radio chain mode for the 5 GHz radio. enum: `1x1`, `2x2`, `3x3`, `4x4`, `default`.
+	// Radio chain mode for the 5 GHz radio. enum: `1x1`, `1x4`, `2x2`, `3x3`, `4x4`, `default`.
 	AntennaMode pulumi.StringPtrInput `pulumi:"antennaMode"`
 	// Channel width configured for the 5 GHz radio. enum: `0`, `20`, `40`, `80`.
 	Bandwidth pulumi.IntPtrInput `pulumi:"bandwidth"`
@@ -5673,7 +5692,7 @@ func (o ApRadioConfigBand5Output) AntennaBeamPattern() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ApRadioConfigBand5) *string { return v.AntennaBeamPattern }).(pulumi.StringPtrOutput)
 }
 
-// Radio chain mode for the 5 GHz radio. enum: `1x1`, `2x2`, `3x3`, `4x4`, `default`.
+// Radio chain mode for the 5 GHz radio. enum: `1x1`, `1x4`, `2x2`, `3x3`, `4x4`, `default`.
 func (o ApRadioConfigBand5Output) AntennaMode() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ApRadioConfigBand5) *string { return v.AntennaMode }).(pulumi.StringPtrOutput)
 }
@@ -5772,7 +5791,7 @@ func (o ApRadioConfigBand5PtrOutput) AntennaBeamPattern() pulumi.StringPtrOutput
 	}).(pulumi.StringPtrOutput)
 }
 
-// Radio chain mode for the 5 GHz radio. enum: `1x1`, `2x2`, `3x3`, `4x4`, `default`.
+// Radio chain mode for the 5 GHz radio. enum: `1x1`, `1x4`, `2x2`, `3x3`, `4x4`, `default`.
 func (o ApRadioConfigBand5PtrOutput) AntennaMode() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ApRadioConfigBand5) *string {
 		if v == nil {
@@ -5869,7 +5888,7 @@ type ApRadioConfigBand5On24Radio struct {
 	AntGain *int `pulumi:"antGain"`
 	// Beam pattern used by the 5 GHz radio antenna. enum: `narrow`, `medium`, `wide`.
 	AntennaBeamPattern *string `pulumi:"antennaBeamPattern"`
-	// Radio chain mode for the 5 GHz radio. enum: `1x1`, `2x2`, `3x3`, `4x4`, `default`.
+	// Radio chain mode for the 5 GHz radio. enum: `1x1`, `1x4`, `2x2`, `3x3`, `4x4`, `default`.
 	AntennaMode *string `pulumi:"antennaMode"`
 	// Channel width configured for the 5 GHz radio. enum: `0`, `20`, `40`, `80`.
 	Bandwidth *int `pulumi:"bandwidth"`
@@ -5907,7 +5926,7 @@ type ApRadioConfigBand5On24RadioArgs struct {
 	AntGain pulumi.IntPtrInput `pulumi:"antGain"`
 	// Beam pattern used by the 5 GHz radio antenna. enum: `narrow`, `medium`, `wide`.
 	AntennaBeamPattern pulumi.StringPtrInput `pulumi:"antennaBeamPattern"`
-	// Radio chain mode for the 5 GHz radio. enum: `1x1`, `2x2`, `3x3`, `4x4`, `default`.
+	// Radio chain mode for the 5 GHz radio. enum: `1x1`, `1x4`, `2x2`, `3x3`, `4x4`, `default`.
 	AntennaMode pulumi.StringPtrInput `pulumi:"antennaMode"`
 	// Channel width configured for the 5 GHz radio. enum: `0`, `20`, `40`, `80`.
 	Bandwidth pulumi.IntPtrInput `pulumi:"bandwidth"`
@@ -6019,7 +6038,7 @@ func (o ApRadioConfigBand5On24RadioOutput) AntennaBeamPattern() pulumi.StringPtr
 	return o.ApplyT(func(v ApRadioConfigBand5On24Radio) *string { return v.AntennaBeamPattern }).(pulumi.StringPtrOutput)
 }
 
-// Radio chain mode for the 5 GHz radio. enum: `1x1`, `2x2`, `3x3`, `4x4`, `default`.
+// Radio chain mode for the 5 GHz radio. enum: `1x1`, `1x4`, `2x2`, `3x3`, `4x4`, `default`.
 func (o ApRadioConfigBand5On24RadioOutput) AntennaMode() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ApRadioConfigBand5On24Radio) *string { return v.AntennaMode }).(pulumi.StringPtrOutput)
 }
@@ -6118,7 +6137,7 @@ func (o ApRadioConfigBand5On24RadioPtrOutput) AntennaBeamPattern() pulumi.String
 	}).(pulumi.StringPtrOutput)
 }
 
-// Radio chain mode for the 5 GHz radio. enum: `1x1`, `2x2`, `3x3`, `4x4`, `default`.
+// Radio chain mode for the 5 GHz radio. enum: `1x1`, `1x4`, `2x2`, `3x3`, `4x4`, `default`.
 func (o ApRadioConfigBand5On24RadioPtrOutput) AntennaMode() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ApRadioConfigBand5On24Radio) *string {
 		if v == nil {
@@ -6215,7 +6234,7 @@ type ApRadioConfigBand6 struct {
 	AntGain *int `pulumi:"antGain"`
 	// Beam pattern used by the 6 GHz radio antenna. enum: `narrow`, `medium`, `wide`.
 	AntennaBeamPattern *string `pulumi:"antennaBeamPattern"`
-	// Radio chain mode for the 6 GHz radio. enum: `1x1`, `2x2`, `3x3`, `4x4`, `default`.
+	// Radio chain mode for the 6 GHz radio. enum: `1x1`, `1x4`, `2x2`, `3x3`, `4x4`, `default`.
 	AntennaMode *string `pulumi:"antennaMode"`
 	// Channel width configured for the 6 GHz radio. enum: `0`, `20`, `40`, `80`, `160`.
 	Bandwidth *int `pulumi:"bandwidth"`
@@ -6255,7 +6274,7 @@ type ApRadioConfigBand6Args struct {
 	AntGain pulumi.IntPtrInput `pulumi:"antGain"`
 	// Beam pattern used by the 6 GHz radio antenna. enum: `narrow`, `medium`, `wide`.
 	AntennaBeamPattern pulumi.StringPtrInput `pulumi:"antennaBeamPattern"`
-	// Radio chain mode for the 6 GHz radio. enum: `1x1`, `2x2`, `3x3`, `4x4`, `default`.
+	// Radio chain mode for the 6 GHz radio. enum: `1x1`, `1x4`, `2x2`, `3x3`, `4x4`, `default`.
 	AntennaMode pulumi.StringPtrInput `pulumi:"antennaMode"`
 	// Channel width configured for the 6 GHz radio. enum: `0`, `20`, `40`, `80`, `160`.
 	Bandwidth pulumi.IntPtrInput `pulumi:"bandwidth"`
@@ -6369,7 +6388,7 @@ func (o ApRadioConfigBand6Output) AntennaBeamPattern() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ApRadioConfigBand6) *string { return v.AntennaBeamPattern }).(pulumi.StringPtrOutput)
 }
 
-// Radio chain mode for the 6 GHz radio. enum: `1x1`, `2x2`, `3x3`, `4x4`, `default`.
+// Radio chain mode for the 6 GHz radio. enum: `1x1`, `1x4`, `2x2`, `3x3`, `4x4`, `default`.
 func (o ApRadioConfigBand6Output) AntennaMode() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ApRadioConfigBand6) *string { return v.AntennaMode }).(pulumi.StringPtrOutput)
 }
@@ -6473,7 +6492,7 @@ func (o ApRadioConfigBand6PtrOutput) AntennaBeamPattern() pulumi.StringPtrOutput
 	}).(pulumi.StringPtrOutput)
 }
 
-// Radio chain mode for the 6 GHz radio. enum: `1x1`, `2x2`, `3x3`, `4x4`, `default`.
+// Radio chain mode for the 6 GHz radio. enum: `1x1`, `1x4`, `2x2`, `3x3`, `4x4`, `default`.
 func (o ApRadioConfigBand6PtrOutput) AntennaMode() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ApRadioConfigBand6) *string {
 		if v == nil {
@@ -6732,7 +6751,7 @@ func (o ApUplinkPortConfigPtrOutput) KeepWlansUpIfDown() pulumi.BoolPtrOutput {
 type ApUsbConfig struct {
 	// Only if `type`==`imagotag`. CA certificate used to validate the Imagotag service certificate
 	Cacert *string `pulumi:"cacert"`
-	// Only if `type`==`imagotag`, channel selection, not needed by default, required for manual channel override only
+	// Only if `type`==`imagotag`, channel selection, 0-10, not needed by default, required for manual channel override only
 	Channel *int `pulumi:"channel"`
 	// Whether to enable any usb config
 	Enabled *bool `pulumi:"enabled"`
@@ -6740,11 +6759,11 @@ type ApUsbConfig struct {
 	Host *string `pulumi:"host"`
 	// Only if `type`==`imagotag`. TCP port used to reach the Imagotag service
 	Port *int `pulumi:"port"`
-	// USB integration type for this legacy AP USB configuration. enum: `hanshow`, `imagotag`, `solum`.
+	// USB integration type for this legacy AP USB configuration. enum: `hanshow`, `imagotag`, `solum`, `vusion`.
 	Type *string `pulumi:"type"`
 	// Only if `type`==`imagotag`, whether to turn on SSL verification
 	VerifyCert *bool `pulumi:"verifyCert"`
-	// Only if `type`==`solum` or `type`==`hanshow`
+	// Only if `type`==`solum`, `type`==`hanshow` or `type`==`vusion`
 	VlanId *int `pulumi:"vlanId"`
 }
 
@@ -6762,7 +6781,7 @@ type ApUsbConfigInput interface {
 type ApUsbConfigArgs struct {
 	// Only if `type`==`imagotag`. CA certificate used to validate the Imagotag service certificate
 	Cacert pulumi.StringPtrInput `pulumi:"cacert"`
-	// Only if `type`==`imagotag`, channel selection, not needed by default, required for manual channel override only
+	// Only if `type`==`imagotag`, channel selection, 0-10, not needed by default, required for manual channel override only
 	Channel pulumi.IntPtrInput `pulumi:"channel"`
 	// Whether to enable any usb config
 	Enabled pulumi.BoolPtrInput `pulumi:"enabled"`
@@ -6770,11 +6789,11 @@ type ApUsbConfigArgs struct {
 	Host pulumi.StringPtrInput `pulumi:"host"`
 	// Only if `type`==`imagotag`. TCP port used to reach the Imagotag service
 	Port pulumi.IntPtrInput `pulumi:"port"`
-	// USB integration type for this legacy AP USB configuration. enum: `hanshow`, `imagotag`, `solum`.
+	// USB integration type for this legacy AP USB configuration. enum: `hanshow`, `imagotag`, `solum`, `vusion`.
 	Type pulumi.StringPtrInput `pulumi:"type"`
 	// Only if `type`==`imagotag`, whether to turn on SSL verification
 	VerifyCert pulumi.BoolPtrInput `pulumi:"verifyCert"`
-	// Only if `type`==`solum` or `type`==`hanshow`
+	// Only if `type`==`solum`, `type`==`hanshow` or `type`==`vusion`
 	VlanId pulumi.IntPtrInput `pulumi:"vlanId"`
 }
 
@@ -6860,7 +6879,7 @@ func (o ApUsbConfigOutput) Cacert() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ApUsbConfig) *string { return v.Cacert }).(pulumi.StringPtrOutput)
 }
 
-// Only if `type`==`imagotag`, channel selection, not needed by default, required for manual channel override only
+// Only if `type`==`imagotag`, channel selection, 0-10, not needed by default, required for manual channel override only
 func (o ApUsbConfigOutput) Channel() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v ApUsbConfig) *int { return v.Channel }).(pulumi.IntPtrOutput)
 }
@@ -6880,7 +6899,7 @@ func (o ApUsbConfigOutput) Port() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v ApUsbConfig) *int { return v.Port }).(pulumi.IntPtrOutput)
 }
 
-// USB integration type for this legacy AP USB configuration. enum: `hanshow`, `imagotag`, `solum`.
+// USB integration type for this legacy AP USB configuration. enum: `hanshow`, `imagotag`, `solum`, `vusion`.
 func (o ApUsbConfigOutput) Type() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ApUsbConfig) *string { return v.Type }).(pulumi.StringPtrOutput)
 }
@@ -6890,7 +6909,7 @@ func (o ApUsbConfigOutput) VerifyCert() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v ApUsbConfig) *bool { return v.VerifyCert }).(pulumi.BoolPtrOutput)
 }
 
-// Only if `type`==`solum` or `type`==`hanshow`
+// Only if `type`==`solum`, `type`==`hanshow` or `type`==`vusion`
 func (o ApUsbConfigOutput) VlanId() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v ApUsbConfig) *int { return v.VlanId }).(pulumi.IntPtrOutput)
 }
@@ -6929,7 +6948,7 @@ func (o ApUsbConfigPtrOutput) Cacert() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// Only if `type`==`imagotag`, channel selection, not needed by default, required for manual channel override only
+// Only if `type`==`imagotag`, channel selection, 0-10, not needed by default, required for manual channel override only
 func (o ApUsbConfigPtrOutput) Channel() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *ApUsbConfig) *int {
 		if v == nil {
@@ -6969,7 +6988,7 @@ func (o ApUsbConfigPtrOutput) Port() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
-// USB integration type for this legacy AP USB configuration. enum: `hanshow`, `imagotag`, `solum`.
+// USB integration type for this legacy AP USB configuration. enum: `hanshow`, `imagotag`, `solum`, `vusion`.
 func (o ApUsbConfigPtrOutput) Type() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ApUsbConfig) *string {
 		if v == nil {
@@ -6989,7 +7008,7 @@ func (o ApUsbConfigPtrOutput) VerifyCert() pulumi.BoolPtrOutput {
 	}).(pulumi.BoolPtrOutput)
 }
 
-// Only if `type`==`solum` or `type`==`hanshow`
+// Only if `type`==`solum`, `type`==`hanshow` or `type`==`vusion`
 func (o ApUsbConfigPtrOutput) VlanId() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *ApUsbConfig) *int {
 		if v == nil {
@@ -7212,6 +7231,276 @@ func (o ApUwbConfigPtrOutput) Type() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
+type ApVostio struct {
+	// Vostio networks keyed by networkId (netId), unique per building (1 site to N networks)
+	Networks map[string]ApVostioNetworks `pulumi:"networks"`
+}
+
+// ApVostioInput is an input type that accepts ApVostioArgs and ApVostioOutput values.
+// You can construct a concrete instance of `ApVostioInput` via:
+//
+//	ApVostioArgs{...}
+type ApVostioInput interface {
+	pulumi.Input
+
+	ToApVostioOutput() ApVostioOutput
+	ToApVostioOutputWithContext(context.Context) ApVostioOutput
+}
+
+type ApVostioArgs struct {
+	// Vostio networks keyed by networkId (netId), unique per building (1 site to N networks)
+	Networks ApVostioNetworksMapInput `pulumi:"networks"`
+}
+
+func (ApVostioArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ApVostio)(nil)).Elem()
+}
+
+func (i ApVostioArgs) ToApVostioOutput() ApVostioOutput {
+	return i.ToApVostioOutputWithContext(context.Background())
+}
+
+func (i ApVostioArgs) ToApVostioOutputWithContext(ctx context.Context) ApVostioOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ApVostioOutput)
+}
+
+func (i ApVostioArgs) ToApVostioPtrOutput() ApVostioPtrOutput {
+	return i.ToApVostioPtrOutputWithContext(context.Background())
+}
+
+func (i ApVostioArgs) ToApVostioPtrOutputWithContext(ctx context.Context) ApVostioPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ApVostioOutput).ToApVostioPtrOutputWithContext(ctx)
+}
+
+// ApVostioPtrInput is an input type that accepts ApVostioArgs, ApVostioPtr and ApVostioPtrOutput values.
+// You can construct a concrete instance of `ApVostioPtrInput` via:
+//
+//	        ApVostioArgs{...}
+//
+//	or:
+//
+//	        nil
+type ApVostioPtrInput interface {
+	pulumi.Input
+
+	ToApVostioPtrOutput() ApVostioPtrOutput
+	ToApVostioPtrOutputWithContext(context.Context) ApVostioPtrOutput
+}
+
+type apVostioPtrType ApVostioArgs
+
+func ApVostioPtr(v *ApVostioArgs) ApVostioPtrInput {
+	return (*apVostioPtrType)(v)
+}
+
+func (*apVostioPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ApVostio)(nil)).Elem()
+}
+
+func (i *apVostioPtrType) ToApVostioPtrOutput() ApVostioPtrOutput {
+	return i.ToApVostioPtrOutputWithContext(context.Background())
+}
+
+func (i *apVostioPtrType) ToApVostioPtrOutputWithContext(ctx context.Context) ApVostioPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ApVostioPtrOutput)
+}
+
+type ApVostioOutput struct{ *pulumi.OutputState }
+
+func (ApVostioOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ApVostio)(nil)).Elem()
+}
+
+func (o ApVostioOutput) ToApVostioOutput() ApVostioOutput {
+	return o
+}
+
+func (o ApVostioOutput) ToApVostioOutputWithContext(ctx context.Context) ApVostioOutput {
+	return o
+}
+
+func (o ApVostioOutput) ToApVostioPtrOutput() ApVostioPtrOutput {
+	return o.ToApVostioPtrOutputWithContext(context.Background())
+}
+
+func (o ApVostioOutput) ToApVostioPtrOutputWithContext(ctx context.Context) ApVostioPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ApVostio) *ApVostio {
+		return &v
+	}).(ApVostioPtrOutput)
+}
+
+// Vostio networks keyed by networkId (netId), unique per building (1 site to N networks)
+func (o ApVostioOutput) Networks() ApVostioNetworksMapOutput {
+	return o.ApplyT(func(v ApVostio) map[string]ApVostioNetworks { return v.Networks }).(ApVostioNetworksMapOutput)
+}
+
+type ApVostioPtrOutput struct{ *pulumi.OutputState }
+
+func (ApVostioPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ApVostio)(nil)).Elem()
+}
+
+func (o ApVostioPtrOutput) ToApVostioPtrOutput() ApVostioPtrOutput {
+	return o
+}
+
+func (o ApVostioPtrOutput) ToApVostioPtrOutputWithContext(ctx context.Context) ApVostioPtrOutput {
+	return o
+}
+
+func (o ApVostioPtrOutput) Elem() ApVostioOutput {
+	return o.ApplyT(func(v *ApVostio) ApVostio {
+		if v != nil {
+			return *v
+		}
+		var ret ApVostio
+		return ret
+	}).(ApVostioOutput)
+}
+
+// Vostio networks keyed by networkId (netId), unique per building (1 site to N networks)
+func (o ApVostioPtrOutput) Networks() ApVostioNetworksMapOutput {
+	return o.ApplyT(func(v *ApVostio) map[string]ApVostioNetworks {
+		if v == nil {
+			return nil
+		}
+		return v.Networks
+	}).(ApVostioNetworksMapOutput)
+}
+
+type ApVostioNetworks struct {
+	// Vostio MQTT broker endpoint
+	BrokerEndpoint *string `pulumi:"brokerEndpoint"`
+	// Network certificate (mTLS client certificate)
+	ClientCert *string `pulumi:"clientCert"`
+	// Network key (mTLS client key). Secret, write-only
+	ClientKey *string `pulumi:"clientKey"`
+	// Human label for the building/network
+	Name *string `pulumi:"name"`
+	// MQTT/mTLS broker port
+	Port *int `pulumi:"port"`
+}
+
+// ApVostioNetworksInput is an input type that accepts ApVostioNetworksArgs and ApVostioNetworksOutput values.
+// You can construct a concrete instance of `ApVostioNetworksInput` via:
+//
+//	ApVostioNetworksArgs{...}
+type ApVostioNetworksInput interface {
+	pulumi.Input
+
+	ToApVostioNetworksOutput() ApVostioNetworksOutput
+	ToApVostioNetworksOutputWithContext(context.Context) ApVostioNetworksOutput
+}
+
+type ApVostioNetworksArgs struct {
+	// Vostio MQTT broker endpoint
+	BrokerEndpoint pulumi.StringPtrInput `pulumi:"brokerEndpoint"`
+	// Network certificate (mTLS client certificate)
+	ClientCert pulumi.StringPtrInput `pulumi:"clientCert"`
+	// Network key (mTLS client key). Secret, write-only
+	ClientKey pulumi.StringPtrInput `pulumi:"clientKey"`
+	// Human label for the building/network
+	Name pulumi.StringPtrInput `pulumi:"name"`
+	// MQTT/mTLS broker port
+	Port pulumi.IntPtrInput `pulumi:"port"`
+}
+
+func (ApVostioNetworksArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ApVostioNetworks)(nil)).Elem()
+}
+
+func (i ApVostioNetworksArgs) ToApVostioNetworksOutput() ApVostioNetworksOutput {
+	return i.ToApVostioNetworksOutputWithContext(context.Background())
+}
+
+func (i ApVostioNetworksArgs) ToApVostioNetworksOutputWithContext(ctx context.Context) ApVostioNetworksOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ApVostioNetworksOutput)
+}
+
+// ApVostioNetworksMapInput is an input type that accepts ApVostioNetworksMap and ApVostioNetworksMapOutput values.
+// You can construct a concrete instance of `ApVostioNetworksMapInput` via:
+//
+//	ApVostioNetworksMap{ "key": ApVostioNetworksArgs{...} }
+type ApVostioNetworksMapInput interface {
+	pulumi.Input
+
+	ToApVostioNetworksMapOutput() ApVostioNetworksMapOutput
+	ToApVostioNetworksMapOutputWithContext(context.Context) ApVostioNetworksMapOutput
+}
+
+type ApVostioNetworksMap map[string]ApVostioNetworksInput
+
+func (ApVostioNetworksMap) ElementType() reflect.Type {
+	return reflect.TypeOf((*map[string]ApVostioNetworks)(nil)).Elem()
+}
+
+func (i ApVostioNetworksMap) ToApVostioNetworksMapOutput() ApVostioNetworksMapOutput {
+	return i.ToApVostioNetworksMapOutputWithContext(context.Background())
+}
+
+func (i ApVostioNetworksMap) ToApVostioNetworksMapOutputWithContext(ctx context.Context) ApVostioNetworksMapOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ApVostioNetworksMapOutput)
+}
+
+type ApVostioNetworksOutput struct{ *pulumi.OutputState }
+
+func (ApVostioNetworksOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ApVostioNetworks)(nil)).Elem()
+}
+
+func (o ApVostioNetworksOutput) ToApVostioNetworksOutput() ApVostioNetworksOutput {
+	return o
+}
+
+func (o ApVostioNetworksOutput) ToApVostioNetworksOutputWithContext(ctx context.Context) ApVostioNetworksOutput {
+	return o
+}
+
+// Vostio MQTT broker endpoint
+func (o ApVostioNetworksOutput) BrokerEndpoint() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ApVostioNetworks) *string { return v.BrokerEndpoint }).(pulumi.StringPtrOutput)
+}
+
+// Network certificate (mTLS client certificate)
+func (o ApVostioNetworksOutput) ClientCert() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ApVostioNetworks) *string { return v.ClientCert }).(pulumi.StringPtrOutput)
+}
+
+// Network key (mTLS client key). Secret, write-only
+func (o ApVostioNetworksOutput) ClientKey() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ApVostioNetworks) *string { return v.ClientKey }).(pulumi.StringPtrOutput)
+}
+
+// Human label for the building/network
+func (o ApVostioNetworksOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ApVostioNetworks) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+// MQTT/mTLS broker port
+func (o ApVostioNetworksOutput) Port() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ApVostioNetworks) *int { return v.Port }).(pulumi.IntPtrOutput)
+}
+
+type ApVostioNetworksMapOutput struct{ *pulumi.OutputState }
+
+func (ApVostioNetworksMapOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*map[string]ApVostioNetworks)(nil)).Elem()
+}
+
+func (o ApVostioNetworksMapOutput) ToApVostioNetworksMapOutput() ApVostioNetworksMapOutput {
+	return o
+}
+
+func (o ApVostioNetworksMapOutput) ToApVostioNetworksMapOutputWithContext(ctx context.Context) ApVostioNetworksMapOutput {
+	return o
+}
+
+func (o ApVostioNetworksMapOutput) MapIndex(k pulumi.StringInput) ApVostioNetworksOutput {
+	return pulumi.All(o, k).ApplyT(func(vs []interface{}) ApVostioNetworks {
+		return vs[0].(map[string]ApVostioNetworks)[vs[1].(string)]
+	}).(ApVostioNetworksOutput)
+}
+
 type ApZigbeeConfig struct {
 	// Join policy for new Zigbee devices on this AP. enum: `always`, `manual`.
 	AllowJoin *string `pulumi:"allowJoin"`
@@ -7223,6 +7512,14 @@ type ApZigbeeConfig struct {
 	ExtendedPanId *string `pulumi:"extendedPanId"`
 	// PAN ID in hex string format; if not specified, assigned automatically
 	PanId *string `pulumi:"panId"`
+	// Zigbee transmit power. Only if `powerMode`==`custom`
+	Power *int `pulumi:"power"`
+	// Zigbee transmit power mode. enum: `custom`, `default`.
+	PowerMode *string `pulumi:"powerMode"`
+	// Zigbee integration type. enum: `visionline` (default), `vostio`.
+	Type *string `pulumi:"type"`
+	// If `type`==`vostio`, which `vostio.networks` entry (netId) this AP belongs to
+	VostioNetworkId *string `pulumi:"vostioNetworkId"`
 }
 
 // ApZigbeeConfigInput is an input type that accepts ApZigbeeConfigArgs and ApZigbeeConfigOutput values.
@@ -7247,6 +7544,14 @@ type ApZigbeeConfigArgs struct {
 	ExtendedPanId pulumi.StringPtrInput `pulumi:"extendedPanId"`
 	// PAN ID in hex string format; if not specified, assigned automatically
 	PanId pulumi.StringPtrInput `pulumi:"panId"`
+	// Zigbee transmit power. Only if `powerMode`==`custom`
+	Power pulumi.IntPtrInput `pulumi:"power"`
+	// Zigbee transmit power mode. enum: `custom`, `default`.
+	PowerMode pulumi.StringPtrInput `pulumi:"powerMode"`
+	// Zigbee integration type. enum: `visionline` (default), `vostio`.
+	Type pulumi.StringPtrInput `pulumi:"type"`
+	// If `type`==`vostio`, which `vostio.networks` entry (netId) this AP belongs to
+	VostioNetworkId pulumi.StringPtrInput `pulumi:"vostioNetworkId"`
 }
 
 func (ApZigbeeConfigArgs) ElementType() reflect.Type {
@@ -7351,6 +7656,26 @@ func (o ApZigbeeConfigOutput) PanId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ApZigbeeConfig) *string { return v.PanId }).(pulumi.StringPtrOutput)
 }
 
+// Zigbee transmit power. Only if `powerMode`==`custom`
+func (o ApZigbeeConfigOutput) Power() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ApZigbeeConfig) *int { return v.Power }).(pulumi.IntPtrOutput)
+}
+
+// Zigbee transmit power mode. enum: `custom`, `default`.
+func (o ApZigbeeConfigOutput) PowerMode() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ApZigbeeConfig) *string { return v.PowerMode }).(pulumi.StringPtrOutput)
+}
+
+// Zigbee integration type. enum: `visionline` (default), `vostio`.
+func (o ApZigbeeConfigOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ApZigbeeConfig) *string { return v.Type }).(pulumi.StringPtrOutput)
+}
+
+// If `type`==`vostio`, which `vostio.networks` entry (netId) this AP belongs to
+func (o ApZigbeeConfigOutput) VostioNetworkId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ApZigbeeConfig) *string { return v.VostioNetworkId }).(pulumi.StringPtrOutput)
+}
+
 type ApZigbeeConfigPtrOutput struct{ *pulumi.OutputState }
 
 func (ApZigbeeConfigPtrOutput) ElementType() reflect.Type {
@@ -7422,6 +7747,46 @@ func (o ApZigbeeConfigPtrOutput) PanId() pulumi.StringPtrOutput {
 			return nil
 		}
 		return v.PanId
+	}).(pulumi.StringPtrOutput)
+}
+
+// Zigbee transmit power. Only if `powerMode`==`custom`
+func (o ApZigbeeConfigPtrOutput) Power() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ApZigbeeConfig) *int {
+		if v == nil {
+			return nil
+		}
+		return v.Power
+	}).(pulumi.IntPtrOutput)
+}
+
+// Zigbee transmit power mode. enum: `custom`, `default`.
+func (o ApZigbeeConfigPtrOutput) PowerMode() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ApZigbeeConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.PowerMode
+	}).(pulumi.StringPtrOutput)
+}
+
+// Zigbee integration type. enum: `visionline` (default), `vostio`.
+func (o ApZigbeeConfigPtrOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ApZigbeeConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Type
+	}).(pulumi.StringPtrOutput)
+}
+
+// If `type`==`vostio`, which `vostio.networks` entry (netId) this AP belongs to
+func (o ApZigbeeConfigPtrOutput) VostioNetworkId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ApZigbeeConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.VostioNetworkId
 	}).(pulumi.StringPtrOutput)
 }
 
@@ -10178,8 +10543,6 @@ func (o GatewayGatewayMgmtProtectReCustomArrayOutput) Index(i pulumi.IntInput) G
 type GatewayIdpProfiles struct {
 	// Built-in IDP baseline profile inherited before applying overwrites. enum: `critical`, `standard`, `strict`.
 	BaseProfile *string `pulumi:"baseProfile"`
-	// Unique identifier of the IDP profile
-	Id *string `pulumi:"id"`
 	// Display name of the IDP profile
 	Name *string `pulumi:"name"`
 	// Owning organization for the IDP profile
@@ -10202,8 +10565,6 @@ type GatewayIdpProfilesInput interface {
 type GatewayIdpProfilesArgs struct {
 	// Built-in IDP baseline profile inherited before applying overwrites. enum: `critical`, `standard`, `strict`.
 	BaseProfile pulumi.StringPtrInput `pulumi:"baseProfile"`
-	// Unique identifier of the IDP profile
-	Id pulumi.StringPtrInput `pulumi:"id"`
 	// Display name of the IDP profile
 	Name pulumi.StringPtrInput `pulumi:"name"`
 	// Owning organization for the IDP profile
@@ -10266,11 +10627,6 @@ func (o GatewayIdpProfilesOutput) ToGatewayIdpProfilesOutputWithContext(ctx cont
 // Built-in IDP baseline profile inherited before applying overwrites. enum: `critical`, `standard`, `strict`.
 func (o GatewayIdpProfilesOutput) BaseProfile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GatewayIdpProfiles) *string { return v.BaseProfile }).(pulumi.StringPtrOutput)
-}
-
-// Unique identifier of the IDP profile
-func (o GatewayIdpProfilesOutput) Id() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GatewayIdpProfiles) *string { return v.Id }).(pulumi.StringPtrOutput)
 }
 
 // Display name of the IDP profile
@@ -10752,6 +11108,12 @@ func (o GatewayIpConfigsMapOutput) MapIndex(k pulumi.StringInput) GatewayIpConfi
 type GatewayMnhaConfig struct {
 	// Whether MNHA mode is enabled
 	Enabled *bool `pulumi:"enabled"`
+	// Inter-Chassis Link (ICL) settings between the two MNHA nodes
+	Icl *GatewayMnhaConfigIcl `pulumi:"icl"`
+	// Cluster membership, positional. Index 0 is `node0`, index 1 is `node1`
+	NodeMacs []string `pulumi:"nodeMacs"`
+	// Redundancy groups (SRGs) overrides, keyed by the redundancy group number. Override-only: by default the primary node derives from the group number (odd > `node0`, even > `node1`, mirroring the chassis cluster RG1-node0/RG2-node1 convention, so active/active is SRG1 on `node0` and SRG2 on `node1`). Only list a group to override the default primary node or to set its shared `probeHost`
+	RedundancyGroups map[string]GatewayMnhaConfigRedundancyGroups `pulumi:"redundancyGroups"`
 }
 
 // GatewayMnhaConfigInput is an input type that accepts GatewayMnhaConfigArgs and GatewayMnhaConfigOutput values.
@@ -10768,6 +11130,12 @@ type GatewayMnhaConfigInput interface {
 type GatewayMnhaConfigArgs struct {
 	// Whether MNHA mode is enabled
 	Enabled pulumi.BoolPtrInput `pulumi:"enabled"`
+	// Inter-Chassis Link (ICL) settings between the two MNHA nodes
+	Icl GatewayMnhaConfigIclPtrInput `pulumi:"icl"`
+	// Cluster membership, positional. Index 0 is `node0`, index 1 is `node1`
+	NodeMacs pulumi.StringArrayInput `pulumi:"nodeMacs"`
+	// Redundancy groups (SRGs) overrides, keyed by the redundancy group number. Override-only: by default the primary node derives from the group number (odd > `node0`, even > `node1`, mirroring the chassis cluster RG1-node0/RG2-node1 convention, so active/active is SRG1 on `node0` and SRG2 on `node1`). Only list a group to override the default primary node or to set its shared `probeHost`
+	RedundancyGroups GatewayMnhaConfigRedundancyGroupsMapInput `pulumi:"redundancyGroups"`
 }
 
 func (GatewayMnhaConfigArgs) ElementType() reflect.Type {
@@ -10852,6 +11220,21 @@ func (o GatewayMnhaConfigOutput) Enabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v GatewayMnhaConfig) *bool { return v.Enabled }).(pulumi.BoolPtrOutput)
 }
 
+// Inter-Chassis Link (ICL) settings between the two MNHA nodes
+func (o GatewayMnhaConfigOutput) Icl() GatewayMnhaConfigIclPtrOutput {
+	return o.ApplyT(func(v GatewayMnhaConfig) *GatewayMnhaConfigIcl { return v.Icl }).(GatewayMnhaConfigIclPtrOutput)
+}
+
+// Cluster membership, positional. Index 0 is `node0`, index 1 is `node1`
+func (o GatewayMnhaConfigOutput) NodeMacs() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GatewayMnhaConfig) []string { return v.NodeMacs }).(pulumi.StringArrayOutput)
+}
+
+// Redundancy groups (SRGs) overrides, keyed by the redundancy group number. Override-only: by default the primary node derives from the group number (odd > `node0`, even > `node1`, mirroring the chassis cluster RG1-node0/RG2-node1 convention, so active/active is SRG1 on `node0` and SRG2 on `node1`). Only list a group to override the default primary node or to set its shared `probeHost`
+func (o GatewayMnhaConfigOutput) RedundancyGroups() GatewayMnhaConfigRedundancyGroupsMapOutput {
+	return o.ApplyT(func(v GatewayMnhaConfig) map[string]GatewayMnhaConfigRedundancyGroups { return v.RedundancyGroups }).(GatewayMnhaConfigRedundancyGroupsMapOutput)
+}
+
 type GatewayMnhaConfigPtrOutput struct{ *pulumi.OutputState }
 
 func (GatewayMnhaConfigPtrOutput) ElementType() reflect.Type {
@@ -10884,6 +11267,298 @@ func (o GatewayMnhaConfigPtrOutput) Enabled() pulumi.BoolPtrOutput {
 		}
 		return v.Enabled
 	}).(pulumi.BoolPtrOutput)
+}
+
+// Inter-Chassis Link (ICL) settings between the two MNHA nodes
+func (o GatewayMnhaConfigPtrOutput) Icl() GatewayMnhaConfigIclPtrOutput {
+	return o.ApplyT(func(v *GatewayMnhaConfig) *GatewayMnhaConfigIcl {
+		if v == nil {
+			return nil
+		}
+		return v.Icl
+	}).(GatewayMnhaConfigIclPtrOutput)
+}
+
+// Cluster membership, positional. Index 0 is `node0`, index 1 is `node1`
+func (o GatewayMnhaConfigPtrOutput) NodeMacs() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *GatewayMnhaConfig) []string {
+		if v == nil {
+			return nil
+		}
+		return v.NodeMacs
+	}).(pulumi.StringArrayOutput)
+}
+
+// Redundancy groups (SRGs) overrides, keyed by the redundancy group number. Override-only: by default the primary node derives from the group number (odd > `node0`, even > `node1`, mirroring the chassis cluster RG1-node0/RG2-node1 convention, so active/active is SRG1 on `node0` and SRG2 on `node1`). Only list a group to override the default primary node or to set its shared `probeHost`
+func (o GatewayMnhaConfigPtrOutput) RedundancyGroups() GatewayMnhaConfigRedundancyGroupsMapOutput {
+	return o.ApplyT(func(v *GatewayMnhaConfig) map[string]GatewayMnhaConfigRedundancyGroups {
+		if v == nil {
+			return nil
+		}
+		return v.RedundancyGroups
+	}).(GatewayMnhaConfigRedundancyGroupsMapOutput)
+}
+
+type GatewayMnhaConfigIcl struct {
+	// Whether the ICL is directly wired between the two nodes
+	BackToBack *bool `pulumi:"backToBack"`
+	// Whether the ICL is encrypted (IPsec)
+	Encrypted *bool `pulumi:"encrypted"`
+}
+
+// GatewayMnhaConfigIclInput is an input type that accepts GatewayMnhaConfigIclArgs and GatewayMnhaConfigIclOutput values.
+// You can construct a concrete instance of `GatewayMnhaConfigIclInput` via:
+//
+//	GatewayMnhaConfigIclArgs{...}
+type GatewayMnhaConfigIclInput interface {
+	pulumi.Input
+
+	ToGatewayMnhaConfigIclOutput() GatewayMnhaConfigIclOutput
+	ToGatewayMnhaConfigIclOutputWithContext(context.Context) GatewayMnhaConfigIclOutput
+}
+
+type GatewayMnhaConfigIclArgs struct {
+	// Whether the ICL is directly wired between the two nodes
+	BackToBack pulumi.BoolPtrInput `pulumi:"backToBack"`
+	// Whether the ICL is encrypted (IPsec)
+	Encrypted pulumi.BoolPtrInput `pulumi:"encrypted"`
+}
+
+func (GatewayMnhaConfigIclArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GatewayMnhaConfigIcl)(nil)).Elem()
+}
+
+func (i GatewayMnhaConfigIclArgs) ToGatewayMnhaConfigIclOutput() GatewayMnhaConfigIclOutput {
+	return i.ToGatewayMnhaConfigIclOutputWithContext(context.Background())
+}
+
+func (i GatewayMnhaConfigIclArgs) ToGatewayMnhaConfigIclOutputWithContext(ctx context.Context) GatewayMnhaConfigIclOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GatewayMnhaConfigIclOutput)
+}
+
+func (i GatewayMnhaConfigIclArgs) ToGatewayMnhaConfigIclPtrOutput() GatewayMnhaConfigIclPtrOutput {
+	return i.ToGatewayMnhaConfigIclPtrOutputWithContext(context.Background())
+}
+
+func (i GatewayMnhaConfigIclArgs) ToGatewayMnhaConfigIclPtrOutputWithContext(ctx context.Context) GatewayMnhaConfigIclPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GatewayMnhaConfigIclOutput).ToGatewayMnhaConfigIclPtrOutputWithContext(ctx)
+}
+
+// GatewayMnhaConfigIclPtrInput is an input type that accepts GatewayMnhaConfigIclArgs, GatewayMnhaConfigIclPtr and GatewayMnhaConfigIclPtrOutput values.
+// You can construct a concrete instance of `GatewayMnhaConfigIclPtrInput` via:
+//
+//	        GatewayMnhaConfigIclArgs{...}
+//
+//	or:
+//
+//	        nil
+type GatewayMnhaConfigIclPtrInput interface {
+	pulumi.Input
+
+	ToGatewayMnhaConfigIclPtrOutput() GatewayMnhaConfigIclPtrOutput
+	ToGatewayMnhaConfigIclPtrOutputWithContext(context.Context) GatewayMnhaConfigIclPtrOutput
+}
+
+type gatewayMnhaConfigIclPtrType GatewayMnhaConfigIclArgs
+
+func GatewayMnhaConfigIclPtr(v *GatewayMnhaConfigIclArgs) GatewayMnhaConfigIclPtrInput {
+	return (*gatewayMnhaConfigIclPtrType)(v)
+}
+
+func (*gatewayMnhaConfigIclPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GatewayMnhaConfigIcl)(nil)).Elem()
+}
+
+func (i *gatewayMnhaConfigIclPtrType) ToGatewayMnhaConfigIclPtrOutput() GatewayMnhaConfigIclPtrOutput {
+	return i.ToGatewayMnhaConfigIclPtrOutputWithContext(context.Background())
+}
+
+func (i *gatewayMnhaConfigIclPtrType) ToGatewayMnhaConfigIclPtrOutputWithContext(ctx context.Context) GatewayMnhaConfigIclPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GatewayMnhaConfigIclPtrOutput)
+}
+
+type GatewayMnhaConfigIclOutput struct{ *pulumi.OutputState }
+
+func (GatewayMnhaConfigIclOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GatewayMnhaConfigIcl)(nil)).Elem()
+}
+
+func (o GatewayMnhaConfigIclOutput) ToGatewayMnhaConfigIclOutput() GatewayMnhaConfigIclOutput {
+	return o
+}
+
+func (o GatewayMnhaConfigIclOutput) ToGatewayMnhaConfigIclOutputWithContext(ctx context.Context) GatewayMnhaConfigIclOutput {
+	return o
+}
+
+func (o GatewayMnhaConfigIclOutput) ToGatewayMnhaConfigIclPtrOutput() GatewayMnhaConfigIclPtrOutput {
+	return o.ToGatewayMnhaConfigIclPtrOutputWithContext(context.Background())
+}
+
+func (o GatewayMnhaConfigIclOutput) ToGatewayMnhaConfigIclPtrOutputWithContext(ctx context.Context) GatewayMnhaConfigIclPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GatewayMnhaConfigIcl) *GatewayMnhaConfigIcl {
+		return &v
+	}).(GatewayMnhaConfigIclPtrOutput)
+}
+
+// Whether the ICL is directly wired between the two nodes
+func (o GatewayMnhaConfigIclOutput) BackToBack() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v GatewayMnhaConfigIcl) *bool { return v.BackToBack }).(pulumi.BoolPtrOutput)
+}
+
+// Whether the ICL is encrypted (IPsec)
+func (o GatewayMnhaConfigIclOutput) Encrypted() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v GatewayMnhaConfigIcl) *bool { return v.Encrypted }).(pulumi.BoolPtrOutput)
+}
+
+type GatewayMnhaConfigIclPtrOutput struct{ *pulumi.OutputState }
+
+func (GatewayMnhaConfigIclPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GatewayMnhaConfigIcl)(nil)).Elem()
+}
+
+func (o GatewayMnhaConfigIclPtrOutput) ToGatewayMnhaConfigIclPtrOutput() GatewayMnhaConfigIclPtrOutput {
+	return o
+}
+
+func (o GatewayMnhaConfigIclPtrOutput) ToGatewayMnhaConfigIclPtrOutputWithContext(ctx context.Context) GatewayMnhaConfigIclPtrOutput {
+	return o
+}
+
+func (o GatewayMnhaConfigIclPtrOutput) Elem() GatewayMnhaConfigIclOutput {
+	return o.ApplyT(func(v *GatewayMnhaConfigIcl) GatewayMnhaConfigIcl {
+		if v != nil {
+			return *v
+		}
+		var ret GatewayMnhaConfigIcl
+		return ret
+	}).(GatewayMnhaConfigIclOutput)
+}
+
+// Whether the ICL is directly wired between the two nodes
+func (o GatewayMnhaConfigIclPtrOutput) BackToBack() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *GatewayMnhaConfigIcl) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.BackToBack
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Whether the ICL is encrypted (IPsec)
+func (o GatewayMnhaConfigIclPtrOutput) Encrypted() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *GatewayMnhaConfigIcl) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Encrypted
+	}).(pulumi.BoolPtrOutput)
+}
+
+type GatewayMnhaConfigRedundancyGroups struct {
+	// Node that is primary for this redundancy group. enum: `node0`, `node1`.
+	PrimaryNode *string `pulumi:"primaryNode"`
+	// SRG activeness-probe destination IP, the same for all nodes. Defaults to the port's gateway. The source IP is automatically the node loopback router-id
+	ProbeHost *string `pulumi:"probeHost"`
+}
+
+// GatewayMnhaConfigRedundancyGroupsInput is an input type that accepts GatewayMnhaConfigRedundancyGroupsArgs and GatewayMnhaConfigRedundancyGroupsOutput values.
+// You can construct a concrete instance of `GatewayMnhaConfigRedundancyGroupsInput` via:
+//
+//	GatewayMnhaConfigRedundancyGroupsArgs{...}
+type GatewayMnhaConfigRedundancyGroupsInput interface {
+	pulumi.Input
+
+	ToGatewayMnhaConfigRedundancyGroupsOutput() GatewayMnhaConfigRedundancyGroupsOutput
+	ToGatewayMnhaConfigRedundancyGroupsOutputWithContext(context.Context) GatewayMnhaConfigRedundancyGroupsOutput
+}
+
+type GatewayMnhaConfigRedundancyGroupsArgs struct {
+	// Node that is primary for this redundancy group. enum: `node0`, `node1`.
+	PrimaryNode pulumi.StringPtrInput `pulumi:"primaryNode"`
+	// SRG activeness-probe destination IP, the same for all nodes. Defaults to the port's gateway. The source IP is automatically the node loopback router-id
+	ProbeHost pulumi.StringPtrInput `pulumi:"probeHost"`
+}
+
+func (GatewayMnhaConfigRedundancyGroupsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GatewayMnhaConfigRedundancyGroups)(nil)).Elem()
+}
+
+func (i GatewayMnhaConfigRedundancyGroupsArgs) ToGatewayMnhaConfigRedundancyGroupsOutput() GatewayMnhaConfigRedundancyGroupsOutput {
+	return i.ToGatewayMnhaConfigRedundancyGroupsOutputWithContext(context.Background())
+}
+
+func (i GatewayMnhaConfigRedundancyGroupsArgs) ToGatewayMnhaConfigRedundancyGroupsOutputWithContext(ctx context.Context) GatewayMnhaConfigRedundancyGroupsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GatewayMnhaConfigRedundancyGroupsOutput)
+}
+
+// GatewayMnhaConfigRedundancyGroupsMapInput is an input type that accepts GatewayMnhaConfigRedundancyGroupsMap and GatewayMnhaConfigRedundancyGroupsMapOutput values.
+// You can construct a concrete instance of `GatewayMnhaConfigRedundancyGroupsMapInput` via:
+//
+//	GatewayMnhaConfigRedundancyGroupsMap{ "key": GatewayMnhaConfigRedundancyGroupsArgs{...} }
+type GatewayMnhaConfigRedundancyGroupsMapInput interface {
+	pulumi.Input
+
+	ToGatewayMnhaConfigRedundancyGroupsMapOutput() GatewayMnhaConfigRedundancyGroupsMapOutput
+	ToGatewayMnhaConfigRedundancyGroupsMapOutputWithContext(context.Context) GatewayMnhaConfigRedundancyGroupsMapOutput
+}
+
+type GatewayMnhaConfigRedundancyGroupsMap map[string]GatewayMnhaConfigRedundancyGroupsInput
+
+func (GatewayMnhaConfigRedundancyGroupsMap) ElementType() reflect.Type {
+	return reflect.TypeOf((*map[string]GatewayMnhaConfigRedundancyGroups)(nil)).Elem()
+}
+
+func (i GatewayMnhaConfigRedundancyGroupsMap) ToGatewayMnhaConfigRedundancyGroupsMapOutput() GatewayMnhaConfigRedundancyGroupsMapOutput {
+	return i.ToGatewayMnhaConfigRedundancyGroupsMapOutputWithContext(context.Background())
+}
+
+func (i GatewayMnhaConfigRedundancyGroupsMap) ToGatewayMnhaConfigRedundancyGroupsMapOutputWithContext(ctx context.Context) GatewayMnhaConfigRedundancyGroupsMapOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GatewayMnhaConfigRedundancyGroupsMapOutput)
+}
+
+type GatewayMnhaConfigRedundancyGroupsOutput struct{ *pulumi.OutputState }
+
+func (GatewayMnhaConfigRedundancyGroupsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GatewayMnhaConfigRedundancyGroups)(nil)).Elem()
+}
+
+func (o GatewayMnhaConfigRedundancyGroupsOutput) ToGatewayMnhaConfigRedundancyGroupsOutput() GatewayMnhaConfigRedundancyGroupsOutput {
+	return o
+}
+
+func (o GatewayMnhaConfigRedundancyGroupsOutput) ToGatewayMnhaConfigRedundancyGroupsOutputWithContext(ctx context.Context) GatewayMnhaConfigRedundancyGroupsOutput {
+	return o
+}
+
+// Node that is primary for this redundancy group. enum: `node0`, `node1`.
+func (o GatewayMnhaConfigRedundancyGroupsOutput) PrimaryNode() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GatewayMnhaConfigRedundancyGroups) *string { return v.PrimaryNode }).(pulumi.StringPtrOutput)
+}
+
+// SRG activeness-probe destination IP, the same for all nodes. Defaults to the port's gateway. The source IP is automatically the node loopback router-id
+func (o GatewayMnhaConfigRedundancyGroupsOutput) ProbeHost() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GatewayMnhaConfigRedundancyGroups) *string { return v.ProbeHost }).(pulumi.StringPtrOutput)
+}
+
+type GatewayMnhaConfigRedundancyGroupsMapOutput struct{ *pulumi.OutputState }
+
+func (GatewayMnhaConfigRedundancyGroupsMapOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*map[string]GatewayMnhaConfigRedundancyGroups)(nil)).Elem()
+}
+
+func (o GatewayMnhaConfigRedundancyGroupsMapOutput) ToGatewayMnhaConfigRedundancyGroupsMapOutput() GatewayMnhaConfigRedundancyGroupsMapOutput {
+	return o
+}
+
+func (o GatewayMnhaConfigRedundancyGroupsMapOutput) ToGatewayMnhaConfigRedundancyGroupsMapOutputWithContext(ctx context.Context) GatewayMnhaConfigRedundancyGroupsMapOutput {
+	return o
+}
+
+func (o GatewayMnhaConfigRedundancyGroupsMapOutput) MapIndex(k pulumi.StringInput) GatewayMnhaConfigRedundancyGroupsOutput {
+	return pulumi.All(o, k).ApplyT(func(vs []interface{}) GatewayMnhaConfigRedundancyGroups {
+		return vs[0].(map[string]GatewayMnhaConfigRedundancyGroups)[vs[1].(string)]
+	}).(GatewayMnhaConfigRedundancyGroupsOutput)
 }
 
 type GatewayNetwork struct {
@@ -13516,7 +14191,7 @@ type GatewayPortConfig struct {
 	SvrPortRange *string `pulumi:"svrPortRange"`
 	// Traffic shaping settings applied to the port
 	TrafficShaping *GatewayPortConfigTrafficShaping `pulumi:"trafficShaping"`
-	// Logical usage assigned to the port. enum: `haControl`, `haData`, `lan`, `wan`.
+	// Logical usage assigned to the port. `haLink` is the MNHA link port. enum: `haControl`, `haData`, `haLink`, `lan`, `wan`.
 	Usage string `pulumi:"usage"`
 	// VLAN ID or variable used when the WAN interface is carried on a VLAN
 	VlanId *string `pulumi:"vlanId"`
@@ -13624,7 +14299,7 @@ type GatewayPortConfigArgs struct {
 	SvrPortRange pulumi.StringPtrInput `pulumi:"svrPortRange"`
 	// Traffic shaping settings applied to the port
 	TrafficShaping GatewayPortConfigTrafficShapingPtrInput `pulumi:"trafficShaping"`
-	// Logical usage assigned to the port. enum: `haControl`, `haData`, `lan`, `wan`.
+	// Logical usage assigned to the port. `haLink` is the MNHA link port. enum: `haControl`, `haData`, `haLink`, `lan`, `wan`.
 	Usage pulumi.StringInput `pulumi:"usage"`
 	// VLAN ID or variable used when the WAN interface is carried on a VLAN
 	VlanId pulumi.StringPtrInput `pulumi:"vlanId"`
@@ -13873,7 +14548,7 @@ func (o GatewayPortConfigOutput) TrafficShaping() GatewayPortConfigTrafficShapin
 	return o.ApplyT(func(v GatewayPortConfig) *GatewayPortConfigTrafficShaping { return v.TrafficShaping }).(GatewayPortConfigTrafficShapingPtrOutput)
 }
 
-// Logical usage assigned to the port. enum: `haControl`, `haData`, `lan`, `wan`.
+// Logical usage assigned to the port. `haLink` is the MNHA link port. enum: `haControl`, `haData`, `haLink`, `lan`, `wan`.
 func (o GatewayPortConfigOutput) Usage() pulumi.StringOutput {
 	return o.ApplyT(func(v GatewayPortConfig) string { return v.Usage }).(pulumi.StringOutput)
 }
@@ -13971,6 +14646,8 @@ type GatewayPortConfigIpConfig struct {
 	Ip *string `pulumi:"ip"`
 	// Interface IPv6 Address (i.e. "2001:db8::123") or a Variable (i.e. "{{myvar}}")
 	Ip6 *string `pulumi:"ip6"`
+	// For SRX MNHA only. Virtual IP address shared by the two nodes on this interface
+	MnhaVip *string `pulumi:"mnhaVip"`
 	// Used only if `subnet` is not specified in `networks`. Interface Netmask (i.e. "/24") or a Variable (i.e. "{{myvar}}")
 	Netmask *string `pulumi:"netmask"`
 	// Used only if `subnet` is not specified in `networks`. Interface IPv6 Netmask (i.e. "/64") or a Variable (i.e. "{{myvar}}")
@@ -14013,6 +14690,8 @@ type GatewayPortConfigIpConfigArgs struct {
 	Ip pulumi.StringPtrInput `pulumi:"ip"`
 	// Interface IPv6 Address (i.e. "2001:db8::123") or a Variable (i.e. "{{myvar}}")
 	Ip6 pulumi.StringPtrInput `pulumi:"ip6"`
+	// For SRX MNHA only. Virtual IP address shared by the two nodes on this interface
+	MnhaVip pulumi.StringPtrInput `pulumi:"mnhaVip"`
 	// Used only if `subnet` is not specified in `networks`. Interface Netmask (i.e. "/24") or a Variable (i.e. "{{myvar}}")
 	Netmask pulumi.StringPtrInput `pulumi:"netmask"`
 	// Used only if `subnet` is not specified in `networks`. Interface IPv6 Netmask (i.e. "/64") or a Variable (i.e. "{{myvar}}")
@@ -14138,6 +14817,11 @@ func (o GatewayPortConfigIpConfigOutput) Ip6() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GatewayPortConfigIpConfig) *string { return v.Ip6 }).(pulumi.StringPtrOutput)
 }
 
+// For SRX MNHA only. Virtual IP address shared by the two nodes on this interface
+func (o GatewayPortConfigIpConfigOutput) MnhaVip() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GatewayPortConfigIpConfig) *string { return v.MnhaVip }).(pulumi.StringPtrOutput)
+}
+
 // Used only if `subnet` is not specified in `networks`. Interface Netmask (i.e. "/24") or a Variable (i.e. "{{myvar}}")
 func (o GatewayPortConfigIpConfigOutput) Netmask() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GatewayPortConfigIpConfig) *string { return v.Netmask }).(pulumi.StringPtrOutput)
@@ -14259,6 +14943,16 @@ func (o GatewayPortConfigIpConfigPtrOutput) Ip6() pulumi.StringPtrOutput {
 			return nil
 		}
 		return v.Ip6
+	}).(pulumi.StringPtrOutput)
+}
+
+// For SRX MNHA only. Virtual IP address shared by the two nodes on this interface
+func (o GatewayPortConfigIpConfigPtrOutput) MnhaVip() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GatewayPortConfigIpConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.MnhaVip
 	}).(pulumi.StringPtrOutput)
 }
 
@@ -23349,7 +24043,7 @@ func (o SwitchBgpConfigMapOutput) MapIndex(k pulumi.StringInput) SwitchBgpConfig
 type SwitchBgpConfigNeighbors struct {
 	// Export policy must match one of the policy names defined in the `routingPolicies` property.
 	ExportPolicy *string `pulumi:"exportPolicy"`
-	// BGP hold time for this neighbor.
+	// BGP hold time for this neighbor. enum: `0`.
 	HoldTime *int `pulumi:"holdTime"`
 	// Import policy must match one of the policy names defined in the `routingPolicies` property.
 	ImportPolicy *string `pulumi:"importPolicy"`
@@ -23373,7 +24067,7 @@ type SwitchBgpConfigNeighborsInput interface {
 type SwitchBgpConfigNeighborsArgs struct {
 	// Export policy must match one of the policy names defined in the `routingPolicies` property.
 	ExportPolicy pulumi.StringPtrInput `pulumi:"exportPolicy"`
-	// BGP hold time for this neighbor.
+	// BGP hold time for this neighbor. enum: `0`.
 	HoldTime pulumi.IntPtrInput `pulumi:"holdTime"`
 	// Import policy must match one of the policy names defined in the `routingPolicies` property.
 	ImportPolicy pulumi.StringPtrInput `pulumi:"importPolicy"`
@@ -23439,7 +24133,7 @@ func (o SwitchBgpConfigNeighborsOutput) ExportPolicy() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v SwitchBgpConfigNeighbors) *string { return v.ExportPolicy }).(pulumi.StringPtrOutput)
 }
 
-// BGP hold time for this neighbor.
+// BGP hold time for this neighbor. enum: `0`.
 func (o SwitchBgpConfigNeighborsOutput) HoldTime() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v SwitchBgpConfigNeighbors) *int { return v.HoldTime }).(pulumi.IntPtrOutput)
 }
@@ -24673,6 +25367,8 @@ type SwitchExtraRoutes struct {
 	NoResolve *bool `pulumi:"noResolve"`
 	// Route preference for the IPv4 static route
 	Preference *int `pulumi:"preference"`
+	// Optional route tag usable by routing policy. AOS-CX supports `1-4294967295`
+	Tag *int `pulumi:"tag"`
 	// Next-hop IPv4 address or ECMP next-hop IPv4 addresses for the route
 	Via string `pulumi:"via"`
 }
@@ -24699,6 +25395,8 @@ type SwitchExtraRoutesArgs struct {
 	NoResolve pulumi.BoolPtrInput `pulumi:"noResolve"`
 	// Route preference for the IPv4 static route
 	Preference pulumi.IntPtrInput `pulumi:"preference"`
+	// Optional route tag usable by routing policy. AOS-CX supports `1-4294967295`
+	Tag pulumi.IntPtrInput `pulumi:"tag"`
 	// Next-hop IPv4 address or ECMP next-hop IPv4 addresses for the route
 	Via pulumi.StringInput `pulumi:"via"`
 }
@@ -24777,6 +25475,11 @@ func (o SwitchExtraRoutesOutput) NoResolve() pulumi.BoolPtrOutput {
 // Route preference for the IPv4 static route
 func (o SwitchExtraRoutesOutput) Preference() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v SwitchExtraRoutes) *int { return v.Preference }).(pulumi.IntPtrOutput)
+}
+
+// Optional route tag usable by routing policy. AOS-CX supports `1-4294967295`
+func (o SwitchExtraRoutesOutput) Tag() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v SwitchExtraRoutes) *int { return v.Tag }).(pulumi.IntPtrOutput)
 }
 
 // Next-hop IPv4 address or ECMP next-hop IPv4 addresses for the route
@@ -25214,7 +25917,7 @@ type SwitchLocalPortConfig struct {
 	PortAuth *string `pulumi:"portAuth"`
 	// Native network/vlan for untagged traffic
 	PortNetwork *string `pulumi:"portNetwork"`
-	// Only `portAuth`=`dot1x`, reauthentication interval range between 10 and 65535 (default: 3600)
+	// Only `portAuth`=`dot1x`, reauthentication interval in seconds, `0` (disables reauthentication) or between 10 and 65535 (default: 3600)
 	ReauthInterval *string `pulumi:"reauthInterval"`
 	// Only if `portAuth`==`dot1x` sets server fail fallback vlan
 	ServerFailNetwork *string `pulumi:"serverFailNetwork"`
@@ -25302,7 +26005,7 @@ type SwitchLocalPortConfigArgs struct {
 	PortAuth pulumi.StringPtrInput `pulumi:"portAuth"`
 	// Native network/vlan for untagged traffic
 	PortNetwork pulumi.StringPtrInput `pulumi:"portNetwork"`
-	// Only `portAuth`=`dot1x`, reauthentication interval range between 10 and 65535 (default: 3600)
+	// Only `portAuth`=`dot1x`, reauthentication interval in seconds, `0` (disables reauthentication) or between 10 and 65535 (default: 3600)
 	ReauthInterval pulumi.StringPtrInput `pulumi:"reauthInterval"`
 	// Only if `portAuth`==`dot1x` sets server fail fallback vlan
 	ServerFailNetwork pulumi.StringPtrInput `pulumi:"serverFailNetwork"`
@@ -25507,7 +26210,7 @@ func (o SwitchLocalPortConfigOutput) PortNetwork() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v SwitchLocalPortConfig) *string { return v.PortNetwork }).(pulumi.StringPtrOutput)
 }
 
-// Only `portAuth`=`dot1x`, reauthentication interval range between 10 and 65535 (default: 3600)
+// Only `portAuth`=`dot1x`, reauthentication interval in seconds, `0` (disables reauthentication) or between 10 and 65535 (default: 3600)
 func (o SwitchLocalPortConfigOutput) ReauthInterval() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v SwitchLocalPortConfig) *string { return v.ReauthInterval }).(pulumi.StringPtrOutput)
 }
@@ -26131,6 +26834,7 @@ func (o SwitchNetworksMapOutput) MapIndex(k pulumi.StringInput) SwitchNetworksOu
 }
 
 type SwitchNetworksMulticast struct {
+	DisablePim *string `pulumi:"disablePim"`
 	// Whether to enable IGMP snooping on this VLAN
 	Enabled *bool `pulumi:"enabled"`
 	// IGMP version. '2' (default, ASM/IGMPv2) / '3' (SSM/IGMPv3)
@@ -26149,6 +26853,7 @@ type SwitchNetworksMulticastInput interface {
 }
 
 type SwitchNetworksMulticastArgs struct {
+	DisablePim pulumi.StringPtrInput `pulumi:"disablePim"`
 	// Whether to enable IGMP snooping on this VLAN
 	Enabled pulumi.BoolPtrInput `pulumi:"enabled"`
 	// IGMP version. '2' (default, ASM/IGMPv2) / '3' (SSM/IGMPv3)
@@ -26232,6 +26937,10 @@ func (o SwitchNetworksMulticastOutput) ToSwitchNetworksMulticastPtrOutputWithCon
 	}).(SwitchNetworksMulticastPtrOutput)
 }
 
+func (o SwitchNetworksMulticastOutput) DisablePim() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SwitchNetworksMulticast) *string { return v.DisablePim }).(pulumi.StringPtrOutput)
+}
+
 // Whether to enable IGMP snooping on this VLAN
 func (o SwitchNetworksMulticastOutput) Enabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v SwitchNetworksMulticast) *bool { return v.Enabled }).(pulumi.BoolPtrOutput)
@@ -26266,6 +26975,15 @@ func (o SwitchNetworksMulticastPtrOutput) Elem() SwitchNetworksMulticastOutput {
 	}).(SwitchNetworksMulticastOutput)
 }
 
+func (o SwitchNetworksMulticastPtrOutput) DisablePim() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *SwitchNetworksMulticast) *string {
+		if v == nil {
+			return nil
+		}
+		return v.DisablePim
+	}).(pulumi.StringPtrOutput)
+}
+
 // Whether to enable IGMP snooping on this VLAN
 func (o SwitchNetworksMulticastPtrOutput) Enabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *SwitchNetworksMulticast) *bool {
@@ -26295,11 +27013,13 @@ type SwitchOobIpConfig struct {
 	Netmask *string `pulumi:"netmask"`
 	// Optional, the network to be used for mgmt
 	Network *string `pulumi:"network"`
+	// Out-of-band management IP configuration override for node1 in an HA cluster
+	Node1 *SwitchOobIpConfigNode1 `pulumi:"node1"`
 	// IP assignment mode for the out-of-band management interface. enum: `dhcp`, `static`.
 	Type *string `pulumi:"type"`
-	// If supported on the platform. If enabled, DNS will be using this routing-instance, too
+	// If supported on the platform. If enabled, DNS will be using this routing-instance, too. EX/Junos switches, user-configurable (default `false`). AOS-CX, driven by the model's OOB mgmt port (true when present) and this field is ignored
 	UseMgmtVrf *bool `pulumi:"useMgmtVrf"`
-	// For host-out traffic (NTP/TACPLUS/RADIUS/SYSLOG/SNMP), if alternative source network/ip is desired
+	// Whether to use `mgmtJunos` for host-out traffic (NTP/TACPLUS/RADIUS/SYSLOG/SNMP), if alternative source network/ip is desired
 	UseMgmtVrfForHostOut *bool `pulumi:"useMgmtVrfForHostOut"`
 }
 
@@ -26323,11 +27043,13 @@ type SwitchOobIpConfigArgs struct {
 	Netmask pulumi.StringPtrInput `pulumi:"netmask"`
 	// Optional, the network to be used for mgmt
 	Network pulumi.StringPtrInput `pulumi:"network"`
+	// Out-of-band management IP configuration override for node1 in an HA cluster
+	Node1 SwitchOobIpConfigNode1PtrInput `pulumi:"node1"`
 	// IP assignment mode for the out-of-band management interface. enum: `dhcp`, `static`.
 	Type pulumi.StringPtrInput `pulumi:"type"`
-	// If supported on the platform. If enabled, DNS will be using this routing-instance, too
+	// If supported on the platform. If enabled, DNS will be using this routing-instance, too. EX/Junos switches, user-configurable (default `false`). AOS-CX, driven by the model's OOB mgmt port (true when present) and this field is ignored
 	UseMgmtVrf pulumi.BoolPtrInput `pulumi:"useMgmtVrf"`
-	// For host-out traffic (NTP/TACPLUS/RADIUS/SYSLOG/SNMP), if alternative source network/ip is desired
+	// Whether to use `mgmtJunos` for host-out traffic (NTP/TACPLUS/RADIUS/SYSLOG/SNMP), if alternative source network/ip is desired
 	UseMgmtVrfForHostOut pulumi.BoolPtrInput `pulumi:"useMgmtVrfForHostOut"`
 }
 
@@ -26428,17 +27150,22 @@ func (o SwitchOobIpConfigOutput) Network() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v SwitchOobIpConfig) *string { return v.Network }).(pulumi.StringPtrOutput)
 }
 
+// Out-of-band management IP configuration override for node1 in an HA cluster
+func (o SwitchOobIpConfigOutput) Node1() SwitchOobIpConfigNode1PtrOutput {
+	return o.ApplyT(func(v SwitchOobIpConfig) *SwitchOobIpConfigNode1 { return v.Node1 }).(SwitchOobIpConfigNode1PtrOutput)
+}
+
 // IP assignment mode for the out-of-band management interface. enum: `dhcp`, `static`.
 func (o SwitchOobIpConfigOutput) Type() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v SwitchOobIpConfig) *string { return v.Type }).(pulumi.StringPtrOutput)
 }
 
-// If supported on the platform. If enabled, DNS will be using this routing-instance, too
+// If supported on the platform. If enabled, DNS will be using this routing-instance, too. EX/Junos switches, user-configurable (default `false`). AOS-CX, driven by the model's OOB mgmt port (true when present) and this field is ignored
 func (o SwitchOobIpConfigOutput) UseMgmtVrf() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v SwitchOobIpConfig) *bool { return v.UseMgmtVrf }).(pulumi.BoolPtrOutput)
 }
 
-// For host-out traffic (NTP/TACPLUS/RADIUS/SYSLOG/SNMP), if alternative source network/ip is desired
+// Whether to use `mgmtJunos` for host-out traffic (NTP/TACPLUS/RADIUS/SYSLOG/SNMP), if alternative source network/ip is desired
 func (o SwitchOobIpConfigOutput) UseMgmtVrfForHostOut() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v SwitchOobIpConfig) *bool { return v.UseMgmtVrfForHostOut }).(pulumi.BoolPtrOutput)
 }
@@ -26507,6 +27234,16 @@ func (o SwitchOobIpConfigPtrOutput) Network() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
+// Out-of-band management IP configuration override for node1 in an HA cluster
+func (o SwitchOobIpConfigPtrOutput) Node1() SwitchOobIpConfigNode1PtrOutput {
+	return o.ApplyT(func(v *SwitchOobIpConfig) *SwitchOobIpConfigNode1 {
+		if v == nil {
+			return nil
+		}
+		return v.Node1
+	}).(SwitchOobIpConfigNode1PtrOutput)
+}
+
 // IP assignment mode for the out-of-band management interface. enum: `dhcp`, `static`.
 func (o SwitchOobIpConfigPtrOutput) Type() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *SwitchOobIpConfig) *string {
@@ -26517,7 +27254,7 @@ func (o SwitchOobIpConfigPtrOutput) Type() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// If supported on the platform. If enabled, DNS will be using this routing-instance, too
+// If supported on the platform. If enabled, DNS will be using this routing-instance, too. EX/Junos switches, user-configurable (default `false`). AOS-CX, driven by the model's OOB mgmt port (true when present) and this field is ignored
 func (o SwitchOobIpConfigPtrOutput) UseMgmtVrf() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *SwitchOobIpConfig) *bool {
 		if v == nil {
@@ -26527,9 +27264,260 @@ func (o SwitchOobIpConfigPtrOutput) UseMgmtVrf() pulumi.BoolPtrOutput {
 	}).(pulumi.BoolPtrOutput)
 }
 
-// For host-out traffic (NTP/TACPLUS/RADIUS/SYSLOG/SNMP), if alternative source network/ip is desired
+// Whether to use `mgmtJunos` for host-out traffic (NTP/TACPLUS/RADIUS/SYSLOG/SNMP), if alternative source network/ip is desired
 func (o SwitchOobIpConfigPtrOutput) UseMgmtVrfForHostOut() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *SwitchOobIpConfig) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.UseMgmtVrfForHostOut
+	}).(pulumi.BoolPtrOutput)
+}
+
+type SwitchOobIpConfigNode1 struct {
+	// Default gateway for the node1 out-of-band management interface when `type`==`static`
+	Gateway *string `pulumi:"gateway"`
+	// Static IPv4 address for the node1 out-of-band management interface when `type`==`static`
+	Ip *string `pulumi:"ip"`
+	// Used only if `subnet` is not specified in `networks`
+	Netmask *string `pulumi:"netmask"`
+	// Optional, the network to be used for mgmt
+	Network *string `pulumi:"network"`
+	// IP assignment mode for the node1 out-of-band management interface. enum: `dhcp`, `static`.
+	Type *string `pulumi:"type"`
+	// If supported on the platform. If enabled, DNS will be using this routing-instance, too. Ignored on AOS-CX
+	UseMgmtVrf *bool `pulumi:"useMgmtVrf"`
+	// Whether to use `mgmtJunos` for host-out traffic (NTP/TACPLUS/RADIUS/SYSLOG/SNMP), if alternative source network/ip is desired
+	UseMgmtVrfForHostOut *bool `pulumi:"useMgmtVrfForHostOut"`
+}
+
+// SwitchOobIpConfigNode1Input is an input type that accepts SwitchOobIpConfigNode1Args and SwitchOobIpConfigNode1Output values.
+// You can construct a concrete instance of `SwitchOobIpConfigNode1Input` via:
+//
+//	SwitchOobIpConfigNode1Args{...}
+type SwitchOobIpConfigNode1Input interface {
+	pulumi.Input
+
+	ToSwitchOobIpConfigNode1Output() SwitchOobIpConfigNode1Output
+	ToSwitchOobIpConfigNode1OutputWithContext(context.Context) SwitchOobIpConfigNode1Output
+}
+
+type SwitchOobIpConfigNode1Args struct {
+	// Default gateway for the node1 out-of-band management interface when `type`==`static`
+	Gateway pulumi.StringPtrInput `pulumi:"gateway"`
+	// Static IPv4 address for the node1 out-of-band management interface when `type`==`static`
+	Ip pulumi.StringPtrInput `pulumi:"ip"`
+	// Used only if `subnet` is not specified in `networks`
+	Netmask pulumi.StringPtrInput `pulumi:"netmask"`
+	// Optional, the network to be used for mgmt
+	Network pulumi.StringPtrInput `pulumi:"network"`
+	// IP assignment mode for the node1 out-of-band management interface. enum: `dhcp`, `static`.
+	Type pulumi.StringPtrInput `pulumi:"type"`
+	// If supported on the platform. If enabled, DNS will be using this routing-instance, too. Ignored on AOS-CX
+	UseMgmtVrf pulumi.BoolPtrInput `pulumi:"useMgmtVrf"`
+	// Whether to use `mgmtJunos` for host-out traffic (NTP/TACPLUS/RADIUS/SYSLOG/SNMP), if alternative source network/ip is desired
+	UseMgmtVrfForHostOut pulumi.BoolPtrInput `pulumi:"useMgmtVrfForHostOut"`
+}
+
+func (SwitchOobIpConfigNode1Args) ElementType() reflect.Type {
+	return reflect.TypeOf((*SwitchOobIpConfigNode1)(nil)).Elem()
+}
+
+func (i SwitchOobIpConfigNode1Args) ToSwitchOobIpConfigNode1Output() SwitchOobIpConfigNode1Output {
+	return i.ToSwitchOobIpConfigNode1OutputWithContext(context.Background())
+}
+
+func (i SwitchOobIpConfigNode1Args) ToSwitchOobIpConfigNode1OutputWithContext(ctx context.Context) SwitchOobIpConfigNode1Output {
+	return pulumi.ToOutputWithContext(ctx, i).(SwitchOobIpConfigNode1Output)
+}
+
+func (i SwitchOobIpConfigNode1Args) ToSwitchOobIpConfigNode1PtrOutput() SwitchOobIpConfigNode1PtrOutput {
+	return i.ToSwitchOobIpConfigNode1PtrOutputWithContext(context.Background())
+}
+
+func (i SwitchOobIpConfigNode1Args) ToSwitchOobIpConfigNode1PtrOutputWithContext(ctx context.Context) SwitchOobIpConfigNode1PtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SwitchOobIpConfigNode1Output).ToSwitchOobIpConfigNode1PtrOutputWithContext(ctx)
+}
+
+// SwitchOobIpConfigNode1PtrInput is an input type that accepts SwitchOobIpConfigNode1Args, SwitchOobIpConfigNode1Ptr and SwitchOobIpConfigNode1PtrOutput values.
+// You can construct a concrete instance of `SwitchOobIpConfigNode1PtrInput` via:
+//
+//	        SwitchOobIpConfigNode1Args{...}
+//
+//	or:
+//
+//	        nil
+type SwitchOobIpConfigNode1PtrInput interface {
+	pulumi.Input
+
+	ToSwitchOobIpConfigNode1PtrOutput() SwitchOobIpConfigNode1PtrOutput
+	ToSwitchOobIpConfigNode1PtrOutputWithContext(context.Context) SwitchOobIpConfigNode1PtrOutput
+}
+
+type switchOobIpConfigNode1PtrType SwitchOobIpConfigNode1Args
+
+func SwitchOobIpConfigNode1Ptr(v *SwitchOobIpConfigNode1Args) SwitchOobIpConfigNode1PtrInput {
+	return (*switchOobIpConfigNode1PtrType)(v)
+}
+
+func (*switchOobIpConfigNode1PtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**SwitchOobIpConfigNode1)(nil)).Elem()
+}
+
+func (i *switchOobIpConfigNode1PtrType) ToSwitchOobIpConfigNode1PtrOutput() SwitchOobIpConfigNode1PtrOutput {
+	return i.ToSwitchOobIpConfigNode1PtrOutputWithContext(context.Background())
+}
+
+func (i *switchOobIpConfigNode1PtrType) ToSwitchOobIpConfigNode1PtrOutputWithContext(ctx context.Context) SwitchOobIpConfigNode1PtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SwitchOobIpConfigNode1PtrOutput)
+}
+
+type SwitchOobIpConfigNode1Output struct{ *pulumi.OutputState }
+
+func (SwitchOobIpConfigNode1Output) ElementType() reflect.Type {
+	return reflect.TypeOf((*SwitchOobIpConfigNode1)(nil)).Elem()
+}
+
+func (o SwitchOobIpConfigNode1Output) ToSwitchOobIpConfigNode1Output() SwitchOobIpConfigNode1Output {
+	return o
+}
+
+func (o SwitchOobIpConfigNode1Output) ToSwitchOobIpConfigNode1OutputWithContext(ctx context.Context) SwitchOobIpConfigNode1Output {
+	return o
+}
+
+func (o SwitchOobIpConfigNode1Output) ToSwitchOobIpConfigNode1PtrOutput() SwitchOobIpConfigNode1PtrOutput {
+	return o.ToSwitchOobIpConfigNode1PtrOutputWithContext(context.Background())
+}
+
+func (o SwitchOobIpConfigNode1Output) ToSwitchOobIpConfigNode1PtrOutputWithContext(ctx context.Context) SwitchOobIpConfigNode1PtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v SwitchOobIpConfigNode1) *SwitchOobIpConfigNode1 {
+		return &v
+	}).(SwitchOobIpConfigNode1PtrOutput)
+}
+
+// Default gateway for the node1 out-of-band management interface when `type`==`static`
+func (o SwitchOobIpConfigNode1Output) Gateway() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SwitchOobIpConfigNode1) *string { return v.Gateway }).(pulumi.StringPtrOutput)
+}
+
+// Static IPv4 address for the node1 out-of-band management interface when `type`==`static`
+func (o SwitchOobIpConfigNode1Output) Ip() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SwitchOobIpConfigNode1) *string { return v.Ip }).(pulumi.StringPtrOutput)
+}
+
+// Used only if `subnet` is not specified in `networks`
+func (o SwitchOobIpConfigNode1Output) Netmask() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SwitchOobIpConfigNode1) *string { return v.Netmask }).(pulumi.StringPtrOutput)
+}
+
+// Optional, the network to be used for mgmt
+func (o SwitchOobIpConfigNode1Output) Network() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SwitchOobIpConfigNode1) *string { return v.Network }).(pulumi.StringPtrOutput)
+}
+
+// IP assignment mode for the node1 out-of-band management interface. enum: `dhcp`, `static`.
+func (o SwitchOobIpConfigNode1Output) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SwitchOobIpConfigNode1) *string { return v.Type }).(pulumi.StringPtrOutput)
+}
+
+// If supported on the platform. If enabled, DNS will be using this routing-instance, too. Ignored on AOS-CX
+func (o SwitchOobIpConfigNode1Output) UseMgmtVrf() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v SwitchOobIpConfigNode1) *bool { return v.UseMgmtVrf }).(pulumi.BoolPtrOutput)
+}
+
+// Whether to use `mgmtJunos` for host-out traffic (NTP/TACPLUS/RADIUS/SYSLOG/SNMP), if alternative source network/ip is desired
+func (o SwitchOobIpConfigNode1Output) UseMgmtVrfForHostOut() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v SwitchOobIpConfigNode1) *bool { return v.UseMgmtVrfForHostOut }).(pulumi.BoolPtrOutput)
+}
+
+type SwitchOobIpConfigNode1PtrOutput struct{ *pulumi.OutputState }
+
+func (SwitchOobIpConfigNode1PtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**SwitchOobIpConfigNode1)(nil)).Elem()
+}
+
+func (o SwitchOobIpConfigNode1PtrOutput) ToSwitchOobIpConfigNode1PtrOutput() SwitchOobIpConfigNode1PtrOutput {
+	return o
+}
+
+func (o SwitchOobIpConfigNode1PtrOutput) ToSwitchOobIpConfigNode1PtrOutputWithContext(ctx context.Context) SwitchOobIpConfigNode1PtrOutput {
+	return o
+}
+
+func (o SwitchOobIpConfigNode1PtrOutput) Elem() SwitchOobIpConfigNode1Output {
+	return o.ApplyT(func(v *SwitchOobIpConfigNode1) SwitchOobIpConfigNode1 {
+		if v != nil {
+			return *v
+		}
+		var ret SwitchOobIpConfigNode1
+		return ret
+	}).(SwitchOobIpConfigNode1Output)
+}
+
+// Default gateway for the node1 out-of-band management interface when `type`==`static`
+func (o SwitchOobIpConfigNode1PtrOutput) Gateway() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *SwitchOobIpConfigNode1) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Gateway
+	}).(pulumi.StringPtrOutput)
+}
+
+// Static IPv4 address for the node1 out-of-band management interface when `type`==`static`
+func (o SwitchOobIpConfigNode1PtrOutput) Ip() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *SwitchOobIpConfigNode1) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Ip
+	}).(pulumi.StringPtrOutput)
+}
+
+// Used only if `subnet` is not specified in `networks`
+func (o SwitchOobIpConfigNode1PtrOutput) Netmask() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *SwitchOobIpConfigNode1) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Netmask
+	}).(pulumi.StringPtrOutput)
+}
+
+// Optional, the network to be used for mgmt
+func (o SwitchOobIpConfigNode1PtrOutput) Network() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *SwitchOobIpConfigNode1) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Network
+	}).(pulumi.StringPtrOutput)
+}
+
+// IP assignment mode for the node1 out-of-band management interface. enum: `dhcp`, `static`.
+func (o SwitchOobIpConfigNode1PtrOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *SwitchOobIpConfigNode1) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Type
+	}).(pulumi.StringPtrOutput)
+}
+
+// If supported on the platform. If enabled, DNS will be using this routing-instance, too. Ignored on AOS-CX
+func (o SwitchOobIpConfigNode1PtrOutput) UseMgmtVrf() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *SwitchOobIpConfigNode1) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.UseMgmtVrf
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Whether to use `mgmtJunos` for host-out traffic (NTP/TACPLUS/RADIUS/SYSLOG/SNMP), if alternative source network/ip is desired
+func (o SwitchOobIpConfigNode1PtrOutput) UseMgmtVrfForHostOut() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *SwitchOobIpConfigNode1) *bool {
 		if v == nil {
 			return nil
 		}
@@ -27905,6 +28893,8 @@ type SwitchPortUsages struct {
 	InterIsolationNetworkLink *bool `pulumi:"interIsolationNetworkLink"`
 	// Only if `mode`!=`dynamic`. `interSwitchLink` is used together with `isolation` under networks. NOTE: `interSwitchLink` works only between Juniper devices. This has to be applied to both ports connected together
 	InterSwitchLink *bool `pulumi:"interSwitchLink"`
+	// When `portAuth`==`dot1x`, enabling no-mac-table-binding keeps the authentication session active even after the client MAC ages out of the Ethernet switching table. Default is false
+	KeepSessionForIdleClient *bool `pulumi:"keepSessionForIdleClient"`
 	// Only if `mode`!=`dynamic` and `enableMacAuth`==`true`
 	MacAuthOnly *bool `pulumi:"macAuthOnly"`
 	// Only if `mode`!=`dynamic` + `enableMacAuth`==`true` + `macAuthOnly`==`false`, dot1x will be given priority then mac_auth. Enable this to prefer macAuth over dot1x.
@@ -27913,6 +28903,8 @@ type SwitchPortUsages struct {
 	MacAuthProtocol *string `pulumi:"macAuthProtocol"`
 	// Only if `mode`!=`dynamic` max number of mac addresses, default is 0 for unlimited, otherwise range is 1 to 16383 (upper bound constrained by platform)
 	MacLimit *string `pulumi:"macLimit"`
+	// For a bridged-overlay fabric (no PIM/eOISM), flag a port (ESI-LAG or plain trunk) that faces an external PIM router. Every multicast-enabled network carried on the port gets `igmp-snooping <vlan> interface <intf> multicast-router-interface`, so IGMP reports and multicast traffic forward toward that external router
+	McastRouterLink *bool `pulumi:"mcastRouterLink"`
 	// Switching mode for this port usage. enum: `access`, `dynamic`, `inet`, `trunk`.
 	Mode *string `pulumi:"mode"`
 	// Only if `mode`!=`dynamic` media maximum transmission unit (MTU) is the largest data unit that can be forwarded without fragmentation. Value between 256 and 9216, default value is 1514.
@@ -27933,7 +28925,7 @@ type SwitchPortUsages struct {
 	PortAuth *string `pulumi:"portAuth"`
 	// Only if `mode`!=`dynamic`. Native network/vlan for untagged traffic
 	PortNetwork *string `pulumi:"portNetwork"`
-	// Only if `mode`!=`dynamic` and `portAuth`=`dot1x` reauthentication interval range between 10 and 65535 (default: 3600)
+	// Only if `mode`!=`dynamic` and `portAuth`=`dot1x` reauthentication interval in seconds, `0` (disables reauthentication) or between 10 and 65535 (default: 3600)
 	ReauthInterval *string `pulumi:"reauthInterval"`
 	// Only if `mode`==`dynamic`. Condition that resets a dynamic port to the default port usage. enum: `linkDown`, `none`.
 	ResetDefaultWhen *string `pulumi:"resetDefaultWhen"`
@@ -28011,6 +29003,8 @@ type SwitchPortUsagesArgs struct {
 	InterIsolationNetworkLink pulumi.BoolPtrInput `pulumi:"interIsolationNetworkLink"`
 	// Only if `mode`!=`dynamic`. `interSwitchLink` is used together with `isolation` under networks. NOTE: `interSwitchLink` works only between Juniper devices. This has to be applied to both ports connected together
 	InterSwitchLink pulumi.BoolPtrInput `pulumi:"interSwitchLink"`
+	// When `portAuth`==`dot1x`, enabling no-mac-table-binding keeps the authentication session active even after the client MAC ages out of the Ethernet switching table. Default is false
+	KeepSessionForIdleClient pulumi.BoolPtrInput `pulumi:"keepSessionForIdleClient"`
 	// Only if `mode`!=`dynamic` and `enableMacAuth`==`true`
 	MacAuthOnly pulumi.BoolPtrInput `pulumi:"macAuthOnly"`
 	// Only if `mode`!=`dynamic` + `enableMacAuth`==`true` + `macAuthOnly`==`false`, dot1x will be given priority then mac_auth. Enable this to prefer macAuth over dot1x.
@@ -28019,6 +29013,8 @@ type SwitchPortUsagesArgs struct {
 	MacAuthProtocol pulumi.StringPtrInput `pulumi:"macAuthProtocol"`
 	// Only if `mode`!=`dynamic` max number of mac addresses, default is 0 for unlimited, otherwise range is 1 to 16383 (upper bound constrained by platform)
 	MacLimit pulumi.StringPtrInput `pulumi:"macLimit"`
+	// For a bridged-overlay fabric (no PIM/eOISM), flag a port (ESI-LAG or plain trunk) that faces an external PIM router. Every multicast-enabled network carried on the port gets `igmp-snooping <vlan> interface <intf> multicast-router-interface`, so IGMP reports and multicast traffic forward toward that external router
+	McastRouterLink pulumi.BoolPtrInput `pulumi:"mcastRouterLink"`
 	// Switching mode for this port usage. enum: `access`, `dynamic`, `inet`, `trunk`.
 	Mode pulumi.StringPtrInput `pulumi:"mode"`
 	// Only if `mode`!=`dynamic` media maximum transmission unit (MTU) is the largest data unit that can be forwarded without fragmentation. Value between 256 and 9216, default value is 1514.
@@ -28039,7 +29035,7 @@ type SwitchPortUsagesArgs struct {
 	PortAuth pulumi.StringPtrInput `pulumi:"portAuth"`
 	// Only if `mode`!=`dynamic`. Native network/vlan for untagged traffic
 	PortNetwork pulumi.StringPtrInput `pulumi:"portNetwork"`
-	// Only if `mode`!=`dynamic` and `portAuth`=`dot1x` reauthentication interval range between 10 and 65535 (default: 3600)
+	// Only if `mode`!=`dynamic` and `portAuth`=`dot1x` reauthentication interval in seconds, `0` (disables reauthentication) or between 10 and 65535 (default: 3600)
 	ReauthInterval pulumi.StringPtrInput `pulumi:"reauthInterval"`
 	// Only if `mode`==`dynamic`. Condition that resets a dynamic port to the default port usage. enum: `linkDown`, `none`.
 	ResetDefaultWhen pulumi.StringPtrInput `pulumi:"resetDefaultWhen"`
@@ -28207,6 +29203,11 @@ func (o SwitchPortUsagesOutput) InterSwitchLink() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v SwitchPortUsages) *bool { return v.InterSwitchLink }).(pulumi.BoolPtrOutput)
 }
 
+// When `portAuth`==`dot1x`, enabling no-mac-table-binding keeps the authentication session active even after the client MAC ages out of the Ethernet switching table. Default is false
+func (o SwitchPortUsagesOutput) KeepSessionForIdleClient() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v SwitchPortUsages) *bool { return v.KeepSessionForIdleClient }).(pulumi.BoolPtrOutput)
+}
+
 // Only if `mode`!=`dynamic` and `enableMacAuth`==`true`
 func (o SwitchPortUsagesOutput) MacAuthOnly() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v SwitchPortUsages) *bool { return v.MacAuthOnly }).(pulumi.BoolPtrOutput)
@@ -28225,6 +29226,11 @@ func (o SwitchPortUsagesOutput) MacAuthProtocol() pulumi.StringPtrOutput {
 // Only if `mode`!=`dynamic` max number of mac addresses, default is 0 for unlimited, otherwise range is 1 to 16383 (upper bound constrained by platform)
 func (o SwitchPortUsagesOutput) MacLimit() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v SwitchPortUsages) *string { return v.MacLimit }).(pulumi.StringPtrOutput)
+}
+
+// For a bridged-overlay fabric (no PIM/eOISM), flag a port (ESI-LAG or plain trunk) that faces an external PIM router. Every multicast-enabled network carried on the port gets `igmp-snooping <vlan> interface <intf> multicast-router-interface`, so IGMP reports and multicast traffic forward toward that external router
+func (o SwitchPortUsagesOutput) McastRouterLink() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v SwitchPortUsages) *bool { return v.McastRouterLink }).(pulumi.BoolPtrOutput)
 }
 
 // Switching mode for this port usage. enum: `access`, `dynamic`, `inet`, `trunk`.
@@ -28277,7 +29283,7 @@ func (o SwitchPortUsagesOutput) PortNetwork() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v SwitchPortUsages) *string { return v.PortNetwork }).(pulumi.StringPtrOutput)
 }
 
-// Only if `mode`!=`dynamic` and `portAuth`=`dot1x` reauthentication interval range between 10 and 65535 (default: 3600)
+// Only if `mode`!=`dynamic` and `portAuth`=`dot1x` reauthentication interval in seconds, `0` (disables reauthentication) or between 10 and 65535 (default: 3600)
 func (o SwitchPortUsagesOutput) ReauthInterval() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v SwitchPortUsages) *string { return v.ReauthInterval }).(pulumi.StringPtrOutput)
 }
@@ -28775,6 +29781,8 @@ type SwitchRadiusConfig struct {
 	FastDot1xTimers *bool `pulumi:"fastDot1xTimers"`
 	// Use `network`or `sourceIp`. Which network the RADIUS server resides, if there's static IP for this network, we'd use it as source-ip
 	Network *string `pulumi:"network"`
+	// By default, when a hostname is used for RADIUS, the hostname is resolved into an IP when generating configs, and failures to resolve prevent the config from being pushed. Set to `true` to not resolve the RADIUS hostname
+	NoResolveRadiusHostname *bool `pulumi:"noResolveRadiusHostname"`
 	// Use `network` or `sourceIp`. Explicit source IP address for RADIUS traffic
 	SourceIp *string `pulumi:"sourceIp"`
 }
@@ -28813,6 +29821,8 @@ type SwitchRadiusConfigArgs struct {
 	FastDot1xTimers pulumi.BoolPtrInput `pulumi:"fastDot1xTimers"`
 	// Use `network`or `sourceIp`. Which network the RADIUS server resides, if there's static IP for this network, we'd use it as source-ip
 	Network pulumi.StringPtrInput `pulumi:"network"`
+	// By default, when a hostname is used for RADIUS, the hostname is resolved into an IP when generating configs, and failures to resolve prevent the config from being pushed. Set to `true` to not resolve the RADIUS hostname
+	NoResolveRadiusHostname pulumi.BoolPtrInput `pulumi:"noResolveRadiusHostname"`
 	// Use `network` or `sourceIp`. Explicit source IP address for RADIUS traffic
 	SourceIp pulumi.StringPtrInput `pulumi:"sourceIp"`
 }
@@ -28947,6 +29957,11 @@ func (o SwitchRadiusConfigOutput) FastDot1xTimers() pulumi.BoolPtrOutput {
 // Use `network`or `sourceIp`. Which network the RADIUS server resides, if there's static IP for this network, we'd use it as source-ip
 func (o SwitchRadiusConfigOutput) Network() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v SwitchRadiusConfig) *string { return v.Network }).(pulumi.StringPtrOutput)
+}
+
+// By default, when a hostname is used for RADIUS, the hostname is resolved into an IP when generating configs, and failures to resolve prevent the config from being pushed. Set to `true` to not resolve the RADIUS hostname
+func (o SwitchRadiusConfigOutput) NoResolveRadiusHostname() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v SwitchRadiusConfig) *bool { return v.NoResolveRadiusHostname }).(pulumi.BoolPtrOutput)
 }
 
 // Use `network` or `sourceIp`. Explicit source IP address for RADIUS traffic
@@ -29086,6 +30101,16 @@ func (o SwitchRadiusConfigPtrOutput) Network() pulumi.StringPtrOutput {
 		}
 		return v.Network
 	}).(pulumi.StringPtrOutput)
+}
+
+// By default, when a hostname is used for RADIUS, the hostname is resolved into an IP when generating configs, and failures to resolve prevent the config from being pushed. Set to `true` to not resolve the RADIUS hostname
+func (o SwitchRadiusConfigPtrOutput) NoResolveRadiusHostname() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *SwitchRadiusConfig) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.NoResolveRadiusHostname
+	}).(pulumi.BoolPtrOutput)
 }
 
 // Use `network` or `sourceIp`. Explicit source IP address for RADIUS traffic
@@ -31476,6 +32501,8 @@ type SwitchRoutingPoliciesTermMatching struct {
 	Prefixes []string `pulumi:"prefixes"`
 	// enum: `bgp`, `direct`, `evpn`, `ospf`, `static`
 	Protocols []string `pulumi:"protocols"`
+	// Optional route-tag values to match (1-4294967295), supported on AOS-CX. A route matches when its tag is any value in this list. `extra_routes.tag` remains a scalar integer that sets the tag on a static route
+	Tags []int `pulumi:"tags"`
 }
 
 // SwitchRoutingPoliciesTermMatchingInput is an input type that accepts SwitchRoutingPoliciesTermMatchingArgs and SwitchRoutingPoliciesTermMatchingOutput values.
@@ -31498,6 +32525,8 @@ type SwitchRoutingPoliciesTermMatchingArgs struct {
 	Prefixes pulumi.StringArrayInput `pulumi:"prefixes"`
 	// enum: `bgp`, `direct`, `evpn`, `ospf`, `static`
 	Protocols pulumi.StringArrayInput `pulumi:"protocols"`
+	// Optional route-tag values to match (1-4294967295), supported on AOS-CX. A route matches when its tag is any value in this list. `extra_routes.tag` remains a scalar integer that sets the tag on a static route
+	Tags pulumi.IntArrayInput `pulumi:"tags"`
 }
 
 func (SwitchRoutingPoliciesTermMatchingArgs) ElementType() reflect.Type {
@@ -31597,6 +32626,11 @@ func (o SwitchRoutingPoliciesTermMatchingOutput) Protocols() pulumi.StringArrayO
 	return o.ApplyT(func(v SwitchRoutingPoliciesTermMatching) []string { return v.Protocols }).(pulumi.StringArrayOutput)
 }
 
+// Optional route-tag values to match (1-4294967295), supported on AOS-CX. A route matches when its tag is any value in this list. `extra_routes.tag` remains a scalar integer that sets the tag on a static route
+func (o SwitchRoutingPoliciesTermMatchingOutput) Tags() pulumi.IntArrayOutput {
+	return o.ApplyT(func(v SwitchRoutingPoliciesTermMatching) []int { return v.Tags }).(pulumi.IntArrayOutput)
+}
+
 type SwitchRoutingPoliciesTermMatchingPtrOutput struct{ *pulumi.OutputState }
 
 func (SwitchRoutingPoliciesTermMatchingPtrOutput) ElementType() reflect.Type {
@@ -31659,6 +32693,16 @@ func (o SwitchRoutingPoliciesTermMatchingPtrOutput) Protocols() pulumi.StringArr
 		}
 		return v.Protocols
 	}).(pulumi.StringArrayOutput)
+}
+
+// Optional route-tag values to match (1-4294967295), supported on AOS-CX. A route matches when its tag is any value in this list. `extra_routes.tag` remains a scalar integer that sets the tag on a static route
+func (o SwitchRoutingPoliciesTermMatchingPtrOutput) Tags() pulumi.IntArrayOutput {
+	return o.ApplyT(func(v *SwitchRoutingPoliciesTermMatching) []int {
+		if v == nil {
+			return nil
+		}
+		return v.Tags
+	}).(pulumi.IntArrayOutput)
 }
 
 type SwitchSnmpConfig struct {
@@ -34428,6 +35472,8 @@ type SwitchSwitchMgmt struct {
 	DhcpOptionFqdn *bool `pulumi:"dhcpOptionFqdn"`
 	// Whether to suppress alarms when the switch out-of-band management interface is down
 	DisableOobDownAlarm *bool `pulumi:"disableOobDownAlarm"`
+	// Alarm before a switch forwarding table (MAC, routes, next-hops) fills up, instead of silently dropping traffic
+	EnableHwResourceMonitor *bool `pulumi:"enableHwResourceMonitor"`
 	// Whether FIPS mode is enabled on the switch
 	FipsEnabled *bool `pulumi:"fipsEnabled"`
 	// Local switch user accounts keyed by username
@@ -34474,6 +35520,8 @@ type SwitchSwitchMgmtArgs struct {
 	DhcpOptionFqdn pulumi.BoolPtrInput `pulumi:"dhcpOptionFqdn"`
 	// Whether to suppress alarms when the switch out-of-band management interface is down
 	DisableOobDownAlarm pulumi.BoolPtrInput `pulumi:"disableOobDownAlarm"`
+	// Alarm before a switch forwarding table (MAC, routes, next-hops) fills up, instead of silently dropping traffic
+	EnableHwResourceMonitor pulumi.BoolPtrInput `pulumi:"enableHwResourceMonitor"`
 	// Whether FIPS mode is enabled on the switch
 	FipsEnabled pulumi.BoolPtrInput `pulumi:"fipsEnabled"`
 	// Local switch user accounts keyed by username
@@ -34601,6 +35649,11 @@ func (o SwitchSwitchMgmtOutput) DhcpOptionFqdn() pulumi.BoolPtrOutput {
 // Whether to suppress alarms when the switch out-of-band management interface is down
 func (o SwitchSwitchMgmtOutput) DisableOobDownAlarm() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v SwitchSwitchMgmt) *bool { return v.DisableOobDownAlarm }).(pulumi.BoolPtrOutput)
+}
+
+// Alarm before a switch forwarding table (MAC, routes, next-hops) fills up, instead of silently dropping traffic
+func (o SwitchSwitchMgmtOutput) EnableHwResourceMonitor() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v SwitchSwitchMgmt) *bool { return v.EnableHwResourceMonitor }).(pulumi.BoolPtrOutput)
 }
 
 // Whether FIPS mode is enabled on the switch
@@ -34734,6 +35787,16 @@ func (o SwitchSwitchMgmtPtrOutput) DisableOobDownAlarm() pulumi.BoolPtrOutput {
 			return nil
 		}
 		return v.DisableOobDownAlarm
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Alarm before a switch forwarding table (MAC, routes, next-hops) fills up, instead of silently dropping traffic
+func (o SwitchSwitchMgmtPtrOutput) EnableHwResourceMonitor() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *SwitchSwitchMgmt) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.EnableHwResourceMonitor
 	}).(pulumi.BoolPtrOutput)
 }
 
@@ -36372,6 +37435,8 @@ func (o SwitchVirtualChassisMemberArrayOutput) Index(i pulumi.IntInput) SwitchVi
 type SwitchVrfConfig struct {
 	// Whether to enable VRF (when supported on the device)
 	Enabled *bool `pulumi:"enabled"`
+	// Per-device settings for each VRF instance. Property key is the VRF instance name
+	Vrfs map[string]SwitchVrfConfigVrfs `pulumi:"vrfs"`
 }
 
 // SwitchVrfConfigInput is an input type that accepts SwitchVrfConfigArgs and SwitchVrfConfigOutput values.
@@ -36388,6 +37453,8 @@ type SwitchVrfConfigInput interface {
 type SwitchVrfConfigArgs struct {
 	// Whether to enable VRF (when supported on the device)
 	Enabled pulumi.BoolPtrInput `pulumi:"enabled"`
+	// Per-device settings for each VRF instance. Property key is the VRF instance name
+	Vrfs SwitchVrfConfigVrfsMapInput `pulumi:"vrfs"`
 }
 
 func (SwitchVrfConfigArgs) ElementType() reflect.Type {
@@ -36472,6 +37539,11 @@ func (o SwitchVrfConfigOutput) Enabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v SwitchVrfConfig) *bool { return v.Enabled }).(pulumi.BoolPtrOutput)
 }
 
+// Per-device settings for each VRF instance. Property key is the VRF instance name
+func (o SwitchVrfConfigOutput) Vrfs() SwitchVrfConfigVrfsMapOutput {
+	return o.ApplyT(func(v SwitchVrfConfig) map[string]SwitchVrfConfigVrfs { return v.Vrfs }).(SwitchVrfConfigVrfsMapOutput)
+}
+
 type SwitchVrfConfigPtrOutput struct{ *pulumi.OutputState }
 
 func (SwitchVrfConfigPtrOutput) ElementType() reflect.Type {
@@ -36504,6 +37576,113 @@ func (o SwitchVrfConfigPtrOutput) Enabled() pulumi.BoolPtrOutput {
 		}
 		return v.Enabled
 	}).(pulumi.BoolPtrOutput)
+}
+
+// Per-device settings for each VRF instance. Property key is the VRF instance name
+func (o SwitchVrfConfigPtrOutput) Vrfs() SwitchVrfConfigVrfsMapOutput {
+	return o.ApplyT(func(v *SwitchVrfConfig) map[string]SwitchVrfConfigVrfs {
+		if v == nil {
+			return nil
+		}
+		return v.Vrfs
+	}).(SwitchVrfConfigVrfsMapOutput)
+}
+
+type SwitchVrfConfigVrfs struct {
+	// Per-device, per-VRF loopback (`lo0.<vrf_idx>`) IP address in the VRF routing-instance (non-EVPN; in EVPN these are auto-assigned via `evpnAutoLoopbackSubnet`). The master VRF uses `routerId`
+	LoopbackIp *string `pulumi:"loopbackIp"`
+}
+
+// SwitchVrfConfigVrfsInput is an input type that accepts SwitchVrfConfigVrfsArgs and SwitchVrfConfigVrfsOutput values.
+// You can construct a concrete instance of `SwitchVrfConfigVrfsInput` via:
+//
+//	SwitchVrfConfigVrfsArgs{...}
+type SwitchVrfConfigVrfsInput interface {
+	pulumi.Input
+
+	ToSwitchVrfConfigVrfsOutput() SwitchVrfConfigVrfsOutput
+	ToSwitchVrfConfigVrfsOutputWithContext(context.Context) SwitchVrfConfigVrfsOutput
+}
+
+type SwitchVrfConfigVrfsArgs struct {
+	// Per-device, per-VRF loopback (`lo0.<vrf_idx>`) IP address in the VRF routing-instance (non-EVPN; in EVPN these are auto-assigned via `evpnAutoLoopbackSubnet`). The master VRF uses `routerId`
+	LoopbackIp pulumi.StringPtrInput `pulumi:"loopbackIp"`
+}
+
+func (SwitchVrfConfigVrfsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*SwitchVrfConfigVrfs)(nil)).Elem()
+}
+
+func (i SwitchVrfConfigVrfsArgs) ToSwitchVrfConfigVrfsOutput() SwitchVrfConfigVrfsOutput {
+	return i.ToSwitchVrfConfigVrfsOutputWithContext(context.Background())
+}
+
+func (i SwitchVrfConfigVrfsArgs) ToSwitchVrfConfigVrfsOutputWithContext(ctx context.Context) SwitchVrfConfigVrfsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SwitchVrfConfigVrfsOutput)
+}
+
+// SwitchVrfConfigVrfsMapInput is an input type that accepts SwitchVrfConfigVrfsMap and SwitchVrfConfigVrfsMapOutput values.
+// You can construct a concrete instance of `SwitchVrfConfigVrfsMapInput` via:
+//
+//	SwitchVrfConfigVrfsMap{ "key": SwitchVrfConfigVrfsArgs{...} }
+type SwitchVrfConfigVrfsMapInput interface {
+	pulumi.Input
+
+	ToSwitchVrfConfigVrfsMapOutput() SwitchVrfConfigVrfsMapOutput
+	ToSwitchVrfConfigVrfsMapOutputWithContext(context.Context) SwitchVrfConfigVrfsMapOutput
+}
+
+type SwitchVrfConfigVrfsMap map[string]SwitchVrfConfigVrfsInput
+
+func (SwitchVrfConfigVrfsMap) ElementType() reflect.Type {
+	return reflect.TypeOf((*map[string]SwitchVrfConfigVrfs)(nil)).Elem()
+}
+
+func (i SwitchVrfConfigVrfsMap) ToSwitchVrfConfigVrfsMapOutput() SwitchVrfConfigVrfsMapOutput {
+	return i.ToSwitchVrfConfigVrfsMapOutputWithContext(context.Background())
+}
+
+func (i SwitchVrfConfigVrfsMap) ToSwitchVrfConfigVrfsMapOutputWithContext(ctx context.Context) SwitchVrfConfigVrfsMapOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SwitchVrfConfigVrfsMapOutput)
+}
+
+type SwitchVrfConfigVrfsOutput struct{ *pulumi.OutputState }
+
+func (SwitchVrfConfigVrfsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*SwitchVrfConfigVrfs)(nil)).Elem()
+}
+
+func (o SwitchVrfConfigVrfsOutput) ToSwitchVrfConfigVrfsOutput() SwitchVrfConfigVrfsOutput {
+	return o
+}
+
+func (o SwitchVrfConfigVrfsOutput) ToSwitchVrfConfigVrfsOutputWithContext(ctx context.Context) SwitchVrfConfigVrfsOutput {
+	return o
+}
+
+// Per-device, per-VRF loopback (`lo0.<vrf_idx>`) IP address in the VRF routing-instance (non-EVPN; in EVPN these are auto-assigned via `evpnAutoLoopbackSubnet`). The master VRF uses `routerId`
+func (o SwitchVrfConfigVrfsOutput) LoopbackIp() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SwitchVrfConfigVrfs) *string { return v.LoopbackIp }).(pulumi.StringPtrOutput)
+}
+
+type SwitchVrfConfigVrfsMapOutput struct{ *pulumi.OutputState }
+
+func (SwitchVrfConfigVrfsMapOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*map[string]SwitchVrfConfigVrfs)(nil)).Elem()
+}
+
+func (o SwitchVrfConfigVrfsMapOutput) ToSwitchVrfConfigVrfsMapOutput() SwitchVrfConfigVrfsMapOutput {
+	return o
+}
+
+func (o SwitchVrfConfigVrfsMapOutput) ToSwitchVrfConfigVrfsMapOutputWithContext(ctx context.Context) SwitchVrfConfigVrfsMapOutput {
+	return o
+}
+
+func (o SwitchVrfConfigVrfsMapOutput) MapIndex(k pulumi.StringInput) SwitchVrfConfigVrfsOutput {
+	return pulumi.All(o, k).ApplyT(func(vs []interface{}) SwitchVrfConfigVrfs {
+		return vs[0].(map[string]SwitchVrfConfigVrfs)[vs[1].(string)]
+	}).(SwitchVrfConfigVrfsOutput)
 }
 
 type SwitchVrfInstances struct {
@@ -52012,6 +53191,10 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*ApUsbConfigPtrInput)(nil)).Elem(), ApUsbConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ApUwbConfigInput)(nil)).Elem(), ApUwbConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ApUwbConfigPtrInput)(nil)).Elem(), ApUwbConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ApVostioInput)(nil)).Elem(), ApVostioArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ApVostioPtrInput)(nil)).Elem(), ApVostioArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ApVostioNetworksInput)(nil)).Elem(), ApVostioNetworksArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ApVostioNetworksMapInput)(nil)).Elem(), ApVostioNetworksMap{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ApZigbeeConfigInput)(nil)).Elem(), ApZigbeeConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ApZigbeeConfigPtrInput)(nil)).Elem(), ApZigbeeConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GatewayBgpConfigInput)(nil)).Elem(), GatewayBgpConfigArgs{})
@@ -52056,6 +53239,10 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GatewayIpConfigsMapInput)(nil)).Elem(), GatewayIpConfigsMap{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GatewayMnhaConfigInput)(nil)).Elem(), GatewayMnhaConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GatewayMnhaConfigPtrInput)(nil)).Elem(), GatewayMnhaConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GatewayMnhaConfigIclInput)(nil)).Elem(), GatewayMnhaConfigIclArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GatewayMnhaConfigIclPtrInput)(nil)).Elem(), GatewayMnhaConfigIclArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GatewayMnhaConfigRedundancyGroupsInput)(nil)).Elem(), GatewayMnhaConfigRedundancyGroupsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GatewayMnhaConfigRedundancyGroupsMapInput)(nil)).Elem(), GatewayMnhaConfigRedundancyGroupsMap{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GatewayNetworkInput)(nil)).Elem(), GatewayNetworkArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GatewayNetworkArrayInput)(nil)).Elem(), GatewayNetworkArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GatewayNetworkInternalAccessInput)(nil)).Elem(), GatewayNetworkInternalAccessArgs{})
@@ -52232,6 +53419,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*SwitchNetworksMulticastPtrInput)(nil)).Elem(), SwitchNetworksMulticastArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*SwitchOobIpConfigInput)(nil)).Elem(), SwitchOobIpConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*SwitchOobIpConfigPtrInput)(nil)).Elem(), SwitchOobIpConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SwitchOobIpConfigNode1Input)(nil)).Elem(), SwitchOobIpConfigNode1Args{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SwitchOobIpConfigNode1PtrInput)(nil)).Elem(), SwitchOobIpConfigNode1Args{})
 	pulumi.RegisterInputType(reflect.TypeOf((*SwitchOspfAreasInput)(nil)).Elem(), SwitchOspfAreasArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*SwitchOspfAreasMapInput)(nil)).Elem(), SwitchOspfAreasMap{})
 	pulumi.RegisterInputType(reflect.TypeOf((*SwitchOspfAreasNetworksInput)(nil)).Elem(), SwitchOspfAreasNetworksArgs{})
@@ -52352,6 +53541,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*SwitchVirtualChassisMemberArrayInput)(nil)).Elem(), SwitchVirtualChassisMemberArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*SwitchVrfConfigInput)(nil)).Elem(), SwitchVrfConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*SwitchVrfConfigPtrInput)(nil)).Elem(), SwitchVrfConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SwitchVrfConfigVrfsInput)(nil)).Elem(), SwitchVrfConfigVrfsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SwitchVrfConfigVrfsMapInput)(nil)).Elem(), SwitchVrfConfigVrfsMap{})
 	pulumi.RegisterInputType(reflect.TypeOf((*SwitchVrfInstancesInput)(nil)).Elem(), SwitchVrfInstancesArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*SwitchVrfInstancesMapInput)(nil)).Elem(), SwitchVrfInstancesMap{})
 	pulumi.RegisterInputType(reflect.TypeOf((*SwitchVrfInstancesExtraRoutes6Input)(nil)).Elem(), SwitchVrfInstancesExtraRoutes6Args{})
@@ -52587,6 +53778,10 @@ func init() {
 	pulumi.RegisterOutputType(ApUsbConfigPtrOutput{})
 	pulumi.RegisterOutputType(ApUwbConfigOutput{})
 	pulumi.RegisterOutputType(ApUwbConfigPtrOutput{})
+	pulumi.RegisterOutputType(ApVostioOutput{})
+	pulumi.RegisterOutputType(ApVostioPtrOutput{})
+	pulumi.RegisterOutputType(ApVostioNetworksOutput{})
+	pulumi.RegisterOutputType(ApVostioNetworksMapOutput{})
 	pulumi.RegisterOutputType(ApZigbeeConfigOutput{})
 	pulumi.RegisterOutputType(ApZigbeeConfigPtrOutput{})
 	pulumi.RegisterOutputType(GatewayBgpConfigOutput{})
@@ -52631,6 +53826,10 @@ func init() {
 	pulumi.RegisterOutputType(GatewayIpConfigsMapOutput{})
 	pulumi.RegisterOutputType(GatewayMnhaConfigOutput{})
 	pulumi.RegisterOutputType(GatewayMnhaConfigPtrOutput{})
+	pulumi.RegisterOutputType(GatewayMnhaConfigIclOutput{})
+	pulumi.RegisterOutputType(GatewayMnhaConfigIclPtrOutput{})
+	pulumi.RegisterOutputType(GatewayMnhaConfigRedundancyGroupsOutput{})
+	pulumi.RegisterOutputType(GatewayMnhaConfigRedundancyGroupsMapOutput{})
 	pulumi.RegisterOutputType(GatewayNetworkOutput{})
 	pulumi.RegisterOutputType(GatewayNetworkArrayOutput{})
 	pulumi.RegisterOutputType(GatewayNetworkInternalAccessOutput{})
@@ -52807,6 +54006,8 @@ func init() {
 	pulumi.RegisterOutputType(SwitchNetworksMulticastPtrOutput{})
 	pulumi.RegisterOutputType(SwitchOobIpConfigOutput{})
 	pulumi.RegisterOutputType(SwitchOobIpConfigPtrOutput{})
+	pulumi.RegisterOutputType(SwitchOobIpConfigNode1Output{})
+	pulumi.RegisterOutputType(SwitchOobIpConfigNode1PtrOutput{})
 	pulumi.RegisterOutputType(SwitchOspfAreasOutput{})
 	pulumi.RegisterOutputType(SwitchOspfAreasMapOutput{})
 	pulumi.RegisterOutputType(SwitchOspfAreasNetworksOutput{})
@@ -52927,6 +54128,8 @@ func init() {
 	pulumi.RegisterOutputType(SwitchVirtualChassisMemberArrayOutput{})
 	pulumi.RegisterOutputType(SwitchVrfConfigOutput{})
 	pulumi.RegisterOutputType(SwitchVrfConfigPtrOutput{})
+	pulumi.RegisterOutputType(SwitchVrfConfigVrfsOutput{})
+	pulumi.RegisterOutputType(SwitchVrfConfigVrfsMapOutput{})
 	pulumi.RegisterOutputType(SwitchVrfInstancesOutput{})
 	pulumi.RegisterOutputType(SwitchVrfInstancesMapOutput{})
 	pulumi.RegisterOutputType(SwitchVrfInstancesExtraRoutes6Output{})

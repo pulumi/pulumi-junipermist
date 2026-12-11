@@ -12,6 +12,7 @@ import javax.annotation.Nullable;
 
 @CustomType
 public final class SwitchNetworksMulticast {
+    private @Nullable String disablePim;
     /**
      * @return Whether to enable IGMP snooping on this VLAN
      * 
@@ -24,6 +25,9 @@ public final class SwitchNetworksMulticast {
     private @Nullable String igmpVersion;
 
     private SwitchNetworksMulticast() {}
+    public Optional<String> disablePim() {
+        return Optional.ofNullable(this.disablePim);
+    }
     /**
      * @return Whether to enable IGMP snooping on this VLAN
      * 
@@ -48,15 +52,23 @@ public final class SwitchNetworksMulticast {
     }
     @CustomType.Builder
     public static final class Builder {
+        private @Nullable String disablePim;
         private @Nullable Boolean enabled;
         private @Nullable String igmpVersion;
         public Builder() {}
         public Builder(SwitchNetworksMulticast defaults) {
     	      Objects.requireNonNull(defaults);
+    	      this.disablePim = defaults.disablePim;
     	      this.enabled = defaults.enabled;
     	      this.igmpVersion = defaults.igmpVersion;
         }
 
+        @CustomType.Setter
+        public Builder disablePim(@Nullable String disablePim) {
+
+            this.disablePim = disablePim;
+            return this;
+        }
         @CustomType.Setter
         public Builder enabled(@Nullable Boolean enabled) {
 
@@ -71,6 +83,7 @@ public final class SwitchNetworksMulticast {
         }
         public SwitchNetworksMulticast build() {
             final var _resultValue = new SwitchNetworksMulticast();
+            _resultValue.disablePim = disablePim;
             _resultValue.enabled = enabled;
             _resultValue.igmpVersion = igmpVersion;
             return _resultValue;

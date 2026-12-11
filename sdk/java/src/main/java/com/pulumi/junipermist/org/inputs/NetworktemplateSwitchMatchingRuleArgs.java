@@ -39,6 +39,21 @@ public final class NetworktemplateSwitchMatchingRuleArgs extends com.pulumi.reso
     }
 
     /**
+     * AOS-CX only. VLAN IDs reserved for routed-only ports/L3 LAGs; set when no range exists or to avoid data-VLAN conflicts. Format `N-M` (empty string means unset) with 2 &lt;= N &lt; M &lt;= 4094 (M &lt;= 4090 for 10000). Inclusive range size limits: at most 256 IDs for 8320, and at most 1280 IDs for 8325/8325H/10000. When unset/invalid, 6200 silently emits `4041-4094`; the `4041-4094` defaults of 8320/8325/8325H and `4019-4090` of 10000 are factory-only
+     * 
+     */
+    @Import(name="aoscxInternalVlanRange")
+    private @Nullable Output<String> aoscxInternalVlanRange;
+
+    /**
+     * @return AOS-CX only. VLAN IDs reserved for routed-only ports/L3 LAGs; set when no range exists or to avoid data-VLAN conflicts. Format `N-M` (empty string means unset) with 2 &lt;= N &lt; M &lt;= 4094 (M &lt;= 4090 for 10000). Inclusive range size limits: at most 256 IDs for 8320, and at most 1280 IDs for 8325/8325H/10000. When unset/invalid, 6200 silently emits `4041-4094`; the `4041-4094` defaults of 8320/8325/8325H and `4019-4090` of 10000 are factory-only
+     * 
+     */
+    public Optional<Output<String>> aoscxInternalVlanRange() {
+        return Optional.ofNullable(this.aoscxInternalVlanRange);
+    }
+
+    /**
      * Port usage to assign to switch ports without any port usage assigned. Default: `default` to preserve default behavior
      * 
      */
@@ -207,6 +222,7 @@ public final class NetworktemplateSwitchMatchingRuleArgs extends com.pulumi.reso
 
     private NetworktemplateSwitchMatchingRuleArgs(NetworktemplateSwitchMatchingRuleArgs $) {
         this.additionalConfigCmds = $.additionalConfigCmds;
+        this.aoscxInternalVlanRange = $.aoscxInternalVlanRange;
         this.defaultPortUsage = $.defaultPortUsage;
         this.ipConfig = $.ipConfig;
         this.matchModel = $.matchModel;
@@ -267,6 +283,27 @@ public final class NetworktemplateSwitchMatchingRuleArgs extends com.pulumi.reso
          */
         public Builder additionalConfigCmds(String... additionalConfigCmds) {
             return additionalConfigCmds(List.of(additionalConfigCmds));
+        }
+
+        /**
+         * @param aoscxInternalVlanRange AOS-CX only. VLAN IDs reserved for routed-only ports/L3 LAGs; set when no range exists or to avoid data-VLAN conflicts. Format `N-M` (empty string means unset) with 2 &lt;= N &lt; M &lt;= 4094 (M &lt;= 4090 for 10000). Inclusive range size limits: at most 256 IDs for 8320, and at most 1280 IDs for 8325/8325H/10000. When unset/invalid, 6200 silently emits `4041-4094`; the `4041-4094` defaults of 8320/8325/8325H and `4019-4090` of 10000 are factory-only
+         * 
+         * @return builder
+         * 
+         */
+        public Builder aoscxInternalVlanRange(@Nullable Output<String> aoscxInternalVlanRange) {
+            $.aoscxInternalVlanRange = aoscxInternalVlanRange;
+            return this;
+        }
+
+        /**
+         * @param aoscxInternalVlanRange AOS-CX only. VLAN IDs reserved for routed-only ports/L3 LAGs; set when no range exists or to avoid data-VLAN conflicts. Format `N-M` (empty string means unset) with 2 &lt;= N &lt; M &lt;= 4094 (M &lt;= 4090 for 10000). Inclusive range size limits: at most 256 IDs for 8320, and at most 1280 IDs for 8325/8325H/10000. When unset/invalid, 6200 silently emits `4041-4094`; the `4041-4094` defaults of 8320/8325/8325H and `4019-4090` of 10000 are factory-only
+         * 
+         * @return builder
+         * 
+         */
+        public Builder aoscxInternalVlanRange(String aoscxInternalVlanRange) {
+            return aoscxInternalVlanRange(Output.of(aoscxInternalVlanRange));
         }
 
         /**

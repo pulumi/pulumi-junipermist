@@ -96,6 +96,21 @@ public final class SwitchExtraRoutesArgs extends com.pulumi.resources.ResourceAr
     }
 
     /**
+     * Optional route tag usable by routing policy. AOS-CX supports `1-4294967295`
+     * 
+     */
+    @Import(name="tag")
+    private @Nullable Output<Integer> tag;
+
+    /**
+     * @return Optional route tag usable by routing policy. AOS-CX supports `1-4294967295`
+     * 
+     */
+    public Optional<Output<Integer>> tag() {
+        return Optional.ofNullable(this.tag);
+    }
+
+    /**
      * Next-hop IPv4 address or ECMP next-hop IPv4 addresses for the route
      * 
      */
@@ -118,6 +133,7 @@ public final class SwitchExtraRoutesArgs extends com.pulumi.resources.ResourceAr
         this.nextQualified = $.nextQualified;
         this.noResolve = $.noResolve;
         this.preference = $.preference;
+        this.tag = $.tag;
         this.via = $.via;
     }
 
@@ -242,6 +258,27 @@ public final class SwitchExtraRoutesArgs extends com.pulumi.resources.ResourceAr
          */
         public Builder preference(Integer preference) {
             return preference(Output.of(preference));
+        }
+
+        /**
+         * @param tag Optional route tag usable by routing policy. AOS-CX supports `1-4294967295`
+         * 
+         * @return builder
+         * 
+         */
+        public Builder tag(@Nullable Output<Integer> tag) {
+            $.tag = tag;
+            return this;
+        }
+
+        /**
+         * @param tag Optional route tag usable by routing policy. AOS-CX supports `1-4294967295`
+         * 
+         * @return builder
+         * 
+         */
+        public Builder tag(Integer tag) {
+            return tag(Output.of(tag));
         }
 
         /**

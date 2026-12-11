@@ -68,6 +68,16 @@ type Apitoken struct {
 	Key pulumi.StringOutput `pulumi:"key"`
 	// Display name of the organization API token
 	Name pulumi.StringOutput `pulumi:"name"`
+	// Composite OAuth2 `clientId` (`<org_id>.<token_id>`) to use when the token is used as an OAuth2 client. Only present when `oauthEnabled`==`true`
+	OauthClientId pulumi.StringOutput `pulumi:"oauthClientId"`
+	// Whether this token can be used as an OAuth2 client. When enabled, the response includes an `oauthClientId` to use as the OAuth2 `clientId`, and the token `key` is the `clientSecret`
+	OauthEnabled pulumi.BoolOutput `pulumi:"oauthEnabled"`
+	// Require PKCE (`codeChallenge` with `S256`) on the authorize request for all redirect URIs. PKCE is always enforced for loopback (`http://127.0.0.1[:port]`) redirects regardless of this flag; set this to also mandate it for the pre-registered `https` redirect URIs
+	OauthPkceRequired pulumi.BoolOutput `pulumi:"oauthPkceRequired"`
+	// Pre-registered OAuth2 redirect URIs. Each must be an absolute `https` URL and is matched exactly at `/orgs/oauth/authorize`. The loopback URL `http://127.0.0.1[:port]` is always allowed for native/CLI clients and need not be listed
+	OauthRedirectUris pulumi.StringArrayOutput `pulumi:"oauthRedirectUris"`
+	// Access token TTL in seconds when the token is used as an OAuth2 client
+	OauthTtl pulumi.IntOutput `pulumi:"oauthTtl"`
 	// Organization that owns this API token
 	OrgId pulumi.StringOutput `pulumi:"orgId"`
 	// Access scopes and roles granted to the organization API token
@@ -122,6 +132,16 @@ type apitokenState struct {
 	Key *string `pulumi:"key"`
 	// Display name of the organization API token
 	Name *string `pulumi:"name"`
+	// Composite OAuth2 `clientId` (`<org_id>.<token_id>`) to use when the token is used as an OAuth2 client. Only present when `oauthEnabled`==`true`
+	OauthClientId *string `pulumi:"oauthClientId"`
+	// Whether this token can be used as an OAuth2 client. When enabled, the response includes an `oauthClientId` to use as the OAuth2 `clientId`, and the token `key` is the `clientSecret`
+	OauthEnabled *bool `pulumi:"oauthEnabled"`
+	// Require PKCE (`codeChallenge` with `S256`) on the authorize request for all redirect URIs. PKCE is always enforced for loopback (`http://127.0.0.1[:port]`) redirects regardless of this flag; set this to also mandate it for the pre-registered `https` redirect URIs
+	OauthPkceRequired *bool `pulumi:"oauthPkceRequired"`
+	// Pre-registered OAuth2 redirect URIs. Each must be an absolute `https` URL and is matched exactly at `/orgs/oauth/authorize`. The loopback URL `http://127.0.0.1[:port]` is always allowed for native/CLI clients and need not be listed
+	OauthRedirectUris []string `pulumi:"oauthRedirectUris"`
+	// Access token TTL in seconds when the token is used as an OAuth2 client
+	OauthTtl *int `pulumi:"oauthTtl"`
 	// Organization that owns this API token
 	OrgId *string `pulumi:"orgId"`
 	// Access scopes and roles granted to the organization API token
@@ -137,6 +157,16 @@ type ApitokenState struct {
 	Key pulumi.StringPtrInput
 	// Display name of the organization API token
 	Name pulumi.StringPtrInput
+	// Composite OAuth2 `clientId` (`<org_id>.<token_id>`) to use when the token is used as an OAuth2 client. Only present when `oauthEnabled`==`true`
+	OauthClientId pulumi.StringPtrInput
+	// Whether this token can be used as an OAuth2 client. When enabled, the response includes an `oauthClientId` to use as the OAuth2 `clientId`, and the token `key` is the `clientSecret`
+	OauthEnabled pulumi.BoolPtrInput
+	// Require PKCE (`codeChallenge` with `S256`) on the authorize request for all redirect URIs. PKCE is always enforced for loopback (`http://127.0.0.1[:port]`) redirects regardless of this flag; set this to also mandate it for the pre-registered `https` redirect URIs
+	OauthPkceRequired pulumi.BoolPtrInput
+	// Pre-registered OAuth2 redirect URIs. Each must be an absolute `https` URL and is matched exactly at `/orgs/oauth/authorize`. The loopback URL `http://127.0.0.1[:port]` is always allowed for native/CLI clients and need not be listed
+	OauthRedirectUris pulumi.StringArrayInput
+	// Access token TTL in seconds when the token is used as an OAuth2 client
+	OauthTtl pulumi.IntPtrInput
 	// Organization that owns this API token
 	OrgId pulumi.StringPtrInput
 	// Access scopes and roles granted to the organization API token
@@ -158,6 +188,14 @@ func ApitokenExists(ctx *pulumi.Context,
 type apitokenArgs struct {
 	// Display name of the organization API token
 	Name *string `pulumi:"name"`
+	// Whether this token can be used as an OAuth2 client. When enabled, the response includes an `oauthClientId` to use as the OAuth2 `clientId`, and the token `key` is the `clientSecret`
+	OauthEnabled *bool `pulumi:"oauthEnabled"`
+	// Require PKCE (`codeChallenge` with `S256`) on the authorize request for all redirect URIs. PKCE is always enforced for loopback (`http://127.0.0.1[:port]`) redirects regardless of this flag; set this to also mandate it for the pre-registered `https` redirect URIs
+	OauthPkceRequired *bool `pulumi:"oauthPkceRequired"`
+	// Pre-registered OAuth2 redirect URIs. Each must be an absolute `https` URL and is matched exactly at `/orgs/oauth/authorize`. The loopback URL `http://127.0.0.1[:port]` is always allowed for native/CLI clients and need not be listed
+	OauthRedirectUris []string `pulumi:"oauthRedirectUris"`
+	// Access token TTL in seconds when the token is used as an OAuth2 client
+	OauthTtl *int `pulumi:"oauthTtl"`
 	// Organization that owns this API token
 	OrgId string `pulumi:"orgId"`
 	// Access scopes and roles granted to the organization API token
@@ -170,6 +208,14 @@ type apitokenArgs struct {
 type ApitokenArgs struct {
 	// Display name of the organization API token
 	Name pulumi.StringPtrInput
+	// Whether this token can be used as an OAuth2 client. When enabled, the response includes an `oauthClientId` to use as the OAuth2 `clientId`, and the token `key` is the `clientSecret`
+	OauthEnabled pulumi.BoolPtrInput
+	// Require PKCE (`codeChallenge` with `S256`) on the authorize request for all redirect URIs. PKCE is always enforced for loopback (`http://127.0.0.1[:port]`) redirects regardless of this flag; set this to also mandate it for the pre-registered `https` redirect URIs
+	OauthPkceRequired pulumi.BoolPtrInput
+	// Pre-registered OAuth2 redirect URIs. Each must be an absolute `https` URL and is matched exactly at `/orgs/oauth/authorize`. The loopback URL `http://127.0.0.1[:port]` is always allowed for native/CLI clients and need not be listed
+	OauthRedirectUris pulumi.StringArrayInput
+	// Access token TTL in seconds when the token is used as an OAuth2 client
+	OauthTtl pulumi.IntPtrInput
 	// Organization that owns this API token
 	OrgId pulumi.StringInput
 	// Access scopes and roles granted to the organization API token
@@ -278,6 +324,31 @@ func (o ApitokenOutput) Key() pulumi.StringOutput {
 // Display name of the organization API token
 func (o ApitokenOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *Apitoken) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
+}
+
+// Composite OAuth2 `clientId` (`<org_id>.<token_id>`) to use when the token is used as an OAuth2 client. Only present when `oauthEnabled`==`true`
+func (o ApitokenOutput) OauthClientId() pulumi.StringOutput {
+	return o.ApplyT(func(v *Apitoken) pulumi.StringOutput { return v.OauthClientId }).(pulumi.StringOutput)
+}
+
+// Whether this token can be used as an OAuth2 client. When enabled, the response includes an `oauthClientId` to use as the OAuth2 `clientId`, and the token `key` is the `clientSecret`
+func (o ApitokenOutput) OauthEnabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v *Apitoken) pulumi.BoolOutput { return v.OauthEnabled }).(pulumi.BoolOutput)
+}
+
+// Require PKCE (`codeChallenge` with `S256`) on the authorize request for all redirect URIs. PKCE is always enforced for loopback (`http://127.0.0.1[:port]`) redirects regardless of this flag; set this to also mandate it for the pre-registered `https` redirect URIs
+func (o ApitokenOutput) OauthPkceRequired() pulumi.BoolOutput {
+	return o.ApplyT(func(v *Apitoken) pulumi.BoolOutput { return v.OauthPkceRequired }).(pulumi.BoolOutput)
+}
+
+// Pre-registered OAuth2 redirect URIs. Each must be an absolute `https` URL and is matched exactly at `/orgs/oauth/authorize`. The loopback URL `http://127.0.0.1[:port]` is always allowed for native/CLI clients and need not be listed
+func (o ApitokenOutput) OauthRedirectUris() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *Apitoken) pulumi.StringArrayOutput { return v.OauthRedirectUris }).(pulumi.StringArrayOutput)
+}
+
+// Access token TTL in seconds when the token is used as an OAuth2 client
+func (o ApitokenOutput) OauthTtl() pulumi.IntOutput {
+	return o.ApplyT(func(v *Apitoken) pulumi.IntOutput { return v.OauthTtl }).(pulumi.IntOutput)
 }
 
 // Organization that owns this API token

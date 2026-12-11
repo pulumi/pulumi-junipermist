@@ -38,6 +38,26 @@ public final class DeviceprofileApZigbeeConfig {
      * 
      */
     private @Nullable String panId;
+    /**
+     * @return Zigbee transmit power. Only if `powerMode`==`custom`
+     * 
+     */
+    private @Nullable Integer power;
+    /**
+     * @return Zigbee transmit power mode. enum: `custom`, `default`.
+     * 
+     */
+    private @Nullable String powerMode;
+    /**
+     * @return Zigbee integration type. enum: `visionline` (default), `vostio`.
+     * 
+     */
+    private @Nullable String type;
+    /**
+     * @return If `type`==`vostio`, which `vostio.networks` entry (netId) this AP belongs to
+     * 
+     */
+    private @Nullable String vostioNetworkId;
 
     private DeviceprofileApZigbeeConfig() {}
     /**
@@ -75,6 +95,34 @@ public final class DeviceprofileApZigbeeConfig {
     public Optional<String> panId() {
         return Optional.ofNullable(this.panId);
     }
+    /**
+     * @return Zigbee transmit power. Only if `powerMode`==`custom`
+     * 
+     */
+    public Optional<Integer> power() {
+        return Optional.ofNullable(this.power);
+    }
+    /**
+     * @return Zigbee transmit power mode. enum: `custom`, `default`.
+     * 
+     */
+    public Optional<String> powerMode() {
+        return Optional.ofNullable(this.powerMode);
+    }
+    /**
+     * @return Zigbee integration type. enum: `visionline` (default), `vostio`.
+     * 
+     */
+    public Optional<String> type() {
+        return Optional.ofNullable(this.type);
+    }
+    /**
+     * @return If `type`==`vostio`, which `vostio.networks` entry (netId) this AP belongs to
+     * 
+     */
+    public Optional<String> vostioNetworkId() {
+        return Optional.ofNullable(this.vostioNetworkId);
+    }
 
     public static Builder builder() {
         return new Builder();
@@ -90,6 +138,10 @@ public final class DeviceprofileApZigbeeConfig {
         private @Nullable Boolean enabled;
         private @Nullable String extendedPanId;
         private @Nullable String panId;
+        private @Nullable Integer power;
+        private @Nullable String powerMode;
+        private @Nullable String type;
+        private @Nullable String vostioNetworkId;
         public Builder() {}
         public Builder(DeviceprofileApZigbeeConfig defaults) {
     	      Objects.requireNonNull(defaults);
@@ -98,6 +150,10 @@ public final class DeviceprofileApZigbeeConfig {
     	      this.enabled = defaults.enabled;
     	      this.extendedPanId = defaults.extendedPanId;
     	      this.panId = defaults.panId;
+    	      this.power = defaults.power;
+    	      this.powerMode = defaults.powerMode;
+    	      this.type = defaults.type;
+    	      this.vostioNetworkId = defaults.vostioNetworkId;
         }
 
         @CustomType.Setter
@@ -130,6 +186,30 @@ public final class DeviceprofileApZigbeeConfig {
             this.panId = panId;
             return this;
         }
+        @CustomType.Setter
+        public Builder power(@Nullable Integer power) {
+
+            this.power = power;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder powerMode(@Nullable String powerMode) {
+
+            this.powerMode = powerMode;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder type(@Nullable String type) {
+
+            this.type = type;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder vostioNetworkId(@Nullable String vostioNetworkId) {
+
+            this.vostioNetworkId = vostioNetworkId;
+            return this;
+        }
         public DeviceprofileApZigbeeConfig build() {
             final var _resultValue = new DeviceprofileApZigbeeConfig();
             _resultValue.allowJoin = allowJoin;
@@ -137,6 +217,10 @@ public final class DeviceprofileApZigbeeConfig {
             _resultValue.enabled = enabled;
             _resultValue.extendedPanId = extendedPanId;
             _resultValue.panId = panId;
+            _resultValue.power = power;
+            _resultValue.powerMode = powerMode;
+            _resultValue.type = type;
+            _resultValue.vostioNetworkId = vostioNetworkId;
             return _resultValue;
         }
     }

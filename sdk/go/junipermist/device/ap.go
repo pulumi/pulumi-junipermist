@@ -66,7 +66,7 @@ type Ap struct {
 	LacpConfig ApLacpConfigPtrOutput `pulumi:"lacpConfig"`
 	// Indicator light behavior settings for this access point
 	Led ApLedPtrOutput `pulumi:"led"`
-	// Whether this map is considered locked down
+	// Whether this AP is considered locked (placement / orientation has been vetted)
 	Locked pulumi.BoolPtrOutput `pulumi:"locked"`
 	// Access point MAC address used to identify the device
 	Mac pulumi.StringOutput `pulumi:"mac"`
@@ -110,6 +110,8 @@ type Ap struct {
 	UwbConfig ApUwbConfigPtrOutput `pulumi:"uwbConfig"`
 	// Variable values that override site variables for this access point
 	Vars pulumi.StringMapOutput `pulumi:"vars"`
+	// Vostio (ASSA ABLOY) ZigBee network credentials. Only relevant when `zigbee_config.type`==`vostio`
+	Vostio ApVostioPtrOutput `pulumi:"vostio"`
 	// Horizontal map position of the AP, in pixels
 	X pulumi.Float64PtrOutput `pulumi:"x"`
 	// Vertical map position of the AP, in pixels
@@ -193,7 +195,7 @@ type apState struct {
 	LacpConfig *ApLacpConfig `pulumi:"lacpConfig"`
 	// Indicator light behavior settings for this access point
 	Led *ApLed `pulumi:"led"`
-	// Whether this map is considered locked down
+	// Whether this AP is considered locked (placement / orientation has been vetted)
 	Locked *bool `pulumi:"locked"`
 	// Access point MAC address used to identify the device
 	Mac *string `pulumi:"mac"`
@@ -237,6 +239,8 @@ type apState struct {
 	UwbConfig *ApUwbConfig `pulumi:"uwbConfig"`
 	// Variable values that override site variables for this access point
 	Vars map[string]string `pulumi:"vars"`
+	// Vostio (ASSA ABLOY) ZigBee network credentials. Only relevant when `zigbee_config.type`==`vostio`
+	Vostio *ApVostio `pulumi:"vostio"`
 	// Horizontal map position of the AP, in pixels
 	X *float64 `pulumi:"x"`
 	// Vertical map position of the AP, in pixels
@@ -285,7 +289,7 @@ type ApState struct {
 	LacpConfig ApLacpConfigPtrInput
 	// Indicator light behavior settings for this access point
 	Led ApLedPtrInput
-	// Whether this map is considered locked down
+	// Whether this AP is considered locked (placement / orientation has been vetted)
 	Locked pulumi.BoolPtrInput
 	// Access point MAC address used to identify the device
 	Mac pulumi.StringPtrInput
@@ -329,6 +333,8 @@ type ApState struct {
 	UwbConfig ApUwbConfigPtrInput
 	// Variable values that override site variables for this access point
 	Vars pulumi.StringMapInput
+	// Vostio (ASSA ABLOY) ZigBee network credentials. Only relevant when `zigbee_config.type`==`vostio`
+	Vostio ApVostioPtrInput
 	// Horizontal map position of the AP, in pixels
 	X pulumi.Float64PtrInput
 	// Vertical map position of the AP, in pixels
@@ -381,7 +387,7 @@ type apArgs struct {
 	LacpConfig *ApLacpConfig `pulumi:"lacpConfig"`
 	// Indicator light behavior settings for this access point
 	Led *ApLed `pulumi:"led"`
-	// Whether this map is considered locked down
+	// Whether this AP is considered locked (placement / orientation has been vetted)
 	Locked *bool `pulumi:"locked"`
 	// Map where the device belongs to
 	MapId *string `pulumi:"mapId"`
@@ -415,6 +421,8 @@ type apArgs struct {
 	UwbConfig *ApUwbConfig `pulumi:"uwbConfig"`
 	// Variable values that override site variables for this access point
 	Vars map[string]string `pulumi:"vars"`
+	// Vostio (ASSA ABLOY) ZigBee network credentials. Only relevant when `zigbee_config.type`==`vostio`
+	Vostio *ApVostio `pulumi:"vostio"`
 	// Horizontal map position of the AP, in pixels
 	X *float64 `pulumi:"x"`
 	// Vertical map position of the AP, in pixels
@@ -458,7 +466,7 @@ type ApArgs struct {
 	LacpConfig ApLacpConfigPtrInput
 	// Indicator light behavior settings for this access point
 	Led ApLedPtrInput
-	// Whether this map is considered locked down
+	// Whether this AP is considered locked (placement / orientation has been vetted)
 	Locked pulumi.BoolPtrInput
 	// Map where the device belongs to
 	MapId pulumi.StringPtrInput
@@ -492,6 +500,8 @@ type ApArgs struct {
 	UwbConfig ApUwbConfigPtrInput
 	// Variable values that override site variables for this access point
 	Vars pulumi.StringMapInput
+	// Vostio (ASSA ABLOY) ZigBee network credentials. Only relevant when `zigbee_config.type`==`vostio`
+	Vostio ApVostioPtrInput
 	// Horizontal map position of the AP, in pixels
 	X pulumi.Float64PtrInput
 	// Vertical map position of the AP, in pixels
@@ -686,7 +696,7 @@ func (o ApOutput) Led() ApLedPtrOutput {
 	return o.ApplyT(func(v *Ap) ApLedPtrOutput { return v.Led }).(ApLedPtrOutput)
 }
 
-// Whether this map is considered locked down
+// Whether this AP is considered locked (placement / orientation has been vetted)
 func (o ApOutput) Locked() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *Ap) pulumi.BoolPtrOutput { return v.Locked }).(pulumi.BoolPtrOutput)
 }
@@ -794,6 +804,11 @@ func (o ApOutput) UwbConfig() ApUwbConfigPtrOutput {
 // Variable values that override site variables for this access point
 func (o ApOutput) Vars() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *Ap) pulumi.StringMapOutput { return v.Vars }).(pulumi.StringMapOutput)
+}
+
+// Vostio (ASSA ABLOY) ZigBee network credentials. Only relevant when `zigbee_config.type`==`vostio`
+func (o ApOutput) Vostio() ApVostioPtrOutput {
+	return o.ApplyT(func(v *Ap) ApVostioPtrOutput { return v.Vostio }).(ApVostioPtrOutput)
 }
 
 // Horizontal map position of the AP, in pixels

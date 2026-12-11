@@ -22,81 +22,65 @@ namespace Pulumi.JuniperMist.Site
     /// using System.Collections.Generic;
     /// using System.Linq;
     /// using Pulumi;
-    /// using JuniperMist = Pulumi.JuniperMist;
+    /// using Mist = Pulumi.Mist;
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
-    ///     var evpnTopologySwitches = new JuniperMist.Org.Inventory("evpn_topology_switches", new()
+    ///     var evpnOne = new Mist.SiteSiteEvpnTopology("evpn_one", new()
     ///     {
-    ///         OrgId = "c0c92f93-d702-4cb7-a661-aaca08cfcf74",
-    ///         InventoryDetails = 
-    ///         {
-    ///             { "HY5BD8EVMSRQRCV", new JuniperMist.Org.Inputs.InventoryInventoryArgs
-    ///             {
-    ///                 SiteId = "87e30472-720a-42c5-acd9-ac95213d08b3",
-    ///             } },
-    ///             { "P9ZRN52RXQEQNH5", new JuniperMist.Org.Inputs.InventoryInventoryArgs
-    ///             {
-    ///                 SiteId = "87e30472-720a-42c5-acd9-ac95213d08b3",
-    ///             } },
-    ///             { "HNCNY3DWSAKJFPB", new JuniperMist.Org.Inputs.InventoryInventoryArgs
-    ///             {
-    ///                 SiteId = "87e30472-720a-42c5-acd9-ac95213d08b3",
-    ///             } },
-    ///             { "GSK46S5XKH657DG", new JuniperMist.Org.Inputs.InventoryInventoryArgs
-    ///             {
-    ///                 SiteId = "87e30472-720a-42c5-acd9-ac95213d08b3",
-    ///             } },
-    ///         },
-    ///     });
-    /// 
-    ///     var evpnOne = new JuniperMist.Site.EvpnTopology("evpn_one", new()
-    ///     {
-    ///         SiteId = "87e30472-720a-42c5-acd9-ac95213d08b3",
+    ///         SiteId = terraformTest.Id,
     ///         Name = "evpn_one",
-    ///         EvpnOptions = new JuniperMist.Site.Inputs.EvpnTopologyEvpnOptionsArgs
+    ///         EvpnOptions = 
     ///         {
-    ///             RoutedAt = "core",
-    ///             Overlay = new JuniperMist.Site.Inputs.EvpnTopologyEvpnOptionsOverlayArgs
+    ///             { "routedAt", "core" },
+    ///             { "overlay", 
     ///             {
-    ///                 As = 65000,
-    ///             },
-    ///             CoreAsBorder = true,
-    ///             AutoLoopbackSubnet = "172.16.192.0/24",
-    ///             AutoLoopbackSubnet6 = "fd33:ab00:2::/64",
-    ///             PerVlanVgaV4Mac = false,
-    ///             Underlay = new JuniperMist.Site.Inputs.EvpnTopologyEvpnOptionsUnderlayArgs
+    ///                 { "as", 65000 },
+    ///             } },
+    ///             { "coreAsBorder", true },
+    ///             { "autoLoopbackSubnet", "172.16.192.0/24" },
+    ///             { "autoLoopbackSubnet6", "fd33:ab00:2::/64" },
+    ///             { "perVlanVgaV4Mac", false },
+    ///             { "underlay", 
     ///             {
-    ///                 AsBase = 65001,
-    ///                 UseIpv6 = false,
-    ///                 Subnet = "10.255.240.0/20",
-    ///             },
-    ///             AutoRouterIdSubnet = "172.16.254.0/23",
+    ///                 { "asBase", 65001 },
+    ///                 { "useIpv6", false },
+    ///                 { "subnet", "10.255.240.0/20" },
+    ///             } },
+    ///             { "autoRouterIdSubnet", "172.16.254.0/23" },
     ///         },
-    ///         Switches = 
+    ///         Switches = new[]
     ///         {
-    ///             { "0200030001fe", new JuniperMist.Site.Inputs.EvpnTopologySwitchesArgs
+    ///             
     ///             {
-    ///                 Role = "core",
-    ///             } },
-    ///             { "0200030001ff", new JuniperMist.Site.Inputs.EvpnTopologySwitchesArgs
+    ///                 { "mac", "020004000001" },
+    ///                 { "role", "core" },
+    ///             },
+    ///             
     ///             {
-    ///                 Role = "core",
-    ///             } },
-    ///             { "020003000200", new JuniperMist.Site.Inputs.EvpnTopologySwitchesArgs
+    ///                 { "mac", "02000400002" },
+    ///                 { "role", "core" },
+    ///             },
+    ///             
     ///             {
-    ///                 Role = "access",
-    ///             } },
-    ///             { "020003000201", new JuniperMist.Site.Inputs.EvpnTopologySwitchesArgs
+    ///                 { "mac", "02000400003" },
+    ///                 { "role", "distribution" },
+    ///             },
+    ///             
     ///             {
-    ///                 Role = "access",
-    ///             } },
-    ///         },
-    ///     }, new CustomResourceOptions
-    ///     {
-    ///         DependsOn =
-    ///         {
-    ///             evpnTopologySwitches,
+    ///                 { "mac", "02000400004" },
+    ///                 { "role", "distribution" },
+    ///             },
+    ///             
+    ///             {
+    ///                 { "mac", "02000400005" },
+    ///                 { "role", "access" },
+    ///             },
+    ///             
+    ///             {
+    ///                 { "mac", "02000400006" },
+    ///                 { "role", "access" },
+    ///             },
     ///         },
     ///     });
     /// 

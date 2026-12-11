@@ -118,7 +118,7 @@ namespace Pulumi.JuniperMist.Device.Outputs
         /// </summary>
         public readonly string? PortNetwork;
         /// <summary>
-        /// Only `PortAuth`=`Dot1x`, reauthentication interval range between 10 and 65535 (default: 3600)
+        /// Only `PortAuth`=`Dot1x`, reauthentication interval in seconds, `0` (disables reauthentication) or between 10 and 65535 (default: 3600)
         /// </summary>
         public readonly string? ReauthInterval;
         /// <summary>

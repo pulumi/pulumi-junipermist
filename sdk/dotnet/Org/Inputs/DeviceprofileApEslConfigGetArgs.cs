@@ -19,7 +19,7 @@ namespace Pulumi.JuniperMist.Org.Inputs
         public Input<string>? Cacert { get; set; }
 
         /// <summary>
-        /// Only if `Type`==`Imagotag` or `Type`==`Native`
+        /// Only if `Type`==`Imagotag` or `Type`==`Native`. Channel selection, 0-10, not needed by default, required for manual channel override only
         /// </summary>
         [Input("channel")]
         public Input<int>? Channel { get; set; }
@@ -37,13 +37,13 @@ namespace Pulumi.JuniperMist.Org.Inputs
         public Input<string>? Host { get; set; }
 
         /// <summary>
-        /// Only if `Type`==`Imagotag` or `Type`==`Native`
+        /// Only if `Type`==`Imagotag` or `Type`==`Native`. Defaults to 0
         /// </summary>
         [Input("port")]
         public Input<int>? Port { get; set; }
 
         /// <summary>
-        /// ESL integration type to enable on the AP. enum: `Hanshow`, `Imagotag`, `Native`, `Solum`.
+        /// ESL integration type to enable on the AP. enum: `Hanshow`, `Imagotag`, `Native`, `Solum`, `Vusion`.
         /// </summary>
         [Input("type")]
         public Input<string>? Type { get; set; }
@@ -55,7 +55,7 @@ namespace Pulumi.JuniperMist.Org.Inputs
         public Input<bool>? VerifyCert { get; set; }
 
         /// <summary>
-        /// Only if `Type`==`Solum` or `Type`==`Hanshow`
+        /// Only if `Type`==`Solum`, `Type`==`Hanshow` or `Type`==`Vusion`
         /// </summary>
         [Input("vlanId")]
         public Input<int>? VlanId { get; set; }

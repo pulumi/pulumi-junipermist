@@ -35,7 +35,7 @@ class WebhookArgs:
                  oauth2_scopes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  oauth2_token_url: pulumi.Input[Optional[_builtins.str]] = None,
                  oauth2_username: pulumi.Input[Optional[_builtins.str]] = None,
-                 rules: pulumi.Input[Optional[Sequence[pulumi.Input['WebhookRuleArgs']]]] = None,
+                 rules: pulumi.Input[Optional[Mapping[str, pulumi.Input[Sequence[pulumi.Input['WebhookRulesArgs']]]]]] = None,
                  secret: pulumi.Input[Optional[_builtins.str]] = None,
                  single_event_per_message: pulumi.Input[Optional[_builtins.bool]] = None,
                  splunk_token: pulumi.Input[Optional[_builtins.str]] = None,
@@ -47,7 +47,7 @@ class WebhookArgs:
         :param pulumi.Input[_builtins.str] org_id: Organization that owns the webhook
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] topics: enum: `alarms`, `audits`, `client-info`, `client-join`, `client-sessions`, `device-events`, `device-updowns`, `guest-authorizations`, `mxedge-events`, `minis-application`, `minis-reachability`, `nac-accounting`, `nac-events`
         :param pulumi.Input[_builtins.str] url: Destination URL that receives webhook deliveries
-        :param pulumi.Input[_builtins.str] default_action: Default action applied when none of the `rules` match the incoming event. enum: `permit`, `block`.
+        :param pulumi.Input[_builtins.str] default_action: Deprecated, replaced by per-topic `rules`: when no rule matches a message it is accepted by default. enum: `permit`, `block`.
         :param pulumi.Input[_builtins.bool] enabled: Whether webhook is enabled
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] headers: If `type`=`http-post`, additional custom HTTP headers to add. The headers name and value must be string, total bytes of headers name and value must be less than 1000
         :param pulumi.Input[_builtins.str] name: Display name of the webhook
@@ -58,7 +58,7 @@ class WebhookArgs:
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] oauth2_scopes: OAuth2 scopes included in the token request when `type`==`oauth2`
         :param pulumi.Input[_builtins.str] oauth2_token_url: Required when `type`==`oauth2`; token endpoint URL used to obtain the OAuth2 access token
         :param pulumi.Input[_builtins.str] oauth2_username: Required when `oauth2_grant_type`==`password`; username used for the OAuth2 token request
-        :param pulumi.Input[Sequence[pulumi.Input['WebhookRuleArgs']]] rules: Optional filtering rules to override `topics`. Each rule permits or blocks events for a topic, optionally based on event payload matching criteria
+        :param pulumi.Input[Mapping[str, pulumi.Input[Sequence[pulumi.Input['WebhookRulesArgs']]]]] rules: Optional per-topic filtering rules, `map<topic, list<rule>>`. Each rule accepts or drops messages of the topic, optionally based on message matching criteria. The first matching rule's `action` is applied, messages matching no rule are accepted
         :param pulumi.Input[_builtins.str] secret: Only if `type`=`http-post`
         :param pulumi.Input[_builtins.bool] single_event_per_message: Some solutions may not be able to parse multiple events from a single message (e.g. IBM Qradar, DSM). When set to `true`, only a single event will be sent per message. this feature is only available on certain topics (see List Webhook Topics)
         :param pulumi.Input[_builtins.str] splunk_token: Required if `type`=`splunk`. If splunk_token is not defined for a type Splunk webhook, it will not send, regardless if the webhook receiver is configured to accept it.
@@ -143,7 +143,7 @@ class WebhookArgs:
     @pulumi.getter(name="defaultAction")
     def default_action(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Default action applied when none of the `rules` match the incoming event. enum: `permit`, `block`.
+        Deprecated, replaced by per-topic `rules`: when no rule matches a message it is accepted by default. enum: `permit`, `block`.
         """
         return pulumi.get(self, "default_action")
 
@@ -273,14 +273,14 @@ class WebhookArgs:
 
     @_builtins.property
     @pulumi.getter
-    def rules(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['WebhookRuleArgs']]]]:
+    def rules(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[Sequence[pulumi.Input['WebhookRulesArgs']]]]]]:
         """
-        Optional filtering rules to override `topics`. Each rule permits or blocks events for a topic, optionally based on event payload matching criteria
+        Optional per-topic filtering rules, `map<topic, list<rule>>`. Each rule accepts or drops messages of the topic, optionally based on message matching criteria. The first matching rule's `action` is applied, messages matching no rule are accepted
         """
         return pulumi.get(self, "rules")
 
     @rules.setter
-    def rules(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['WebhookRuleArgs']]]]):
+    def rules(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[Sequence[pulumi.Input['WebhookRulesArgs']]]]]]):
         pulumi.set(self, "rules", value)
 
     @_builtins.property
@@ -359,7 +359,7 @@ class _WebhookState:
                  oauth2_token_url: pulumi.Input[Optional[_builtins.str]] = None,
                  oauth2_username: pulumi.Input[Optional[_builtins.str]] = None,
                  org_id: pulumi.Input[Optional[_builtins.str]] = None,
-                 rules: pulumi.Input[Optional[Sequence[pulumi.Input['WebhookRuleArgs']]]] = None,
+                 rules: pulumi.Input[Optional[Mapping[str, pulumi.Input[Sequence[pulumi.Input['WebhookRulesArgs']]]]]] = None,
                  secret: pulumi.Input[Optional[_builtins.str]] = None,
                  single_event_per_message: pulumi.Input[Optional[_builtins.bool]] = None,
                  splunk_token: pulumi.Input[Optional[_builtins.str]] = None,
@@ -370,7 +370,7 @@ class _WebhookState:
         """
         Input properties used for looking up and filtering Webhook resources.
 
-        :param pulumi.Input[_builtins.str] default_action: Default action applied when none of the `rules` match the incoming event. enum: `permit`, `block`.
+        :param pulumi.Input[_builtins.str] default_action: Deprecated, replaced by per-topic `rules`: when no rule matches a message it is accepted by default. enum: `permit`, `block`.
         :param pulumi.Input[_builtins.bool] enabled: Whether webhook is enabled
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] headers: If `type`=`http-post`, additional custom HTTP headers to add. The headers name and value must be string, total bytes of headers name and value must be less than 1000
         :param pulumi.Input[_builtins.str] name: Display name of the webhook
@@ -382,7 +382,7 @@ class _WebhookState:
         :param pulumi.Input[_builtins.str] oauth2_token_url: Required when `type`==`oauth2`; token endpoint URL used to obtain the OAuth2 access token
         :param pulumi.Input[_builtins.str] oauth2_username: Required when `oauth2_grant_type`==`password`; username used for the OAuth2 token request
         :param pulumi.Input[_builtins.str] org_id: Organization that owns the webhook
-        :param pulumi.Input[Sequence[pulumi.Input['WebhookRuleArgs']]] rules: Optional filtering rules to override `topics`. Each rule permits or blocks events for a topic, optionally based on event payload matching criteria
+        :param pulumi.Input[Mapping[str, pulumi.Input[Sequence[pulumi.Input['WebhookRulesArgs']]]]] rules: Optional per-topic filtering rules, `map<topic, list<rule>>`. Each rule accepts or drops messages of the topic, optionally based on message matching criteria. The first matching rule's `action` is applied, messages matching no rule are accepted
         :param pulumi.Input[_builtins.str] secret: Only if `type`=`http-post`
         :param pulumi.Input[_builtins.bool] single_event_per_message: Some solutions may not be able to parse multiple events from a single message (e.g. IBM Qradar, DSM). When set to `true`, only a single event will be sent per message. this feature is only available on certain topics (see List Webhook Topics)
         :param pulumi.Input[_builtins.str] splunk_token: Required if `type`=`splunk`. If splunk_token is not defined for a type Splunk webhook, it will not send, regardless if the webhook receiver is configured to accept it.
@@ -436,7 +436,7 @@ class _WebhookState:
     @pulumi.getter(name="defaultAction")
     def default_action(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Default action applied when none of the `rules` match the incoming event. enum: `permit`, `block`.
+        Deprecated, replaced by per-topic `rules`: when no rule matches a message it is accepted by default. enum: `permit`, `block`.
         """
         return pulumi.get(self, "default_action")
 
@@ -578,14 +578,14 @@ class _WebhookState:
 
     @_builtins.property
     @pulumi.getter
-    def rules(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['WebhookRuleArgs']]]]:
+    def rules(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[Sequence[pulumi.Input['WebhookRulesArgs']]]]]]:
         """
-        Optional filtering rules to override `topics`. Each rule permits or blocks events for a topic, optionally based on event payload matching criteria
+        Optional per-topic filtering rules, `map<topic, list<rule>>`. Each rule accepts or drops messages of the topic, optionally based on message matching criteria. The first matching rule's `action` is applied, messages matching no rule are accepted
         """
         return pulumi.get(self, "rules")
 
     @rules.setter
-    def rules(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['WebhookRuleArgs']]]]):
+    def rules(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[Sequence[pulumi.Input['WebhookRulesArgs']]]]]]):
         pulumi.set(self, "rules", value)
 
     @_builtins.property
@@ -691,7 +691,7 @@ class Webhook(pulumi.CustomResource):
                  oauth2_token_url: pulumi.Input[Optional[_builtins.str]] = None,
                  oauth2_username: pulumi.Input[Optional[_builtins.str]] = None,
                  org_id: pulumi.Input[Optional[_builtins.str]] = None,
-                 rules: pulumi.Input[Optional[Sequence[pulumi.Input[Union['WebhookRuleArgs', 'WebhookRuleArgsDict', 'outputs.WebhookRule']]]]] = None,
+                 rules: pulumi.Input[Optional[Mapping[str, pulumi.Input[Sequence[pulumi.Input[Union['WebhookRulesArgs', 'WebhookRulesArgsDict', 'outputs.WebhookRules']]]]]]] = None,
                  secret: pulumi.Input[Optional[_builtins.str]] = None,
                  single_event_per_message: pulumi.Input[Optional[_builtins.bool]] = None,
                  splunk_token: pulumi.Input[Optional[_builtins.str]] = None,
@@ -746,7 +746,7 @@ class Webhook(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] default_action: Default action applied when none of the `rules` match the incoming event. enum: `permit`, `block`.
+        :param pulumi.Input[_builtins.str] default_action: Deprecated, replaced by per-topic `rules`: when no rule matches a message it is accepted by default. enum: `permit`, `block`.
         :param pulumi.Input[_builtins.bool] enabled: Whether webhook is enabled
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] headers: If `type`=`http-post`, additional custom HTTP headers to add. The headers name and value must be string, total bytes of headers name and value must be less than 1000
         :param pulumi.Input[_builtins.str] name: Display name of the webhook
@@ -758,7 +758,7 @@ class Webhook(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] oauth2_token_url: Required when `type`==`oauth2`; token endpoint URL used to obtain the OAuth2 access token
         :param pulumi.Input[_builtins.str] oauth2_username: Required when `oauth2_grant_type`==`password`; username used for the OAuth2 token request
         :param pulumi.Input[_builtins.str] org_id: Organization that owns the webhook
-        :param pulumi.Input[Sequence[pulumi.Input[Union['WebhookRuleArgs', 'WebhookRuleArgsDict', 'outputs.WebhookRule']]]] rules: Optional filtering rules to override `topics`. Each rule permits or blocks events for a topic, optionally based on event payload matching criteria
+        :param pulumi.Input[Mapping[str, pulumi.Input[Sequence[pulumi.Input[Union['WebhookRulesArgs', 'WebhookRulesArgsDict', 'outputs.WebhookRules']]]]]] rules: Optional per-topic filtering rules, `map<topic, list<rule>>`. Each rule accepts or drops messages of the topic, optionally based on message matching criteria. The first matching rule's `action` is applied, messages matching no rule are accepted
         :param pulumi.Input[_builtins.str] secret: Only if `type`=`http-post`
         :param pulumi.Input[_builtins.bool] single_event_per_message: Some solutions may not be able to parse multiple events from a single message (e.g. IBM Qradar, DSM). When set to `true`, only a single event will be sent per message. this feature is only available on certain topics (see List Webhook Topics)
         :param pulumi.Input[_builtins.str] splunk_token: Required if `type`=`splunk`. If splunk_token is not defined for a type Splunk webhook, it will not send, regardless if the webhook receiver is configured to accept it.
@@ -844,7 +844,7 @@ class Webhook(pulumi.CustomResource):
                  oauth2_token_url: pulumi.Input[Optional[_builtins.str]] = None,
                  oauth2_username: pulumi.Input[Optional[_builtins.str]] = None,
                  org_id: pulumi.Input[Optional[_builtins.str]] = None,
-                 rules: pulumi.Input[Optional[Sequence[pulumi.Input[Union['WebhookRuleArgs', 'WebhookRuleArgsDict', 'outputs.WebhookRule']]]]] = None,
+                 rules: pulumi.Input[Optional[Mapping[str, pulumi.Input[Sequence[pulumi.Input[Union['WebhookRulesArgs', 'WebhookRulesArgsDict', 'outputs.WebhookRules']]]]]]] = None,
                  secret: pulumi.Input[Optional[_builtins.str]] = None,
                  single_event_per_message: pulumi.Input[Optional[_builtins.bool]] = None,
                  splunk_token: pulumi.Input[Optional[_builtins.str]] = None,
@@ -911,7 +911,7 @@ class Webhook(pulumi.CustomResource):
             oauth2_token_url: pulumi.Input[Optional[_builtins.str]] = None,
             oauth2_username: pulumi.Input[Optional[_builtins.str]] = None,
             org_id: pulumi.Input[Optional[_builtins.str]] = None,
-            rules: pulumi.Input[Optional[Sequence[pulumi.Input[Union['WebhookRuleArgs', 'WebhookRuleArgsDict', 'outputs.WebhookRule']]]]] = None,
+            rules: pulumi.Input[Optional[Mapping[str, pulumi.Input[Sequence[pulumi.Input[Union['WebhookRulesArgs', 'WebhookRulesArgsDict', 'outputs.WebhookRules']]]]]]] = None,
             secret: pulumi.Input[Optional[_builtins.str]] = None,
             single_event_per_message: pulumi.Input[Optional[_builtins.bool]] = None,
             splunk_token: pulumi.Input[Optional[_builtins.str]] = None,
@@ -926,7 +926,7 @@ class Webhook(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] default_action: Default action applied when none of the `rules` match the incoming event. enum: `permit`, `block`.
+        :param pulumi.Input[_builtins.str] default_action: Deprecated, replaced by per-topic `rules`: when no rule matches a message it is accepted by default. enum: `permit`, `block`.
         :param pulumi.Input[_builtins.bool] enabled: Whether webhook is enabled
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] headers: If `type`=`http-post`, additional custom HTTP headers to add. The headers name and value must be string, total bytes of headers name and value must be less than 1000
         :param pulumi.Input[_builtins.str] name: Display name of the webhook
@@ -938,7 +938,7 @@ class Webhook(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] oauth2_token_url: Required when `type`==`oauth2`; token endpoint URL used to obtain the OAuth2 access token
         :param pulumi.Input[_builtins.str] oauth2_username: Required when `oauth2_grant_type`==`password`; username used for the OAuth2 token request
         :param pulumi.Input[_builtins.str] org_id: Organization that owns the webhook
-        :param pulumi.Input[Sequence[pulumi.Input[Union['WebhookRuleArgs', 'WebhookRuleArgsDict', 'outputs.WebhookRule']]]] rules: Optional filtering rules to override `topics`. Each rule permits or blocks events for a topic, optionally based on event payload matching criteria
+        :param pulumi.Input[Mapping[str, pulumi.Input[Sequence[pulumi.Input[Union['WebhookRulesArgs', 'WebhookRulesArgsDict', 'outputs.WebhookRules']]]]]] rules: Optional per-topic filtering rules, `map<topic, list<rule>>`. Each rule accepts or drops messages of the topic, optionally based on message matching criteria. The first matching rule's `action` is applied, messages matching no rule are accepted
         :param pulumi.Input[_builtins.str] secret: Only if `type`=`http-post`
         :param pulumi.Input[_builtins.bool] single_event_per_message: Some solutions may not be able to parse multiple events from a single message (e.g. IBM Qradar, DSM). When set to `true`, only a single event will be sent per message. this feature is only available on certain topics (see List Webhook Topics)
         :param pulumi.Input[_builtins.str] splunk_token: Required if `type`=`splunk`. If splunk_token is not defined for a type Splunk webhook, it will not send, regardless if the webhook receiver is configured to accept it.
@@ -988,7 +988,7 @@ class Webhook(pulumi.CustomResource):
             oauth2_token_url: pulumi.Input[Optional[_builtins.str]] = None,
             oauth2_username: pulumi.Input[Optional[_builtins.str]] = None,
             org_id: pulumi.Input[Optional[_builtins.str]] = None,
-            rules: pulumi.Input[Optional[Sequence[pulumi.Input[Union['WebhookRuleArgs', 'WebhookRuleArgsDict', 'outputs.WebhookRule']]]]] = None,
+            rules: pulumi.Input[Optional[Mapping[str, pulumi.Input[Sequence[pulumi.Input[Union['WebhookRulesArgs', 'WebhookRulesArgsDict', 'outputs.WebhookRules']]]]]]] = None,
             secret: pulumi.Input[Optional[_builtins.str]] = None,
             single_event_per_message: pulumi.Input[Optional[_builtins.bool]] = None,
             splunk_token: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1023,7 +1023,7 @@ class Webhook(pulumi.CustomResource):
     @pulumi.getter(name="defaultAction")
     def default_action(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Default action applied when none of the `rules` match the incoming event. enum: `permit`, `block`.
+        Deprecated, replaced by per-topic `rules`: when no rule matches a message it is accepted by default. enum: `permit`, `block`.
         """
         return pulumi.get(self, "default_action")
 
@@ -1117,9 +1117,9 @@ class Webhook(pulumi.CustomResource):
 
     @_builtins.property
     @pulumi.getter
-    def rules(self) -> pulumi.Output[Optional[Sequence['outputs.WebhookRule']]]:
+    def rules(self) -> pulumi.Output[Optional[Mapping[str, Sequence['outputs.WebhookRules']]]]:
         """
-        Optional filtering rules to override `topics`. Each rule permits or blocks events for a topic, optionally based on event payload matching criteria
+        Optional per-topic filtering rules, `map<topic, list<rule>>`. Each rule accepts or drops messages of the topic, optionally based on message matching criteria. The first matching rule's `action` is applied, messages matching no rule are accepted
         """
         return pulumi.get(self, "rules")
 

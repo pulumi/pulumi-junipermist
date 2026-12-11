@@ -222,6 +222,13 @@
                             }
                         }
                     },
+                    "mnha_config": {
+                        "fields": {
+                            "node_macs": {
+                                "maxItemsOne": false
+                            }
+                        }
+                    },
                     "networks": {
                         "maxItemsOne": false,
                         "elem": {
@@ -827,6 +834,9 @@
                                                     },
                                                     "protocol": {
                                                         "maxItemsOne": false
+                                                    },
+                                                    "tag": {
+                                                        "maxItemsOne": false
                                                     }
                                                 }
                                             }
@@ -1021,6 +1031,9 @@
             "mist_org_apitoken": {
                 "current": "junipermist:org/apitoken:Apitoken",
                 "fields": {
+                    "oauth_redirect_uris": {
+                        "maxItemsOne": false
+                    },
                     "privileges": {
                         "maxItemsOne": false
                     },
@@ -1774,6 +1787,9 @@
                                                     },
                                                     "protocol": {
                                                         "maxItemsOne": false
+                                                    },
+                                                    "tag": {
+                                                        "maxItemsOne": false
                                                     }
                                                 }
                                             },
@@ -1954,7 +1970,28 @@
                     "switches": {
                         "elem": {
                             "fields": {
+                                "downlink_ips": {
+                                    "maxItemsOne": false
+                                },
+                                "downlinks": {
+                                    "maxItemsOne": false
+                                },
+                                "esilaglinks": {
+                                    "maxItemsOne": false
+                                },
                                 "pods": {
+                                    "maxItemsOne": false
+                                },
+                                "suggested_downlinks": {
+                                    "maxItemsOne": false
+                                },
+                                "suggested_esilaglinks": {
+                                    "maxItemsOne": false
+                                },
+                                "suggested_uplinks": {
+                                    "maxItemsOne": false
+                                },
+                                "uplinks": {
                                     "maxItemsOne": false
                                 }
                             }
@@ -2087,6 +2124,13 @@
                                 "secondary_ips": {
                                     "maxItemsOne": false
                                 }
+                            }
+                        }
+                    },
+                    "mnha_config": {
+                        "fields": {
+                            "node_macs": {
+                                "maxItemsOne": false
                             }
                         }
                     },
@@ -2288,6 +2332,96 @@
                                 "tenants": {
                                     "maxItemsOne": false
                                 }
+                            }
+                        }
+                    },
+                    "snmp_config": {
+                        "fields": {
+                            "client_list": {
+                                "maxItemsOne": false,
+                                "elem": {
+                                    "fields": {
+                                        "clients": {
+                                            "maxItemsOne": false
+                                        }
+                                    }
+                                }
+                            },
+                            "trap_groups": {
+                                "maxItemsOne": false,
+                                "elem": {
+                                    "fields": {
+                                        "categories": {
+                                            "maxItemsOne": false
+                                        },
+                                        "targets": {
+                                            "maxItemsOne": false
+                                        }
+                                    }
+                                }
+                            },
+                            "v2c_config": {
+                                "maxItemsOne": false
+                            },
+                            "v3_config": {
+                                "fields": {
+                                    "notify": {
+                                        "maxItemsOne": false
+                                    },
+                                    "notify_filter": {
+                                        "maxItemsOne": false,
+                                        "elem": {
+                                            "fields": {
+                                                "categories": {
+                                                    "maxItemsOne": false
+                                                },
+                                                "contents": {
+                                                    "maxItemsOne": false
+                                                }
+                                            }
+                                        }
+                                    },
+                                    "target_address": {
+                                        "maxItemsOne": false
+                                    },
+                                    "target_parameters": {
+                                        "maxItemsOne": false
+                                    },
+                                    "usm": {
+                                        "maxItemsOne": false,
+                                        "elem": {
+                                            "fields": {
+                                                "users": {
+                                                    "maxItemsOne": false
+                                                }
+                                            }
+                                        }
+                                    },
+                                    "vacm": {
+                                        "fields": {
+                                            "access": {
+                                                "maxItemsOne": false,
+                                                "elem": {
+                                                    "fields": {
+                                                        "prefix_list": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            },
+                                            "security_to_group": {
+                                                "fields": {
+                                                    "content": {
+                                                        "maxItemsOne": false
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            },
+                            "views": {
+                                "maxItemsOne": false
                             }
                         }
                     },
@@ -2987,6 +3121,9 @@
                                                     },
                                                     "protocol": {
                                                         "maxItemsOne": false
+                                                    },
+                                                    "tag": {
+                                                        "maxItemsOne": false
                                                     }
                                                 }
                                             }
@@ -3444,12 +3581,14 @@
                         "maxItemsOne": false
                     },
                     "rules": {
-                        "maxItemsOne": false,
                         "elem": {
-                            "fields": {
-                                "matching": {
-                                    "elem": {
-                                        "maxItemsOne": false
+                            "maxItemsOne": false,
+                            "elem": {
+                                "fields": {
+                                    "matching": {
+                                        "elem": {
+                                            "maxItemsOne": false
+                                        }
                                     }
                                 }
                             }
@@ -3681,6 +3820,9 @@
             "mist_org_wxtag": {
                 "current": "junipermist:org/wxtag:Wxtag",
                 "fields": {
+                    "gbp_tags": {
+                        "maxItemsOne": false
+                    },
                     "specs": {
                         "maxItemsOne": false,
                         "elem": {
@@ -3730,7 +3872,28 @@
                     "switches": {
                         "elem": {
                             "fields": {
+                                "downlink_ips": {
+                                    "maxItemsOne": false
+                                },
+                                "downlinks": {
+                                    "maxItemsOne": false
+                                },
+                                "esilaglinks": {
+                                    "maxItemsOne": false
+                                },
                                 "pods": {
+                                    "maxItemsOne": false
+                                },
+                                "suggested_downlinks": {
+                                    "maxItemsOne": false
+                                },
+                                "suggested_esilaglinks": {
+                                    "maxItemsOne": false
+                                },
+                                "suggested_uplinks": {
+                                    "maxItemsOne": false
+                                },
+                                "uplinks": {
                                     "maxItemsOne": false
                                 }
                             }
@@ -3790,6 +3953,13 @@
                     },
                     "dns_suffix": {
                         "maxItemsOne": false
+                    },
+                    "mnha_config": {
+                        "fields": {
+                            "node_macs": {
+                                "maxItemsOne": false
+                            }
+                        }
                     },
                     "ntp_servers": {
                         "maxItemsOne": false
@@ -3914,6 +4084,9 @@
                                                         "maxItemsOne": false
                                                     },
                                                     "protocol": {
+                                                        "maxItemsOne": false
+                                                    },
+                                                    "tag": {
                                                         "maxItemsOne": false
                                                     }
                                                 }
@@ -4204,6 +4377,13 @@
                             }
                         }
                     },
+                    "mnha_config": {
+                        "fields": {
+                            "node_macs": {
+                                "maxItemsOne": false
+                            }
+                        }
+                    },
                     "mxtunnel": {
                         "fields": {
                             "additional_mxtunnels": {
@@ -4361,12 +4541,14 @@
                         "maxItemsOne": false
                     },
                     "rules": {
-                        "maxItemsOne": false,
                         "elem": {
-                            "fields": {
-                                "matching": {
-                                    "elem": {
-                                        "maxItemsOne": false
+                            "maxItemsOne": false,
+                            "elem": {
+                                "fields": {
+                                    "matching": {
+                                        "elem": {
+                                            "maxItemsOne": false
+                                        }
                                     }
                                 }
                             }
@@ -4570,6 +4752,9 @@
             "mist_site_wxtag": {
                 "current": "junipermist:site/wxtag:Wxtag",
                 "fields": {
+                    "gbp_tags": {
+                        "maxItemsOne": false
+                    },
                     "specs": {
                         "maxItemsOne": false,
                         "elem": {

@@ -4,6 +4,7 @@
 package com.pulumi.junipermist.org.outputs;
 
 import com.pulumi.core.annotations.CustomType;
+import java.lang.Integer;
 import java.lang.String;
 import java.util.List;
 import java.util.Objects;
@@ -31,6 +32,11 @@ public final class NetworktemplateRoutingPoliciesTermMatching {
      * 
      */
     private @Nullable List<String> protocols;
+    /**
+     * @return Optional route-tag values to match (1-4294967295), supported on AOS-CX. A route matches when its tag is any value in this list. `extra_routes.tag` remains a scalar integer that sets the tag on a static route
+     * 
+     */
+    private @Nullable List<Integer> tags;
 
     private NetworktemplateRoutingPoliciesTermMatching() {}
     /**
@@ -61,6 +67,13 @@ public final class NetworktemplateRoutingPoliciesTermMatching {
     public List<String> protocols() {
         return this.protocols == null ? List.of() : this.protocols;
     }
+    /**
+     * @return Optional route-tag values to match (1-4294967295), supported on AOS-CX. A route matches when its tag is any value in this list. `extra_routes.tag` remains a scalar integer that sets the tag on a static route
+     * 
+     */
+    public List<Integer> tags() {
+        return this.tags == null ? List.of() : this.tags;
+    }
 
     public static Builder builder() {
         return new Builder();
@@ -75,6 +88,7 @@ public final class NetworktemplateRoutingPoliciesTermMatching {
         private @Nullable List<String> communities;
         private @Nullable List<String> prefixes;
         private @Nullable List<String> protocols;
+        private @Nullable List<Integer> tags;
         public Builder() {}
         public Builder(NetworktemplateRoutingPoliciesTermMatching defaults) {
     	      Objects.requireNonNull(defaults);
@@ -82,6 +96,7 @@ public final class NetworktemplateRoutingPoliciesTermMatching {
     	      this.communities = defaults.communities;
     	      this.prefixes = defaults.prefixes;
     	      this.protocols = defaults.protocols;
+    	      this.tags = defaults.tags;
         }
 
         @CustomType.Setter
@@ -120,12 +135,22 @@ public final class NetworktemplateRoutingPoliciesTermMatching {
         public Builder protocols(String... protocols) {
             return protocols(List.of(protocols));
         }
+        @CustomType.Setter
+        public Builder tags(@Nullable List<Integer> tags) {
+
+            this.tags = tags;
+            return this;
+        }
+        public Builder tags(Integer... tags) {
+            return tags(List.of(tags));
+        }
         public NetworktemplateRoutingPoliciesTermMatching build() {
             final var _resultValue = new NetworktemplateRoutingPoliciesTermMatching();
             _resultValue.asPaths = asPaths;
             _resultValue.communities = communities;
             _resultValue.prefixes = prefixes;
             _resultValue.protocols = protocols;
+            _resultValue.tags = tags;
             return _resultValue;
         }
     }

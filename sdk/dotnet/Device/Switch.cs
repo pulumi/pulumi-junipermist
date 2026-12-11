@@ -47,6 +47,12 @@ namespace Pulumi.JuniperMist.Device
         public Output<ImmutableArray<string>> AdditionalConfigCmds { get; private set; } = null!;
 
         /// <summary>
+        /// AOS-CX only. VLAN IDs reserved for routed-only ports/L3 LAGs; set when no range exists or to avoid data-VLAN conflicts. Format `N-M` (empty string means unset) with 2 &lt;= N &lt; M &lt;= 4094 (M &lt;= 4090 for 10000). Inclusive range size limits: at most 256 IDs for 8320, and at most 1280 IDs for 8325/8325H/10000. When unset/invalid, 6200 silently emits `4041-4094`; the `4041-4094` defaults of 8320/8325/8325H and `4019-4090` of 10000 are factory-only
+        /// </summary>
+        [Output("aoscxInternalVlanRange")]
+        public Output<string?> AoscxInternalVlanRange { get; private set; } = null!;
+
+        /// <summary>
         /// BGP routing configuration for this switch. Property key is the BGP session name
         /// </summary>
         [Output("bgpConfig")]
@@ -445,6 +451,12 @@ namespace Pulumi.JuniperMist.Device
             get => _additionalConfigCmds ?? (_additionalConfigCmds = new InputList<string>());
             set => _additionalConfigCmds = value;
         }
+
+        /// <summary>
+        /// AOS-CX only. VLAN IDs reserved for routed-only ports/L3 LAGs; set when no range exists or to avoid data-VLAN conflicts. Format `N-M` (empty string means unset) with 2 &lt;= N &lt; M &lt;= 4094 (M &lt;= 4090 for 10000). Inclusive range size limits: at most 256 IDs for 8320, and at most 1280 IDs for 8325/8325H/10000. When unset/invalid, 6200 silently emits `4041-4094`; the `4041-4094` defaults of 8320/8325/8325H and `4019-4090` of 10000 are factory-only
+        /// </summary>
+        [Input("aoscxInternalVlanRange")]
+        public Input<string>? AoscxInternalVlanRange { get; set; }
 
         [Input("bgpConfig")]
         private InputMap<Inputs.SwitchBgpConfigArgs>? _bgpConfig;
@@ -860,6 +872,12 @@ namespace Pulumi.JuniperMist.Device
             get => _additionalConfigCmds ?? (_additionalConfigCmds = new InputList<string>());
             set => _additionalConfigCmds = value;
         }
+
+        /// <summary>
+        /// AOS-CX only. VLAN IDs reserved for routed-only ports/L3 LAGs; set when no range exists or to avoid data-VLAN conflicts. Format `N-M` (empty string means unset) with 2 &lt;= N &lt; M &lt;= 4094 (M &lt;= 4090 for 10000). Inclusive range size limits: at most 256 IDs for 8320, and at most 1280 IDs for 8325/8325H/10000. When unset/invalid, 6200 silently emits `4041-4094`; the `4041-4094` defaults of 8320/8325/8325H and `4019-4090` of 10000 are factory-only
+        /// </summary>
+        [Input("aoscxInternalVlanRange")]
+        public Input<string>? AoscxInternalVlanRange { get; set; }
 
         [Input("bgpConfig")]
         private InputMap<Inputs.SwitchBgpConfigGetArgs>? _bgpConfig;

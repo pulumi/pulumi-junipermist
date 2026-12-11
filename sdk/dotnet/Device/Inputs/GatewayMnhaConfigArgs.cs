@@ -18,6 +18,36 @@ namespace Pulumi.JuniperMist.Device.Inputs
         [Input("enabled")]
         public Input<bool>? Enabled { get; set; }
 
+        /// <summary>
+        /// Inter-Chassis Link (ICL) settings between the two MNHA nodes
+        /// </summary>
+        [Input("icl")]
+        public Input<Inputs.GatewayMnhaConfigIclArgs>? Icl { get; set; }
+
+        [Input("nodeMacs")]
+        private InputList<string>? _nodeMacs;
+
+        /// <summary>
+        /// Cluster membership, positional. Index 0 is `Node0`, index 1 is `Node1`
+        /// </summary>
+        public InputList<string> NodeMacs
+        {
+            get => _nodeMacs ?? (_nodeMacs = new InputList<string>());
+            set => _nodeMacs = value;
+        }
+
+        [Input("redundancyGroups")]
+        private InputMap<Inputs.GatewayMnhaConfigRedundancyGroupsArgs>? _redundancyGroups;
+
+        /// <summary>
+        /// Redundancy groups (SRGs) overrides, keyed by the redundancy group number. Override-only: by default the primary node derives from the group number (odd &gt; `Node0`, even &gt; `Node1`, mirroring the chassis cluster RG1-node0/RG2-node1 convention, so active/active is SRG1 on `Node0` and SRG2 on `Node1`). Only list a group to override the default primary node or to set its shared `ProbeHost`
+        /// </summary>
+        public InputMap<Inputs.GatewayMnhaConfigRedundancyGroupsArgs> RedundancyGroups
+        {
+            get => _redundancyGroups ?? (_redundancyGroups = new InputMap<Inputs.GatewayMnhaConfigRedundancyGroupsArgs>());
+            set => _redundancyGroups = value;
+        }
+
         public GatewayMnhaConfigArgs()
         {
         }

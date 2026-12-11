@@ -169,6 +169,10 @@ export class Gatewaytemplate extends pulumi.CustomResource {
      */
     declare public readonly dnsSuffixes: pulumi.Output<string[] | undefined>;
     /**
+     * SRX only, optional. When enabled, the security policy is generated from the org zone policies (`zonepolicies`) and `servicePolicies` are no longer used to generate the security policy
+     */
+    declare public readonly enableZoneBasedPolicies: pulumi.Output<boolean | undefined>;
+    /**
      * Additional IPv4 route defaults in this gateway template
      */
     declare public readonly extraRoutes: pulumi.Output<{[key: string]: outputs.org.GatewaytemplateExtraRoutes} | undefined>;
@@ -237,6 +241,10 @@ export class Gatewaytemplate extends pulumi.CustomResource {
      */
     declare public readonly servicePolicies: pulumi.Output<outputs.org.GatewaytemplateServicePolicy[] | undefined>;
     /**
+     * SNMP configuration applied by this gateway template, SRX only. Authorization is always read-only
+     */
+    declare public readonly snmpConfig: pulumi.Output<outputs.org.GatewaytemplateSnmpConfig | undefined>;
+    /**
      * additional CLI commands to append to the generated SSR config. **Note**: no check is done
      */
     declare public readonly ssrAdditionalConfigCmds: pulumi.Output<string[] | undefined>;
@@ -284,6 +292,7 @@ export class Gatewaytemplate extends pulumi.CustomResource {
             resourceInputs["dnsOverride"] = state?.dnsOverride;
             resourceInputs["dnsServers"] = state?.dnsServers;
             resourceInputs["dnsSuffixes"] = state?.dnsSuffixes;
+            resourceInputs["enableZoneBasedPolicies"] = state?.enableZoneBasedPolicies;
             resourceInputs["extraRoutes"] = state?.extraRoutes;
             resourceInputs["extraRoutes6"] = state?.extraRoutes6;
             resourceInputs["gatewayMgmt"] = state?.gatewayMgmt;
@@ -301,6 +310,7 @@ export class Gatewaytemplate extends pulumi.CustomResource {
             resourceInputs["routerId"] = state?.routerId;
             resourceInputs["routingPolicies"] = state?.routingPolicies;
             resourceInputs["servicePolicies"] = state?.servicePolicies;
+            resourceInputs["snmpConfig"] = state?.snmpConfig;
             resourceInputs["ssrAdditionalConfigCmds"] = state?.ssrAdditionalConfigCmds;
             resourceInputs["tunnelConfigs"] = state?.tunnelConfigs;
             resourceInputs["tunnelProviderOptions"] = state?.tunnelProviderOptions;
@@ -319,6 +329,7 @@ export class Gatewaytemplate extends pulumi.CustomResource {
             resourceInputs["dnsOverride"] = args?.dnsOverride;
             resourceInputs["dnsServers"] = args?.dnsServers;
             resourceInputs["dnsSuffixes"] = args?.dnsSuffixes;
+            resourceInputs["enableZoneBasedPolicies"] = args?.enableZoneBasedPolicies;
             resourceInputs["extraRoutes"] = args?.extraRoutes;
             resourceInputs["extraRoutes6"] = args?.extraRoutes6;
             resourceInputs["gatewayMgmt"] = args?.gatewayMgmt;
@@ -336,6 +347,7 @@ export class Gatewaytemplate extends pulumi.CustomResource {
             resourceInputs["routerId"] = args?.routerId;
             resourceInputs["routingPolicies"] = args?.routingPolicies;
             resourceInputs["servicePolicies"] = args?.servicePolicies;
+            resourceInputs["snmpConfig"] = args?.snmpConfig;
             resourceInputs["ssrAdditionalConfigCmds"] = args?.ssrAdditionalConfigCmds;
             resourceInputs["tunnelConfigs"] = args?.tunnelConfigs;
             resourceInputs["tunnelProviderOptions"] = args?.tunnelProviderOptions;
@@ -377,6 +389,10 @@ export interface GatewaytemplateState {
      * DNS search suffixes provided by this gateway template
      */
     dnsSuffixes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * SRX only, optional. When enabled, the security policy is generated from the org zone policies (`zonepolicies`) and `servicePolicies` are no longer used to generate the security policy
+     */
+    enableZoneBasedPolicies?: pulumi.Input<boolean | undefined>;
     /**
      * Additional IPv4 route defaults in this gateway template
      */
@@ -446,6 +462,10 @@ export interface GatewaytemplateState {
      */
     servicePolicies?: pulumi.Input<pulumi.Input<inputs.org.GatewaytemplateServicePolicy>[] | undefined>;
     /**
+     * SNMP configuration applied by this gateway template, SRX only. Authorization is always read-only
+     */
+    snmpConfig?: pulumi.Input<inputs.org.GatewaytemplateSnmpConfig | undefined>;
+    /**
      * additional CLI commands to append to the generated SSR config. **Note**: no check is done
      */
     ssrAdditionalConfigCmds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
@@ -503,6 +523,10 @@ export interface GatewaytemplateArgs {
      * DNS search suffixes provided by this gateway template
      */
     dnsSuffixes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * SRX only, optional. When enabled, the security policy is generated from the org zone policies (`zonepolicies`) and `servicePolicies` are no longer used to generate the security policy
+     */
+    enableZoneBasedPolicies?: pulumi.Input<boolean | undefined>;
     /**
      * Additional IPv4 route defaults in this gateway template
      */
@@ -571,6 +595,10 @@ export interface GatewaytemplateArgs {
      * Traffic service policy defaults enforced by this gateway template
      */
     servicePolicies?: pulumi.Input<pulumi.Input<inputs.org.GatewaytemplateServicePolicy>[] | undefined>;
+    /**
+     * SNMP configuration applied by this gateway template, SRX only. Authorization is always read-only
+     */
+    snmpConfig?: pulumi.Input<inputs.org.GatewaytemplateSnmpConfig | undefined>;
     /**
      * additional CLI commands to append to the generated SSR config. **Note**: no check is done
      */
