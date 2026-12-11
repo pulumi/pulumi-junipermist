@@ -42,6 +42,11 @@ public final class SwitchExtraRoutes {
      */
     private @Nullable Integer preference;
     /**
+     * @return Optional route tag usable by routing policy. AOS-CX supports `1-4294967295`
+     * 
+     */
+    private @Nullable Integer tag;
+    /**
      * @return Next-hop IPv4 address or ECMP next-hop IPv4 addresses for the route
      * 
      */
@@ -84,6 +89,13 @@ public final class SwitchExtraRoutes {
         return Optional.ofNullable(this.preference);
     }
     /**
+     * @return Optional route tag usable by routing policy. AOS-CX supports `1-4294967295`
+     * 
+     */
+    public Optional<Integer> tag() {
+        return Optional.ofNullable(this.tag);
+    }
+    /**
      * @return Next-hop IPv4 address or ECMP next-hop IPv4 addresses for the route
      * 
      */
@@ -105,6 +117,7 @@ public final class SwitchExtraRoutes {
         private @Nullable Map<String,SwitchExtraRoutesNextQualified> nextQualified;
         private @Nullable Boolean noResolve;
         private @Nullable Integer preference;
+        private @Nullable Integer tag;
         private String via;
         public Builder() {}
         public Builder(SwitchExtraRoutes defaults) {
@@ -114,6 +127,7 @@ public final class SwitchExtraRoutes {
     	      this.nextQualified = defaults.nextQualified;
     	      this.noResolve = defaults.noResolve;
     	      this.preference = defaults.preference;
+    	      this.tag = defaults.tag;
     	      this.via = defaults.via;
         }
 
@@ -148,6 +162,12 @@ public final class SwitchExtraRoutes {
             return this;
         }
         @CustomType.Setter
+        public Builder tag(@Nullable Integer tag) {
+
+            this.tag = tag;
+            return this;
+        }
+        @CustomType.Setter
         public Builder via(String via) {
             if (via == null) {
               throw new MissingRequiredPropertyException("SwitchExtraRoutes", "via");
@@ -162,6 +182,7 @@ public final class SwitchExtraRoutes {
             _resultValue.nextQualified = nextQualified;
             _resultValue.noResolve = noResolve;
             _resultValue.preference = preference;
+            _resultValue.tag = tag;
             _resultValue.via = via;
             return _resultValue;
         }

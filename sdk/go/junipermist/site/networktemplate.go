@@ -142,6 +142,8 @@ type Networktemplate struct {
 	ExtraRoutes6 NetworktemplateExtraRoutes6MapOutput `pulumi:"extraRoutes6"`
 	// Network access control settings for switches at the site
 	MistNac NetworktemplateMistNacPtrOutput `pulumi:"mistNac"`
+	// Multi-Node HA (MNHA) settings for SRX devices at the site, shared and inherited by both node device objects
+	MnhaConfig NetworktemplateMnhaConfigPtrOutput `pulumi:"mnhaConfig"`
 	// Switch network definitions configured for the site
 	Networks NetworktemplateNetworksMapOutput `pulumi:"networks"`
 	// Time synchronization server addresses configured for the site
@@ -229,6 +231,8 @@ type networktemplateState struct {
 	ExtraRoutes6 map[string]NetworktemplateExtraRoutes6 `pulumi:"extraRoutes6"`
 	// Network access control settings for switches at the site
 	MistNac *NetworktemplateMistNac `pulumi:"mistNac"`
+	// Multi-Node HA (MNHA) settings for SRX devices at the site, shared and inherited by both node device objects
+	MnhaConfig *NetworktemplateMnhaConfig `pulumi:"mnhaConfig"`
 	// Switch network definitions configured for the site
 	Networks map[string]NetworktemplateNetworks `pulumi:"networks"`
 	// Time synchronization server addresses configured for the site
@@ -284,6 +288,8 @@ type NetworktemplateState struct {
 	ExtraRoutes6 NetworktemplateExtraRoutes6MapInput
 	// Network access control settings for switches at the site
 	MistNac NetworktemplateMistNacPtrInput
+	// Multi-Node HA (MNHA) settings for SRX devices at the site, shared and inherited by both node device objects
+	MnhaConfig NetworktemplateMnhaConfigPtrInput
 	// Switch network definitions configured for the site
 	Networks NetworktemplateNetworksMapInput
 	// Time synchronization server addresses configured for the site
@@ -349,6 +355,8 @@ type networktemplateArgs struct {
 	ExtraRoutes6 map[string]NetworktemplateExtraRoutes6 `pulumi:"extraRoutes6"`
 	// Network access control settings for switches at the site
 	MistNac *NetworktemplateMistNac `pulumi:"mistNac"`
+	// Multi-Node HA (MNHA) settings for SRX devices at the site, shared and inherited by both node device objects
+	MnhaConfig *NetworktemplateMnhaConfig `pulumi:"mnhaConfig"`
 	// Switch network definitions configured for the site
 	Networks map[string]NetworktemplateNetworks `pulumi:"networks"`
 	// Time synchronization server addresses configured for the site
@@ -405,6 +413,8 @@ type NetworktemplateArgs struct {
 	ExtraRoutes6 NetworktemplateExtraRoutes6MapInput
 	// Network access control settings for switches at the site
 	MistNac NetworktemplateMistNacPtrInput
+	// Multi-Node HA (MNHA) settings for SRX devices at the site, shared and inherited by both node device objects
+	MnhaConfig NetworktemplateMnhaConfigPtrInput
 	// Switch network definitions configured for the site
 	Networks NetworktemplateNetworksMapInput
 	// Time synchronization server addresses configured for the site
@@ -577,6 +587,11 @@ func (o NetworktemplateOutput) ExtraRoutes6() NetworktemplateExtraRoutes6MapOutp
 // Network access control settings for switches at the site
 func (o NetworktemplateOutput) MistNac() NetworktemplateMistNacPtrOutput {
 	return o.ApplyT(func(v *Networktemplate) NetworktemplateMistNacPtrOutput { return v.MistNac }).(NetworktemplateMistNacPtrOutput)
+}
+
+// Multi-Node HA (MNHA) settings for SRX devices at the site, shared and inherited by both node device objects
+func (o NetworktemplateOutput) MnhaConfig() NetworktemplateMnhaConfigPtrOutput {
+	return o.ApplyT(func(v *Networktemplate) NetworktemplateMnhaConfigPtrOutput { return v.MnhaConfig }).(NetworktemplateMnhaConfigPtrOutput)
 }
 
 // Switch network definitions configured for the site

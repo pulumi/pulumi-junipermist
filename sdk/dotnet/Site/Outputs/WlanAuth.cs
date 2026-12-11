@@ -18,6 +18,10 @@ namespace Pulumi.JuniperMist.Site.Outputs
         /// </summary>
         public readonly int? AnticlogThreshold;
         /// <summary>
+        /// Whether to disable GTK/GMK group rekey (for broadcast/multicast traffic). Only honored on AP firmware &lt; 0.15
+        /// </summary>
+        public readonly bool? DisableGtkRekey;
+        /// <summary>
         /// Whether to trigger EAP reauth when the session ends
         /// </summary>
         public readonly bool? EapReauth;
@@ -74,6 +78,8 @@ namespace Pulumi.JuniperMist.Site.Outputs
         private WlanAuth(
             int? anticlogThreshold,
 
+            bool? disableGtkRekey,
+
             bool? eapReauth,
 
             bool? enableBeaconProtection,
@@ -101,6 +107,7 @@ namespace Pulumi.JuniperMist.Site.Outputs
             bool? wepAsSecondaryAuth)
         {
             AnticlogThreshold = anticlogThreshold;
+            DisableGtkRekey = disableGtkRekey;
             EapReauth = eapReauth;
             EnableBeaconProtection = enableBeaconProtection;
             EnableGcmp256 = enableGcmp256;

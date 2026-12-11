@@ -26,6 +26,7 @@ class SwitchArgs:
                  acl_policies: pulumi.Input[Optional[Sequence[pulumi.Input['SwitchAclPolicyArgs']]]] = None,
                  acl_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input['SwitchAclTagsArgs']]]] = None,
                  additional_config_cmds: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 aoscx_internal_vlan_range: pulumi.Input[Optional[_builtins.str]] = None,
                  bgp_config: pulumi.Input[Optional[Mapping[str, pulumi.Input['SwitchBgpConfigArgs']]]] = None,
                  default_port_usage: pulumi.Input[Optional[_builtins.str]] = None,
                  dhcp_snooping: pulumi.Input[Optional['SwitchDhcpSnoopingArgs']] = None,
@@ -76,6 +77,7 @@ class SwitchArgs:
         :param pulumi.Input[Sequence[pulumi.Input['SwitchAclPolicyArgs']]] acl_policies: ACL policies applied to traffic handled by this switch
         :param pulumi.Input[Mapping[str, pulumi.Input['SwitchAclTagsArgs']]] acl_tags: ACL tags used by switch access policies
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] additional_config_cmds: Additional CLI configuration commands to apply to this switch
+        :param pulumi.Input[_builtins.str] aoscx_internal_vlan_range: AOS-CX only. VLAN IDs reserved for routed-only ports/L3 LAGs; set when no range exists or to avoid data-VLAN conflicts. Format `N-M` (empty string means unset) with 2 <= N < M <= 4094 (M <= 4090 for 10000). Inclusive range size limits: at most 256 IDs for 8320, and at most 1280 IDs for 8325/8325H/10000. When unset/invalid, 6200 silently emits `4041-4094`; the `4041-4094` defaults of 8320/8325/8325H and `4019-4090` of 10000 are factory-only
         :param pulumi.Input[Mapping[str, pulumi.Input['SwitchBgpConfigArgs']]] bgp_config: BGP routing configuration for this switch. Property key is the BGP session name
         :param pulumi.Input[_builtins.str] default_port_usage: Port usage to assign to switch ports without any port usage assigned. Default: `default` to preserve default behavior
         :param pulumi.Input['SwitchDhcpSnoopingArgs'] dhcp_snooping: DHCP snooping configuration for this switch
@@ -128,6 +130,8 @@ class SwitchArgs:
             pulumi.set(__self__, "acl_tags", acl_tags)
         if additional_config_cmds is not None:
             pulumi.set(__self__, "additional_config_cmds", additional_config_cmds)
+        if aoscx_internal_vlan_range is not None:
+            pulumi.set(__self__, "aoscx_internal_vlan_range", aoscx_internal_vlan_range)
         if bgp_config is not None:
             pulumi.set(__self__, "bgp_config", bgp_config)
         if default_port_usage is not None:
@@ -277,6 +281,18 @@ class SwitchArgs:
     @additional_config_cmds.setter
     def additional_config_cmds(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_config_cmds", value)
+
+    @_builtins.property
+    @pulumi.getter(name="aoscxInternalVlanRange")
+    def aoscx_internal_vlan_range(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        AOS-CX only. VLAN IDs reserved for routed-only ports/L3 LAGs; set when no range exists or to avoid data-VLAN conflicts. Format `N-M` (empty string means unset) with 2 <= N < M <= 4094 (M <= 4090 for 10000). Inclusive range size limits: at most 256 IDs for 8320, and at most 1280 IDs for 8325/8325H/10000. When unset/invalid, 6200 silently emits `4041-4094`; the `4041-4094` defaults of 8320/8325/8325H and `4019-4090` of 10000 are factory-only
+        """
+        return pulumi.get(self, "aoscx_internal_vlan_range")
+
+    @aoscx_internal_vlan_range.setter
+    def aoscx_internal_vlan_range(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "aoscx_internal_vlan_range", value)
 
     @_builtins.property
     @pulumi.getter(name="bgpConfig")
@@ -803,6 +819,7 @@ class _SwitchState:
                  acl_policies: pulumi.Input[Optional[Sequence[pulumi.Input['SwitchAclPolicyArgs']]]] = None,
                  acl_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input['SwitchAclTagsArgs']]]] = None,
                  additional_config_cmds: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 aoscx_internal_vlan_range: pulumi.Input[Optional[_builtins.str]] = None,
                  bgp_config: pulumi.Input[Optional[Mapping[str, pulumi.Input['SwitchBgpConfigArgs']]]] = None,
                  default_port_usage: pulumi.Input[Optional[_builtins.str]] = None,
                  device_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -862,6 +879,7 @@ class _SwitchState:
         :param pulumi.Input[Sequence[pulumi.Input['SwitchAclPolicyArgs']]] acl_policies: ACL policies applied to traffic handled by this switch
         :param pulumi.Input[Mapping[str, pulumi.Input['SwitchAclTagsArgs']]] acl_tags: ACL tags used by switch access policies
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] additional_config_cmds: Additional CLI configuration commands to apply to this switch
+        :param pulumi.Input[_builtins.str] aoscx_internal_vlan_range: AOS-CX only. VLAN IDs reserved for routed-only ports/L3 LAGs; set when no range exists or to avoid data-VLAN conflicts. Format `N-M` (empty string means unset) with 2 <= N < M <= 4094 (M <= 4090 for 10000). Inclusive range size limits: at most 256 IDs for 8320, and at most 1280 IDs for 8325/8325H/10000. When unset/invalid, 6200 silently emits `4041-4094`; the `4041-4094` defaults of 8320/8325/8325H and `4019-4090` of 10000 are factory-only
         :param pulumi.Input[Mapping[str, pulumi.Input['SwitchBgpConfigArgs']]] bgp_config: BGP routing configuration for this switch. Property key is the BGP session name
         :param pulumi.Input[_builtins.str] default_port_usage: Port usage to assign to switch ports without any port usage assigned. Default: `default` to preserve default behavior
         :param pulumi.Input['SwitchDhcpSnoopingArgs'] dhcp_snooping: DHCP snooping configuration for this switch
@@ -921,6 +939,8 @@ class _SwitchState:
             pulumi.set(__self__, "acl_tags", acl_tags)
         if additional_config_cmds is not None:
             pulumi.set(__self__, "additional_config_cmds", additional_config_cmds)
+        if aoscx_internal_vlan_range is not None:
+            pulumi.set(__self__, "aoscx_internal_vlan_range", aoscx_internal_vlan_range)
         if bgp_config is not None:
             pulumi.set(__self__, "bgp_config", bgp_config)
         if default_port_usage is not None:
@@ -1069,6 +1089,18 @@ class _SwitchState:
     @additional_config_cmds.setter
     def additional_config_cmds(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_config_cmds", value)
+
+    @_builtins.property
+    @pulumi.getter(name="aoscxInternalVlanRange")
+    def aoscx_internal_vlan_range(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        AOS-CX only. VLAN IDs reserved for routed-only ports/L3 LAGs; set when no range exists or to avoid data-VLAN conflicts. Format `N-M` (empty string means unset) with 2 <= N < M <= 4094 (M <= 4090 for 10000). Inclusive range size limits: at most 256 IDs for 8320, and at most 1280 IDs for 8325/8325H/10000. When unset/invalid, 6200 silently emits `4041-4094`; the `4041-4094` defaults of 8320/8325/8325H and `4019-4090` of 10000 are factory-only
+        """
+        return pulumi.get(self, "aoscx_internal_vlan_range")
+
+    @aoscx_internal_vlan_range.setter
+    def aoscx_internal_vlan_range(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "aoscx_internal_vlan_range", value)
 
     @_builtins.property
     @pulumi.getter(name="bgpConfig")
@@ -1715,6 +1747,7 @@ class Switch(pulumi.CustomResource):
                  acl_policies: pulumi.Input[Optional[Sequence[pulumi.Input[Union['SwitchAclPolicyArgs', 'SwitchAclPolicyArgsDict', 'outputs.SwitchAclPolicy']]]]] = None,
                  acl_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[Union['SwitchAclTagsArgs', 'SwitchAclTagsArgsDict', 'outputs.SwitchAclTags']]]]] = None,
                  additional_config_cmds: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 aoscx_internal_vlan_range: pulumi.Input[Optional[_builtins.str]] = None,
                  bgp_config: pulumi.Input[Optional[Mapping[str, pulumi.Input[Union['SwitchBgpConfigArgs', 'SwitchBgpConfigArgsDict', 'outputs.SwitchBgpConfig']]]]] = None,
                  default_port_usage: pulumi.Input[Optional[_builtins.str]] = None,
                  device_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1783,6 +1816,7 @@ class Switch(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[Union['SwitchAclPolicyArgs', 'SwitchAclPolicyArgsDict', 'outputs.SwitchAclPolicy']]]] acl_policies: ACL policies applied to traffic handled by this switch
         :param pulumi.Input[Mapping[str, pulumi.Input[Union['SwitchAclTagsArgs', 'SwitchAclTagsArgsDict', 'outputs.SwitchAclTags']]]] acl_tags: ACL tags used by switch access policies
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] additional_config_cmds: Additional CLI configuration commands to apply to this switch
+        :param pulumi.Input[_builtins.str] aoscx_internal_vlan_range: AOS-CX only. VLAN IDs reserved for routed-only ports/L3 LAGs; set when no range exists or to avoid data-VLAN conflicts. Format `N-M` (empty string means unset) with 2 <= N < M <= 4094 (M <= 4090 for 10000). Inclusive range size limits: at most 256 IDs for 8320, and at most 1280 IDs for 8325/8325H/10000. When unset/invalid, 6200 silently emits `4041-4094`; the `4041-4094` defaults of 8320/8325/8325H and `4019-4090` of 10000 are factory-only
         :param pulumi.Input[Mapping[str, pulumi.Input[Union['SwitchBgpConfigArgs', 'SwitchBgpConfigArgsDict', 'outputs.SwitchBgpConfig']]]] bgp_config: BGP routing configuration for this switch. Property key is the BGP session name
         :param pulumi.Input[_builtins.str] default_port_usage: Port usage to assign to switch ports without any port usage assigned. Default: `default` to preserve default behavior
         :param pulumi.Input[Union['SwitchDhcpSnoopingArgs', 'SwitchDhcpSnoopingArgsDict', 'outputs.SwitchDhcpSnooping']] dhcp_snooping: DHCP snooping configuration for this switch
@@ -1869,6 +1903,7 @@ class Switch(pulumi.CustomResource):
                  acl_policies: pulumi.Input[Optional[Sequence[pulumi.Input[Union['SwitchAclPolicyArgs', 'SwitchAclPolicyArgsDict', 'outputs.SwitchAclPolicy']]]]] = None,
                  acl_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[Union['SwitchAclTagsArgs', 'SwitchAclTagsArgsDict', 'outputs.SwitchAclTags']]]]] = None,
                  additional_config_cmds: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 aoscx_internal_vlan_range: pulumi.Input[Optional[_builtins.str]] = None,
                  bgp_config: pulumi.Input[Optional[Mapping[str, pulumi.Input[Union['SwitchBgpConfigArgs', 'SwitchBgpConfigArgsDict', 'outputs.SwitchBgpConfig']]]]] = None,
                  default_port_usage: pulumi.Input[Optional[_builtins.str]] = None,
                  device_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1926,6 +1961,7 @@ class Switch(pulumi.CustomResource):
             __props__.__dict__["acl_policies"] = acl_policies
             __props__.__dict__["acl_tags"] = acl_tags
             __props__.__dict__["additional_config_cmds"] = additional_config_cmds
+            __props__.__dict__["aoscx_internal_vlan_range"] = aoscx_internal_vlan_range
             __props__.__dict__["bgp_config"] = bgp_config
             __props__.__dict__["default_port_usage"] = default_port_usage
             if device_id is None and not opts.urn:
@@ -1996,6 +2032,7 @@ class Switch(pulumi.CustomResource):
             acl_policies: pulumi.Input[Optional[Sequence[pulumi.Input[Union['SwitchAclPolicyArgs', 'SwitchAclPolicyArgsDict', 'outputs.SwitchAclPolicy']]]]] = None,
             acl_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[Union['SwitchAclTagsArgs', 'SwitchAclTagsArgsDict', 'outputs.SwitchAclTags']]]]] = None,
             additional_config_cmds: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            aoscx_internal_vlan_range: pulumi.Input[Optional[_builtins.str]] = None,
             bgp_config: pulumi.Input[Optional[Mapping[str, pulumi.Input[Union['SwitchBgpConfigArgs', 'SwitchBgpConfigArgsDict', 'outputs.SwitchBgpConfig']]]]] = None,
             default_port_usage: pulumi.Input[Optional[_builtins.str]] = None,
             device_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -2059,6 +2096,7 @@ class Switch(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[Union['SwitchAclPolicyArgs', 'SwitchAclPolicyArgsDict', 'outputs.SwitchAclPolicy']]]] acl_policies: ACL policies applied to traffic handled by this switch
         :param pulumi.Input[Mapping[str, pulumi.Input[Union['SwitchAclTagsArgs', 'SwitchAclTagsArgsDict', 'outputs.SwitchAclTags']]]] acl_tags: ACL tags used by switch access policies
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] additional_config_cmds: Additional CLI configuration commands to apply to this switch
+        :param pulumi.Input[_builtins.str] aoscx_internal_vlan_range: AOS-CX only. VLAN IDs reserved for routed-only ports/L3 LAGs; set when no range exists or to avoid data-VLAN conflicts. Format `N-M` (empty string means unset) with 2 <= N < M <= 4094 (M <= 4090 for 10000). Inclusive range size limits: at most 256 IDs for 8320, and at most 1280 IDs for 8325/8325H/10000. When unset/invalid, 6200 silently emits `4041-4094`; the `4041-4094` defaults of 8320/8325/8325H and `4019-4090` of 10000 are factory-only
         :param pulumi.Input[Mapping[str, pulumi.Input[Union['SwitchBgpConfigArgs', 'SwitchBgpConfigArgsDict', 'outputs.SwitchBgpConfig']]]] bgp_config: BGP routing configuration for this switch. Property key is the BGP session name
         :param pulumi.Input[_builtins.str] default_port_usage: Port usage to assign to switch ports without any port usage assigned. Default: `default` to preserve default behavior
         :param pulumi.Input[Union['SwitchDhcpSnoopingArgs', 'SwitchDhcpSnoopingArgsDict', 'outputs.SwitchDhcpSnooping']] dhcp_snooping: DHCP snooping configuration for this switch
@@ -2119,6 +2157,7 @@ class Switch(pulumi.CustomResource):
         __props__.__dict__["acl_policies"] = acl_policies
         __props__.__dict__["acl_tags"] = acl_tags
         __props__.__dict__["additional_config_cmds"] = additional_config_cmds
+        __props__.__dict__["aoscx_internal_vlan_range"] = aoscx_internal_vlan_range
         __props__.__dict__["bgp_config"] = bgp_config
         __props__.__dict__["default_port_usage"] = default_port_usage
         __props__.__dict__["device_id"] = device_id
@@ -2180,6 +2219,7 @@ class Switch(pulumi.CustomResource):
             acl_policies: pulumi.Input[Optional[Sequence[pulumi.Input[Union['SwitchAclPolicyArgs', 'SwitchAclPolicyArgsDict', 'outputs.SwitchAclPolicy']]]]] = None,
             acl_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[Union['SwitchAclTagsArgs', 'SwitchAclTagsArgsDict', 'outputs.SwitchAclTags']]]]] = None,
             additional_config_cmds: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            aoscx_internal_vlan_range: pulumi.Input[Optional[_builtins.str]] = None,
             bgp_config: pulumi.Input[Optional[Mapping[str, pulumi.Input[Union['SwitchBgpConfigArgs', 'SwitchBgpConfigArgsDict', 'outputs.SwitchBgpConfig']]]]] = None,
             default_port_usage: pulumi.Input[Optional[_builtins.str]] = None,
             device_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -2237,6 +2277,7 @@ class Switch(pulumi.CustomResource):
         __props__["aclPolicies"] = acl_policies
         __props__["aclTags"] = acl_tags
         __props__["additionalConfigCmds"] = additional_config_cmds
+        __props__["aoscxInternalVlanRange"] = aoscx_internal_vlan_range
         __props__["bgpConfig"] = bgp_config
         __props__["defaultPortUsage"] = default_port_usage
         __props__["deviceId"] = device_id
@@ -2315,6 +2356,14 @@ class Switch(pulumi.CustomResource):
         Additional CLI configuration commands to apply to this switch
         """
         return pulumi.get(self, "additional_config_cmds")
+
+    @_builtins.property
+    @pulumi.getter(name="aoscxInternalVlanRange")
+    def aoscx_internal_vlan_range(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        AOS-CX only. VLAN IDs reserved for routed-only ports/L3 LAGs; set when no range exists or to avoid data-VLAN conflicts. Format `N-M` (empty string means unset) with 2 <= N < M <= 4094 (M <= 4090 for 10000). Inclusive range size limits: at most 256 IDs for 8320, and at most 1280 IDs for 8325/8325H/10000. When unset/invalid, 6200 silently emits `4041-4094`; the `4041-4094` defaults of 8320/8325/8325H and `4019-4090` of 10000 are factory-only
+        """
+        return pulumi.get(self, "aoscx_internal_vlan_range")
 
     @_builtins.property
     @pulumi.getter(name="bgpConfig")

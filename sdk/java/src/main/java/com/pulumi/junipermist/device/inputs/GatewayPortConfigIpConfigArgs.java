@@ -107,6 +107,21 @@ public final class GatewayPortConfigIpConfigArgs extends com.pulumi.resources.Re
     }
 
     /**
+     * For SRX MNHA only. Virtual IP address shared by the two nodes on this interface
+     * 
+     */
+    @Import(name="mnhaVip")
+    private @Nullable Output<String> mnhaVip;
+
+    /**
+     * @return For SRX MNHA only. Virtual IP address shared by the two nodes on this interface
+     * 
+     */
+    public Optional<Output<String>> mnhaVip() {
+        return Optional.ofNullable(this.mnhaVip);
+    }
+
+    /**
      * Used only if `subnet` is not specified in `networks`. Interface Netmask (i.e. &#34;/24&#34;) or a Variable (i.e. &#34;{{myvar}}&#34;)
      * 
      */
@@ -235,6 +250,7 @@ public final class GatewayPortConfigIpConfigArgs extends com.pulumi.resources.Re
         this.gateway6 = $.gateway6;
         this.ip = $.ip;
         this.ip6 = $.ip6;
+        this.mnhaVip = $.mnhaVip;
         this.netmask = $.netmask;
         this.netmask6 = $.netmask6;
         this.network = $.network;
@@ -407,6 +423,27 @@ public final class GatewayPortConfigIpConfigArgs extends com.pulumi.resources.Re
          */
         public Builder ip6(String ip6) {
             return ip6(Output.of(ip6));
+        }
+
+        /**
+         * @param mnhaVip For SRX MNHA only. Virtual IP address shared by the two nodes on this interface
+         * 
+         * @return builder
+         * 
+         */
+        public Builder mnhaVip(@Nullable Output<String> mnhaVip) {
+            $.mnhaVip = mnhaVip;
+            return this;
+        }
+
+        /**
+         * @param mnhaVip For SRX MNHA only. Virtual IP address shared by the two nodes on this interface
+         * 
+         * @return builder
+         * 
+         */
+        public Builder mnhaVip(String mnhaVip) {
+            return mnhaVip(Output.of(mnhaVip));
         }
 
         /**

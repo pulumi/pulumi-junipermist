@@ -25,6 +25,11 @@ public final class NetworktemplateSwitchMatchingRule {
      */
     private @Nullable List<String> additionalConfigCmds;
     /**
+     * @return AOS-CX only. VLAN IDs reserved for routed-only ports/L3 LAGs; set when no range exists or to avoid data-VLAN conflicts. Format `N-M` (empty string means unset) with 2 &lt;= N &lt; M &lt;= 4094 (M &lt;= 4090 for 10000). Inclusive range size limits: at most 256 IDs for 8320, and at most 1280 IDs for 8325/8325H/10000. When unset/invalid, 6200 silently emits `4041-4094`; the `4041-4094` defaults of 8320/8325/8325H and `4019-4090` of 10000 are factory-only
+     * 
+     */
+    private @Nullable String aoscxInternalVlanRange;
+    /**
      * @return Port usage to assign to switch ports without any port usage assigned. Default: `default` to preserve default behavior
      * 
      */
@@ -87,6 +92,13 @@ public final class NetworktemplateSwitchMatchingRule {
      */
     public List<String> additionalConfigCmds() {
         return this.additionalConfigCmds == null ? List.of() : this.additionalConfigCmds;
+    }
+    /**
+     * @return AOS-CX only. VLAN IDs reserved for routed-only ports/L3 LAGs; set when no range exists or to avoid data-VLAN conflicts. Format `N-M` (empty string means unset) with 2 &lt;= N &lt; M &lt;= 4094 (M &lt;= 4090 for 10000). Inclusive range size limits: at most 256 IDs for 8320, and at most 1280 IDs for 8325/8325H/10000. When unset/invalid, 6200 silently emits `4041-4094`; the `4041-4094` defaults of 8320/8325/8325H and `4019-4090` of 10000 are factory-only
+     * 
+     */
+    public Optional<String> aoscxInternalVlanRange() {
+        return Optional.ofNullable(this.aoscxInternalVlanRange);
     }
     /**
      * @return Port usage to assign to switch ports without any port usage assigned. Default: `default` to preserve default behavior
@@ -176,6 +188,7 @@ public final class NetworktemplateSwitchMatchingRule {
     @CustomType.Builder
     public static final class Builder {
         private @Nullable List<String> additionalConfigCmds;
+        private @Nullable String aoscxInternalVlanRange;
         private @Nullable String defaultPortUsage;
         private @Nullable NetworktemplateSwitchMatchingRuleIpConfig ipConfig;
         private @Nullable String matchModel;
@@ -191,6 +204,7 @@ public final class NetworktemplateSwitchMatchingRule {
         public Builder(NetworktemplateSwitchMatchingRule defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.additionalConfigCmds = defaults.additionalConfigCmds;
+    	      this.aoscxInternalVlanRange = defaults.aoscxInternalVlanRange;
     	      this.defaultPortUsage = defaults.defaultPortUsage;
     	      this.ipConfig = defaults.ipConfig;
     	      this.matchModel = defaults.matchModel;
@@ -212,6 +226,12 @@ public final class NetworktemplateSwitchMatchingRule {
         }
         public Builder additionalConfigCmds(String... additionalConfigCmds) {
             return additionalConfigCmds(List.of(additionalConfigCmds));
+        }
+        @CustomType.Setter
+        public Builder aoscxInternalVlanRange(@Nullable String aoscxInternalVlanRange) {
+
+            this.aoscxInternalVlanRange = aoscxInternalVlanRange;
+            return this;
         }
         @CustomType.Setter
         public Builder defaultPortUsage(@Nullable String defaultPortUsage) {
@@ -282,6 +302,7 @@ public final class NetworktemplateSwitchMatchingRule {
         public NetworktemplateSwitchMatchingRule build() {
             final var _resultValue = new NetworktemplateSwitchMatchingRule();
             _resultValue.additionalConfigCmds = additionalConfigCmds;
+            _resultValue.aoscxInternalVlanRange = aoscxInternalVlanRange;
             _resultValue.defaultPortUsage = defaultPortUsage;
             _resultValue.ipConfig = ipConfig;
             _resultValue.matchModel = matchModel;

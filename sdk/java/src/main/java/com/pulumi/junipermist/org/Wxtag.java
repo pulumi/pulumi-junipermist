@@ -11,6 +11,7 @@ import com.pulumi.junipermist.Utilities;
 import com.pulumi.junipermist.org.WxtagArgs;
 import com.pulumi.junipermist.org.inputs.WxtagState;
 import com.pulumi.junipermist.org.outputs.WxtagSpec;
+import java.lang.Integer;
 import java.lang.String;
 import java.util.List;
 import java.util.Optional;
@@ -82,6 +83,20 @@ import javax.annotation.Nullable;
 @ResourceType(type="junipermist:org/wxtag:Wxtag")
 public class Wxtag extends com.pulumi.resources.CustomResource {
     /**
+     * If `type`==`gbpResource`, list of GBP tag numbers (1-65535) of the peer to match; empty/omitted matches any local peer
+     * 
+     */
+    @Export(name="gbpTags", refs={List.class,Integer.class}, tree="[0,1]")
+    private Output</* @Nullable */ List<Integer>> gbpTags;
+
+    /**
+     * @return If `type`==`gbpResource`, list of GBP tag numbers (1-65535) of the peer to match; empty/omitted matches any local peer
+     * 
+     */
+    public Output<Optional<List<Integer>>> gbpTags() {
+        return Codegen.optional(this.gbpTags);
+    }
+    /**
      * If `type`==`client`, Client MAC address
      * 
      */
@@ -96,14 +111,14 @@ public class Wxtag extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.mac);
     }
     /**
-     * Required if `type`==`match`; attribute compared against `values`. enum: `apId`, `app`, `assetMac`, `clientMac`, `hostname`, `ipRangeSubnet`, `port`, `pskName`, `pskRole`, `radiusAttr`, `radiusClass`, `radiusGroup`, `radiusUsername`, `sdkclientUuid`, `wlanId`.
+     * Required if `type`==`match`; attribute compared against `values`. enum: `apId`, `app`, `assetMac`, `clientMac`, `gbpTag`, `hostname`, `ipRangeSubnet`, `port`, `pskName`, `pskRole`, `radiusAttr`, `radiusClass`, `radiusGroup`, `radiusUsername`, `sdkclientUuid`, `wlanId`.
      * 
      */
     @Export(name="match", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> match;
 
     /**
-     * @return Required if `type`==`match`; attribute compared against `values`. enum: `apId`, `app`, `assetMac`, `clientMac`, `hostname`, `ipRangeSubnet`, `port`, `pskName`, `pskRole`, `radiusAttr`, `radiusClass`, `radiusGroup`, `radiusUsername`, `sdkclientUuid`, `wlanId`.
+     * @return Required if `type`==`match`; attribute compared against `values`. enum: `apId`, `app`, `assetMac`, `clientMac`, `gbpTag`, `hostname`, `ipRangeSubnet`, `port`, `pskName`, `pskRole`, `radiusAttr`, `radiusClass`, `radiusGroup`, `radiusUsername`, `sdkclientUuid`, `wlanId`.
      * 
      */
     public Output<Optional<String>> match() {
@@ -152,28 +167,28 @@ public class Wxtag extends com.pulumi.resources.CustomResource {
         return this.orgId;
     }
     /**
-     * Traffic match specifications used when `type`==`spec`
+     * Traffic match specifications used when `type`==`spec` or `type`==`gbpResource`
      * 
      */
     @Export(name="specs", refs={List.class,WxtagSpec.class}, tree="[0,1]")
     private Output</* @Nullable */ List<WxtagSpec>> specs;
 
     /**
-     * @return Traffic match specifications used when `type`==`spec`
+     * @return Traffic match specifications used when `type`==`spec` or `type`==`gbpResource`
      * 
      */
     public Output<Optional<List<WxtagSpec>>> specs() {
         return Codegen.optional(this.specs);
     }
     /**
-     * Kind of WxLAN tag and how it is populated. enum: `client`, `match`, `resource`, `spec`, `subnet`, `vlan`.
+     * Kind of WxLAN tag and how it is populated. enum: `client`, `gbpResource`, `match`, `resource`, `spec`, `subnet`, `vlan`.
      * 
      */
     @Export(name="type", refs={String.class}, tree="[0]")
     private Output<String> type;
 
     /**
-     * @return Kind of WxLAN tag and how it is populated. enum: `client`, `match`, `resource`, `spec`, `subnet`, `vlan`.
+     * @return Kind of WxLAN tag and how it is populated. enum: `client`, `gbpResource`, `match`, `resource`, `spec`, `subnet`, `vlan`.
      * 
      */
     public Output<String> type() {

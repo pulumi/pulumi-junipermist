@@ -27,6 +27,7 @@ import com.pulumi.junipermist.device.outputs.ApRadioConfig;
 import com.pulumi.junipermist.device.outputs.ApUplinkPortConfig;
 import com.pulumi.junipermist.device.outputs.ApUsbConfig;
 import com.pulumi.junipermist.device.outputs.ApUwbConfig;
+import com.pulumi.junipermist.device.outputs.ApVostio;
 import com.pulumi.junipermist.device.outputs.ApZigbeeConfig;
 import java.lang.Boolean;
 import java.lang.Double;
@@ -327,14 +328,14 @@ public class Ap extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.led);
     }
     /**
-     * Whether this map is considered locked down
+     * Whether this AP is considered locked (placement / orientation has been vetted)
      * 
      */
     @Export(name="locked", refs={Boolean.class}, tree="[0]")
     private Output</* @Nullable */ Boolean> locked;
 
     /**
-     * @return Whether this map is considered locked down
+     * @return Whether this AP is considered locked (placement / orientation has been vetted)
      * 
      */
     public Output<Optional<Boolean>> locked() {
@@ -633,6 +634,20 @@ public class Ap extends com.pulumi.resources.CustomResource {
      */
     public Output<Optional<Map<String,String>>> vars() {
         return Codegen.optional(this.vars);
+    }
+    /**
+     * Vostio (ASSA ABLOY) ZigBee network credentials. Only relevant when `zigbee_config.type`==`vostio`
+     * 
+     */
+    @Export(name="vostio", refs={ApVostio.class}, tree="[0]")
+    private Output</* @Nullable */ ApVostio> vostio;
+
+    /**
+     * @return Vostio (ASSA ABLOY) ZigBee network credentials. Only relevant when `zigbee_config.type`==`vostio`
+     * 
+     */
+    public Output<Optional<ApVostio>> vostio() {
+        return Codegen.optional(this.vostio);
     }
     /**
      * Horizontal map position of the AP, in pixels

@@ -24,6 +24,11 @@ public final class ApAeroscout {
      */
     private @Nullable String host;
     /**
+     * @return Optional. Whether to forward BLE advertisements to the AES server for location calculation. Only Securitas Healthcare / AeroScout manufacturer data (company-id 935) is forwarded. Default is false
+     * 
+     */
+    private @Nullable Boolean locateBle;
+    /**
      * @return Whether to enable the feature to allow wireless clients data received and sent to AES server for location calculation
      * 
      */
@@ -48,6 +53,13 @@ public final class ApAeroscout {
      */
     public Optional<String> host() {
         return Optional.ofNullable(this.host);
+    }
+    /**
+     * @return Optional. Whether to forward BLE advertisements to the AES server for location calculation. Only Securitas Healthcare / AeroScout manufacturer data (company-id 935) is forwarded. Default is false
+     * 
+     */
+    public Optional<Boolean> locateBle() {
+        return Optional.ofNullable(this.locateBle);
     }
     /**
      * @return Whether to enable the feature to allow wireless clients data received and sent to AES server for location calculation
@@ -75,6 +87,7 @@ public final class ApAeroscout {
     public static final class Builder {
         private @Nullable Boolean enabled;
         private @Nullable String host;
+        private @Nullable Boolean locateBle;
         private @Nullable Boolean locateConnected;
         private @Nullable Integer port;
         public Builder() {}
@@ -82,6 +95,7 @@ public final class ApAeroscout {
     	      Objects.requireNonNull(defaults);
     	      this.enabled = defaults.enabled;
     	      this.host = defaults.host;
+    	      this.locateBle = defaults.locateBle;
     	      this.locateConnected = defaults.locateConnected;
     	      this.port = defaults.port;
         }
@@ -96,6 +110,12 @@ public final class ApAeroscout {
         public Builder host(@Nullable String host) {
 
             this.host = host;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder locateBle(@Nullable Boolean locateBle) {
+
+            this.locateBle = locateBle;
             return this;
         }
         @CustomType.Setter
@@ -114,6 +134,7 @@ public final class ApAeroscout {
             final var _resultValue = new ApAeroscout();
             _resultValue.enabled = enabled;
             _resultValue.host = host;
+            _resultValue.locateBle = locateBle;
             _resultValue.locateConnected = locateConnected;
             _resultValue.port = port;
             return _resultValue;

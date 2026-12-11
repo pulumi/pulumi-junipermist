@@ -222,6 +222,10 @@ export namespace device {
          */
         host: string;
         /**
+         * Optional. Whether to forward BLE advertisements to the AES server for location calculation. Only Securitas Healthcare / AeroScout manufacturer data (company-id 935) is forwarded. Default is false
+         */
+        locateBle?: boolean;
+        /**
          * Whether to enable the feature to allow wireless clients data received and sent to AES server for location calculation
          */
         locateConnected: boolean;
@@ -398,7 +402,7 @@ export namespace device {
          */
         cacert?: string;
         /**
-         * Only if `type`==`imagotag` or `type`==`native`
+         * Only if `type`==`imagotag` or `type`==`native`. Channel selection, 0-10, not needed by default, required for manual channel override only
          */
         channel?: number;
         /**
@@ -410,11 +414,11 @@ export namespace device {
          */
         host: string;
         /**
-         * Only if `type`==`imagotag` or `type`==`native`
+         * Only if `type`==`imagotag` or `type`==`native`. Defaults to 0
          */
-        port?: number;
+        port: number;
         /**
-         * ESL integration type to enable on the AP. enum: `hanshow`, `imagotag`, `native`, `solum`.
+         * ESL integration type to enable on the AP. enum: `hanshow`, `imagotag`, `native`, `solum`, `vusion`.
          */
         type: string;
         /**
@@ -422,7 +426,7 @@ export namespace device {
          */
         verifyCert?: boolean;
         /**
-         * Only if `type`==`solum` or `type`==`hanshow`
+         * Only if `type`==`solum`, `type`==`hanshow` or `type`==`vusion`
          */
         vlanId: number;
     }
@@ -875,7 +879,7 @@ export namespace device {
          */
         antGain6?: number;
         /**
-         * Selected radio chain mode for AP models that support antenna mode control. enum: `1x1`, `2x2`, `3x3`, `4x4`, `default`.
+         * Selected radio chain mode for AP models that support antenna mode control. enum: `1x1`, `1x4`, `2x2`, `3x3`, `4x4`, `default`.
          */
         antennaMode?: string;
         /**
@@ -930,7 +934,7 @@ export namespace device {
          */
         antGain: number;
         /**
-         * Radio chain mode for the 2.4 GHz radio. enum: `1x1`, `2x2`, `3x3`, `4x4`, `default`.
+         * Radio chain mode for the 2.4 GHz radio. enum: `1x1`, `1x4`, `2x2`, `3x3`, `4x4`, `default`.
          */
         antennaMode: string;
         /**
@@ -981,7 +985,7 @@ export namespace device {
          */
         antennaBeamPattern?: string;
         /**
-         * Radio chain mode for the 5 GHz radio. enum: `1x1`, `2x2`, `3x3`, `4x4`, `default`.
+         * Radio chain mode for the 5 GHz radio. enum: `1x1`, `1x4`, `2x2`, `3x3`, `4x4`, `default`.
          */
         antennaMode: string;
         /**
@@ -1032,7 +1036,7 @@ export namespace device {
          */
         antennaBeamPattern?: string;
         /**
-         * Radio chain mode for the 5 GHz radio. enum: `1x1`, `2x2`, `3x3`, `4x4`, `default`.
+         * Radio chain mode for the 5 GHz radio. enum: `1x1`, `1x4`, `2x2`, `3x3`, `4x4`, `default`.
          */
         antennaMode: string;
         /**
@@ -1083,7 +1087,7 @@ export namespace device {
          */
         antennaBeamPattern?: string;
         /**
-         * Radio chain mode for the 6 GHz radio. enum: `1x1`, `2x2`, `3x3`, `4x4`, `default`.
+         * Radio chain mode for the 6 GHz radio. enum: `1x1`, `1x4`, `2x2`, `3x3`, `4x4`, `default`.
          */
         antennaMode: string;
         /**
@@ -1141,7 +1145,7 @@ export namespace device {
          */
         cacert: string;
         /**
-         * Only if `type`==`imagotag`, channel selection, not needed by default, required for manual channel override only
+         * Only if `type`==`imagotag`, channel selection, 0-10, not needed by default, required for manual channel override only
          */
         channel?: number;
         /**
@@ -1157,7 +1161,7 @@ export namespace device {
          */
         port?: number;
         /**
-         * USB integration type for this legacy AP USB configuration. enum: `hanshow`, `imagotag`, `solum`.
+         * USB integration type for this legacy AP USB configuration. enum: `hanshow`, `imagotag`, `solum`, `vusion`.
          */
         type?: string;
         /**
@@ -1165,7 +1169,7 @@ export namespace device {
          */
         verifyCert?: boolean;
         /**
-         * Only if `type`==`solum` or `type`==`hanshow`
+         * Only if `type`==`solum`, `type`==`hanshow` or `type`==`vusion`
          */
         vlanId?: number;
     }
@@ -1193,11 +1197,41 @@ export namespace device {
         type?: string;
     }
 
+    export interface ApVostio {
+        /**
+         * Vostio networks keyed by networkId (netId), unique per building (1 site to N networks)
+         */
+        networks?: {[key: string]: outputs.device.ApVostioNetworks};
+    }
+
+    export interface ApVostioNetworks {
+        /**
+         * Vostio MQTT broker endpoint
+         */
+        brokerEndpoint?: string;
+        /**
+         * Network certificate (mTLS client certificate)
+         */
+        clientCert?: string;
+        /**
+         * Network key (mTLS client key). Secret, write-only
+         */
+        clientKey?: string;
+        /**
+         * Human label for the building/network
+         */
+        name?: string;
+        /**
+         * MQTT/mTLS broker port
+         */
+        port?: number;
+    }
+
     export interface ApZigbeeConfig {
         /**
          * Join policy for new Zigbee devices on this AP. enum: `always`, `manual`.
          */
-        allowJoin: string;
+        allowJoin?: string;
         /**
          * Zigbee channel (2.4 GHz). `0` means auto; valid fixed values are 11–26
          */
@@ -1205,7 +1239,7 @@ export namespace device {
         /**
          * Whether to enable Zigbee on this AP
          */
-        enabled: boolean;
+        enabled?: boolean;
         /**
          * Extended PAN ID in hex string format; only applicable when `panId` is also specified
          */
@@ -1214,6 +1248,22 @@ export namespace device {
          * PAN ID in hex string format; if not specified, assigned automatically
          */
         panId?: string;
+        /**
+         * Zigbee transmit power. Only if `powerMode`==`custom`
+         */
+        power?: number;
+        /**
+         * Zigbee transmit power mode. enum: `custom`, `default`.
+         */
+        powerMode?: string;
+        /**
+         * Zigbee integration type. enum: `visionline` (default), `vostio`.
+         */
+        type?: string;
+        /**
+         * If `type`==`vostio`, which `vostio.networks` entry (netId) this AP belongs to
+         */
+        vostioNetworkId?: string;
     }
 
     export interface BaseLatlng {
@@ -1676,10 +1726,6 @@ export namespace device {
          */
         baseProfile?: string;
         /**
-         * Unique identifier of the IDP profile
-         */
-        id?: string;
-        /**
          * Display name of the IDP profile
          */
         name?: string;
@@ -1759,6 +1805,40 @@ export namespace device {
          * Whether MNHA mode is enabled
          */
         enabled?: boolean;
+        /**
+         * Inter-Chassis Link (ICL) settings between the two MNHA nodes
+         */
+        icl?: outputs.device.GatewayMnhaConfigIcl;
+        /**
+         * Cluster membership, positional. Index 0 is `node0`, index 1 is `node1`
+         */
+        nodeMacs?: string[];
+        /**
+         * Redundancy groups (SRGs) overrides, keyed by the redundancy group number. Override-only: by default the primary node derives from the group number (odd > `node0`, even > `node1`, mirroring the chassis cluster RG1-node0/RG2-node1 convention, so active/active is SRG1 on `node0` and SRG2 on `node1`). Only list a group to override the default primary node or to set its shared `probeHost`
+         */
+        redundancyGroups?: {[key: string]: outputs.device.GatewayMnhaConfigRedundancyGroups};
+    }
+
+    export interface GatewayMnhaConfigIcl {
+        /**
+         * Whether the ICL is directly wired between the two nodes
+         */
+        backToBack?: boolean;
+        /**
+         * Whether the ICL is encrypted (IPsec)
+         */
+        encrypted?: boolean;
+    }
+
+    export interface GatewayMnhaConfigRedundancyGroups {
+        /**
+         * Node that is primary for this redundancy group. enum: `node0`, `node1`.
+         */
+        primaryNode?: string;
+        /**
+         * SRG activeness-probe destination IP, the same for all nodes. Defaults to the port's gateway. The source IP is automatically the node loopback router-id
+         */
+        probeHost?: string;
     }
 
     export interface GatewayNetwork {
@@ -2265,7 +2345,7 @@ export namespace device {
          */
         trafficShaping?: outputs.device.GatewayPortConfigTrafficShaping;
         /**
-         * Logical usage assigned to the port. enum: `haControl`, `haData`, `lan`, `wan`.
+         * Logical usage assigned to the port. `haLink` is the MNHA link port. enum: `haControl`, `haData`, `haLink`, `lan`, `wan`.
          */
         usage: string;
         /**
@@ -2343,6 +2423,10 @@ export namespace device {
          * Interface IPv6 Address (i.e. "2001:db8::123") or a Variable (i.e. "{{myvar}}")
          */
         ip6?: string;
+        /**
+         * For SRX MNHA only. Virtual IP address shared by the two nodes on this interface
+         */
+        mnhaVip?: string;
         /**
          * Used only if `subnet` is not specified in `networks`. Interface Netmask (i.e. "/24") or a Variable (i.e. "{{myvar}}")
          */
@@ -6025,7 +6109,7 @@ export namespace device {
          */
         exportPolicy?: string;
         /**
-         * BGP hold time for this neighbor.
+         * BGP hold time for this neighbor. enum: `0`.
          */
         holdTime?: number;
         /**
@@ -6202,6 +6286,10 @@ export namespace device {
          * Route preference for the IPv4 static route
          */
         preference?: number;
+        /**
+         * Optional route tag usable by routing policy. AOS-CX supports `1-4294967295`
+         */
+        tag?: number;
         /**
          * Next-hop IPv4 address or ECMP next-hop IPv4 addresses for the route
          */
@@ -6394,7 +6482,7 @@ export namespace device {
          */
         portNetwork?: string;
         /**
-         * Only `portAuth`=`dot1x`, reauthentication interval range between 10 and 65535 (default: 3600)
+         * Only `portAuth`=`dot1x`, reauthentication interval in seconds, `0` (disables reauthentication) or between 10 and 65535 (default: 3600)
          */
         reauthInterval?: string;
         /**
@@ -6513,6 +6601,7 @@ export namespace device {
     }
 
     export interface SwitchNetworksMulticast {
+        disablePim?: string;
         /**
          * Whether to enable IGMP snooping on this VLAN
          */
@@ -6541,15 +6630,50 @@ export namespace device {
          */
         network?: string;
         /**
+         * Out-of-band management IP configuration override for node1 in an HA cluster
+         */
+        node1?: outputs.device.SwitchOobIpConfigNode1;
+        /**
          * IP assignment mode for the out-of-band management interface. enum: `dhcp`, `static`.
          */
         type: string;
         /**
-         * If supported on the platform. If enabled, DNS will be using this routing-instance, too
+         * If supported on the platform. If enabled, DNS will be using this routing-instance, too. EX/Junos switches, user-configurable (default `false`). AOS-CX, driven by the model's OOB mgmt port (true when present) and this field is ignored
          */
         useMgmtVrf: boolean;
         /**
-         * For host-out traffic (NTP/TACPLUS/RADIUS/SYSLOG/SNMP), if alternative source network/ip is desired
+         * Whether to use `mgmtJunos` for host-out traffic (NTP/TACPLUS/RADIUS/SYSLOG/SNMP), if alternative source network/ip is desired
+         */
+        useMgmtVrfForHostOut?: boolean;
+    }
+
+    export interface SwitchOobIpConfigNode1 {
+        /**
+         * Default gateway for the node1 out-of-band management interface when `type`==`static`
+         */
+        gateway?: string;
+        /**
+         * Static IPv4 address for the node1 out-of-band management interface when `type`==`static`
+         */
+        ip?: string;
+        /**
+         * Used only if `subnet` is not specified in `networks`
+         */
+        netmask?: string;
+        /**
+         * Optional, the network to be used for mgmt
+         */
+        network?: string;
+        /**
+         * IP assignment mode for the node1 out-of-band management interface. enum: `dhcp`, `static`.
+         */
+        type?: string;
+        /**
+         * If supported on the platform. If enabled, DNS will be using this routing-instance, too. Ignored on AOS-CX
+         */
+        useMgmtVrf?: boolean;
+        /**
+         * Whether to use `mgmtJunos` for host-out traffic (NTP/TACPLUS/RADIUS/SYSLOG/SNMP), if alternative source network/ip is desired
          */
         useMgmtVrfForHostOut?: boolean;
     }
@@ -6892,6 +7016,10 @@ export namespace device {
          */
         interSwitchLink?: boolean;
         /**
+         * When `portAuth`==`dot1x`, enabling no-mac-table-binding keeps the authentication session active even after the client MAC ages out of the Ethernet switching table. Default is false
+         */
+        keepSessionForIdleClient?: boolean;
+        /**
          * Only if `mode`!=`dynamic` and `enableMacAuth`==`true`
          */
         macAuthOnly?: boolean;
@@ -6908,6 +7036,10 @@ export namespace device {
          */
         macLimit?: string;
         /**
+         * For a bridged-overlay fabric (no PIM/eOISM), flag a port (ESI-LAG or plain trunk) that faces an external PIM router. Every multicast-enabled network carried on the port gets `igmp-snooping <vlan> interface <intf> multicast-router-interface`, so IGMP reports and multicast traffic forward toward that external router
+         */
+        mcastRouterLink?: boolean;
+        /**
          * Switching mode for this port usage. enum: `access`, `dynamic`, `inet`, `trunk`.
          */
         mode?: string;
@@ -6922,7 +7054,7 @@ export namespace device {
         /**
          * Whether this port usage can be overridden in local port configuration
          */
-        noLocalPortConfig?: boolean;
+        noLocalPortConfig: boolean;
         /**
          * Only if `mode`==`access` and `portAuth`!=`dot1x`. Whether the port should retain dynamically learned MAC addresses
          */
@@ -6948,7 +7080,7 @@ export namespace device {
          */
         portNetwork?: string;
         /**
-         * Only if `mode`!=`dynamic` and `portAuth`=`dot1x` reauthentication interval range between 10 and 65535 (default: 3600)
+         * Only if `mode`!=`dynamic` and `portAuth`=`dot1x` reauthentication interval in seconds, `0` (disables reauthentication) or between 10 and 65535 (default: 3600)
          */
         reauthInterval?: string;
         /**
@@ -7110,6 +7242,10 @@ export namespace device {
          * Use `network`or `sourceIp`. Which network the RADIUS server resides, if there's static IP for this network, we'd use it as source-ip
          */
         network?: string;
+        /**
+         * By default, when a hostname is used for RADIUS, the hostname is resolved into an IP when generating configs, and failures to resolve prevent the config from being pushed. Set to `true` to not resolve the RADIUS hostname
+         */
+        noResolveRadiusHostname?: boolean;
         /**
          * Use `network` or `sourceIp`. Explicit source IP address for RADIUS traffic
          */
@@ -7457,6 +7593,10 @@ export namespace device {
          * enum: `bgp`, `direct`, `evpn`, `ospf`, `static`
          */
         protocols?: string[];
+        /**
+         * Optional route-tag values to match (1-4294967295), supported on AOS-CX. A route matches when its tag is any value in this list. `extra_routes.tag` remains a scalar integer that sets the tag on a static route
+         */
+        tags?: number[];
     }
 
     export interface SwitchSnmpConfig {
@@ -7846,6 +7986,10 @@ export namespace device {
          */
         disableOobDownAlarm?: boolean;
         /**
+         * Alarm before a switch forwarding table (MAC, routes, next-hops) fills up, instead of silently dropping traffic
+         */
+        enableHwResourceMonitor?: boolean;
+        /**
          * Whether FIPS mode is enabled on the switch
          */
         fipsEnabled?: boolean;
@@ -8076,6 +8220,17 @@ export namespace device {
          * Whether to enable VRF (when supported on the device)
          */
         enabled?: boolean;
+        /**
+         * Per-device settings for each VRF instance. Property key is the VRF instance name
+         */
+        vrfs?: {[key: string]: outputs.device.SwitchVrfConfigVrfs};
+    }
+
+    export interface SwitchVrfConfigVrfs {
+        /**
+         * Per-device, per-VRF loopback (`lo0.<vrf_idx>`) IP address in the VRF routing-instance (non-EVPN; in EVPN these are auto-assigned via `evpnAutoLoopbackSubnet`). The master VRF uses `routerId`
+         */
+        loopbackIp?: string;
     }
 
     export interface SwitchVrfInstances {
@@ -8127,7 +8282,7 @@ export namespace device {
         /**
          * When `true`, enables the PIM EVPN Gateway on `isL3Border` devices. Required for external sources or receivers in EVPN topologies.
          */
-        pegEnabled?: boolean;
+        pegEnabled: boolean;
         /**
          * RP address used for EVPN anycast RP when `anycastRp` is true, or for an external RP when it is false. In non-EVPN topologies, a matching device router ID configures a local RP; otherwise a static RP is configured.
          */
@@ -8147,7 +8302,7 @@ export namespace device {
         /**
          * When `true` on PEG borders, builds an eBGP mesh between PEG borders over SBD IRBs so WAN-learned routes can satisfy the PIM RPF check during a border WAN-uplink failure.
          */
-        sbdWanRpf?: boolean;
+        sbdWanRpf: boolean;
     }
 
     export interface SwitchVrrpConfig {
@@ -8252,6 +8407,10 @@ export namespace org {
          * Required if enabled, aeroscout server host
          */
         host: string;
+        /**
+         * Optional. Whether to forward BLE advertisements to the AES server for location calculation. Only Securitas Healthcare / AeroScout manufacturer data (company-id 935) is forwarded. Default is false
+         */
+        locateBle?: boolean;
         /**
          * Whether to enable the feature to allow wireless clients data received and sent to AES server for location calculation
          */
@@ -8394,7 +8553,7 @@ export namespace org {
          */
         cacert?: string;
         /**
-         * Only if `type`==`imagotag` or `type`==`native`
+         * Only if `type`==`imagotag` or `type`==`native`. Channel selection, 0-10, not needed by default, required for manual channel override only
          */
         channel?: number;
         /**
@@ -8406,11 +8565,11 @@ export namespace org {
          */
         host: string;
         /**
-         * Only if `type`==`imagotag` or `type`==`native`
+         * Only if `type`==`imagotag` or `type`==`native`. Defaults to 0
          */
-        port?: number;
+        port: number;
         /**
-         * ESL integration type to enable on the AP. enum: `hanshow`, `imagotag`, `native`, `solum`.
+         * ESL integration type to enable on the AP. enum: `hanshow`, `imagotag`, `native`, `solum`, `vusion`.
          */
         type: string;
         /**
@@ -8418,7 +8577,7 @@ export namespace org {
          */
         verifyCert?: boolean;
         /**
-         * Only if `type`==`solum` or `type`==`hanshow`
+         * Only if `type`==`solum`, `type`==`hanshow` or `type`==`vusion`
          */
         vlanId: number;
     }
@@ -8871,7 +9030,7 @@ export namespace org {
          */
         antGain6?: number;
         /**
-         * Selected radio chain mode for AP models that support antenna mode control. enum: `1x1`, `2x2`, `3x3`, `4x4`, `default`.
+         * Selected radio chain mode for AP models that support antenna mode control. enum: `1x1`, `1x4`, `2x2`, `3x3`, `4x4`, `default`.
          */
         antennaMode?: string;
         /**
@@ -8926,7 +9085,7 @@ export namespace org {
          */
         antGain: number;
         /**
-         * Radio chain mode for the 2.4 GHz radio. enum: `1x1`, `2x2`, `3x3`, `4x4`, `default`.
+         * Radio chain mode for the 2.4 GHz radio. enum: `1x1`, `1x4`, `2x2`, `3x3`, `4x4`, `default`.
          */
         antennaMode: string;
         /**
@@ -8977,7 +9136,7 @@ export namespace org {
          */
         antennaBeamPattern?: string;
         /**
-         * Radio chain mode for the 5 GHz radio. enum: `1x1`, `2x2`, `3x3`, `4x4`, `default`.
+         * Radio chain mode for the 5 GHz radio. enum: `1x1`, `1x4`, `2x2`, `3x3`, `4x4`, `default`.
          */
         antennaMode: string;
         /**
@@ -9028,7 +9187,7 @@ export namespace org {
          */
         antennaBeamPattern?: string;
         /**
-         * Radio chain mode for the 5 GHz radio. enum: `1x1`, `2x2`, `3x3`, `4x4`, `default`.
+         * Radio chain mode for the 5 GHz radio. enum: `1x1`, `1x4`, `2x2`, `3x3`, `4x4`, `default`.
          */
         antennaMode: string;
         /**
@@ -9079,7 +9238,7 @@ export namespace org {
          */
         antennaBeamPattern?: string;
         /**
-         * Radio chain mode for the 6 GHz radio. enum: `1x1`, `2x2`, `3x3`, `4x4`, `default`.
+         * Radio chain mode for the 6 GHz radio. enum: `1x1`, `1x4`, `2x2`, `3x3`, `4x4`, `default`.
          */
         antennaMode: string;
         /**
@@ -9137,7 +9296,7 @@ export namespace org {
          */
         cacert: string;
         /**
-         * Only if `type`==`imagotag`, channel selection, not needed by default, required for manual channel override only
+         * Only if `type`==`imagotag`, channel selection, 0-10, not needed by default, required for manual channel override only
          */
         channel?: number;
         /**
@@ -9153,7 +9312,7 @@ export namespace org {
          */
         port?: number;
         /**
-         * USB integration type for this legacy AP USB configuration. enum: `hanshow`, `imagotag`, `solum`.
+         * USB integration type for this legacy AP USB configuration. enum: `hanshow`, `imagotag`, `solum`, `vusion`.
          */
         type?: string;
         /**
@@ -9161,7 +9320,7 @@ export namespace org {
          */
         verifyCert?: boolean;
         /**
-         * Only if `type`==`solum` or `type`==`hanshow`
+         * Only if `type`==`solum`, `type`==`hanshow` or `type`==`vusion`
          */
         vlanId?: number;
     }
@@ -9193,7 +9352,7 @@ export namespace org {
         /**
          * Join policy for new Zigbee devices on this AP. enum: `always`, `manual`.
          */
-        allowJoin: string;
+        allowJoin?: string;
         /**
          * Zigbee channel (2.4 GHz). `0` means auto; valid fixed values are 11–26
          */
@@ -9201,7 +9360,7 @@ export namespace org {
         /**
          * Whether to enable Zigbee on this AP
          */
-        enabled: boolean;
+        enabled?: boolean;
         /**
          * Extended PAN ID in hex string format; only applicable when `panId` is also specified
          */
@@ -9210,6 +9369,22 @@ export namespace org {
          * PAN ID in hex string format; if not specified, assigned automatically
          */
         panId?: string;
+        /**
+         * Zigbee transmit power. Only if `powerMode`==`custom`
+         */
+        power?: number;
+        /**
+         * Zigbee transmit power mode. enum: `custom`, `default`.
+         */
+        powerMode?: string;
+        /**
+         * Zigbee integration type. enum: `visionline` (default), `vostio`.
+         */
+        type?: string;
+        /**
+         * If `type`==`vostio`, which `vostio.networks` entry (netId) this AP belongs to
+         */
+        vostioNetworkId?: string;
     }
 
     export interface DeviceprofileGatewayBgpConfig {
@@ -10052,7 +10227,7 @@ export namespace org {
          */
         trafficShaping?: outputs.org.DeviceprofileGatewayPortConfigTrafficShaping;
         /**
-         * Logical usage assigned to the port. enum: `haControl`, `haData`, `lan`, `wan`.
+         * Logical usage assigned to the port. `haLink` is the MNHA link port. enum: `haControl`, `haData`, `haLink`, `lan`, `wan`.
          */
         usage: string;
         /**
@@ -10130,6 +10305,10 @@ export namespace org {
          * Interface IPv6 Address (i.e. "2001:db8::123") or a Variable (i.e. "{{myvar}}")
          */
         ip6?: string;
+        /**
+         * For SRX MNHA only. Virtual IP address shared by the two nodes on this interface
+         */
+        mnhaVip?: string;
         /**
          * Used only if `subnet` is not specified in `networks`. Interface Netmask (i.e. "/24") or a Variable (i.e. "{{myvar}}")
          */
@@ -11331,6 +11510,10 @@ export namespace org {
          */
         preference?: number;
         /**
+         * Optional route tag usable by routing policy. AOS-CX supports `1-4294967295`
+         */
+        tag?: number;
+        /**
          * Next-hop IPv4 address or ECMP next-hop IPv4 addresses for the route
          */
         via: string;
@@ -11482,6 +11665,7 @@ export namespace org {
     }
 
     export interface DeviceprofileSwitchNetworksMulticast {
+        disablePim?: string;
         /**
          * Whether to enable IGMP snooping on this VLAN
          */
@@ -11510,15 +11694,50 @@ export namespace org {
          */
         network?: string;
         /**
+         * Out-of-band management IP configuration override for node1 in an HA cluster
+         */
+        node1?: outputs.org.DeviceprofileSwitchOobIpConfigNode1;
+        /**
          * IP assignment mode for the out-of-band management interface. enum: `dhcp`, `static`.
          */
         type?: string;
         /**
-         * If supported on the platform. If enabled, DNS will be using this routing-instance, too
+         * If supported on the platform. If enabled, DNS will be using this routing-instance, too. EX/Junos switches, user-configurable (default `false`). AOS-CX, driven by the model's OOB mgmt port (true when present) and this field is ignored
          */
         useMgmtVrf?: boolean;
         /**
-         * For host-out traffic (NTP/TACPLUS/RADIUS/SYSLOG/SNMP), if alternative source network/ip is desired
+         * Whether to use `mgmtJunos` for host-out traffic (NTP/TACPLUS/RADIUS/SYSLOG/SNMP), if alternative source network/ip is desired
+         */
+        useMgmtVrfForHostOut?: boolean;
+    }
+
+    export interface DeviceprofileSwitchOobIpConfigNode1 {
+        /**
+         * Default gateway for the node1 out-of-band management interface when `type`==`static`
+         */
+        gateway?: string;
+        /**
+         * Static IPv4 address for the node1 out-of-band management interface when `type`==`static`
+         */
+        ip?: string;
+        /**
+         * Used only if `subnet` is not specified in `networks`
+         */
+        netmask?: string;
+        /**
+         * Optional, the network to be used for mgmt
+         */
+        network?: string;
+        /**
+         * IP assignment mode for the node1 out-of-band management interface. enum: `dhcp`, `static`.
+         */
+        type?: string;
+        /**
+         * If supported on the platform. If enabled, DNS will be using this routing-instance, too. Ignored on AOS-CX
+         */
+        useMgmtVrf?: boolean;
+        /**
+         * Whether to use `mgmtJunos` for host-out traffic (NTP/TACPLUS/RADIUS/SYSLOG/SNMP), if alternative source network/ip is desired
          */
         useMgmtVrfForHostOut?: boolean;
     }
@@ -11796,6 +12015,10 @@ export namespace org {
          */
         interSwitchLink?: boolean;
         /**
+         * When `portAuth`==`dot1x`, enabling no-mac-table-binding keeps the authentication session active even after the client MAC ages out of the Ethernet switching table. Default is false
+         */
+        keepSessionForIdleClient?: boolean;
+        /**
          * Only if `mode`!=`dynamic` and `enableMacAuth`==`true`
          */
         macAuthOnly?: boolean;
@@ -11812,6 +12035,10 @@ export namespace org {
          */
         macLimit?: string;
         /**
+         * For a bridged-overlay fabric (no PIM/eOISM), flag a port (ESI-LAG or plain trunk) that faces an external PIM router. Every multicast-enabled network carried on the port gets `igmp-snooping <vlan> interface <intf> multicast-router-interface`, so IGMP reports and multicast traffic forward toward that external router
+         */
+        mcastRouterLink?: boolean;
+        /**
          * Switching mode for this port usage. enum: `access`, `dynamic`, `inet`, `trunk`.
          */
         mode?: string;
@@ -11826,7 +12053,7 @@ export namespace org {
         /**
          * Whether this port usage can be overridden in local port configuration
          */
-        noLocalPortConfig?: boolean;
+        noLocalPortConfig: boolean;
         /**
          * Only if `mode`==`access` and `portAuth`!=`dot1x`. Whether the port should retain dynamically learned MAC addresses
          */
@@ -11852,7 +12079,7 @@ export namespace org {
          */
         portNetwork?: string;
         /**
-         * Only if `mode`!=`dynamic` and `portAuth`=`dot1x` reauthentication interval range between 10 and 65535 (default: 3600)
+         * Only if `mode`!=`dynamic` and `portAuth`=`dot1x` reauthentication interval in seconds, `0` (disables reauthentication) or between 10 and 65535 (default: 3600)
          */
         reauthInterval?: string;
         /**
@@ -11870,7 +12097,7 @@ export namespace org {
         /**
          * Only if `mode`!=`dynamic` and `portAuth`==`dot1x`. Interval, in seconds. Sets the wait time before retrying authentication after RADIUS failure to reduce client flapping. Range 120-65535
          */
-        serverFailRetryInterval?: number;
+        serverFailRetryInterval: number;
         /**
          * Only if `mode`!=`dynamic` and `portAuth`==`dot1x`. When RADIUS server reject / fails
          */
@@ -12014,6 +12241,10 @@ export namespace org {
          * Use `network`or `sourceIp`. Which network the RADIUS server resides, if there's static IP for this network, we'd use it as source-ip
          */
         network?: string;
+        /**
+         * By default, when a hostname is used for RADIUS, the hostname is resolved into an IP when generating configs, and failures to resolve prevent the config from being pushed. Set to `true` to not resolve the RADIUS hostname
+         */
+        noResolveRadiusHostname?: boolean;
         /**
          * Use `network` or `sourceIp`. Explicit source IP address for RADIUS traffic
          */
@@ -12342,6 +12573,10 @@ export namespace org {
          * enum: `bgp`, `direct`, `evpn`, `ospf`, `static`
          */
         protocols?: string[];
+        /**
+         * Optional route-tag values to match (1-4294967295), supported on AOS-CX. A route matches when its tag is any value in this list. `extra_routes.tag` remains a scalar integer that sets the tag on a static route
+         */
+        tags?: number[];
     }
 
     export interface DeviceprofileSwitchRoutingPoliciesTermRoutingPolicyTermActions {
@@ -12750,6 +12985,10 @@ export namespace org {
          */
         disableOobDownAlarm?: boolean;
         /**
+         * Alarm before a switch forwarding table (MAC, routes, next-hops) fills up, instead of silently dropping traffic
+         */
+        enableHwResourceMonitor?: boolean;
+        /**
          * Whether FIPS mode is enabled on the switch
          */
         fipsEnabled?: boolean;
@@ -13005,7 +13244,7 @@ export namespace org {
         /**
          * When `true`, enables the PIM EVPN Gateway on `isL3Border` devices. Required for external sources or receivers in EVPN topologies.
          */
-        pegEnabled?: boolean;
+        pegEnabled: boolean;
         /**
          * RP address used for EVPN anycast RP when `anycastRp` is true, or for an external RP when it is false. In non-EVPN topologies, a matching device router ID configures a local RP; otherwise a static RP is configured.
          */
@@ -13025,7 +13264,7 @@ export namespace org {
         /**
          * When `true` on PEG borders, builds an eBGP mesh between PEG borders over SBD IRBs so WAN-learned routes can satisfy the PIM RPF check during a border WAN-uplink failure.
          */
-        sbdWanRpf?: boolean;
+        sbdWanRpf: boolean;
     }
 
     export interface DeviceprofileSwitchVrrpConfig {
@@ -13140,6 +13379,34 @@ export namespace org {
 
     export interface EvpnTopologySwitches {
         /**
+         * Associated device profile identifier for the switch. Use the Assign Org Device Profile endpoint to assign a Device Profile to the switch.
+         */
+        deviceprofileId: string;
+        /**
+         * IP addresses used by this switch for EVPN downlinks
+         */
+        downlinkIps: string[];
+        /**
+         * Switch MAC addresses connected as downlinks from this topology member
+         */
+        downlinks: string[];
+        /**
+         * Switch MAC addresses connected through ESI-LAG from this topology member
+         */
+        esilaglinks: string[];
+        /**
+         * Topology identifier number for this EVPN switch member
+         */
+        evpnId: number;
+        /**
+         * Switch MAC address used to identify the topology member
+         */
+        mac: string;
+        /**
+         * Switch model for this topology member
+         */
+        model: string;
+        /**
          * Optionally, for distribution / access / esilag-access, they can be placed into different pods. e.g.
          *   * for CLOS, to group dist / access switches into pods
          *   * for ERB/CRB, to group dist / esilag-access into pods
@@ -13153,6 +13420,30 @@ export namespace org {
          * EVPN topology role for this switch. enum: `access`, `border`, `collapsed-core`, `core`, `distribution`, `esilag-access`, `none`.
          */
         role: string;
+        /**
+         * Routing identifier used by this switch for EVPN routing
+         */
+        routerId: string;
+        /**
+         * Associated site for this EVPN topology switch
+         */
+        siteId: string;
+        /**
+         * Builder-suggested downlink switch MAC addresses
+         */
+        suggestedDownlinks: string[];
+        /**
+         * Builder-suggested ESI-LAG switch MAC addresses
+         */
+        suggestedEsilaglinks: string[];
+        /**
+         * Builder-suggested uplink switch MAC addresses
+         */
+        suggestedUplinks: string[];
+        /**
+         * Switch MAC addresses connected as uplinks from this topology member
+         */
+        uplinks: string[];
     }
 
     export interface GatewaytemplateBgpConfig {
@@ -13676,6 +13967,40 @@ export namespace org {
          * Whether MNHA mode is enabled
          */
         enabled?: boolean;
+        /**
+         * Inter-Chassis Link (ICL) settings between the two MNHA nodes
+         */
+        icl?: outputs.org.GatewaytemplateMnhaConfigIcl;
+        /**
+         * Cluster membership, positional. Index 0 is `node0`, index 1 is `node1`
+         */
+        nodeMacs?: string[];
+        /**
+         * Redundancy groups (SRGs) overrides, keyed by the redundancy group number. Override-only: by default the primary node derives from the group number (odd > `node0`, even > `node1`, mirroring the chassis cluster RG1-node0/RG2-node1 convention, so active/active is SRG1 on `node0` and SRG2 on `node1`). Only list a group to override the default primary node or to set its shared `probeHost`
+         */
+        redundancyGroups?: {[key: string]: outputs.org.GatewaytemplateMnhaConfigRedundancyGroups};
+    }
+
+    export interface GatewaytemplateMnhaConfigIcl {
+        /**
+         * Whether the ICL is directly wired between the two nodes
+         */
+        backToBack?: boolean;
+        /**
+         * Whether the ICL is encrypted (IPsec)
+         */
+        encrypted?: boolean;
+    }
+
+    export interface GatewaytemplateMnhaConfigRedundancyGroups {
+        /**
+         * Node that is primary for this redundancy group. enum: `node0`, `node1`.
+         */
+        primaryNode?: string;
+        /**
+         * SRG activeness-probe destination IP, the same for all nodes. Defaults to the port's gateway. The source IP is automatically the node loopback router-id
+         */
+        probeHost?: string;
     }
 
     export interface GatewaytemplateNetwork {
@@ -14182,7 +14507,7 @@ export namespace org {
          */
         trafficShaping?: outputs.org.GatewaytemplatePortConfigTrafficShaping;
         /**
-         * Logical usage assigned to the port. enum: `haControl`, `haData`, `lan`, `wan`.
+         * Logical usage assigned to the port. `haLink` is the MNHA link port. enum: `haControl`, `haData`, `haLink`, `lan`, `wan`.
          */
         usage: string;
         /**
@@ -14260,6 +14585,10 @@ export namespace org {
          * Interface IPv6 Address (i.e. "2001:db8::123") or a Variable (i.e. "{{myvar}}")
          */
         ip6?: string;
+        /**
+         * For SRX MNHA only. Virtual IP address shared by the two nodes on this interface
+         */
+        mnhaVip?: string;
         /**
          * Used only if `subnet` is not specified in `networks`. Interface Netmask (i.e. "/24") or a Variable (i.e. "{{myvar}}")
          */
@@ -14738,6 +15067,360 @@ export namespace org {
          * Names of syslog servers that receive logs for this service policy
          */
         serverNames?: string[];
+    }
+
+    export interface GatewaytemplateSnmpConfig {
+        /**
+         * SNMP client allowlists that can be referenced by communities
+         */
+        clientLists?: outputs.org.GatewaytemplateSnmpConfigClientList[];
+        /**
+         * Administrative contact string advertised through SNMP
+         */
+        contact?: string;
+        /**
+         * Device description string advertised through SNMP
+         */
+        description?: string;
+        /**
+         * Whether SNMP is enabled
+         */
+        enabled?: boolean;
+        /**
+         * SNMP engine ID used for SNMPv3
+         */
+        engineId?: string;
+        /**
+         * Method used to derive the SNMP engine ID. enum: `local`, `useMacAddress`.
+         */
+        engineIdType?: string;
+        /**
+         * Physical location string advertised through SNMP
+         */
+        location?: string;
+        /**
+         * System name advertised through SNMP
+         */
+        name?: string;
+        /**
+         * Management network used for SNMP traffic
+         */
+        network?: string;
+        /**
+         * SNMP trap group definitions
+         */
+        trapGroups?: outputs.org.GatewaytemplateSnmpConfigTrapGroup[];
+        /**
+         * SNMPv2c community configuration entries for this SNMP profile
+         */
+        v2cConfigs?: outputs.org.GatewaytemplateSnmpConfigV2cConfig[];
+        /**
+         * SNMPv3 user, VACM, notify, and target configuration
+         */
+        v3Config?: outputs.org.GatewaytemplateSnmpConfigV3Config;
+        /**
+         * SNMP MIB view definitions
+         */
+        views?: outputs.org.GatewaytemplateSnmpConfigView[];
+    }
+
+    export interface GatewaytemplateSnmpConfigClientList {
+        /**
+         * Name of the SNMP client list
+         */
+        clientListName?: string;
+        /**
+         * SNMP client IP addresses or CIDR ranges allowed by this list
+         */
+        clients?: string[];
+    }
+
+    export interface GatewaytemplateSnmpConfigTrapGroup {
+        /**
+         * Trap categories included in this SNMP trap group
+         */
+        categories?: string[];
+        /**
+         * Trap group name for this SNMP trap group
+         */
+        groupName?: string;
+        /**
+         * Trap target addresses for this SNMP trap group
+         */
+        targets?: string[];
+        /**
+         * SNMP trap protocol version used by this group. enum: `all`, `v1`, `v2`.
+         */
+        version?: string;
+    }
+
+    export interface GatewaytemplateSnmpConfigV2cConfig {
+        /**
+         * Access level for the SNMPv2c community
+         */
+        authorization?: string;
+        /**
+         * SNMP client list name referenced by this community
+         */
+        clientListName?: string;
+        /**
+         * SNMPv2c community string name
+         */
+        communityName?: string;
+        /**
+         * SNMP view name that must be defined in the views list
+         */
+        view?: string;
+    }
+
+    export interface GatewaytemplateSnmpConfigV3Config {
+        /**
+         * SNMPv3 notification definitions used for traps and informs
+         */
+        notifies?: outputs.org.GatewaytemplateSnmpConfigV3ConfigNotify[];
+        /**
+         * SNMPv3 notification filter profiles
+         */
+        notifyFilters?: outputs.org.GatewaytemplateSnmpConfigV3ConfigNotifyFilter[];
+        /**
+         * SNMPv3 notification target addresses
+         */
+        targetAddresses?: outputs.org.GatewaytemplateSnmpConfigV3ConfigTargetAddress[];
+        /**
+         * SNMPv3 target parameter profiles
+         */
+        targetParameters?: outputs.org.GatewaytemplateSnmpConfigV3ConfigTargetParameter[];
+        /**
+         * SNMPv3 USM engine configurations
+         */
+        usms?: outputs.org.GatewaytemplateSnmpConfigV3ConfigUsm[];
+        /**
+         * SNMPv3 VACM access control configuration
+         */
+        vacm?: outputs.org.GatewaytemplateSnmpConfigV3ConfigVacm;
+    }
+
+    export interface GatewaytemplateSnmpConfigV3ConfigNotify {
+        /**
+         * Identifier for this SNMPv3 notification definition
+         */
+        name?: string;
+        /**
+         * Notification tag used to select target addresses
+         */
+        tag?: string;
+        /**
+         * Delivery mode for this SNMPv3 notification, such as trap or inform
+         */
+        type?: string;
+    }
+
+    export interface GatewaytemplateSnmpConfigV3ConfigNotifyFilter {
+        /**
+         * CX only. List of SNMP trap group categories included in this filter profile. See https://www.juniper.net/documentation/software/topics/task/configuration/snmp-trap-groups-configuring-junos-nm.html for valid category names.
+         */
+        categories?: string[];
+        /**
+         * OID filter rules in this notification filter profile
+         */
+        contents?: outputs.org.GatewaytemplateSnmpConfigV3ConfigNotifyFilterContent[];
+        /**
+         * Notification filter profile name
+         */
+        profileName?: string;
+    }
+
+    export interface GatewaytemplateSnmpConfigV3ConfigNotifyFilterContent {
+        /**
+         * Whether the matching OID subtree is included
+         */
+        include?: boolean;
+        /**
+         * Matched OID subtree for this notification filter rule
+         */
+        oid?: string;
+    }
+
+    export interface GatewaytemplateSnmpConfigV3ConfigTargetAddress {
+        /**
+         * IP address or hostname of the SNMP target
+         */
+        address?: string;
+        /**
+         * Mask applied to the SNMP target address
+         */
+        addressMask?: string;
+        /**
+         * UDP port used by the SNMP target
+         */
+        port?: string;
+        /**
+         * Set of notification tags for this target address; use spaces between multiple tags
+         */
+        tagList?: string;
+        /**
+         * Name of the SNMP target address entry
+         */
+        targetAddressName?: string;
+        /**
+         * Target parameter profile referenced by this target address
+         */
+        targetParameters?: string;
+    }
+
+    export interface GatewaytemplateSnmpConfigV3ConfigTargetParameter {
+        /**
+         * SNMP message processing model used by this target parameter profile. enum: `v1`, `v2c`, `v3`.
+         */
+        messageProcessingModel?: string;
+        /**
+         * Target parameter profile name
+         */
+        name?: string;
+        /**
+         * Notification filter profile referenced by this target parameter profile
+         */
+        notifyFilter?: string;
+        /**
+         * Required security level for this target parameter profile. enum: `authentication`, `none`, `privacy`.
+         */
+        securityLevel?: string;
+        /**
+         * Required security model for this target parameter profile. enum: `usm`, `v1`, `v2c`.
+         */
+        securityModel?: string;
+        /**
+         * USM security name referenced by this target parameter profile
+         */
+        securityName?: string;
+    }
+
+    export interface GatewaytemplateSnmpConfigV3ConfigUsm {
+        /**
+         * SNMP engine type used for this USM configuration. enum: `localEngine`, `remoteEngine`.
+         */
+        engineType?: string;
+        /**
+         * Required only if `engineType`==`remoteEngine`
+         */
+        remoteEngineId?: string;
+        /**
+         * SNMPv3 USM users for this engine
+         */
+        users?: outputs.org.GatewaytemplateSnmpConfigV3ConfigUsmUser[];
+    }
+
+    export interface GatewaytemplateSnmpConfigV3ConfigUsmUser {
+        /**
+         * Not required if `authenticationType`==`authentication-none`. Include alphabetic, numeric, and special characters, but it cannot include control characters.
+         */
+        authenticationPassword?: string;
+        /**
+         * Authentication protocol used by this SNMPv3 USM user. enum: `authentication-md5`, `authentication-none`, `authentication-sha`, `authentication-sha224`, `authentication-sha256`, `authentication-sha384`, `authentication-sha512`.
+         */
+        authenticationType?: string;
+        /**
+         * Not required if `encryptionType`==`privacy-none`. Include alphabetic, numeric, and special characters, but it cannot include control characters
+         */
+        encryptionPassword?: string;
+        /**
+         * Privacy protocol used by this SNMPv3 USM user. enum: `privacy-3des`, `privacy-aes128`, `privacy-des`, `privacy-none`.
+         */
+        encryptionType?: string;
+        /**
+         * Username for the SNMPv3 USM user
+         */
+        name?: string;
+    }
+
+    export interface GatewaytemplateSnmpConfigV3ConfigVacm {
+        /**
+         * VACM access rules for SNMPv3
+         */
+        accesses?: outputs.org.GatewaytemplateSnmpConfigV3ConfigVacmAccess[];
+        /**
+         * VACM security-name to group mappings
+         */
+        securityToGroup?: outputs.org.GatewaytemplateSnmpConfigV3ConfigVacmSecurityToGroup;
+    }
+
+    export interface GatewaytemplateSnmpConfigV3ConfigVacmAccess {
+        /**
+         * SNMP VACM group name
+         */
+        groupName?: string;
+        /**
+         * Context prefix rules for this VACM group
+         */
+        prefixLists?: outputs.org.GatewaytemplateSnmpConfigV3ConfigVacmAccessPrefixList[];
+    }
+
+    export interface GatewaytemplateSnmpConfigV3ConfigVacmAccessPrefixList {
+        /**
+         * Context prefix for this VACM access rule. Required only if `type`==`contextPrefix`
+         */
+        contextPrefix?: string;
+        /**
+         * Notify view name referenced by this VACM access rule
+         */
+        notifyView?: string;
+        /**
+         * Read view name referenced by this VACM access rule
+         */
+        readView?: string;
+        /**
+         * Required security level for this VACM access rule. enum: `authentication`, `none`, `privacy`.
+         */
+        securityLevel?: string;
+        /**
+         * Required security model for this VACM access rule. enum: `any`, `usm`, `v1`, `v2c`.
+         */
+        securityModel?: string;
+        /**
+         * VACM context matching type for this access rule. enum: `contextPrefix`, `defaultContextPrefix`.
+         */
+        type?: string;
+        /**
+         * Write view name referenced by this VACM access rule
+         */
+        writeView?: string;
+    }
+
+    export interface GatewaytemplateSnmpConfigV3ConfigVacmSecurityToGroup {
+        /**
+         * VACM security-name to group mapping entries
+         */
+        contents?: outputs.org.GatewaytemplateSnmpConfigV3ConfigVacmSecurityToGroupContent[];
+        /**
+         * Required security model for these VACM group mappings. enum: `usm`, `v1`, `v2c`.
+         */
+        securityModel?: string;
+    }
+
+    export interface GatewaytemplateSnmpConfigV3ConfigVacmSecurityToGroupContent {
+        /**
+         * VACM group name referenced by this mapping
+         */
+        group?: string;
+        /**
+         * Name of the SNMP security principal mapped to a VACM group
+         */
+        securityName?: string;
+    }
+
+    export interface GatewaytemplateSnmpConfigView {
+        /**
+         * Whether the root OID is included in this SNMP view
+         */
+        include?: boolean;
+        /**
+         * Root OID for this SNMP view
+         */
+        oid?: string;
+        /**
+         * Name of the SNMP MIB view definition
+         */
+        viewName?: string;
     }
 
     export interface GatewaytemplateTunnelConfigs {
@@ -18801,7 +19484,7 @@ export namespace org {
          */
         exportPolicy?: string;
         /**
-         * BGP hold time for this neighbor.
+         * BGP hold time for this neighbor. enum: `0`.
          */
         holdTime?: number;
         /**
@@ -18862,6 +19545,10 @@ export namespace org {
          * Route preference for the IPv4 static route
          */
         preference?: number;
+        /**
+         * Optional route tag usable by routing policy. AOS-CX supports `1-4294967295`
+         */
+        tag?: number;
         /**
          * Next-hop IPv4 address or ECMP next-hop IPv4 addresses for the route
          */
@@ -18936,7 +19623,7 @@ export namespace org {
         /**
          * When `true`, enables the PIM EVPN Gateway on `isL3Border` devices. Required for external sources or receivers in EVPN topologies.
          */
-        pegEnabled?: boolean;
+        pegEnabled: boolean;
         /**
          * RP address used for EVPN anycast RP when `anycastRp` is true, or for an external RP when it is false. In non-EVPN topologies, a matching device router ID configures a local RP; otherwise a static RP is configured.
          */
@@ -18956,7 +19643,7 @@ export namespace org {
         /**
          * When `true` on PEG borders, builds an eBGP mesh between PEG borders over SBD IRBs so WAN-learned routes can satisfy the PIM RPF check during a border WAN-uplink failure.
          */
-        sbdWanRpf?: boolean;
+        sbdWanRpf: boolean;
     }
 
     export interface NetworktemplateNetworks {
@@ -18995,6 +19682,7 @@ export namespace org {
     }
 
     export interface NetworktemplateNetworksMulticast {
+        disablePim?: string;
         /**
          * Whether to enable IGMP snooping on this VLAN
          */
@@ -19168,6 +19856,10 @@ export namespace org {
          */
         interSwitchLink?: boolean;
         /**
+         * When `portAuth`==`dot1x`, enabling no-mac-table-binding keeps the authentication session active even after the client MAC ages out of the Ethernet switching table. Default is false
+         */
+        keepSessionForIdleClient?: boolean;
+        /**
          * Only if `mode`!=`dynamic` and `enableMacAuth`==`true`
          */
         macAuthOnly?: boolean;
@@ -19184,6 +19876,10 @@ export namespace org {
          */
         macLimit?: string;
         /**
+         * For a bridged-overlay fabric (no PIM/eOISM), flag a port (ESI-LAG or plain trunk) that faces an external PIM router. Every multicast-enabled network carried on the port gets `igmp-snooping <vlan> interface <intf> multicast-router-interface`, so IGMP reports and multicast traffic forward toward that external router
+         */
+        mcastRouterLink?: boolean;
+        /**
          * Switching mode for this port usage. enum: `access`, `dynamic`, `inet`, `trunk`.
          */
         mode?: string;
@@ -19198,7 +19894,7 @@ export namespace org {
         /**
          * Whether this port usage can be overridden in local port configuration
          */
-        noLocalPortConfig?: boolean;
+        noLocalPortConfig: boolean;
         /**
          * Only if `mode`==`access` and `portAuth`!=`dot1x`. Whether the port should retain dynamically learned MAC addresses
          */
@@ -19224,7 +19920,7 @@ export namespace org {
          */
         portNetwork?: string;
         /**
-         * Only if `mode`!=`dynamic` and `portAuth`=`dot1x` reauthentication interval range between 10 and 65535 (default: 3600)
+         * Only if `mode`!=`dynamic` and `portAuth`=`dot1x` reauthentication interval in seconds, `0` (disables reauthentication) or between 10 and 65535 (default: 3600)
          */
         reauthInterval?: string;
         /**
@@ -19242,7 +19938,7 @@ export namespace org {
         /**
          * Only if `mode`!=`dynamic` and `portAuth`==`dot1x`. Interval, in seconds. Sets the wait time before retrying authentication after RADIUS failure to reduce client flapping. Range 120-65535
          */
-        serverFailRetryInterval?: number;
+        serverFailRetryInterval: number;
         /**
          * Only if `mode`!=`dynamic` and `portAuth`==`dot1x`. When RADIUS server reject / fails
          */
@@ -19390,6 +20086,10 @@ export namespace org {
          * Use `network`or `sourceIp`. Which network the RADIUS server resides, if there's static IP for this network, we'd use it as source-ip
          */
         network?: string;
+        /**
+         * By default, when a hostname is used for RADIUS, the hostname is resolved into an IP when generating configs, and failures to resolve prevent the config from being pushed. Set to `true` to not resolve the RADIUS hostname
+         */
+        noResolveRadiusHostname?: boolean;
         /**
          * Use `network` or `sourceIp`. Explicit source IP address for RADIUS traffic
          */
@@ -19737,6 +20437,10 @@ export namespace org {
          * enum: `bgp`, `direct`, `evpn`, `ospf`, `static`
          */
         protocols?: string[];
+        /**
+         * Optional route-tag values to match (1-4294967295), supported on AOS-CX. A route matches when its tag is any value in this list. `extra_routes.tag` remains a scalar integer that sets the tag on a static route
+         */
+        tags?: number[];
     }
 
     export interface NetworktemplateSnmpConfig {
@@ -20110,6 +20814,10 @@ export namespace org {
          */
         additionalConfigCmds?: string[];
         /**
+         * AOS-CX only. VLAN IDs reserved for routed-only ports/L3 LAGs; set when no range exists or to avoid data-VLAN conflicts. Format `N-M` (empty string means unset) with 2 <= N < M <= 4094 (M <= 4090 for 10000). Inclusive range size limits: at most 256 IDs for 8320, and at most 1280 IDs for 8325/8325H/10000. When unset/invalid, 6200 silently emits `4041-4094`; the `4041-4094` defaults of 8320/8325/8325H and `4019-4090` of 10000 are factory-only
+         */
+        aoscxInternalVlanRange?: string;
+        /**
          * Port usage to assign to switch ports without any port usage assigned. Default: `default` to preserve default behavior
          */
         defaultPortUsage: string;
@@ -20319,6 +21027,10 @@ export namespace org {
          * Whether to suppress alarms when the switch out-of-band management interface is down
          */
         disableOobDownAlarm?: boolean;
+        /**
+         * Alarm before a switch forwarding table (MAC, routes, next-hops) fills up, instead of silently dropping traffic
+         */
+        enableHwResourceMonitor?: boolean;
         /**
          * Whether FIPS mode is enabled on the switch
          */
@@ -20575,7 +21287,7 @@ export namespace org {
         /**
          * When `true`, enables the PIM EVPN Gateway on `isL3Border` devices. Required for external sources or receivers in EVPN topologies.
          */
-        pegEnabled?: boolean;
+        pegEnabled: boolean;
         /**
          * RP address used for EVPN anycast RP when `anycastRp` is true, or for an external RP when it is false. In non-EVPN topologies, a matching device router ID configures a local RP; otherwise a static RP is configured.
          */
@@ -20595,7 +21307,7 @@ export namespace org {
         /**
          * When `true` on PEG borders, builds an eBGP mesh between PEG borders over SBD IRBs so WAN-learned routes can satisfy the PIM RPF check during a border WAN-uplink failure.
          */
-        sbdWanRpf?: boolean;
+        sbdWanRpf: boolean;
     }
 
     export interface RftemplateBand24 {
@@ -20608,7 +21320,7 @@ export namespace org {
          */
         antGain: number;
         /**
-         * Radio chain mode for the 2.4 GHz radio. enum: `1x1`, `2x2`, `3x3`, `4x4`, `default`.
+         * Radio chain mode for the 2.4 GHz radio. enum: `1x1`, `1x4`, `2x2`, `3x3`, `4x4`, `default`.
          */
         antennaMode?: string;
         /**
@@ -20651,7 +21363,7 @@ export namespace org {
          */
         antGain: number;
         /**
-         * Radio chain mode for the 5 GHz radio. enum: `1x1`, `2x2`, `3x3`, `4x4`, `default`.
+         * Radio chain mode for the 5 GHz radio. enum: `1x1`, `1x4`, `2x2`, `3x3`, `4x4`, `default`.
          */
         antennaMode?: string;
         /**
@@ -20694,7 +21406,7 @@ export namespace org {
          */
         antGain: number;
         /**
-         * Radio chain mode for the 5 GHz radio. enum: `1x1`, `2x2`, `3x3`, `4x4`, `default`.
+         * Radio chain mode for the 5 GHz radio. enum: `1x1`, `1x4`, `2x2`, `3x3`, `4x4`, `default`.
          */
         antennaMode: string;
         /**
@@ -20737,7 +21449,7 @@ export namespace org {
          */
         antGain: number;
         /**
-         * Radio chain mode for the 6 GHz radio. enum: `1x1`, `2x2`, `3x3`, `4x4`, `default`.
+         * Radio chain mode for the 6 GHz radio. enum: `1x1`, `1x4`, `2x2`, `3x3`, `4x4`, `default`.
          */
         antennaMode?: string;
         /**
@@ -20819,7 +21531,7 @@ export namespace org {
          */
         antGain?: number;
         /**
-         * Radio chain mode for the 2.4 GHz radio. enum: `1x1`, `2x2`, `3x3`, `4x4`, `default`.
+         * Radio chain mode for the 2.4 GHz radio. enum: `1x1`, `1x4`, `2x2`, `3x3`, `4x4`, `default`.
          */
         antennaMode?: string;
         /**
@@ -20862,7 +21574,7 @@ export namespace org {
          */
         antGain?: number;
         /**
-         * Radio chain mode for the 5 GHz radio. enum: `1x1`, `2x2`, `3x3`, `4x4`, `default`.
+         * Radio chain mode for the 5 GHz radio. enum: `1x1`, `1x4`, `2x2`, `3x3`, `4x4`, `default`.
          */
         antennaMode?: string;
         /**
@@ -20905,7 +21617,7 @@ export namespace org {
          */
         antGain: number;
         /**
-         * Radio chain mode for the 5 GHz radio. enum: `1x1`, `2x2`, `3x3`, `4x4`, `default`.
+         * Radio chain mode for the 5 GHz radio. enum: `1x1`, `1x4`, `2x2`, `3x3`, `4x4`, `default`.
          */
         antennaMode: string;
         /**
@@ -20948,7 +21660,7 @@ export namespace org {
          */
         antGain?: number;
         /**
-         * Radio chain mode for the 6 GHz radio. enum: `1x1`, `2x2`, `3x3`, `4x4`, `default`.
+         * Radio chain mode for the 6 GHz radio. enum: `1x1`, `1x4`, `2x2`, `3x3`, `4x4`, `default`.
          */
         antennaMode?: string;
         /**
@@ -21732,7 +22444,7 @@ export namespace org {
         /**
          * Whether scheduled WAN speedtests are disabled. Defaults to `false` (enabled); set this to `true` to disable speedtests.
          */
-        disabled?: boolean;
+        disabled: boolean;
         /**
          * Scheduled time of day for WAN speedtests
          */
@@ -21854,19 +22566,9 @@ export namespace org {
         maxTxKbps?: number;
     }
 
-    export interface WebhookRule {
-        /**
-         * Action applied when the rule matches the incoming event. enum: `permit`, `block`.
-         */
-        action?: string;
-        /**
-         * Optional event payload matching criteria. Property key is the event field name and the value is the list of accepted values
-         */
-        matching?: {[key: string]: string[]};
-        /**
-         * Webhook topic this rule applies to
-         */
-        topic: string;
+    export interface WebhookRules {
+        action: string;
+        matching: {[key: string]: string[]};
     }
 
     export interface WlanAcctServer {
@@ -21997,6 +22699,10 @@ export namespace org {
          * SAE anti-clogging token threshold
          */
         anticlogThreshold?: number;
+        /**
+         * Whether to disable GTK/GMK group rekey (for broadcast/multicast traffic). Only honored on AP firmware < 0.15
+         */
+        disableGtkRekey?: boolean;
         /**
          * Whether to trigger EAP reauth when the session ends
          */
@@ -23819,6 +24525,34 @@ export namespace site {
 
     export interface EvpnTopologySwitches {
         /**
+         * Associated device profile identifier for the switch. Use the Assign Org Device Profile endpoint to assign a Device Profile to the switch.
+         */
+        deviceprofileId: string;
+        /**
+         * IP addresses used by this switch for EVPN downlinks
+         */
+        downlinkIps: string[];
+        /**
+         * Switch MAC addresses connected as downlinks from this topology member
+         */
+        downlinks: string[];
+        /**
+         * Switch MAC addresses connected through ESI-LAG from this topology member
+         */
+        esilaglinks: string[];
+        /**
+         * Topology identifier number for this EVPN switch member
+         */
+        evpnId: number;
+        /**
+         * Switch MAC address used to identify the topology member
+         */
+        mac: string;
+        /**
+         * Switch model for this topology member
+         */
+        model: string;
+        /**
          * Optionally, for distribution / access / esilag-access, they can be placed into different pods. e.g.
          *   * for CLOS, to group dist / access switches into pods
          *   * for ERB/CRB, to group dist / esilag-access into pods
@@ -23832,6 +24566,30 @@ export namespace site {
          * EVPN topology role for this switch. enum: `access`, `border`, `collapsed-core`, `core`, `distribution`, `esilag-access`, `none`.
          */
         role: string;
+        /**
+         * Routing identifier used by this switch for EVPN routing
+         */
+        routerId: string;
+        /**
+         * Associated site for this EVPN topology switch
+         */
+        siteId: string;
+        /**
+         * Builder-suggested downlink switch MAC addresses
+         */
+        suggestedDownlinks: string[];
+        /**
+         * Builder-suggested ESI-LAG switch MAC addresses
+         */
+        suggestedEsilaglinks: string[];
+        /**
+         * Builder-suggested uplink switch MAC addresses
+         */
+        suggestedUplinks: string[];
+        /**
+         * Switch MAC addresses connected as uplinks from this topology member
+         */
+        uplinks: string[];
     }
 
     export interface GetEvpnTopologiesSiteEvpnTopology {
@@ -25351,6 +26109,10 @@ export namespace site {
          */
         preference?: number;
         /**
+         * Optional route tag usable by routing policy. AOS-CX supports `1-4294967295`
+         */
+        tag?: number;
+        /**
          * Next-hop IPv4 address or ECMP next-hop IPv4 addresses for the route
          */
         via: string;
@@ -25416,6 +26178,47 @@ export namespace site {
         network?: string;
     }
 
+    export interface NetworktemplateMnhaConfig {
+        /**
+         * Whether MNHA mode is enabled
+         */
+        enabled?: boolean;
+        /**
+         * Inter-Chassis Link (ICL) settings between the two MNHA nodes
+         */
+        icl?: outputs.site.NetworktemplateMnhaConfigIcl;
+        /**
+         * Cluster membership, positional. Index 0 is `node0`, index 1 is `node1`
+         */
+        nodeMacs?: string[];
+        /**
+         * Redundancy groups (SRGs) overrides, keyed by the redundancy group number. Override-only: by default the primary node derives from the group number (odd > `node0`, even > `node1`, mirroring the chassis cluster RG1-node0/RG2-node1 convention, so active/active is SRG1 on `node0` and SRG2 on `node1`). Only list a group to override the default primary node or to set its shared `probeHost`
+         */
+        redundancyGroups?: {[key: string]: outputs.site.NetworktemplateMnhaConfigRedundancyGroups};
+    }
+
+    export interface NetworktemplateMnhaConfigIcl {
+        /**
+         * Whether the ICL is directly wired between the two nodes
+         */
+        backToBack?: boolean;
+        /**
+         * Whether the ICL is encrypted (IPsec)
+         */
+        encrypted?: boolean;
+    }
+
+    export interface NetworktemplateMnhaConfigRedundancyGroups {
+        /**
+         * Node that is primary for this redundancy group. enum: `node0`, `node1`.
+         */
+        primaryNode?: string;
+        /**
+         * SRG activeness-probe destination IP, the same for all nodes. Defaults to the port's gateway. The source IP is automatically the node loopback router-id
+         */
+        probeHost?: string;
+    }
+
     export interface NetworktemplateNetworks {
         /**
          * Only required for EVPN-VXLAN networks, IPv4 Virtual Gateway
@@ -25452,6 +26255,7 @@ export namespace site {
     }
 
     export interface NetworktemplateNetworksMulticast {
+        disablePim?: string;
         /**
          * Whether to enable IGMP snooping on this VLAN
          */
@@ -25625,6 +26429,10 @@ export namespace site {
          */
         interSwitchLink?: boolean;
         /**
+         * When `portAuth`==`dot1x`, enabling no-mac-table-binding keeps the authentication session active even after the client MAC ages out of the Ethernet switching table. Default is false
+         */
+        keepSessionForIdleClient?: boolean;
+        /**
          * Only if `mode`!=`dynamic` and `enableMacAuth`==`true`
          */
         macAuthOnly?: boolean;
@@ -25641,6 +26449,10 @@ export namespace site {
          */
         macLimit?: string;
         /**
+         * For a bridged-overlay fabric (no PIM/eOISM), flag a port (ESI-LAG or plain trunk) that faces an external PIM router. Every multicast-enabled network carried on the port gets `igmp-snooping <vlan> interface <intf> multicast-router-interface`, so IGMP reports and multicast traffic forward toward that external router
+         */
+        mcastRouterLink?: boolean;
+        /**
          * Switching mode for this port usage. enum: `access`, `dynamic`, `inet`, `trunk`.
          */
         mode?: string;
@@ -25655,7 +26467,7 @@ export namespace site {
         /**
          * Whether this port usage can be overridden in local port configuration
          */
-        noLocalPortConfig?: boolean;
+        noLocalPortConfig: boolean;
         /**
          * Only if `mode`==`access` and `portAuth`!=`dot1x`. Whether the port should retain dynamically learned MAC addresses
          */
@@ -25681,7 +26493,7 @@ export namespace site {
          */
         portNetwork?: string;
         /**
-         * Only if `mode`!=`dynamic` and `portAuth`=`dot1x` reauthentication interval range between 10 and 65535 (default: 3600)
+         * Only if `mode`!=`dynamic` and `portAuth`=`dot1x` reauthentication interval in seconds, `0` (disables reauthentication) or between 10 and 65535 (default: 3600)
          */
         reauthInterval?: string;
         /**
@@ -25699,7 +26511,7 @@ export namespace site {
         /**
          * Only if `mode`!=`dynamic` and `portAuth`==`dot1x`. Interval, in seconds. Sets the wait time before retrying authentication after RADIUS failure to reduce client flapping. Range 120-65535
          */
-        serverFailRetryInterval?: number;
+        serverFailRetryInterval: number;
         /**
          * Only if `mode`!=`dynamic` and `portAuth`==`dot1x`. When RADIUS server reject / fails
          */
@@ -25847,6 +26659,10 @@ export namespace site {
          * Use `network`or `sourceIp`. Which network the RADIUS server resides, if there's static IP for this network, we'd use it as source-ip
          */
         network?: string;
+        /**
+         * By default, when a hostname is used for RADIUS, the hostname is resolved into an IP when generating configs, and failures to resolve prevent the config from being pushed. Set to `true` to not resolve the RADIUS hostname
+         */
+        noResolveRadiusHostname?: boolean;
         /**
          * Use `network` or `sourceIp`. Explicit source IP address for RADIUS traffic
          */
@@ -26194,6 +27010,10 @@ export namespace site {
          * enum: `bgp`, `direct`, `evpn`, `ospf`, `static`
          */
         protocols?: string[];
+        /**
+         * Optional route-tag values to match (1-4294967295), supported on AOS-CX. A route matches when its tag is any value in this list. `extra_routes.tag` remains a scalar integer that sets the tag on a static route
+         */
+        tags?: number[];
     }
 
     export interface NetworktemplateSnmpConfig {
@@ -26567,6 +27387,10 @@ export namespace site {
          */
         additionalConfigCmds?: string[];
         /**
+         * AOS-CX only. VLAN IDs reserved for routed-only ports/L3 LAGs; set when no range exists or to avoid data-VLAN conflicts. Format `N-M` (empty string means unset) with 2 <= N < M <= 4094 (M <= 4090 for 10000). Inclusive range size limits: at most 256 IDs for 8320, and at most 1280 IDs for 8325/8325H/10000. When unset/invalid, 6200 silently emits `4041-4094`; the `4041-4094` defaults of 8320/8325/8325H and `4019-4090` of 10000 are factory-only
+         */
+        aoscxInternalVlanRange?: string;
+        /**
          * Port usage to assign to switch ports without any port usage assigned. Default: `default` to preserve default behavior
          */
         defaultPortUsage: string;
@@ -26776,6 +27600,10 @@ export namespace site {
          * Whether to suppress alarms when the switch out-of-band management interface is down
          */
         disableOobDownAlarm?: boolean;
+        /**
+         * Alarm before a switch forwarding table (MAC, routes, next-hops) fills up, instead of silently dropping traffic
+         */
+        enableHwResourceMonitor?: boolean;
         /**
          * Whether FIPS mode is enabled on the switch
          */
@@ -27032,7 +27860,7 @@ export namespace site {
         /**
          * When `true`, enables the PIM EVPN Gateway on `isL3Border` devices. Required for external sources or receivers in EVPN topologies.
          */
-        pegEnabled?: boolean;
+        pegEnabled: boolean;
         /**
          * RP address used for EVPN anycast RP when `anycastRp` is true, or for an external RP when it is false. In non-EVPN topologies, a matching device router ID configures a local RP; otherwise a static RP is configured.
          */
@@ -27052,7 +27880,7 @@ export namespace site {
         /**
          * When `true` on PEG borders, builds an eBGP mesh between PEG borders over SBD IRBs so WAN-learned routes can satisfy the PIM RPF check during a border WAN-uplink failure.
          */
-        sbdWanRpf?: boolean;
+        sbdWanRpf: boolean;
     }
 
     export interface SettingAnalytic {
@@ -27627,7 +28455,7 @@ export namespace site {
         /**
          * Source of the Mist NAC user role sent to Juniper SRX gateways. enum: `idpRole`, `radiusGroup`, `none`
          */
-        mistNacUserRoleSource?: string;
+        mistNacUserRoleSource: string;
         /**
          * Whether Mist NAC user information is sent to Juniper SRX gateways
          */
@@ -27725,6 +28553,47 @@ export namespace site {
         switchPortStuck: boolean;
     }
 
+    export interface SettingMnhaConfig {
+        /**
+         * Whether MNHA mode is enabled
+         */
+        enabled?: boolean;
+        /**
+         * Inter-Chassis Link (ICL) settings between the two MNHA nodes
+         */
+        icl?: outputs.site.SettingMnhaConfigIcl;
+        /**
+         * Cluster membership, positional. Index 0 is `node0`, index 1 is `node1`
+         */
+        nodeMacs?: string[];
+        /**
+         * Redundancy groups (SRGs) overrides, keyed by the redundancy group number. Override-only: by default the primary node derives from the group number (odd > `node0`, even > `node1`, mirroring the chassis cluster RG1-node0/RG2-node1 convention, so active/active is SRG1 on `node0` and SRG2 on `node1`). Only list a group to override the default primary node or to set its shared `probeHost`
+         */
+        redundancyGroups?: {[key: string]: outputs.site.SettingMnhaConfigRedundancyGroups};
+    }
+
+    export interface SettingMnhaConfigIcl {
+        /**
+         * Whether the ICL is directly wired between the two nodes
+         */
+        backToBack?: boolean;
+        /**
+         * Whether the ICL is encrypted (IPsec)
+         */
+        encrypted?: boolean;
+    }
+
+    export interface SettingMnhaConfigRedundancyGroups {
+        /**
+         * Node that is primary for this redundancy group. enum: `node0`, `node1`.
+         */
+        primaryNode?: string;
+        /**
+         * SRG activeness-probe destination IP, the same for all nodes. Defaults to the port's gateway. The source IP is automatically the node loopback router-id
+         */
+        probeHost?: string;
+    }
+
     export interface SettingMxedgeMgmt {
         /**
          * Whether the Mist Edge automatically reverts configuration changes if connectivity is lost
@@ -27772,7 +28641,7 @@ export namespace site {
         /**
          * Timestamp when the site Mist Tunnel configuration was created
          */
-        createdTime?: number;
+        createdTime: number;
         /**
          * Whether site Mist Tunnel tunneling is enabled
          */
@@ -27780,7 +28649,7 @@ export namespace site {
         /**
          * Whether this Mist Tunnel configuration is scoped to a site
          */
-        forSite?: boolean;
+        forSite: boolean;
         /**
          * In seconds, used as heartbeat to detect if a tunnel is alive. AP will try another peer after missing N hellos specified by hello_retries
          */
@@ -27796,11 +28665,11 @@ export namespace site {
         /**
          * Unique value identifying the site Mist Tunnel configuration
          */
-        id?: string;
+        id: string;
         /**
          * Timestamp when the site Mist Tunnel configuration was last modified
          */
-        modifiedTime?: number;
+        modifiedTime: number;
         /**
          * 0 to enable MTU, 552-1500 to start MTU with a lower MTU
          */
@@ -27808,7 +28677,7 @@ export namespace site {
         /**
          * Identifier of the org that owns the site Mist Tunnel configuration
          */
-        orgId?: string;
+        orgId: string;
         /**
          * Encapsulation protocol used for the site Mist Tunnel. enum: `ip`, `udp`.
          */
@@ -27820,7 +28689,7 @@ export namespace site {
         /**
          * Identifier of the site that owns this Mist Tunnel configuration
          */
-        siteId?: string;
+        siteId: string;
         /**
          * List of VLAN IDs carried by this site Mist Tunnel
          */
@@ -28302,7 +29171,7 @@ export namespace site {
         /**
          * Whether scheduled WAN speedtests are disabled. Defaults to `false` (enabled); set this to `true` to disable speedtests.
          */
-        disabled?: boolean;
+        disabled: boolean;
         /**
          * Scheduled time of day for WAN speedtests
          */
@@ -28536,19 +29405,9 @@ export namespace site {
         threshold: number;
     }
 
-    export interface WebhookRule {
-        /**
-         * Action applied when the rule matches the incoming event. enum: `permit`, `block`.
-         */
-        action?: string;
-        /**
-         * Optional event payload matching criteria. Property key is the event field name and the value is the list of accepted values
-         */
-        matching?: {[key: string]: string[]};
-        /**
-         * Webhook topic this rule applies to
-         */
-        topic: string;
+    export interface WebhookRules {
+        action: string;
+        matching: {[key: string]: string[]};
     }
 
     export interface WlanAcctServer {
@@ -28679,6 +29538,10 @@ export namespace site {
          * SAE anti-clogging token threshold
          */
         anticlogThreshold?: number;
+        /**
+         * Whether to disable GTK/GMK group rekey (for broadcast/multicast traffic). Only honored on AP firmware < 0.15
+         */
+        disableGtkRekey?: boolean;
         /**
          * Whether to trigger EAP reauth when the session ends
          */

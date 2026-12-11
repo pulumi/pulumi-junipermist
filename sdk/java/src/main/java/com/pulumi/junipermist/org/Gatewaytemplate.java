@@ -24,6 +24,7 @@ import com.pulumi.junipermist.org.outputs.GatewaytemplatePathPreferences;
 import com.pulumi.junipermist.org.outputs.GatewaytemplatePortConfig;
 import com.pulumi.junipermist.org.outputs.GatewaytemplateRoutingPolicies;
 import com.pulumi.junipermist.org.outputs.GatewaytemplateServicePolicy;
+import com.pulumi.junipermist.org.outputs.GatewaytemplateSnmpConfig;
 import com.pulumi.junipermist.org.outputs.GatewaytemplateTunnelConfigs;
 import com.pulumi.junipermist.org.outputs.GatewaytemplateTunnelProviderOptions;
 import com.pulumi.junipermist.org.outputs.GatewaytemplateVrfConfig;
@@ -246,6 +247,20 @@ public class Gatewaytemplate extends com.pulumi.resources.CustomResource {
      */
     public Output<Optional<List<String>>> dnsSuffixes() {
         return Codegen.optional(this.dnsSuffixes);
+    }
+    /**
+     * SRX only, optional. When enabled, the security policy is generated from the org zone policies (`zonepolicies`) and `servicePolicies` are no longer used to generate the security policy
+     * 
+     */
+    @Export(name="enableZoneBasedPolicies", refs={Boolean.class}, tree="[0]")
+    private Output</* @Nullable */ Boolean> enableZoneBasedPolicies;
+
+    /**
+     * @return SRX only, optional. When enabled, the security policy is generated from the org zone policies (`zonepolicies`) and `servicePolicies` are no longer used to generate the security policy
+     * 
+     */
+    public Output<Optional<Boolean>> enableZoneBasedPolicies() {
+        return Codegen.optional(this.enableZoneBasedPolicies);
     }
     /**
      * Additional IPv4 route defaults in this gateway template
@@ -484,6 +499,20 @@ public class Gatewaytemplate extends com.pulumi.resources.CustomResource {
      */
     public Output<Optional<List<GatewaytemplateServicePolicy>>> servicePolicies() {
         return Codegen.optional(this.servicePolicies);
+    }
+    /**
+     * SNMP configuration applied by this gateway template, SRX only. Authorization is always read-only
+     * 
+     */
+    @Export(name="snmpConfig", refs={GatewaytemplateSnmpConfig.class}, tree="[0]")
+    private Output</* @Nullable */ GatewaytemplateSnmpConfig> snmpConfig;
+
+    /**
+     * @return SNMP configuration applied by this gateway template, SRX only. Authorization is always read-only
+     * 
+     */
+    public Output<Optional<GatewaytemplateSnmpConfig>> snmpConfig() {
+        return Codegen.optional(this.snmpConfig);
     }
     /**
      * additional CLI commands to append to the generated SSR config. **Note**: no check is done

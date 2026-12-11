@@ -172,6 +172,10 @@ export class Networktemplate extends pulumi.CustomResource {
      */
     declare public readonly mistNac: pulumi.Output<outputs.site.NetworktemplateMistNac | undefined>;
     /**
+     * Multi-Node HA (MNHA) settings for SRX devices at the site, shared and inherited by both node device objects
+     */
+    declare public readonly mnhaConfig: pulumi.Output<outputs.site.NetworktemplateMnhaConfig | undefined>;
+    /**
      * Switch network definitions configured for the site
      */
     declare public readonly networks: pulumi.Output<{[key: string]: outputs.site.NetworktemplateNetworks} | undefined>;
@@ -256,6 +260,7 @@ export class Networktemplate extends pulumi.CustomResource {
             resourceInputs["extraRoutes"] = state?.extraRoutes;
             resourceInputs["extraRoutes6"] = state?.extraRoutes6;
             resourceInputs["mistNac"] = state?.mistNac;
+            resourceInputs["mnhaConfig"] = state?.mnhaConfig;
             resourceInputs["networks"] = state?.networks;
             resourceInputs["ntpServers"] = state?.ntpServers;
             resourceInputs["ospfAreas"] = state?.ospfAreas;
@@ -287,6 +292,7 @@ export class Networktemplate extends pulumi.CustomResource {
             resourceInputs["extraRoutes"] = args?.extraRoutes;
             resourceInputs["extraRoutes6"] = args?.extraRoutes6;
             resourceInputs["mistNac"] = args?.mistNac;
+            resourceInputs["mnhaConfig"] = args?.mnhaConfig;
             resourceInputs["networks"] = args?.networks;
             resourceInputs["ntpServers"] = args?.ntpServers;
             resourceInputs["ospfAreas"] = args?.ospfAreas;
@@ -356,6 +362,10 @@ export interface NetworktemplateState {
      * Network access control settings for switches at the site
      */
     mistNac?: pulumi.Input<inputs.site.NetworktemplateMistNac | undefined>;
+    /**
+     * Multi-Node HA (MNHA) settings for SRX devices at the site, shared and inherited by both node device objects
+     */
+    mnhaConfig?: pulumi.Input<inputs.site.NetworktemplateMnhaConfig | undefined>;
     /**
      * Switch network definitions configured for the site
      */
@@ -466,6 +476,10 @@ export interface NetworktemplateArgs {
      * Network access control settings for switches at the site
      */
     mistNac?: pulumi.Input<inputs.site.NetworktemplateMistNac | undefined>;
+    /**
+     * Multi-Node HA (MNHA) settings for SRX devices at the site, shared and inherited by both node device objects
+     */
+    mnhaConfig?: pulumi.Input<inputs.site.NetworktemplateMnhaConfig | undefined>;
     /**
      * Switch network definitions configured for the site
      */

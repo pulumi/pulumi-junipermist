@@ -22,7 +22,7 @@ namespace Pulumi.JuniperMist.Org.Outputs
         /// </summary>
         public readonly int? AntGain;
         /// <summary>
-        /// Radio chain mode for the 6 GHz radio. enum: `1x1`, `2x2`, `3x3`, `4x4`, `Default`.
+        /// Radio chain mode for the 6 GHz radio. enum: `1x1`, `1x4`, `2x2`, `3x3`, `4x4`, `Default`.
         /// </summary>
         public readonly string? AntennaMode;
         /// <summary>

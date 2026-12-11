@@ -273,6 +273,10 @@ export class Wlan extends pulumi.CustomResource {
      */
     declare public readonly enableLocalKeycaching: pulumi.Output<boolean | undefined>;
     /**
+     * Enable Multi-Link Operation (MLO)
+     */
+    declare public readonly enableMlo: pulumi.Output<boolean | undefined>;
+    /**
      * By default, we'd inspect all DHCP packets and drop those unrelated to the wireless client itself in the case where client is a wireless bridge (DHCP packets for other MACs will need to be forwarded), wirelessBridging can be enabled
      */
     declare public readonly enableWirelessBridging: pulumi.Output<boolean | undefined>;
@@ -429,6 +433,10 @@ export class Wlan extends pulumi.CustomResource {
      */
     declare public readonly ssid: pulumi.Output<string>;
     /**
+     * Whether to include the Time Zone information element in beacons and probe responses
+     */
+    declare public readonly timezoneIe: pulumi.Output<boolean | undefined>;
+    /**
      * If `auth.type`==`eap` or `auth.type`==`psk`, should only be set for legacy client, such as pre-2004, 802.11b devices
      */
     declare public readonly useEapolV1: pulumi.Output<boolean>;
@@ -536,6 +544,7 @@ export class Wlan extends pulumi.CustomResource {
             resourceInputs["dynamicVlan"] = state?.dynamicVlan;
             resourceInputs["enableFtm"] = state?.enableFtm;
             resourceInputs["enableLocalKeycaching"] = state?.enableLocalKeycaching;
+            resourceInputs["enableMlo"] = state?.enableMlo;
             resourceInputs["enableWirelessBridging"] = state?.enableWirelessBridging;
             resourceInputs["enableWirelessBridgingDhcpTracking"] = state?.enableWirelessBridgingDhcpTracking;
             resourceInputs["enabled"] = state?.enabled;
@@ -575,6 +584,7 @@ export class Wlan extends pulumi.CustomResource {
             resourceInputs["siteId"] = state?.siteId;
             resourceInputs["sleExcluded"] = state?.sleExcluded;
             resourceInputs["ssid"] = state?.ssid;
+            resourceInputs["timezoneIe"] = state?.timezoneIe;
             resourceInputs["useEapolV1"] = state?.useEapolV1;
             resourceInputs["vlanEnabled"] = state?.vlanEnabled;
             resourceInputs["vlanId"] = state?.vlanId;
@@ -641,6 +651,7 @@ export class Wlan extends pulumi.CustomResource {
             resourceInputs["dynamicVlan"] = args?.dynamicVlan;
             resourceInputs["enableFtm"] = args?.enableFtm;
             resourceInputs["enableLocalKeycaching"] = args?.enableLocalKeycaching;
+            resourceInputs["enableMlo"] = args?.enableMlo;
             resourceInputs["enableWirelessBridging"] = args?.enableWirelessBridging;
             resourceInputs["enableWirelessBridgingDhcpTracking"] = args?.enableWirelessBridgingDhcpTracking;
             resourceInputs["enabled"] = args?.enabled;
@@ -675,6 +686,7 @@ export class Wlan extends pulumi.CustomResource {
             resourceInputs["siteId"] = args?.siteId;
             resourceInputs["sleExcluded"] = args?.sleExcluded;
             resourceInputs["ssid"] = args?.ssid;
+            resourceInputs["timezoneIe"] = args?.timezoneIe;
             resourceInputs["useEapolV1"] = args?.useEapolV1;
             resourceInputs["vlanEnabled"] = args?.vlanEnabled;
             resourceInputs["vlanId"] = args?.vlanId;
@@ -890,6 +902,10 @@ export interface WlanState {
      */
     enableLocalKeycaching?: pulumi.Input<boolean | undefined>;
     /**
+     * Enable Multi-Link Operation (MLO)
+     */
+    enableMlo?: pulumi.Input<boolean | undefined>;
+    /**
      * By default, we'd inspect all DHCP packets and drop those unrelated to the wireless client itself in the case where client is a wireless bridge (DHCP packets for other MACs will need to be forwarded), wirelessBridging can be enabled
      */
     enableWirelessBridging?: pulumi.Input<boolean | undefined>;
@@ -1045,6 +1061,10 @@ export interface WlanState {
      * Name of the SSID
      */
     ssid?: pulumi.Input<string | undefined>;
+    /**
+     * Whether to include the Time Zone information element in beacons and probe responses
+     */
+    timezoneIe?: pulumi.Input<boolean | undefined>;
     /**
      * If `auth.type`==`eap` or `auth.type`==`psk`, should only be set for legacy client, such as pre-2004, 802.11b devices
      */
@@ -1287,6 +1307,10 @@ export interface WlanArgs {
      */
     enableLocalKeycaching?: pulumi.Input<boolean | undefined>;
     /**
+     * Enable Multi-Link Operation (MLO)
+     */
+    enableMlo?: pulumi.Input<boolean | undefined>;
+    /**
      * By default, we'd inspect all DHCP packets and drop those unrelated to the wireless client itself in the case where client is a wireless bridge (DHCP packets for other MACs will need to be forwarded), wirelessBridging can be enabled
      */
     enableWirelessBridging?: pulumi.Input<boolean | undefined>;
@@ -1422,6 +1446,10 @@ export interface WlanArgs {
      * Name of the SSID
      */
     ssid: pulumi.Input<string>;
+    /**
+     * Whether to include the Time Zone information element in beacons and probe responses
+     */
+    timezoneIe?: pulumi.Input<boolean | undefined>;
     /**
      * If `auth.type`==`eap` or `auth.type`==`psk`, should only be set for legacy client, such as pre-2004, 802.11b devices
      */

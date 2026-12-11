@@ -63,13 +63,19 @@ namespace Pulumi.JuniperMist.Org
     public partial class Wxtag : global::Pulumi.CustomResource
     {
         /// <summary>
+        /// If `Type`==`GbpResource`, list of GBP tag numbers (1-65535) of the peer to match; empty/omitted matches any local peer
+        /// </summary>
+        [Output("gbpTags")]
+        public Output<ImmutableArray<int>> GbpTags { get; private set; } = null!;
+
+        /// <summary>
         /// If `Type`==`Client`, Client MAC address
         /// </summary>
         [Output("mac")]
         public Output<string?> Mac { get; private set; } = null!;
 
         /// <summary>
-        /// Required if `Type`==`Match`; attribute compared against `Values`. enum: `ApId`, `App`, `AssetMac`, `ClientMac`, `Hostname`, `IpRangeSubnet`, `Port`, `PskName`, `PskRole`, `RadiusAttr`, `RadiusClass`, `RadiusGroup`, `RadiusUsername`, `SdkclientUuid`, `WlanId`.
+        /// Required if `Type`==`Match`; attribute compared against `Values`. enum: `ApId`, `App`, `AssetMac`, `ClientMac`, `GbpTag`, `Hostname`, `IpRangeSubnet`, `Port`, `PskName`, `PskRole`, `RadiusAttr`, `RadiusClass`, `RadiusGroup`, `RadiusUsername`, `SdkclientUuid`, `WlanId`.
         /// </summary>
         [Output("match")]
         public Output<string?> Match { get; private set; } = null!;
@@ -93,13 +99,13 @@ namespace Pulumi.JuniperMist.Org
         public Output<string> OrgId { get; private set; } = null!;
 
         /// <summary>
-        /// Traffic match specifications used when `Type`==`Spec`
+        /// Traffic match specifications used when `Type`==`Spec` or `Type`==`GbpResource`
         /// </summary>
         [Output("specs")]
         public Output<ImmutableArray<Outputs.WxtagSpec>> Specs { get; private set; } = null!;
 
         /// <summary>
-        /// Kind of WxLAN tag and how it is populated. enum: `Client`, `Match`, `Resource`, `Spec`, `Subnet`, `Vlan`.
+        /// Kind of WxLAN tag and how it is populated. enum: `Client`, `GbpResource`, `Match`, `Resource`, `Spec`, `Subnet`, `Vlan`.
         /// </summary>
         [Output("type")]
         public Output<string> Type { get; private set; } = null!;
@@ -163,6 +169,18 @@ namespace Pulumi.JuniperMist.Org
 
     public sealed class WxtagArgs : global::Pulumi.ResourceArgs
     {
+        [Input("gbpTags")]
+        private InputList<int>? _gbpTags;
+
+        /// <summary>
+        /// If `Type`==`GbpResource`, list of GBP tag numbers (1-65535) of the peer to match; empty/omitted matches any local peer
+        /// </summary>
+        public InputList<int> GbpTags
+        {
+            get => _gbpTags ?? (_gbpTags = new InputList<int>());
+            set => _gbpTags = value;
+        }
+
         /// <summary>
         /// If `Type`==`Client`, Client MAC address
         /// </summary>
@@ -170,7 +188,7 @@ namespace Pulumi.JuniperMist.Org
         public Input<string>? Mac { get; set; }
 
         /// <summary>
-        /// Required if `Type`==`Match`; attribute compared against `Values`. enum: `ApId`, `App`, `AssetMac`, `ClientMac`, `Hostname`, `IpRangeSubnet`, `Port`, `PskName`, `PskRole`, `RadiusAttr`, `RadiusClass`, `RadiusGroup`, `RadiusUsername`, `SdkclientUuid`, `WlanId`.
+        /// Required if `Type`==`Match`; attribute compared against `Values`. enum: `ApId`, `App`, `AssetMac`, `ClientMac`, `GbpTag`, `Hostname`, `IpRangeSubnet`, `Port`, `PskName`, `PskRole`, `RadiusAttr`, `RadiusClass`, `RadiusGroup`, `RadiusUsername`, `SdkclientUuid`, `WlanId`.
         /// </summary>
         [Input("match")]
         public Input<string>? Match { get; set; }
@@ -197,7 +215,7 @@ namespace Pulumi.JuniperMist.Org
         private InputList<Inputs.WxtagSpecArgs>? _specs;
 
         /// <summary>
-        /// Traffic match specifications used when `Type`==`Spec`
+        /// Traffic match specifications used when `Type`==`Spec` or `Type`==`GbpResource`
         /// </summary>
         public InputList<Inputs.WxtagSpecArgs> Specs
         {
@@ -206,7 +224,7 @@ namespace Pulumi.JuniperMist.Org
         }
 
         /// <summary>
-        /// Kind of WxLAN tag and how it is populated. enum: `Client`, `Match`, `Resource`, `Spec`, `Subnet`, `Vlan`.
+        /// Kind of WxLAN tag and how it is populated. enum: `Client`, `GbpResource`, `Match`, `Resource`, `Spec`, `Subnet`, `Vlan`.
         /// </summary>
         [Input("type", required: true)]
         public Input<string> Type { get; set; } = null!;
@@ -237,6 +255,18 @@ namespace Pulumi.JuniperMist.Org
 
     public sealed class WxtagState : global::Pulumi.ResourceArgs
     {
+        [Input("gbpTags")]
+        private InputList<int>? _gbpTags;
+
+        /// <summary>
+        /// If `Type`==`GbpResource`, list of GBP tag numbers (1-65535) of the peer to match; empty/omitted matches any local peer
+        /// </summary>
+        public InputList<int> GbpTags
+        {
+            get => _gbpTags ?? (_gbpTags = new InputList<int>());
+            set => _gbpTags = value;
+        }
+
         /// <summary>
         /// If `Type`==`Client`, Client MAC address
         /// </summary>
@@ -244,7 +274,7 @@ namespace Pulumi.JuniperMist.Org
         public Input<string>? Mac { get; set; }
 
         /// <summary>
-        /// Required if `Type`==`Match`; attribute compared against `Values`. enum: `ApId`, `App`, `AssetMac`, `ClientMac`, `Hostname`, `IpRangeSubnet`, `Port`, `PskName`, `PskRole`, `RadiusAttr`, `RadiusClass`, `RadiusGroup`, `RadiusUsername`, `SdkclientUuid`, `WlanId`.
+        /// Required if `Type`==`Match`; attribute compared against `Values`. enum: `ApId`, `App`, `AssetMac`, `ClientMac`, `GbpTag`, `Hostname`, `IpRangeSubnet`, `Port`, `PskName`, `PskRole`, `RadiusAttr`, `RadiusClass`, `RadiusGroup`, `RadiusUsername`, `SdkclientUuid`, `WlanId`.
         /// </summary>
         [Input("match")]
         public Input<string>? Match { get; set; }
@@ -271,7 +301,7 @@ namespace Pulumi.JuniperMist.Org
         private InputList<Inputs.WxtagSpecGetArgs>? _specs;
 
         /// <summary>
-        /// Traffic match specifications used when `Type`==`Spec`
+        /// Traffic match specifications used when `Type`==`Spec` or `Type`==`GbpResource`
         /// </summary>
         public InputList<Inputs.WxtagSpecGetArgs> Specs
         {
@@ -280,7 +310,7 @@ namespace Pulumi.JuniperMist.Org
         }
 
         /// <summary>
-        /// Kind of WxLAN tag and how it is populated. enum: `Client`, `Match`, `Resource`, `Spec`, `Subnet`, `Vlan`.
+        /// Kind of WxLAN tag and how it is populated. enum: `Client`, `GbpResource`, `Match`, `Resource`, `Spec`, `Subnet`, `Vlan`.
         /// </summary>
         [Input("type")]
         public Input<string>? Type { get; set; }

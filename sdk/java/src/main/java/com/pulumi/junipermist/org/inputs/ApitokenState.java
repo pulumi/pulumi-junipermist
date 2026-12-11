@@ -6,6 +6,8 @@ package com.pulumi.junipermist.org.inputs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import com.pulumi.junipermist.org.inputs.ApitokenPrivilegeArgs;
+import java.lang.Boolean;
+import java.lang.Integer;
 import java.lang.String;
 import java.util.List;
 import java.util.Objects;
@@ -63,6 +65,81 @@ public final class ApitokenState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
+     * Composite OAuth2 `clientId` (`&lt;org_id&gt;.&lt;token_id&gt;`) to use when the token is used as an OAuth2 client. Only present when `oauthEnabled`==`true`
+     * 
+     */
+    @Import(name="oauthClientId")
+    private @Nullable Output<String> oauthClientId;
+
+    /**
+     * @return Composite OAuth2 `clientId` (`&lt;org_id&gt;.&lt;token_id&gt;`) to use when the token is used as an OAuth2 client. Only present when `oauthEnabled`==`true`
+     * 
+     */
+    public Optional<Output<String>> oauthClientId() {
+        return Optional.ofNullable(this.oauthClientId);
+    }
+
+    /**
+     * Whether this token can be used as an OAuth2 client. When enabled, the response includes an `oauthClientId` to use as the OAuth2 `clientId`, and the token `key` is the `clientSecret`
+     * 
+     */
+    @Import(name="oauthEnabled")
+    private @Nullable Output<Boolean> oauthEnabled;
+
+    /**
+     * @return Whether this token can be used as an OAuth2 client. When enabled, the response includes an `oauthClientId` to use as the OAuth2 `clientId`, and the token `key` is the `clientSecret`
+     * 
+     */
+    public Optional<Output<Boolean>> oauthEnabled() {
+        return Optional.ofNullable(this.oauthEnabled);
+    }
+
+    /**
+     * Require PKCE (`codeChallenge` with `S256`) on the authorize request for all redirect URIs. PKCE is always enforced for loopback (`http://127.0.0.1[:port]`) redirects regardless of this flag; set this to also mandate it for the pre-registered `https` redirect URIs
+     * 
+     */
+    @Import(name="oauthPkceRequired")
+    private @Nullable Output<Boolean> oauthPkceRequired;
+
+    /**
+     * @return Require PKCE (`codeChallenge` with `S256`) on the authorize request for all redirect URIs. PKCE is always enforced for loopback (`http://127.0.0.1[:port]`) redirects regardless of this flag; set this to also mandate it for the pre-registered `https` redirect URIs
+     * 
+     */
+    public Optional<Output<Boolean>> oauthPkceRequired() {
+        return Optional.ofNullable(this.oauthPkceRequired);
+    }
+
+    /**
+     * Pre-registered OAuth2 redirect URIs. Each must be an absolute `https` URL and is matched exactly at `/orgs/oauth/authorize`. The loopback URL `http://127.0.0.1[:port]` is always allowed for native/CLI clients and need not be listed
+     * 
+     */
+    @Import(name="oauthRedirectUris")
+    private @Nullable Output<List<String>> oauthRedirectUris;
+
+    /**
+     * @return Pre-registered OAuth2 redirect URIs. Each must be an absolute `https` URL and is matched exactly at `/orgs/oauth/authorize`. The loopback URL `http://127.0.0.1[:port]` is always allowed for native/CLI clients and need not be listed
+     * 
+     */
+    public Optional<Output<List<String>>> oauthRedirectUris() {
+        return Optional.ofNullable(this.oauthRedirectUris);
+    }
+
+    /**
+     * Access token TTL in seconds when the token is used as an OAuth2 client
+     * 
+     */
+    @Import(name="oauthTtl")
+    private @Nullable Output<Integer> oauthTtl;
+
+    /**
+     * @return Access token TTL in seconds when the token is used as an OAuth2 client
+     * 
+     */
+    public Optional<Output<Integer>> oauthTtl() {
+        return Optional.ofNullable(this.oauthTtl);
+    }
+
+    /**
      * Organization that owns this API token
      * 
      */
@@ -113,6 +190,11 @@ public final class ApitokenState extends com.pulumi.resources.ResourceArgs {
         this.createdBy = $.createdBy;
         this.key = $.key;
         this.name = $.name;
+        this.oauthClientId = $.oauthClientId;
+        this.oauthEnabled = $.oauthEnabled;
+        this.oauthPkceRequired = $.oauthPkceRequired;
+        this.oauthRedirectUris = $.oauthRedirectUris;
+        this.oauthTtl = $.oauthTtl;
         this.orgId = $.orgId;
         this.privileges = $.privileges;
         this.srcIps = $.srcIps;
@@ -197,6 +279,121 @@ public final class ApitokenState extends com.pulumi.resources.ResourceArgs {
          */
         public Builder name(String name) {
             return name(Output.of(name));
+        }
+
+        /**
+         * @param oauthClientId Composite OAuth2 `clientId` (`&lt;org_id&gt;.&lt;token_id&gt;`) to use when the token is used as an OAuth2 client. Only present when `oauthEnabled`==`true`
+         * 
+         * @return builder
+         * 
+         */
+        public Builder oauthClientId(@Nullable Output<String> oauthClientId) {
+            $.oauthClientId = oauthClientId;
+            return this;
+        }
+
+        /**
+         * @param oauthClientId Composite OAuth2 `clientId` (`&lt;org_id&gt;.&lt;token_id&gt;`) to use when the token is used as an OAuth2 client. Only present when `oauthEnabled`==`true`
+         * 
+         * @return builder
+         * 
+         */
+        public Builder oauthClientId(String oauthClientId) {
+            return oauthClientId(Output.of(oauthClientId));
+        }
+
+        /**
+         * @param oauthEnabled Whether this token can be used as an OAuth2 client. When enabled, the response includes an `oauthClientId` to use as the OAuth2 `clientId`, and the token `key` is the `clientSecret`
+         * 
+         * @return builder
+         * 
+         */
+        public Builder oauthEnabled(@Nullable Output<Boolean> oauthEnabled) {
+            $.oauthEnabled = oauthEnabled;
+            return this;
+        }
+
+        /**
+         * @param oauthEnabled Whether this token can be used as an OAuth2 client. When enabled, the response includes an `oauthClientId` to use as the OAuth2 `clientId`, and the token `key` is the `clientSecret`
+         * 
+         * @return builder
+         * 
+         */
+        public Builder oauthEnabled(Boolean oauthEnabled) {
+            return oauthEnabled(Output.of(oauthEnabled));
+        }
+
+        /**
+         * @param oauthPkceRequired Require PKCE (`codeChallenge` with `S256`) on the authorize request for all redirect URIs. PKCE is always enforced for loopback (`http://127.0.0.1[:port]`) redirects regardless of this flag; set this to also mandate it for the pre-registered `https` redirect URIs
+         * 
+         * @return builder
+         * 
+         */
+        public Builder oauthPkceRequired(@Nullable Output<Boolean> oauthPkceRequired) {
+            $.oauthPkceRequired = oauthPkceRequired;
+            return this;
+        }
+
+        /**
+         * @param oauthPkceRequired Require PKCE (`codeChallenge` with `S256`) on the authorize request for all redirect URIs. PKCE is always enforced for loopback (`http://127.0.0.1[:port]`) redirects regardless of this flag; set this to also mandate it for the pre-registered `https` redirect URIs
+         * 
+         * @return builder
+         * 
+         */
+        public Builder oauthPkceRequired(Boolean oauthPkceRequired) {
+            return oauthPkceRequired(Output.of(oauthPkceRequired));
+        }
+
+        /**
+         * @param oauthRedirectUris Pre-registered OAuth2 redirect URIs. Each must be an absolute `https` URL and is matched exactly at `/orgs/oauth/authorize`. The loopback URL `http://127.0.0.1[:port]` is always allowed for native/CLI clients and need not be listed
+         * 
+         * @return builder
+         * 
+         */
+        public Builder oauthRedirectUris(@Nullable Output<List<String>> oauthRedirectUris) {
+            $.oauthRedirectUris = oauthRedirectUris;
+            return this;
+        }
+
+        /**
+         * @param oauthRedirectUris Pre-registered OAuth2 redirect URIs. Each must be an absolute `https` URL and is matched exactly at `/orgs/oauth/authorize`. The loopback URL `http://127.0.0.1[:port]` is always allowed for native/CLI clients and need not be listed
+         * 
+         * @return builder
+         * 
+         */
+        public Builder oauthRedirectUris(List<String> oauthRedirectUris) {
+            return oauthRedirectUris(Output.of(oauthRedirectUris));
+        }
+
+        /**
+         * @param oauthRedirectUris Pre-registered OAuth2 redirect URIs. Each must be an absolute `https` URL and is matched exactly at `/orgs/oauth/authorize`. The loopback URL `http://127.0.0.1[:port]` is always allowed for native/CLI clients and need not be listed
+         * 
+         * @return builder
+         * 
+         */
+        public Builder oauthRedirectUris(String... oauthRedirectUris) {
+            return oauthRedirectUris(List.of(oauthRedirectUris));
+        }
+
+        /**
+         * @param oauthTtl Access token TTL in seconds when the token is used as an OAuth2 client
+         * 
+         * @return builder
+         * 
+         */
+        public Builder oauthTtl(@Nullable Output<Integer> oauthTtl) {
+            $.oauthTtl = oauthTtl;
+            return this;
+        }
+
+        /**
+         * @param oauthTtl Access token TTL in seconds when the token is used as an OAuth2 client
+         * 
+         * @return builder
+         * 
+         */
+        public Builder oauthTtl(Integer oauthTtl) {
+            return oauthTtl(Output.of(oauthTtl));
         }
 
         /**

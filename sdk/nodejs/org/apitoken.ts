@@ -90,6 +90,26 @@ export class Apitoken extends pulumi.CustomResource {
      */
     declare public readonly name: pulumi.Output<string>;
     /**
+     * Composite OAuth2 `clientId` (`<org_id>.<token_id>`) to use when the token is used as an OAuth2 client. Only present when `oauthEnabled`==`true`
+     */
+    declare public /*out*/ readonly oauthClientId: pulumi.Output<string>;
+    /**
+     * Whether this token can be used as an OAuth2 client. When enabled, the response includes an `oauthClientId` to use as the OAuth2 `clientId`, and the token `key` is the `clientSecret`
+     */
+    declare public readonly oauthEnabled: pulumi.Output<boolean>;
+    /**
+     * Require PKCE (`codeChallenge` with `S256`) on the authorize request for all redirect URIs. PKCE is always enforced for loopback (`http://127.0.0.1[:port]`) redirects regardless of this flag; set this to also mandate it for the pre-registered `https` redirect URIs
+     */
+    declare public readonly oauthPkceRequired: pulumi.Output<boolean>;
+    /**
+     * Pre-registered OAuth2 redirect URIs. Each must be an absolute `https` URL and is matched exactly at `/orgs/oauth/authorize`. The loopback URL `http://127.0.0.1[:port]` is always allowed for native/CLI clients and need not be listed
+     */
+    declare public readonly oauthRedirectUris: pulumi.Output<string[]>;
+    /**
+     * Access token TTL in seconds when the token is used as an OAuth2 client
+     */
+    declare public readonly oauthTtl: pulumi.Output<number>;
+    /**
      * Organization that owns this API token
      */
     declare public readonly orgId: pulumi.Output<string>;
@@ -118,6 +138,11 @@ export class Apitoken extends pulumi.CustomResource {
             resourceInputs["createdBy"] = state?.createdBy;
             resourceInputs["key"] = state?.key;
             resourceInputs["name"] = state?.name;
+            resourceInputs["oauthClientId"] = state?.oauthClientId;
+            resourceInputs["oauthEnabled"] = state?.oauthEnabled;
+            resourceInputs["oauthPkceRequired"] = state?.oauthPkceRequired;
+            resourceInputs["oauthRedirectUris"] = state?.oauthRedirectUris;
+            resourceInputs["oauthTtl"] = state?.oauthTtl;
             resourceInputs["orgId"] = state?.orgId;
             resourceInputs["privileges"] = state?.privileges;
             resourceInputs["srcIps"] = state?.srcIps;
@@ -130,11 +155,16 @@ export class Apitoken extends pulumi.CustomResource {
                 throw new Error("Missing required property 'privileges'");
             }
             resourceInputs["name"] = args?.name;
+            resourceInputs["oauthEnabled"] = args?.oauthEnabled;
+            resourceInputs["oauthPkceRequired"] = args?.oauthPkceRequired;
+            resourceInputs["oauthRedirectUris"] = args?.oauthRedirectUris;
+            resourceInputs["oauthTtl"] = args?.oauthTtl;
             resourceInputs["orgId"] = args?.orgId;
             resourceInputs["privileges"] = args?.privileges;
             resourceInputs["srcIps"] = args?.srcIps;
             resourceInputs["createdBy"] = undefined /*out*/;
             resourceInputs["key"] = undefined /*out*/;
+            resourceInputs["oauthClientId"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         const secretOpts = { additionalSecretOutputs: ["key"] };
@@ -160,6 +190,26 @@ export interface ApitokenState {
      */
     name?: pulumi.Input<string | undefined>;
     /**
+     * Composite OAuth2 `clientId` (`<org_id>.<token_id>`) to use when the token is used as an OAuth2 client. Only present when `oauthEnabled`==`true`
+     */
+    oauthClientId?: pulumi.Input<string | undefined>;
+    /**
+     * Whether this token can be used as an OAuth2 client. When enabled, the response includes an `oauthClientId` to use as the OAuth2 `clientId`, and the token `key` is the `clientSecret`
+     */
+    oauthEnabled?: pulumi.Input<boolean | undefined>;
+    /**
+     * Require PKCE (`codeChallenge` with `S256`) on the authorize request for all redirect URIs. PKCE is always enforced for loopback (`http://127.0.0.1[:port]`) redirects regardless of this flag; set this to also mandate it for the pre-registered `https` redirect URIs
+     */
+    oauthPkceRequired?: pulumi.Input<boolean | undefined>;
+    /**
+     * Pre-registered OAuth2 redirect URIs. Each must be an absolute `https` URL and is matched exactly at `/orgs/oauth/authorize`. The loopback URL `http://127.0.0.1[:port]` is always allowed for native/CLI clients and need not be listed
+     */
+    oauthRedirectUris?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * Access token TTL in seconds when the token is used as an OAuth2 client
+     */
+    oauthTtl?: pulumi.Input<number | undefined>;
+    /**
      * Organization that owns this API token
      */
     orgId?: pulumi.Input<string | undefined>;
@@ -181,6 +231,22 @@ export interface ApitokenArgs {
      * Display name of the organization API token
      */
     name?: pulumi.Input<string | undefined>;
+    /**
+     * Whether this token can be used as an OAuth2 client. When enabled, the response includes an `oauthClientId` to use as the OAuth2 `clientId`, and the token `key` is the `clientSecret`
+     */
+    oauthEnabled?: pulumi.Input<boolean | undefined>;
+    /**
+     * Require PKCE (`codeChallenge` with `S256`) on the authorize request for all redirect URIs. PKCE is always enforced for loopback (`http://127.0.0.1[:port]`) redirects regardless of this flag; set this to also mandate it for the pre-registered `https` redirect URIs
+     */
+    oauthPkceRequired?: pulumi.Input<boolean | undefined>;
+    /**
+     * Pre-registered OAuth2 redirect URIs. Each must be an absolute `https` URL and is matched exactly at `/orgs/oauth/authorize`. The loopback URL `http://127.0.0.1[:port]` is always allowed for native/CLI clients and need not be listed
+     */
+    oauthRedirectUris?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * Access token TTL in seconds when the token is used as an OAuth2 client
+     */
+    oauthTtl?: pulumi.Input<number | undefined>;
     /**
      * Organization that owns this API token
      */

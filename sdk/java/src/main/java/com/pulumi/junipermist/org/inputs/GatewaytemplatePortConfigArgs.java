@@ -538,14 +538,14 @@ public final class GatewaytemplatePortConfigArgs extends com.pulumi.resources.Re
     }
 
     /**
-     * Logical usage assigned to the port. enum: `haControl`, `haData`, `lan`, `wan`.
+     * Logical usage assigned to the port. `haLink` is the MNHA link port. enum: `haControl`, `haData`, `haLink`, `lan`, `wan`.
      * 
      */
     @Import(name="usage", required=true)
     private Output<String> usage;
 
     /**
-     * @return Logical usage assigned to the port. enum: `haControl`, `haData`, `lan`, `wan`.
+     * @return Logical usage assigned to the port. `haLink` is the MNHA link port. enum: `haControl`, `haData`, `haLink`, `lan`, `wan`.
      * 
      */
     public Output<String> usage() {
@@ -1527,7 +1527,7 @@ public final class GatewaytemplatePortConfigArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param usage Logical usage assigned to the port. enum: `haControl`, `haData`, `lan`, `wan`.
+         * @param usage Logical usage assigned to the port. `haLink` is the MNHA link port. enum: `haControl`, `haData`, `haLink`, `lan`, `wan`.
          * 
          * @return builder
          * 
@@ -1538,7 +1538,7 @@ public final class GatewaytemplatePortConfigArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param usage Logical usage assigned to the port. enum: `haControl`, `haData`, `lan`, `wan`.
+         * @param usage Logical usage assigned to the port. `haLink` is the MNHA link port. enum: `haControl`, `haData`, `haLink`, `lan`, `wan`.
          * 
          * @return builder
          * 

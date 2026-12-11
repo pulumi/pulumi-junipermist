@@ -23,6 +23,7 @@ class WxtagArgs:
     def __init__(__self__, *,
                  org_id: pulumi.Input[_builtins.str],
                  type: pulumi.Input[_builtins.str],
+                 gbp_tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
                  mac: pulumi.Input[Optional[_builtins.str]] = None,
                  match: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -34,17 +35,20 @@ class WxtagArgs:
         The set of arguments for constructing a Wxtag resource.
 
         :param pulumi.Input[_builtins.str] org_id: Owning organization associated with this WxLAN tag
-        :param pulumi.Input[_builtins.str] type: Kind of WxLAN tag and how it is populated. enum: `client`, `match`, `resource`, `spec`, `subnet`, `vlan`.
+        :param pulumi.Input[_builtins.str] type: Kind of WxLAN tag and how it is populated. enum: `client`, `gbp_resource`, `match`, `resource`, `spec`, `subnet`, `vlan`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] gbp_tags: If `type`==`gbp_resource`, list of GBP tag numbers (1-65535) of the peer to match; empty/omitted matches any local peer
         :param pulumi.Input[_builtins.str] mac: If `type`==`client`, Client MAC address
-        :param pulumi.Input[_builtins.str] match: Required if `type`==`match`; attribute compared against `values`. enum: `ap_id`, `app`, `asset_mac`, `client_mac`, `hostname`, `ip_range_subnet`, `port`, `psk_name`, `psk_role`, `radius_attr`, `radius_class`, `radius_group`, `radius_username`, `sdkclient_uuid`, `wlan_id`.
+        :param pulumi.Input[_builtins.str] match: Required if `type`==`match`; attribute compared against `values`. enum: `ap_id`, `app`, `asset_mac`, `client_mac`, `gbp_tag`, `hostname`, `ip_range_subnet`, `port`, `psk_name`, `psk_role`, `radius_attr`, `radius_class`, `radius_group`, `radius_username`, `sdkclient_uuid`, `wlan_id`.
         :param pulumi.Input[_builtins.str] name: Display name of the WxLAN tag
         :param pulumi.Input[_builtins.str] op: Required if `type`==`match`; whether `values` are inclusive or exclusive matches. enum: `in`, `not_in`.
-        :param pulumi.Input[Sequence[pulumi.Input['WxtagSpecArgs']]] specs: Traffic match specifications used when `type`==`spec`
+        :param pulumi.Input[Sequence[pulumi.Input['WxtagSpecArgs']]] specs: Traffic match specifications used when `type`==`spec` or `type`==`gbp_resource`
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: Comparison values for the selected `match` attribute when `type`==`match`
         :param pulumi.Input[_builtins.str] vlan_id: Identifier of the VLAN associated with this WxLAN tag when `type`==`vlan`
         """
         pulumi.set(__self__, "org_id", org_id)
         pulumi.set(__self__, "type", type)
+        if gbp_tags is not None:
+            pulumi.set(__self__, "gbp_tags", gbp_tags)
         if mac is not None:
             pulumi.set(__self__, "mac", mac)
         if match is not None:
@@ -76,13 +80,25 @@ class WxtagArgs:
     @pulumi.getter
     def type(self) -> pulumi.Input[_builtins.str]:
         """
-        Kind of WxLAN tag and how it is populated. enum: `client`, `match`, `resource`, `spec`, `subnet`, `vlan`.
+        Kind of WxLAN tag and how it is populated. enum: `client`, `gbp_resource`, `match`, `resource`, `spec`, `subnet`, `vlan`.
         """
         return pulumi.get(self, "type")
 
     @type.setter
     def type(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "type", value)
+
+    @_builtins.property
+    @pulumi.getter(name="gbpTags")
+    def gbp_tags(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]]:
+        """
+        If `type`==`gbp_resource`, list of GBP tag numbers (1-65535) of the peer to match; empty/omitted matches any local peer
+        """
+        return pulumi.get(self, "gbp_tags")
+
+    @gbp_tags.setter
+    def gbp_tags(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]]):
+        pulumi.set(self, "gbp_tags", value)
 
     @_builtins.property
     @pulumi.getter
@@ -100,7 +116,7 @@ class WxtagArgs:
     @pulumi.getter
     def match(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Required if `type`==`match`; attribute compared against `values`. enum: `ap_id`, `app`, `asset_mac`, `client_mac`, `hostname`, `ip_range_subnet`, `port`, `psk_name`, `psk_role`, `radius_attr`, `radius_class`, `radius_group`, `radius_username`, `sdkclient_uuid`, `wlan_id`.
+        Required if `type`==`match`; attribute compared against `values`. enum: `ap_id`, `app`, `asset_mac`, `client_mac`, `gbp_tag`, `hostname`, `ip_range_subnet`, `port`, `psk_name`, `psk_role`, `radius_attr`, `radius_class`, `radius_group`, `radius_username`, `sdkclient_uuid`, `wlan_id`.
         """
         return pulumi.get(self, "match")
 
@@ -136,7 +152,7 @@ class WxtagArgs:
     @pulumi.getter
     def specs(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['WxtagSpecArgs']]]]:
         """
-        Traffic match specifications used when `type`==`spec`
+        Traffic match specifications used when `type`==`spec` or `type`==`gbp_resource`
         """
         return pulumi.get(self, "specs")
 
@@ -172,6 +188,7 @@ class WxtagArgs:
 @pulumi.input_type
 class _WxtagState:
     def __init__(__self__, *,
+                 gbp_tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
                  mac: pulumi.Input[Optional[_builtins.str]] = None,
                  match: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -184,16 +201,19 @@ class _WxtagState:
         """
         Input properties used for looking up and filtering Wxtag resources.
 
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] gbp_tags: If `type`==`gbp_resource`, list of GBP tag numbers (1-65535) of the peer to match; empty/omitted matches any local peer
         :param pulumi.Input[_builtins.str] mac: If `type`==`client`, Client MAC address
-        :param pulumi.Input[_builtins.str] match: Required if `type`==`match`; attribute compared against `values`. enum: `ap_id`, `app`, `asset_mac`, `client_mac`, `hostname`, `ip_range_subnet`, `port`, `psk_name`, `psk_role`, `radius_attr`, `radius_class`, `radius_group`, `radius_username`, `sdkclient_uuid`, `wlan_id`.
+        :param pulumi.Input[_builtins.str] match: Required if `type`==`match`; attribute compared against `values`. enum: `ap_id`, `app`, `asset_mac`, `client_mac`, `gbp_tag`, `hostname`, `ip_range_subnet`, `port`, `psk_name`, `psk_role`, `radius_attr`, `radius_class`, `radius_group`, `radius_username`, `sdkclient_uuid`, `wlan_id`.
         :param pulumi.Input[_builtins.str] name: Display name of the WxLAN tag
         :param pulumi.Input[_builtins.str] op: Required if `type`==`match`; whether `values` are inclusive or exclusive matches. enum: `in`, `not_in`.
         :param pulumi.Input[_builtins.str] org_id: Owning organization associated with this WxLAN tag
-        :param pulumi.Input[Sequence[pulumi.Input['WxtagSpecArgs']]] specs: Traffic match specifications used when `type`==`spec`
-        :param pulumi.Input[_builtins.str] type: Kind of WxLAN tag and how it is populated. enum: `client`, `match`, `resource`, `spec`, `subnet`, `vlan`.
+        :param pulumi.Input[Sequence[pulumi.Input['WxtagSpecArgs']]] specs: Traffic match specifications used when `type`==`spec` or `type`==`gbp_resource`
+        :param pulumi.Input[_builtins.str] type: Kind of WxLAN tag and how it is populated. enum: `client`, `gbp_resource`, `match`, `resource`, `spec`, `subnet`, `vlan`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: Comparison values for the selected `match` attribute when `type`==`match`
         :param pulumi.Input[_builtins.str] vlan_id: Identifier of the VLAN associated with this WxLAN tag when `type`==`vlan`
         """
+        if gbp_tags is not None:
+            pulumi.set(__self__, "gbp_tags", gbp_tags)
         if mac is not None:
             pulumi.set(__self__, "mac", mac)
         if match is not None:
@@ -214,6 +234,18 @@ class _WxtagState:
             pulumi.set(__self__, "vlan_id", vlan_id)
 
     @_builtins.property
+    @pulumi.getter(name="gbpTags")
+    def gbp_tags(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]]:
+        """
+        If `type`==`gbp_resource`, list of GBP tag numbers (1-65535) of the peer to match; empty/omitted matches any local peer
+        """
+        return pulumi.get(self, "gbp_tags")
+
+    @gbp_tags.setter
+    def gbp_tags(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]]):
+        pulumi.set(self, "gbp_tags", value)
+
+    @_builtins.property
     @pulumi.getter
     def mac(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -229,7 +261,7 @@ class _WxtagState:
     @pulumi.getter
     def match(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Required if `type`==`match`; attribute compared against `values`. enum: `ap_id`, `app`, `asset_mac`, `client_mac`, `hostname`, `ip_range_subnet`, `port`, `psk_name`, `psk_role`, `radius_attr`, `radius_class`, `radius_group`, `radius_username`, `sdkclient_uuid`, `wlan_id`.
+        Required if `type`==`match`; attribute compared against `values`. enum: `ap_id`, `app`, `asset_mac`, `client_mac`, `gbp_tag`, `hostname`, `ip_range_subnet`, `port`, `psk_name`, `psk_role`, `radius_attr`, `radius_class`, `radius_group`, `radius_username`, `sdkclient_uuid`, `wlan_id`.
         """
         return pulumi.get(self, "match")
 
@@ -277,7 +309,7 @@ class _WxtagState:
     @pulumi.getter
     def specs(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['WxtagSpecArgs']]]]:
         """
-        Traffic match specifications used when `type`==`spec`
+        Traffic match specifications used when `type`==`spec` or `type`==`gbp_resource`
         """
         return pulumi.get(self, "specs")
 
@@ -289,7 +321,7 @@ class _WxtagState:
     @pulumi.getter
     def type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Kind of WxLAN tag and how it is populated. enum: `client`, `match`, `resource`, `spec`, `subnet`, `vlan`.
+        Kind of WxLAN tag and how it is populated. enum: `client`, `gbp_resource`, `match`, `resource`, `spec`, `subnet`, `vlan`.
         """
         return pulumi.get(self, "type")
 
@@ -328,6 +360,7 @@ class Wxtag(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
+                 gbp_tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
                  mac: pulumi.Input[Optional[_builtins.str]] = None,
                  match: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -380,13 +413,14 @@ class Wxtag(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] gbp_tags: If `type`==`gbp_resource`, list of GBP tag numbers (1-65535) of the peer to match; empty/omitted matches any local peer
         :param pulumi.Input[_builtins.str] mac: If `type`==`client`, Client MAC address
-        :param pulumi.Input[_builtins.str] match: Required if `type`==`match`; attribute compared against `values`. enum: `ap_id`, `app`, `asset_mac`, `client_mac`, `hostname`, `ip_range_subnet`, `port`, `psk_name`, `psk_role`, `radius_attr`, `radius_class`, `radius_group`, `radius_username`, `sdkclient_uuid`, `wlan_id`.
+        :param pulumi.Input[_builtins.str] match: Required if `type`==`match`; attribute compared against `values`. enum: `ap_id`, `app`, `asset_mac`, `client_mac`, `gbp_tag`, `hostname`, `ip_range_subnet`, `port`, `psk_name`, `psk_role`, `radius_attr`, `radius_class`, `radius_group`, `radius_username`, `sdkclient_uuid`, `wlan_id`.
         :param pulumi.Input[_builtins.str] name: Display name of the WxLAN tag
         :param pulumi.Input[_builtins.str] op: Required if `type`==`match`; whether `values` are inclusive or exclusive matches. enum: `in`, `not_in`.
         :param pulumi.Input[_builtins.str] org_id: Owning organization associated with this WxLAN tag
-        :param pulumi.Input[Sequence[pulumi.Input[Union['WxtagSpecArgs', 'WxtagSpecArgsDict', 'outputs.WxtagSpec']]]] specs: Traffic match specifications used when `type`==`spec`
-        :param pulumi.Input[_builtins.str] type: Kind of WxLAN tag and how it is populated. enum: `client`, `match`, `resource`, `spec`, `subnet`, `vlan`.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['WxtagSpecArgs', 'WxtagSpecArgsDict', 'outputs.WxtagSpec']]]] specs: Traffic match specifications used when `type`==`spec` or `type`==`gbp_resource`
+        :param pulumi.Input[_builtins.str] type: Kind of WxLAN tag and how it is populated. enum: `client`, `gbp_resource`, `match`, `resource`, `spec`, `subnet`, `vlan`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: Comparison values for the selected `match` attribute when `type`==`match`
         :param pulumi.Input[_builtins.str] vlan_id: Identifier of the VLAN associated with this WxLAN tag when `type`==`vlan`
         """
@@ -451,6 +485,7 @@ class Wxtag(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
+                 gbp_tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
                  mac: pulumi.Input[Optional[_builtins.str]] = None,
                  match: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -469,6 +504,7 @@ class Wxtag(pulumi.CustomResource):
                 raise TypeError('__props__ is only valid when passed in combination with a valid opts.id to get an existing resource')
             __props__ = WxtagArgs.__new__(WxtagArgs)
 
+            __props__.__dict__["gbp_tags"] = gbp_tags
             __props__.__dict__["mac"] = mac
             __props__.__dict__["match"] = match
             __props__.__dict__["name"] = name
@@ -492,6 +528,7 @@ class Wxtag(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
+            gbp_tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
             mac: pulumi.Input[Optional[_builtins.str]] = None,
             match: pulumi.Input[Optional[_builtins.str]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -508,13 +545,14 @@ class Wxtag(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] gbp_tags: If `type`==`gbp_resource`, list of GBP tag numbers (1-65535) of the peer to match; empty/omitted matches any local peer
         :param pulumi.Input[_builtins.str] mac: If `type`==`client`, Client MAC address
-        :param pulumi.Input[_builtins.str] match: Required if `type`==`match`; attribute compared against `values`. enum: `ap_id`, `app`, `asset_mac`, `client_mac`, `hostname`, `ip_range_subnet`, `port`, `psk_name`, `psk_role`, `radius_attr`, `radius_class`, `radius_group`, `radius_username`, `sdkclient_uuid`, `wlan_id`.
+        :param pulumi.Input[_builtins.str] match: Required if `type`==`match`; attribute compared against `values`. enum: `ap_id`, `app`, `asset_mac`, `client_mac`, `gbp_tag`, `hostname`, `ip_range_subnet`, `port`, `psk_name`, `psk_role`, `radius_attr`, `radius_class`, `radius_group`, `radius_username`, `sdkclient_uuid`, `wlan_id`.
         :param pulumi.Input[_builtins.str] name: Display name of the WxLAN tag
         :param pulumi.Input[_builtins.str] op: Required if `type`==`match`; whether `values` are inclusive or exclusive matches. enum: `in`, `not_in`.
         :param pulumi.Input[_builtins.str] org_id: Owning organization associated with this WxLAN tag
-        :param pulumi.Input[Sequence[pulumi.Input[Union['WxtagSpecArgs', 'WxtagSpecArgsDict', 'outputs.WxtagSpec']]]] specs: Traffic match specifications used when `type`==`spec`
-        :param pulumi.Input[_builtins.str] type: Kind of WxLAN tag and how it is populated. enum: `client`, `match`, `resource`, `spec`, `subnet`, `vlan`.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['WxtagSpecArgs', 'WxtagSpecArgsDict', 'outputs.WxtagSpec']]]] specs: Traffic match specifications used when `type`==`spec` or `type`==`gbp_resource`
+        :param pulumi.Input[_builtins.str] type: Kind of WxLAN tag and how it is populated. enum: `client`, `gbp_resource`, `match`, `resource`, `spec`, `subnet`, `vlan`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: Comparison values for the selected `match` attribute when `type`==`match`
         :param pulumi.Input[_builtins.str] vlan_id: Identifier of the VLAN associated with this WxLAN tag when `type`==`vlan`
         """
@@ -522,6 +560,7 @@ class Wxtag(pulumi.CustomResource):
 
         __props__ = _WxtagState.__new__(_WxtagState)
 
+        __props__.__dict__["gbp_tags"] = gbp_tags
         __props__.__dict__["mac"] = mac
         __props__.__dict__["match"] = match
         __props__.__dict__["name"] = name
@@ -536,6 +575,7 @@ class Wxtag(pulumi.CustomResource):
     @staticmethod
     def exists(id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
+            gbp_tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
             mac: pulumi.Input[Optional[_builtins.str]] = None,
             match: pulumi.Input[Optional[_builtins.str]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -546,6 +586,7 @@ class Wxtag(pulumi.CustomResource):
             values: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             vlan_id: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
+        __props__["gbpTags"] = gbp_tags
         __props__["mac"] = mac
         __props__["match"] = match
         __props__["name"] = name
@@ -556,6 +597,14 @@ class Wxtag(pulumi.CustomResource):
         __props__["values"] = values
         __props__["vlanId"] = vlan_id
         return pulumi.runtime.exists_resource(None, 'junipermist:org/wxtag:Wxtag', id, __props__, opts or pulumi.ResourceOptions())
+
+    @_builtins.property
+    @pulumi.getter(name="gbpTags")
+    def gbp_tags(self) -> pulumi.Output[Optional[Sequence[_builtins.int]]]:
+        """
+        If `type`==`gbp_resource`, list of GBP tag numbers (1-65535) of the peer to match; empty/omitted matches any local peer
+        """
+        return pulumi.get(self, "gbp_tags")
 
     @_builtins.property
     @pulumi.getter
@@ -569,7 +618,7 @@ class Wxtag(pulumi.CustomResource):
     @pulumi.getter
     def match(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Required if `type`==`match`; attribute compared against `values`. enum: `ap_id`, `app`, `asset_mac`, `client_mac`, `hostname`, `ip_range_subnet`, `port`, `psk_name`, `psk_role`, `radius_attr`, `radius_class`, `radius_group`, `radius_username`, `sdkclient_uuid`, `wlan_id`.
+        Required if `type`==`match`; attribute compared against `values`. enum: `ap_id`, `app`, `asset_mac`, `client_mac`, `gbp_tag`, `hostname`, `ip_range_subnet`, `port`, `psk_name`, `psk_role`, `radius_attr`, `radius_class`, `radius_group`, `radius_username`, `sdkclient_uuid`, `wlan_id`.
         """
         return pulumi.get(self, "match")
 
@@ -601,7 +650,7 @@ class Wxtag(pulumi.CustomResource):
     @pulumi.getter
     def specs(self) -> pulumi.Output[Optional[Sequence['outputs.WxtagSpec']]]:
         """
-        Traffic match specifications used when `type`==`spec`
+        Traffic match specifications used when `type`==`spec` or `type`==`gbp_resource`
         """
         return pulumi.get(self, "specs")
 
@@ -609,7 +658,7 @@ class Wxtag(pulumi.CustomResource):
     @pulumi.getter
     def type(self) -> pulumi.Output[_builtins.str]:
         """
-        Kind of WxLAN tag and how it is populated. enum: `client`, `match`, `resource`, `spec`, `subnet`, `vlan`.
+        Kind of WxLAN tag and how it is populated. enum: `client`, `gbp_resource`, `match`, `resource`, `spec`, `subnet`, `vlan`.
         """
         return pulumi.get(self, "type")
 

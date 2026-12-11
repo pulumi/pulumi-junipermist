@@ -10,7 +10,7 @@ import com.pulumi.core.internal.Codegen;
 import com.pulumi.junipermist.Utilities;
 import com.pulumi.junipermist.site.WebhookArgs;
 import com.pulumi.junipermist.site.inputs.WebhookState;
-import com.pulumi.junipermist.site.outputs.WebhookRule;
+import com.pulumi.junipermist.site.outputs.WebhookRules;
 import java.lang.Boolean;
 import java.lang.String;
 import java.util.List;
@@ -101,14 +101,14 @@ public class Webhook extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.assetfilterIds);
     }
     /**
-     * Default action applied when none of the `rules` match the incoming event. enum: `permit`, `block`.
+     * Deprecated, replaced by per-topic `rules`: when no rule matches a message it is accepted by default. enum: `permit`, `block`.
      * 
      */
     @Export(name="defaultAction", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> defaultAction;
 
     /**
-     * @return Default action applied when none of the `rules` match the incoming event. enum: `permit`, `block`.
+     * @return Deprecated, replaced by per-topic `rules`: when no rule matches a message it is accepted by default. enum: `permit`, `block`.
      * 
      */
     public Output<Optional<String>> defaultAction() {
@@ -269,17 +269,17 @@ public class Webhook extends com.pulumi.resources.CustomResource {
         return this.orgId;
     }
     /**
-     * Optional filtering rules to override `topics`. Each rule permits or blocks events for a topic, optionally based on event payload matching criteria
+     * Optional per-topic filtering rules, `map&lt;topic, list&lt;rule&gt;&gt;`. Each rule accepts or drops messages of the topic, optionally based on message matching criteria. The first matching rule&#39;s `action` is applied, messages matching no rule are accepted
      * 
      */
-    @Export(name="rules", refs={List.class,WebhookRule.class}, tree="[0,1]")
-    private Output</* @Nullable */ List<WebhookRule>> rules;
+    @Export(name="rules", refs={Map.class,String.class,List.class,WebhookRules.class}, tree="[0,1,[2,3]]")
+    private Output</* @Nullable */ Map<String,List<WebhookRules>>> rules;
 
     /**
-     * @return Optional filtering rules to override `topics`. Each rule permits or blocks events for a topic, optionally based on event payload matching criteria
+     * @return Optional per-topic filtering rules, `map&lt;topic, list&lt;rule&gt;&gt;`. Each rule accepts or drops messages of the topic, optionally based on message matching criteria. The first matching rule&#39;s `action` is applied, messages matching no rule are accepted
      * 
      */
-    public Output<Optional<List<WebhookRule>>> rules() {
+    public Output<Optional<Map<String,List<WebhookRules>>>> rules() {
         return Codegen.optional(this.rules);
     }
     /**

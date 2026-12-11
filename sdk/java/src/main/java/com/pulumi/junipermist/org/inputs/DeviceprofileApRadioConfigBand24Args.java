@@ -49,14 +49,14 @@ public final class DeviceprofileApRadioConfigBand24Args extends com.pulumi.resou
     }
 
     /**
-     * Radio chain mode for the 2.4 GHz radio. enum: `1x1`, `2x2`, `3x3`, `4x4`, `default`.
+     * Radio chain mode for the 2.4 GHz radio. enum: `1x1`, `1x4`, `2x2`, `3x3`, `4x4`, `default`.
      * 
      */
     @Import(name="antennaMode")
     private @Nullable Output<String> antennaMode;
 
     /**
-     * @return Radio chain mode for the 2.4 GHz radio. enum: `1x1`, `2x2`, `3x3`, `4x4`, `default`.
+     * @return Radio chain mode for the 2.4 GHz radio. enum: `1x1`, `1x4`, `2x2`, `3x3`, `4x4`, `default`.
      * 
      */
     public Optional<Output<String>> antennaMode() {
@@ -260,7 +260,7 @@ public final class DeviceprofileApRadioConfigBand24Args extends com.pulumi.resou
         }
 
         /**
-         * @param antennaMode Radio chain mode for the 2.4 GHz radio. enum: `1x1`, `2x2`, `3x3`, `4x4`, `default`.
+         * @param antennaMode Radio chain mode for the 2.4 GHz radio. enum: `1x1`, `1x4`, `2x2`, `3x3`, `4x4`, `default`.
          * 
          * @return builder
          * 
@@ -271,7 +271,7 @@ public final class DeviceprofileApRadioConfigBand24Args extends com.pulumi.resou
         }
 
         /**
-         * @param antennaMode Radio chain mode for the 2.4 GHz radio. enum: `1x1`, `2x2`, `3x3`, `4x4`, `default`.
+         * @param antennaMode Radio chain mode for the 2.4 GHz radio. enum: `1x1`, `1x4`, `2x2`, `3x3`, `4x4`, `default`.
          * 
          * @return builder
          * 

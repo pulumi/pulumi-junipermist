@@ -19,7 +19,7 @@ public final class ApEslConfig {
      */
     private @Nullable String cacert;
     /**
-     * @return Only if `type`==`imagotag` or `type`==`native`
+     * @return Only if `type`==`imagotag` or `type`==`native`. Channel selection, 0-10, not needed by default, required for manual channel override only
      * 
      */
     private @Nullable Integer channel;
@@ -34,12 +34,12 @@ public final class ApEslConfig {
      */
     private @Nullable String host;
     /**
-     * @return Only if `type`==`imagotag` or `type`==`native`
+     * @return Only if `type`==`imagotag` or `type`==`native`. Defaults to 0
      * 
      */
     private @Nullable Integer port;
     /**
-     * @return ESL integration type to enable on the AP. enum: `hanshow`, `imagotag`, `native`, `solum`.
+     * @return ESL integration type to enable on the AP. enum: `hanshow`, `imagotag`, `native`, `solum`, `vusion`.
      * 
      */
     private @Nullable String type;
@@ -49,7 +49,7 @@ public final class ApEslConfig {
      */
     private @Nullable Boolean verifyCert;
     /**
-     * @return Only if `type`==`solum` or `type`==`hanshow`
+     * @return Only if `type`==`solum`, `type`==`hanshow` or `type`==`vusion`
      * 
      */
     private @Nullable Integer vlanId;
@@ -63,7 +63,7 @@ public final class ApEslConfig {
         return Optional.ofNullable(this.cacert);
     }
     /**
-     * @return Only if `type`==`imagotag` or `type`==`native`
+     * @return Only if `type`==`imagotag` or `type`==`native`. Channel selection, 0-10, not needed by default, required for manual channel override only
      * 
      */
     public Optional<Integer> channel() {
@@ -84,14 +84,14 @@ public final class ApEslConfig {
         return Optional.ofNullable(this.host);
     }
     /**
-     * @return Only if `type`==`imagotag` or `type`==`native`
+     * @return Only if `type`==`imagotag` or `type`==`native`. Defaults to 0
      * 
      */
     public Optional<Integer> port() {
         return Optional.ofNullable(this.port);
     }
     /**
-     * @return ESL integration type to enable on the AP. enum: `hanshow`, `imagotag`, `native`, `solum`.
+     * @return ESL integration type to enable on the AP. enum: `hanshow`, `imagotag`, `native`, `solum`, `vusion`.
      * 
      */
     public Optional<String> type() {
@@ -105,7 +105,7 @@ public final class ApEslConfig {
         return Optional.ofNullable(this.verifyCert);
     }
     /**
-     * @return Only if `type`==`solum` or `type`==`hanshow`
+     * @return Only if `type`==`solum`, `type`==`hanshow` or `type`==`vusion`
      * 
      */
     public Optional<Integer> vlanId() {

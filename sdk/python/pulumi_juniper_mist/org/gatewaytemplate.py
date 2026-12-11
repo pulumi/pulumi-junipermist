@@ -28,6 +28,7 @@ class GatewaytemplateArgs:
                  dns_override: pulumi.Input[Optional[_builtins.bool]] = None,
                  dns_servers: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  dns_suffixes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 enable_zone_based_policies: pulumi.Input[Optional[_builtins.bool]] = None,
                  extra_routes: pulumi.Input[Optional[Mapping[str, pulumi.Input['GatewaytemplateExtraRoutesArgs']]]] = None,
                  extra_routes6: pulumi.Input[Optional[Mapping[str, pulumi.Input['GatewaytemplateExtraRoutes6Args']]]] = None,
                  gateway_mgmt: pulumi.Input[Optional['GatewaytemplateGatewayMgmtArgs']] = None,
@@ -44,6 +45,7 @@ class GatewaytemplateArgs:
                  router_id: pulumi.Input[Optional[_builtins.str]] = None,
                  routing_policies: pulumi.Input[Optional[Mapping[str, pulumi.Input['GatewaytemplateRoutingPoliciesArgs']]]] = None,
                  service_policies: pulumi.Input[Optional[Sequence[pulumi.Input['GatewaytemplateServicePolicyArgs']]]] = None,
+                 snmp_config: pulumi.Input[Optional['GatewaytemplateSnmpConfigArgs']] = None,
                  ssr_additional_config_cmds: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  tunnel_configs: pulumi.Input[Optional[Mapping[str, pulumi.Input['GatewaytemplateTunnelConfigsArgs']]]] = None,
                  tunnel_provider_options: pulumi.Input[Optional['GatewaytemplateTunnelProviderOptionsArgs']] = None,
@@ -61,6 +63,7 @@ class GatewaytemplateArgs:
         :param pulumi.Input[_builtins.bool] dns_override: Whether DNS server and suffix settings in this template override inherited values
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] dns_servers: DNS servers provided by this gateway template
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] dns_suffixes: DNS search suffixes provided by this gateway template
+        :param pulumi.Input[_builtins.bool] enable_zone_based_policies: SRX only, optional. When enabled, the security policy is generated from the org zone policies (`zonepolicies`) and `service_policies` are no longer used to generate the security policy
         :param pulumi.Input[Mapping[str, pulumi.Input['GatewaytemplateExtraRoutesArgs']]] extra_routes: Additional IPv4 route defaults in this gateway template
         :param pulumi.Input[Mapping[str, pulumi.Input['GatewaytemplateExtraRoutes6Args']]] extra_routes6: Additional IPv6 route defaults in this gateway template
         :param pulumi.Input['GatewaytemplateGatewayMgmtArgs'] gateway_mgmt: Management-plane defaults provided by this gateway template
@@ -77,6 +80,7 @@ class GatewaytemplateArgs:
         :param pulumi.Input[_builtins.str] router_id: Auto assigned if not set
         :param pulumi.Input[Mapping[str, pulumi.Input['GatewaytemplateRoutingPoliciesArgs']]] routing_policies: Routing policy defaults applied by this gateway template
         :param pulumi.Input[Sequence[pulumi.Input['GatewaytemplateServicePolicyArgs']]] service_policies: Traffic service policy defaults enforced by this gateway template
+        :param pulumi.Input['GatewaytemplateSnmpConfigArgs'] snmp_config: SNMP configuration applied by this gateway template, SRX only. Authorization is always read-only
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ssr_additional_config_cmds: additional CLI commands to append to the generated SSR config. **Note**: no check is done
         :param pulumi.Input[Mapping[str, pulumi.Input['GatewaytemplateTunnelConfigsArgs']]] tunnel_configs: Property key is the tunnel name
         :param pulumi.Input['GatewaytemplateTunnelProviderOptionsArgs'] tunnel_provider_options: Provider-specific tunnel options defined by this gateway template
@@ -98,6 +102,8 @@ class GatewaytemplateArgs:
             pulumi.set(__self__, "dns_servers", dns_servers)
         if dns_suffixes is not None:
             pulumi.set(__self__, "dns_suffixes", dns_suffixes)
+        if enable_zone_based_policies is not None:
+            pulumi.set(__self__, "enable_zone_based_policies", enable_zone_based_policies)
         if extra_routes is not None:
             pulumi.set(__self__, "extra_routes", extra_routes)
         if extra_routes6 is not None:
@@ -130,6 +136,8 @@ class GatewaytemplateArgs:
             pulumi.set(__self__, "routing_policies", routing_policies)
         if service_policies is not None:
             pulumi.set(__self__, "service_policies", service_policies)
+        if snmp_config is not None:
+            pulumi.set(__self__, "snmp_config", snmp_config)
         if ssr_additional_config_cmds is not None:
             pulumi.set(__self__, "ssr_additional_config_cmds", ssr_additional_config_cmds)
         if tunnel_configs is not None:
@@ -228,6 +236,18 @@ class GatewaytemplateArgs:
     @dns_suffixes.setter
     def dns_suffixes(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "dns_suffixes", value)
+
+    @_builtins.property
+    @pulumi.getter(name="enableZoneBasedPolicies")
+    def enable_zone_based_policies(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        SRX only, optional. When enabled, the security policy is generated from the org zone policies (`zonepolicies`) and `service_policies` are no longer used to generate the security policy
+        """
+        return pulumi.get(self, "enable_zone_based_policies")
+
+    @enable_zone_based_policies.setter
+    def enable_zone_based_policies(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "enable_zone_based_policies", value)
 
     @_builtins.property
     @pulumi.getter(name="extraRoutes")
@@ -422,6 +442,18 @@ class GatewaytemplateArgs:
         pulumi.set(self, "service_policies", value)
 
     @_builtins.property
+    @pulumi.getter(name="snmpConfig")
+    def snmp_config(self) -> pulumi.Input[Optional['GatewaytemplateSnmpConfigArgs']]:
+        """
+        SNMP configuration applied by this gateway template, SRX only. Authorization is always read-only
+        """
+        return pulumi.get(self, "snmp_config")
+
+    @snmp_config.setter
+    def snmp_config(self, value: pulumi.Input[Optional['GatewaytemplateSnmpConfigArgs']]):
+        pulumi.set(self, "snmp_config", value)
+
+    @_builtins.property
     @pulumi.getter(name="ssrAdditionalConfigCmds")
     def ssr_additional_config_cmds(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
@@ -515,6 +547,7 @@ class _GatewaytemplateState:
                  dns_override: pulumi.Input[Optional[_builtins.bool]] = None,
                  dns_servers: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  dns_suffixes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 enable_zone_based_policies: pulumi.Input[Optional[_builtins.bool]] = None,
                  extra_routes: pulumi.Input[Optional[Mapping[str, pulumi.Input['GatewaytemplateExtraRoutesArgs']]]] = None,
                  extra_routes6: pulumi.Input[Optional[Mapping[str, pulumi.Input['GatewaytemplateExtraRoutes6Args']]]] = None,
                  gateway_mgmt: pulumi.Input[Optional['GatewaytemplateGatewayMgmtArgs']] = None,
@@ -532,6 +565,7 @@ class _GatewaytemplateState:
                  router_id: pulumi.Input[Optional[_builtins.str]] = None,
                  routing_policies: pulumi.Input[Optional[Mapping[str, pulumi.Input['GatewaytemplateRoutingPoliciesArgs']]]] = None,
                  service_policies: pulumi.Input[Optional[Sequence[pulumi.Input['GatewaytemplateServicePolicyArgs']]]] = None,
+                 snmp_config: pulumi.Input[Optional['GatewaytemplateSnmpConfigArgs']] = None,
                  ssr_additional_config_cmds: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  tunnel_configs: pulumi.Input[Optional[Mapping[str, pulumi.Input['GatewaytemplateTunnelConfigsArgs']]]] = None,
                  tunnel_provider_options: pulumi.Input[Optional['GatewaytemplateTunnelProviderOptionsArgs']] = None,
@@ -548,6 +582,7 @@ class _GatewaytemplateState:
         :param pulumi.Input[_builtins.bool] dns_override: Whether DNS server and suffix settings in this template override inherited values
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] dns_servers: DNS servers provided by this gateway template
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] dns_suffixes: DNS search suffixes provided by this gateway template
+        :param pulumi.Input[_builtins.bool] enable_zone_based_policies: SRX only, optional. When enabled, the security policy is generated from the org zone policies (`zonepolicies`) and `service_policies` are no longer used to generate the security policy
         :param pulumi.Input[Mapping[str, pulumi.Input['GatewaytemplateExtraRoutesArgs']]] extra_routes: Additional IPv4 route defaults in this gateway template
         :param pulumi.Input[Mapping[str, pulumi.Input['GatewaytemplateExtraRoutes6Args']]] extra_routes6: Additional IPv6 route defaults in this gateway template
         :param pulumi.Input['GatewaytemplateGatewayMgmtArgs'] gateway_mgmt: Management-plane defaults provided by this gateway template
@@ -565,6 +600,7 @@ class _GatewaytemplateState:
         :param pulumi.Input[_builtins.str] router_id: Auto assigned if not set
         :param pulumi.Input[Mapping[str, pulumi.Input['GatewaytemplateRoutingPoliciesArgs']]] routing_policies: Routing policy defaults applied by this gateway template
         :param pulumi.Input[Sequence[pulumi.Input['GatewaytemplateServicePolicyArgs']]] service_policies: Traffic service policy defaults enforced by this gateway template
+        :param pulumi.Input['GatewaytemplateSnmpConfigArgs'] snmp_config: SNMP configuration applied by this gateway template, SRX only. Authorization is always read-only
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ssr_additional_config_cmds: additional CLI commands to append to the generated SSR config. **Note**: no check is done
         :param pulumi.Input[Mapping[str, pulumi.Input['GatewaytemplateTunnelConfigsArgs']]] tunnel_configs: Property key is the tunnel name
         :param pulumi.Input['GatewaytemplateTunnelProviderOptionsArgs'] tunnel_provider_options: Provider-specific tunnel options defined by this gateway template
@@ -585,6 +621,8 @@ class _GatewaytemplateState:
             pulumi.set(__self__, "dns_servers", dns_servers)
         if dns_suffixes is not None:
             pulumi.set(__self__, "dns_suffixes", dns_suffixes)
+        if enable_zone_based_policies is not None:
+            pulumi.set(__self__, "enable_zone_based_policies", enable_zone_based_policies)
         if extra_routes is not None:
             pulumi.set(__self__, "extra_routes", extra_routes)
         if extra_routes6 is not None:
@@ -619,6 +657,8 @@ class _GatewaytemplateState:
             pulumi.set(__self__, "routing_policies", routing_policies)
         if service_policies is not None:
             pulumi.set(__self__, "service_policies", service_policies)
+        if snmp_config is not None:
+            pulumi.set(__self__, "snmp_config", snmp_config)
         if ssr_additional_config_cmds is not None:
             pulumi.set(__self__, "ssr_additional_config_cmds", ssr_additional_config_cmds)
         if tunnel_configs is not None:
@@ -705,6 +745,18 @@ class _GatewaytemplateState:
     @dns_suffixes.setter
     def dns_suffixes(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "dns_suffixes", value)
+
+    @_builtins.property
+    @pulumi.getter(name="enableZoneBasedPolicies")
+    def enable_zone_based_policies(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        SRX only, optional. When enabled, the security policy is generated from the org zone policies (`zonepolicies`) and `service_policies` are no longer used to generate the security policy
+        """
+        return pulumi.get(self, "enable_zone_based_policies")
+
+    @enable_zone_based_policies.setter
+    def enable_zone_based_policies(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "enable_zone_based_policies", value)
 
     @_builtins.property
     @pulumi.getter(name="extraRoutes")
@@ -911,6 +963,18 @@ class _GatewaytemplateState:
         pulumi.set(self, "service_policies", value)
 
     @_builtins.property
+    @pulumi.getter(name="snmpConfig")
+    def snmp_config(self) -> pulumi.Input[Optional['GatewaytemplateSnmpConfigArgs']]:
+        """
+        SNMP configuration applied by this gateway template, SRX only. Authorization is always read-only
+        """
+        return pulumi.get(self, "snmp_config")
+
+    @snmp_config.setter
+    def snmp_config(self, value: pulumi.Input[Optional['GatewaytemplateSnmpConfigArgs']]):
+        pulumi.set(self, "snmp_config", value)
+
+    @_builtins.property
     @pulumi.getter(name="ssrAdditionalConfigCmds")
     def ssr_additional_config_cmds(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
@@ -1007,6 +1071,7 @@ class Gatewaytemplate(pulumi.CustomResource):
                  dns_override: pulumi.Input[Optional[_builtins.bool]] = None,
                  dns_servers: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  dns_suffixes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 enable_zone_based_policies: pulumi.Input[Optional[_builtins.bool]] = None,
                  extra_routes: pulumi.Input[Optional[Mapping[str, pulumi.Input[Union['GatewaytemplateExtraRoutesArgs', 'GatewaytemplateExtraRoutesArgsDict', 'outputs.GatewaytemplateExtraRoutes']]]]] = None,
                  extra_routes6: pulumi.Input[Optional[Mapping[str, pulumi.Input[Union['GatewaytemplateExtraRoutes6Args', 'GatewaytemplateExtraRoutes6ArgsDict', 'outputs.GatewaytemplateExtraRoutes6']]]]] = None,
                  gateway_mgmt: pulumi.Input[Optional[Union['GatewaytemplateGatewayMgmtArgs', 'GatewaytemplateGatewayMgmtArgsDict', 'outputs.GatewaytemplateGatewayMgmt']]] = None,
@@ -1024,6 +1089,7 @@ class Gatewaytemplate(pulumi.CustomResource):
                  router_id: pulumi.Input[Optional[_builtins.str]] = None,
                  routing_policies: pulumi.Input[Optional[Mapping[str, pulumi.Input[Union['GatewaytemplateRoutingPoliciesArgs', 'GatewaytemplateRoutingPoliciesArgsDict', 'outputs.GatewaytemplateRoutingPolicies']]]]] = None,
                  service_policies: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GatewaytemplateServicePolicyArgs', 'GatewaytemplateServicePolicyArgsDict', 'outputs.GatewaytemplateServicePolicy']]]]] = None,
+                 snmp_config: pulumi.Input[Optional[Union['GatewaytemplateSnmpConfigArgs', 'GatewaytemplateSnmpConfigArgsDict', 'outputs.GatewaytemplateSnmpConfig']]] = None,
                  ssr_additional_config_cmds: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  tunnel_configs: pulumi.Input[Optional[Mapping[str, pulumi.Input[Union['GatewaytemplateTunnelConfigsArgs', 'GatewaytemplateTunnelConfigsArgsDict', 'outputs.GatewaytemplateTunnelConfigs']]]]] = None,
                  tunnel_provider_options: pulumi.Input[Optional[Union['GatewaytemplateTunnelProviderOptionsArgs', 'GatewaytemplateTunnelProviderOptionsArgsDict', 'outputs.GatewaytemplateTunnelProviderOptions']]] = None,
@@ -1139,6 +1205,7 @@ class Gatewaytemplate(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] dns_override: Whether DNS server and suffix settings in this template override inherited values
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] dns_servers: DNS servers provided by this gateway template
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] dns_suffixes: DNS search suffixes provided by this gateway template
+        :param pulumi.Input[_builtins.bool] enable_zone_based_policies: SRX only, optional. When enabled, the security policy is generated from the org zone policies (`zonepolicies`) and `service_policies` are no longer used to generate the security policy
         :param pulumi.Input[Mapping[str, pulumi.Input[Union['GatewaytemplateExtraRoutesArgs', 'GatewaytemplateExtraRoutesArgsDict', 'outputs.GatewaytemplateExtraRoutes']]]] extra_routes: Additional IPv4 route defaults in this gateway template
         :param pulumi.Input[Mapping[str, pulumi.Input[Union['GatewaytemplateExtraRoutes6Args', 'GatewaytemplateExtraRoutes6ArgsDict', 'outputs.GatewaytemplateExtraRoutes6']]]] extra_routes6: Additional IPv6 route defaults in this gateway template
         :param pulumi.Input[Union['GatewaytemplateGatewayMgmtArgs', 'GatewaytemplateGatewayMgmtArgsDict', 'outputs.GatewaytemplateGatewayMgmt']] gateway_mgmt: Management-plane defaults provided by this gateway template
@@ -1156,6 +1223,7 @@ class Gatewaytemplate(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] router_id: Auto assigned if not set
         :param pulumi.Input[Mapping[str, pulumi.Input[Union['GatewaytemplateRoutingPoliciesArgs', 'GatewaytemplateRoutingPoliciesArgsDict', 'outputs.GatewaytemplateRoutingPolicies']]]] routing_policies: Routing policy defaults applied by this gateway template
         :param pulumi.Input[Sequence[pulumi.Input[Union['GatewaytemplateServicePolicyArgs', 'GatewaytemplateServicePolicyArgsDict', 'outputs.GatewaytemplateServicePolicy']]]] service_policies: Traffic service policy defaults enforced by this gateway template
+        :param pulumi.Input[Union['GatewaytemplateSnmpConfigArgs', 'GatewaytemplateSnmpConfigArgsDict', 'outputs.GatewaytemplateSnmpConfig']] snmp_config: SNMP configuration applied by this gateway template, SRX only. Authorization is always read-only
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ssr_additional_config_cmds: additional CLI commands to append to the generated SSR config. **Note**: no check is done
         :param pulumi.Input[Mapping[str, pulumi.Input[Union['GatewaytemplateTunnelConfigsArgs', 'GatewaytemplateTunnelConfigsArgsDict', 'outputs.GatewaytemplateTunnelConfigs']]]] tunnel_configs: Property key is the tunnel name
         :param pulumi.Input[Union['GatewaytemplateTunnelProviderOptionsArgs', 'GatewaytemplateTunnelProviderOptionsArgsDict', 'outputs.GatewaytemplateTunnelProviderOptions']] tunnel_provider_options: Provider-specific tunnel options defined by this gateway template
@@ -1290,6 +1358,7 @@ class Gatewaytemplate(pulumi.CustomResource):
                  dns_override: pulumi.Input[Optional[_builtins.bool]] = None,
                  dns_servers: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  dns_suffixes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 enable_zone_based_policies: pulumi.Input[Optional[_builtins.bool]] = None,
                  extra_routes: pulumi.Input[Optional[Mapping[str, pulumi.Input[Union['GatewaytemplateExtraRoutesArgs', 'GatewaytemplateExtraRoutesArgsDict', 'outputs.GatewaytemplateExtraRoutes']]]]] = None,
                  extra_routes6: pulumi.Input[Optional[Mapping[str, pulumi.Input[Union['GatewaytemplateExtraRoutes6Args', 'GatewaytemplateExtraRoutes6ArgsDict', 'outputs.GatewaytemplateExtraRoutes6']]]]] = None,
                  gateway_mgmt: pulumi.Input[Optional[Union['GatewaytemplateGatewayMgmtArgs', 'GatewaytemplateGatewayMgmtArgsDict', 'outputs.GatewaytemplateGatewayMgmt']]] = None,
@@ -1307,6 +1376,7 @@ class Gatewaytemplate(pulumi.CustomResource):
                  router_id: pulumi.Input[Optional[_builtins.str]] = None,
                  routing_policies: pulumi.Input[Optional[Mapping[str, pulumi.Input[Union['GatewaytemplateRoutingPoliciesArgs', 'GatewaytemplateRoutingPoliciesArgsDict', 'outputs.GatewaytemplateRoutingPolicies']]]]] = None,
                  service_policies: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GatewaytemplateServicePolicyArgs', 'GatewaytemplateServicePolicyArgsDict', 'outputs.GatewaytemplateServicePolicy']]]]] = None,
+                 snmp_config: pulumi.Input[Optional[Union['GatewaytemplateSnmpConfigArgs', 'GatewaytemplateSnmpConfigArgsDict', 'outputs.GatewaytemplateSnmpConfig']]] = None,
                  ssr_additional_config_cmds: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  tunnel_configs: pulumi.Input[Optional[Mapping[str, pulumi.Input[Union['GatewaytemplateTunnelConfigsArgs', 'GatewaytemplateTunnelConfigsArgsDict', 'outputs.GatewaytemplateTunnelConfigs']]]]] = None,
                  tunnel_provider_options: pulumi.Input[Optional[Union['GatewaytemplateTunnelProviderOptionsArgs', 'GatewaytemplateTunnelProviderOptionsArgsDict', 'outputs.GatewaytemplateTunnelProviderOptions']]] = None,
@@ -1329,6 +1399,7 @@ class Gatewaytemplate(pulumi.CustomResource):
             __props__.__dict__["dns_override"] = dns_override
             __props__.__dict__["dns_servers"] = dns_servers
             __props__.__dict__["dns_suffixes"] = dns_suffixes
+            __props__.__dict__["enable_zone_based_policies"] = enable_zone_based_policies
             __props__.__dict__["extra_routes"] = extra_routes
             __props__.__dict__["extra_routes6"] = extra_routes6
             __props__.__dict__["gateway_mgmt"] = gateway_mgmt
@@ -1348,6 +1419,7 @@ class Gatewaytemplate(pulumi.CustomResource):
             __props__.__dict__["router_id"] = router_id
             __props__.__dict__["routing_policies"] = routing_policies
             __props__.__dict__["service_policies"] = service_policies
+            __props__.__dict__["snmp_config"] = snmp_config
             __props__.__dict__["ssr_additional_config_cmds"] = ssr_additional_config_cmds
             __props__.__dict__["tunnel_configs"] = tunnel_configs
             __props__.__dict__["tunnel_provider_options"] = tunnel_provider_options
@@ -1371,6 +1443,7 @@ class Gatewaytemplate(pulumi.CustomResource):
             dns_override: pulumi.Input[Optional[_builtins.bool]] = None,
             dns_servers: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             dns_suffixes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            enable_zone_based_policies: pulumi.Input[Optional[_builtins.bool]] = None,
             extra_routes: pulumi.Input[Optional[Mapping[str, pulumi.Input[Union['GatewaytemplateExtraRoutesArgs', 'GatewaytemplateExtraRoutesArgsDict', 'outputs.GatewaytemplateExtraRoutes']]]]] = None,
             extra_routes6: pulumi.Input[Optional[Mapping[str, pulumi.Input[Union['GatewaytemplateExtraRoutes6Args', 'GatewaytemplateExtraRoutes6ArgsDict', 'outputs.GatewaytemplateExtraRoutes6']]]]] = None,
             gateway_mgmt: pulumi.Input[Optional[Union['GatewaytemplateGatewayMgmtArgs', 'GatewaytemplateGatewayMgmtArgsDict', 'outputs.GatewaytemplateGatewayMgmt']]] = None,
@@ -1388,6 +1461,7 @@ class Gatewaytemplate(pulumi.CustomResource):
             router_id: pulumi.Input[Optional[_builtins.str]] = None,
             routing_policies: pulumi.Input[Optional[Mapping[str, pulumi.Input[Union['GatewaytemplateRoutingPoliciesArgs', 'GatewaytemplateRoutingPoliciesArgsDict', 'outputs.GatewaytemplateRoutingPolicies']]]]] = None,
             service_policies: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GatewaytemplateServicePolicyArgs', 'GatewaytemplateServicePolicyArgsDict', 'outputs.GatewaytemplateServicePolicy']]]]] = None,
+            snmp_config: pulumi.Input[Optional[Union['GatewaytemplateSnmpConfigArgs', 'GatewaytemplateSnmpConfigArgsDict', 'outputs.GatewaytemplateSnmpConfig']]] = None,
             ssr_additional_config_cmds: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             tunnel_configs: pulumi.Input[Optional[Mapping[str, pulumi.Input[Union['GatewaytemplateTunnelConfigsArgs', 'GatewaytemplateTunnelConfigsArgsDict', 'outputs.GatewaytemplateTunnelConfigs']]]]] = None,
             tunnel_provider_options: pulumi.Input[Optional[Union['GatewaytemplateTunnelProviderOptionsArgs', 'GatewaytemplateTunnelProviderOptionsArgsDict', 'outputs.GatewaytemplateTunnelProviderOptions']]] = None,
@@ -1408,6 +1482,7 @@ class Gatewaytemplate(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] dns_override: Whether DNS server and suffix settings in this template override inherited values
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] dns_servers: DNS servers provided by this gateway template
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] dns_suffixes: DNS search suffixes provided by this gateway template
+        :param pulumi.Input[_builtins.bool] enable_zone_based_policies: SRX only, optional. When enabled, the security policy is generated from the org zone policies (`zonepolicies`) and `service_policies` are no longer used to generate the security policy
         :param pulumi.Input[Mapping[str, pulumi.Input[Union['GatewaytemplateExtraRoutesArgs', 'GatewaytemplateExtraRoutesArgsDict', 'outputs.GatewaytemplateExtraRoutes']]]] extra_routes: Additional IPv4 route defaults in this gateway template
         :param pulumi.Input[Mapping[str, pulumi.Input[Union['GatewaytemplateExtraRoutes6Args', 'GatewaytemplateExtraRoutes6ArgsDict', 'outputs.GatewaytemplateExtraRoutes6']]]] extra_routes6: Additional IPv6 route defaults in this gateway template
         :param pulumi.Input[Union['GatewaytemplateGatewayMgmtArgs', 'GatewaytemplateGatewayMgmtArgsDict', 'outputs.GatewaytemplateGatewayMgmt']] gateway_mgmt: Management-plane defaults provided by this gateway template
@@ -1425,6 +1500,7 @@ class Gatewaytemplate(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] router_id: Auto assigned if not set
         :param pulumi.Input[Mapping[str, pulumi.Input[Union['GatewaytemplateRoutingPoliciesArgs', 'GatewaytemplateRoutingPoliciesArgsDict', 'outputs.GatewaytemplateRoutingPolicies']]]] routing_policies: Routing policy defaults applied by this gateway template
         :param pulumi.Input[Sequence[pulumi.Input[Union['GatewaytemplateServicePolicyArgs', 'GatewaytemplateServicePolicyArgsDict', 'outputs.GatewaytemplateServicePolicy']]]] service_policies: Traffic service policy defaults enforced by this gateway template
+        :param pulumi.Input[Union['GatewaytemplateSnmpConfigArgs', 'GatewaytemplateSnmpConfigArgsDict', 'outputs.GatewaytemplateSnmpConfig']] snmp_config: SNMP configuration applied by this gateway template, SRX only. Authorization is always read-only
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ssr_additional_config_cmds: additional CLI commands to append to the generated SSR config. **Note**: no check is done
         :param pulumi.Input[Mapping[str, pulumi.Input[Union['GatewaytemplateTunnelConfigsArgs', 'GatewaytemplateTunnelConfigsArgsDict', 'outputs.GatewaytemplateTunnelConfigs']]]] tunnel_configs: Property key is the tunnel name
         :param pulumi.Input[Union['GatewaytemplateTunnelProviderOptionsArgs', 'GatewaytemplateTunnelProviderOptionsArgsDict', 'outputs.GatewaytemplateTunnelProviderOptions']] tunnel_provider_options: Provider-specific tunnel options defined by this gateway template
@@ -1443,6 +1519,7 @@ class Gatewaytemplate(pulumi.CustomResource):
         __props__.__dict__["dns_override"] = dns_override
         __props__.__dict__["dns_servers"] = dns_servers
         __props__.__dict__["dns_suffixes"] = dns_suffixes
+        __props__.__dict__["enable_zone_based_policies"] = enable_zone_based_policies
         __props__.__dict__["extra_routes"] = extra_routes
         __props__.__dict__["extra_routes6"] = extra_routes6
         __props__.__dict__["gateway_mgmt"] = gateway_mgmt
@@ -1460,6 +1537,7 @@ class Gatewaytemplate(pulumi.CustomResource):
         __props__.__dict__["router_id"] = router_id
         __props__.__dict__["routing_policies"] = routing_policies
         __props__.__dict__["service_policies"] = service_policies
+        __props__.__dict__["snmp_config"] = snmp_config
         __props__.__dict__["ssr_additional_config_cmds"] = ssr_additional_config_cmds
         __props__.__dict__["tunnel_configs"] = tunnel_configs
         __props__.__dict__["tunnel_provider_options"] = tunnel_provider_options
@@ -1478,6 +1556,7 @@ class Gatewaytemplate(pulumi.CustomResource):
             dns_override: pulumi.Input[Optional[_builtins.bool]] = None,
             dns_servers: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             dns_suffixes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            enable_zone_based_policies: pulumi.Input[Optional[_builtins.bool]] = None,
             extra_routes: pulumi.Input[Optional[Mapping[str, pulumi.Input[Union['GatewaytemplateExtraRoutesArgs', 'GatewaytemplateExtraRoutesArgsDict', 'outputs.GatewaytemplateExtraRoutes']]]]] = None,
             extra_routes6: pulumi.Input[Optional[Mapping[str, pulumi.Input[Union['GatewaytemplateExtraRoutes6Args', 'GatewaytemplateExtraRoutes6ArgsDict', 'outputs.GatewaytemplateExtraRoutes6']]]]] = None,
             gateway_mgmt: pulumi.Input[Optional[Union['GatewaytemplateGatewayMgmtArgs', 'GatewaytemplateGatewayMgmtArgsDict', 'outputs.GatewaytemplateGatewayMgmt']]] = None,
@@ -1495,6 +1574,7 @@ class Gatewaytemplate(pulumi.CustomResource):
             router_id: pulumi.Input[Optional[_builtins.str]] = None,
             routing_policies: pulumi.Input[Optional[Mapping[str, pulumi.Input[Union['GatewaytemplateRoutingPoliciesArgs', 'GatewaytemplateRoutingPoliciesArgsDict', 'outputs.GatewaytemplateRoutingPolicies']]]]] = None,
             service_policies: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GatewaytemplateServicePolicyArgs', 'GatewaytemplateServicePolicyArgsDict', 'outputs.GatewaytemplateServicePolicy']]]]] = None,
+            snmp_config: pulumi.Input[Optional[Union['GatewaytemplateSnmpConfigArgs', 'GatewaytemplateSnmpConfigArgsDict', 'outputs.GatewaytemplateSnmpConfig']]] = None,
             ssr_additional_config_cmds: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             tunnel_configs: pulumi.Input[Optional[Mapping[str, pulumi.Input[Union['GatewaytemplateTunnelConfigsArgs', 'GatewaytemplateTunnelConfigsArgsDict', 'outputs.GatewaytemplateTunnelConfigs']]]]] = None,
             tunnel_provider_options: pulumi.Input[Optional[Union['GatewaytemplateTunnelProviderOptionsArgs', 'GatewaytemplateTunnelProviderOptionsArgsDict', 'outputs.GatewaytemplateTunnelProviderOptions']]] = None,
@@ -1509,6 +1589,7 @@ class Gatewaytemplate(pulumi.CustomResource):
         __props__["dnsOverride"] = dns_override
         __props__["dnsServers"] = dns_servers
         __props__["dnsSuffixes"] = dns_suffixes
+        __props__["enableZoneBasedPolicies"] = enable_zone_based_policies
         __props__["extraRoutes"] = extra_routes
         __props__["extraRoutes6"] = extra_routes6
         __props__["gatewayMgmt"] = gateway_mgmt
@@ -1526,6 +1607,7 @@ class Gatewaytemplate(pulumi.CustomResource):
         __props__["routerId"] = router_id
         __props__["routingPolicies"] = routing_policies
         __props__["servicePolicies"] = service_policies
+        __props__["snmpConfig"] = snmp_config
         __props__["ssrAdditionalConfigCmds"] = ssr_additional_config_cmds
         __props__["tunnelConfigs"] = tunnel_configs
         __props__["tunnelProviderOptions"] = tunnel_provider_options
@@ -1582,6 +1664,14 @@ class Gatewaytemplate(pulumi.CustomResource):
         DNS search suffixes provided by this gateway template
         """
         return pulumi.get(self, "dns_suffixes")
+
+    @_builtins.property
+    @pulumi.getter(name="enableZoneBasedPolicies")
+    def enable_zone_based_policies(self) -> pulumi.Output[Optional[_builtins.bool]]:
+        """
+        SRX only, optional. When enabled, the security policy is generated from the org zone policies (`zonepolicies`) and `service_policies` are no longer used to generate the security policy
+        """
+        return pulumi.get(self, "enable_zone_based_policies")
 
     @_builtins.property
     @pulumi.getter(name="extraRoutes")
@@ -1718,6 +1808,14 @@ class Gatewaytemplate(pulumi.CustomResource):
         Traffic service policy defaults enforced by this gateway template
         """
         return pulumi.get(self, "service_policies")
+
+    @_builtins.property
+    @pulumi.getter(name="snmpConfig")
+    def snmp_config(self) -> pulumi.Output[Optional['outputs.GatewaytemplateSnmpConfig']]:
+        """
+        SNMP configuration applied by this gateway template, SRX only. Authorization is always read-only
+        """
+        return pulumi.get(self, "snmp_config")
 
     @_builtins.property
     @pulumi.getter(name="ssrAdditionalConfigCmds")

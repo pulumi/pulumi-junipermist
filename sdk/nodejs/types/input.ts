@@ -45,6 +45,10 @@ export namespace device {
          */
         host?: pulumi.Input<string | undefined>;
         /**
+         * Optional. Whether to forward BLE advertisements to the AES server for location calculation. Only Securitas Healthcare / AeroScout manufacturer data (company-id 935) is forwarded. Default is false
+         */
+        locateBle?: pulumi.Input<boolean | undefined>;
+        /**
          * Whether to enable the feature to allow wireless clients data received and sent to AES server for location calculation
          */
         locateConnected?: pulumi.Input<boolean | undefined>;
@@ -221,7 +225,7 @@ export namespace device {
          */
         cacert?: pulumi.Input<string | undefined>;
         /**
-         * Only if `type`==`imagotag` or `type`==`native`
+         * Only if `type`==`imagotag` or `type`==`native`. Channel selection, 0-10, not needed by default, required for manual channel override only
          */
         channel?: pulumi.Input<number | undefined>;
         /**
@@ -233,11 +237,11 @@ export namespace device {
          */
         host?: pulumi.Input<string | undefined>;
         /**
-         * Only if `type`==`imagotag` or `type`==`native`
+         * Only if `type`==`imagotag` or `type`==`native`. Defaults to 0
          */
         port?: pulumi.Input<number | undefined>;
         /**
-         * ESL integration type to enable on the AP. enum: `hanshow`, `imagotag`, `native`, `solum`.
+         * ESL integration type to enable on the AP. enum: `hanshow`, `imagotag`, `native`, `solum`, `vusion`.
          */
         type?: pulumi.Input<string | undefined>;
         /**
@@ -245,7 +249,7 @@ export namespace device {
          */
         verifyCert?: pulumi.Input<boolean | undefined>;
         /**
-         * Only if `type`==`solum` or `type`==`hanshow`
+         * Only if `type`==`solum`, `type`==`hanshow` or `type`==`vusion`
          */
         vlanId?: pulumi.Input<number | undefined>;
     }
@@ -698,7 +702,7 @@ export namespace device {
          */
         antGain6?: pulumi.Input<number | undefined>;
         /**
-         * Selected radio chain mode for AP models that support antenna mode control. enum: `1x1`, `2x2`, `3x3`, `4x4`, `default`.
+         * Selected radio chain mode for AP models that support antenna mode control. enum: `1x1`, `1x4`, `2x2`, `3x3`, `4x4`, `default`.
          */
         antennaMode?: pulumi.Input<string | undefined>;
         /**
@@ -753,7 +757,7 @@ export namespace device {
          */
         antGain?: pulumi.Input<number | undefined>;
         /**
-         * Radio chain mode for the 2.4 GHz radio. enum: `1x1`, `2x2`, `3x3`, `4x4`, `default`.
+         * Radio chain mode for the 2.4 GHz radio. enum: `1x1`, `1x4`, `2x2`, `3x3`, `4x4`, `default`.
          */
         antennaMode?: pulumi.Input<string | undefined>;
         /**
@@ -804,7 +808,7 @@ export namespace device {
          */
         antennaBeamPattern?: pulumi.Input<string | undefined>;
         /**
-         * Radio chain mode for the 5 GHz radio. enum: `1x1`, `2x2`, `3x3`, `4x4`, `default`.
+         * Radio chain mode for the 5 GHz radio. enum: `1x1`, `1x4`, `2x2`, `3x3`, `4x4`, `default`.
          */
         antennaMode?: pulumi.Input<string | undefined>;
         /**
@@ -855,7 +859,7 @@ export namespace device {
          */
         antennaBeamPattern?: pulumi.Input<string | undefined>;
         /**
-         * Radio chain mode for the 5 GHz radio. enum: `1x1`, `2x2`, `3x3`, `4x4`, `default`.
+         * Radio chain mode for the 5 GHz radio. enum: `1x1`, `1x4`, `2x2`, `3x3`, `4x4`, `default`.
          */
         antennaMode?: pulumi.Input<string | undefined>;
         /**
@@ -906,7 +910,7 @@ export namespace device {
          */
         antennaBeamPattern?: pulumi.Input<string | undefined>;
         /**
-         * Radio chain mode for the 6 GHz radio. enum: `1x1`, `2x2`, `3x3`, `4x4`, `default`.
+         * Radio chain mode for the 6 GHz radio. enum: `1x1`, `1x4`, `2x2`, `3x3`, `4x4`, `default`.
          */
         antennaMode?: pulumi.Input<string | undefined>;
         /**
@@ -964,7 +968,7 @@ export namespace device {
          */
         cacert?: pulumi.Input<string | undefined>;
         /**
-         * Only if `type`==`imagotag`, channel selection, not needed by default, required for manual channel override only
+         * Only if `type`==`imagotag`, channel selection, 0-10, not needed by default, required for manual channel override only
          */
         channel?: pulumi.Input<number | undefined>;
         /**
@@ -980,7 +984,7 @@ export namespace device {
          */
         port?: pulumi.Input<number | undefined>;
         /**
-         * USB integration type for this legacy AP USB configuration. enum: `hanshow`, `imagotag`, `solum`.
+         * USB integration type for this legacy AP USB configuration. enum: `hanshow`, `imagotag`, `solum`, `vusion`.
          */
         type?: pulumi.Input<string | undefined>;
         /**
@@ -988,7 +992,7 @@ export namespace device {
          */
         verifyCert?: pulumi.Input<boolean | undefined>;
         /**
-         * Only if `type`==`solum` or `type`==`hanshow`
+         * Only if `type`==`solum`, `type`==`hanshow` or `type`==`vusion`
          */
         vlanId?: pulumi.Input<number | undefined>;
     }
@@ -1016,6 +1020,36 @@ export namespace device {
         type?: pulumi.Input<string | undefined>;
     }
 
+    export interface ApVostio {
+        /**
+         * Vostio networks keyed by networkId (netId), unique per building (1 site to N networks)
+         */
+        networks?: pulumi.Input<{[key: string]: pulumi.Input<inputs.device.ApVostioNetworks>} | undefined>;
+    }
+
+    export interface ApVostioNetworks {
+        /**
+         * Vostio MQTT broker endpoint
+         */
+        brokerEndpoint?: pulumi.Input<string | undefined>;
+        /**
+         * Network certificate (mTLS client certificate)
+         */
+        clientCert?: pulumi.Input<string | undefined>;
+        /**
+         * Network key (mTLS client key). Secret, write-only
+         */
+        clientKey?: pulumi.Input<string | undefined>;
+        /**
+         * Human label for the building/network
+         */
+        name?: pulumi.Input<string | undefined>;
+        /**
+         * MQTT/mTLS broker port
+         */
+        port?: pulumi.Input<number | undefined>;
+    }
+
     export interface ApZigbeeConfig {
         /**
          * Join policy for new Zigbee devices on this AP. enum: `always`, `manual`.
@@ -1037,6 +1071,22 @@ export namespace device {
          * PAN ID in hex string format; if not specified, assigned automatically
          */
         panId?: pulumi.Input<string | undefined>;
+        /**
+         * Zigbee transmit power. Only if `powerMode`==`custom`
+         */
+        power?: pulumi.Input<number | undefined>;
+        /**
+         * Zigbee transmit power mode. enum: `custom`, `default`.
+         */
+        powerMode?: pulumi.Input<string | undefined>;
+        /**
+         * Zigbee integration type. enum: `visionline` (default), `vostio`.
+         */
+        type?: pulumi.Input<string | undefined>;
+        /**
+         * If `type`==`vostio`, which `vostio.networks` entry (netId) this AP belongs to
+         */
+        vostioNetworkId?: pulumi.Input<string | undefined>;
     }
 
     export interface BaseLatlng {
@@ -1499,10 +1549,6 @@ export namespace device {
          */
         baseProfile?: pulumi.Input<string | undefined>;
         /**
-         * Unique identifier of the IDP profile
-         */
-        id?: pulumi.Input<string | undefined>;
-        /**
          * Display name of the IDP profile
          */
         name?: pulumi.Input<string | undefined>;
@@ -1582,6 +1628,40 @@ export namespace device {
          * Whether MNHA mode is enabled
          */
         enabled?: pulumi.Input<boolean | undefined>;
+        /**
+         * Inter-Chassis Link (ICL) settings between the two MNHA nodes
+         */
+        icl?: pulumi.Input<inputs.device.GatewayMnhaConfigIcl | undefined>;
+        /**
+         * Cluster membership, positional. Index 0 is `node0`, index 1 is `node1`
+         */
+        nodeMacs?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * Redundancy groups (SRGs) overrides, keyed by the redundancy group number. Override-only: by default the primary node derives from the group number (odd > `node0`, even > `node1`, mirroring the chassis cluster RG1-node0/RG2-node1 convention, so active/active is SRG1 on `node0` and SRG2 on `node1`). Only list a group to override the default primary node or to set its shared `probeHost`
+         */
+        redundancyGroups?: pulumi.Input<{[key: string]: pulumi.Input<inputs.device.GatewayMnhaConfigRedundancyGroups>} | undefined>;
+    }
+
+    export interface GatewayMnhaConfigIcl {
+        /**
+         * Whether the ICL is directly wired between the two nodes
+         */
+        backToBack?: pulumi.Input<boolean | undefined>;
+        /**
+         * Whether the ICL is encrypted (IPsec)
+         */
+        encrypted?: pulumi.Input<boolean | undefined>;
+    }
+
+    export interface GatewayMnhaConfigRedundancyGroups {
+        /**
+         * Node that is primary for this redundancy group. enum: `node0`, `node1`.
+         */
+        primaryNode?: pulumi.Input<string | undefined>;
+        /**
+         * SRG activeness-probe destination IP, the same for all nodes. Defaults to the port's gateway. The source IP is automatically the node loopback router-id
+         */
+        probeHost?: pulumi.Input<string | undefined>;
     }
 
     export interface GatewayNetwork {
@@ -2088,7 +2168,7 @@ export namespace device {
          */
         trafficShaping?: pulumi.Input<inputs.device.GatewayPortConfigTrafficShaping | undefined>;
         /**
-         * Logical usage assigned to the port. enum: `haControl`, `haData`, `lan`, `wan`.
+         * Logical usage assigned to the port. `haLink` is the MNHA link port. enum: `haControl`, `haData`, `haLink`, `lan`, `wan`.
          */
         usage: pulumi.Input<string>;
         /**
@@ -2166,6 +2246,10 @@ export namespace device {
          * Interface IPv6 Address (i.e. "2001:db8::123") or a Variable (i.e. "{{myvar}}")
          */
         ip6?: pulumi.Input<string | undefined>;
+        /**
+         * For SRX MNHA only. Virtual IP address shared by the two nodes on this interface
+         */
+        mnhaVip?: pulumi.Input<string | undefined>;
         /**
          * Used only if `subnet` is not specified in `networks`. Interface Netmask (i.e. "/24") or a Variable (i.e. "{{myvar}}")
          */
@@ -3270,7 +3354,7 @@ export namespace device {
          */
         exportPolicy?: pulumi.Input<string | undefined>;
         /**
-         * BGP hold time for this neighbor.
+         * BGP hold time for this neighbor. enum: `0`.
          */
         holdTime?: pulumi.Input<number | undefined>;
         /**
@@ -3447,6 +3531,10 @@ export namespace device {
          * Route preference for the IPv4 static route
          */
         preference?: pulumi.Input<number | undefined>;
+        /**
+         * Optional route tag usable by routing policy. AOS-CX supports `1-4294967295`
+         */
+        tag?: pulumi.Input<number | undefined>;
         /**
          * Next-hop IPv4 address or ECMP next-hop IPv4 addresses for the route
          */
@@ -3639,7 +3727,7 @@ export namespace device {
          */
         portNetwork?: pulumi.Input<string | undefined>;
         /**
-         * Only `portAuth`=`dot1x`, reauthentication interval range between 10 and 65535 (default: 3600)
+         * Only `portAuth`=`dot1x`, reauthentication interval in seconds, `0` (disables reauthentication) or between 10 and 65535 (default: 3600)
          */
         reauthInterval?: pulumi.Input<string | undefined>;
         /**
@@ -3758,6 +3846,7 @@ export namespace device {
     }
 
     export interface SwitchNetworksMulticast {
+        disablePim?: pulumi.Input<string | undefined>;
         /**
          * Whether to enable IGMP snooping on this VLAN
          */
@@ -3786,15 +3875,50 @@ export namespace device {
          */
         network?: pulumi.Input<string | undefined>;
         /**
+         * Out-of-band management IP configuration override for node1 in an HA cluster
+         */
+        node1?: pulumi.Input<inputs.device.SwitchOobIpConfigNode1 | undefined>;
+        /**
          * IP assignment mode for the out-of-band management interface. enum: `dhcp`, `static`.
          */
         type?: pulumi.Input<string | undefined>;
         /**
-         * If supported on the platform. If enabled, DNS will be using this routing-instance, too
+         * If supported on the platform. If enabled, DNS will be using this routing-instance, too. EX/Junos switches, user-configurable (default `false`). AOS-CX, driven by the model's OOB mgmt port (true when present) and this field is ignored
          */
         useMgmtVrf?: pulumi.Input<boolean | undefined>;
         /**
-         * For host-out traffic (NTP/TACPLUS/RADIUS/SYSLOG/SNMP), if alternative source network/ip is desired
+         * Whether to use `mgmtJunos` for host-out traffic (NTP/TACPLUS/RADIUS/SYSLOG/SNMP), if alternative source network/ip is desired
+         */
+        useMgmtVrfForHostOut?: pulumi.Input<boolean | undefined>;
+    }
+
+    export interface SwitchOobIpConfigNode1 {
+        /**
+         * Default gateway for the node1 out-of-band management interface when `type`==`static`
+         */
+        gateway?: pulumi.Input<string | undefined>;
+        /**
+         * Static IPv4 address for the node1 out-of-band management interface when `type`==`static`
+         */
+        ip?: pulumi.Input<string | undefined>;
+        /**
+         * Used only if `subnet` is not specified in `networks`
+         */
+        netmask?: pulumi.Input<string | undefined>;
+        /**
+         * Optional, the network to be used for mgmt
+         */
+        network?: pulumi.Input<string | undefined>;
+        /**
+         * IP assignment mode for the node1 out-of-band management interface. enum: `dhcp`, `static`.
+         */
+        type?: pulumi.Input<string | undefined>;
+        /**
+         * If supported on the platform. If enabled, DNS will be using this routing-instance, too. Ignored on AOS-CX
+         */
+        useMgmtVrf?: pulumi.Input<boolean | undefined>;
+        /**
+         * Whether to use `mgmtJunos` for host-out traffic (NTP/TACPLUS/RADIUS/SYSLOG/SNMP), if alternative source network/ip is desired
          */
         useMgmtVrfForHostOut?: pulumi.Input<boolean | undefined>;
     }
@@ -4137,6 +4261,10 @@ export namespace device {
          */
         interSwitchLink?: pulumi.Input<boolean | undefined>;
         /**
+         * When `portAuth`==`dot1x`, enabling no-mac-table-binding keeps the authentication session active even after the client MAC ages out of the Ethernet switching table. Default is false
+         */
+        keepSessionForIdleClient?: pulumi.Input<boolean | undefined>;
+        /**
          * Only if `mode`!=`dynamic` and `enableMacAuth`==`true`
          */
         macAuthOnly?: pulumi.Input<boolean | undefined>;
@@ -4152,6 +4280,10 @@ export namespace device {
          * Only if `mode`!=`dynamic` max number of mac addresses, default is 0 for unlimited, otherwise range is 1 to 16383 (upper bound constrained by platform)
          */
         macLimit?: pulumi.Input<string | undefined>;
+        /**
+         * For a bridged-overlay fabric (no PIM/eOISM), flag a port (ESI-LAG or plain trunk) that faces an external PIM router. Every multicast-enabled network carried on the port gets `igmp-snooping <vlan> interface <intf> multicast-router-interface`, so IGMP reports and multicast traffic forward toward that external router
+         */
+        mcastRouterLink?: pulumi.Input<boolean | undefined>;
         /**
          * Switching mode for this port usage. enum: `access`, `dynamic`, `inet`, `trunk`.
          */
@@ -4193,7 +4325,7 @@ export namespace device {
          */
         portNetwork?: pulumi.Input<string | undefined>;
         /**
-         * Only if `mode`!=`dynamic` and `portAuth`=`dot1x` reauthentication interval range between 10 and 65535 (default: 3600)
+         * Only if `mode`!=`dynamic` and `portAuth`=`dot1x` reauthentication interval in seconds, `0` (disables reauthentication) or between 10 and 65535 (default: 3600)
          */
         reauthInterval?: pulumi.Input<string | undefined>;
         /**
@@ -4355,6 +4487,10 @@ export namespace device {
          * Use `network`or `sourceIp`. Which network the RADIUS server resides, if there's static IP for this network, we'd use it as source-ip
          */
         network?: pulumi.Input<string | undefined>;
+        /**
+         * By default, when a hostname is used for RADIUS, the hostname is resolved into an IP when generating configs, and failures to resolve prevent the config from being pushed. Set to `true` to not resolve the RADIUS hostname
+         */
+        noResolveRadiusHostname?: pulumi.Input<boolean | undefined>;
         /**
          * Use `network` or `sourceIp`. Explicit source IP address for RADIUS traffic
          */
@@ -4702,6 +4838,10 @@ export namespace device {
          * enum: `bgp`, `direct`, `evpn`, `ospf`, `static`
          */
         protocols?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * Optional route-tag values to match (1-4294967295), supported on AOS-CX. A route matches when its tag is any value in this list. `extra_routes.tag` remains a scalar integer that sets the tag on a static route
+         */
+        tags?: pulumi.Input<pulumi.Input<number>[] | undefined>;
     }
 
     export interface SwitchSnmpConfig {
@@ -5091,6 +5231,10 @@ export namespace device {
          */
         disableOobDownAlarm?: pulumi.Input<boolean | undefined>;
         /**
+         * Alarm before a switch forwarding table (MAC, routes, next-hops) fills up, instead of silently dropping traffic
+         */
+        enableHwResourceMonitor?: pulumi.Input<boolean | undefined>;
+        /**
          * Whether FIPS mode is enabled on the switch
          */
         fipsEnabled?: pulumi.Input<boolean | undefined>;
@@ -5321,6 +5465,17 @@ export namespace device {
          * Whether to enable VRF (when supported on the device)
          */
         enabled?: pulumi.Input<boolean | undefined>;
+        /**
+         * Per-device settings for each VRF instance. Property key is the VRF instance name
+         */
+        vrfs?: pulumi.Input<{[key: string]: pulumi.Input<inputs.device.SwitchVrfConfigVrfs>} | undefined>;
+    }
+
+    export interface SwitchVrfConfigVrfs {
+        /**
+         * Per-device, per-VRF loopback (`lo0.<vrf_idx>`) IP address in the VRF routing-instance (non-EVPN; in EVPN these are auto-assigned via `evpnAutoLoopbackSubnet`). The master VRF uses `routerId`
+         */
+        loopbackIp?: pulumi.Input<string | undefined>;
     }
 
     export interface SwitchVrfInstances {
@@ -5497,6 +5652,10 @@ export namespace org {
          */
         host?: pulumi.Input<string | undefined>;
         /**
+         * Optional. Whether to forward BLE advertisements to the AES server for location calculation. Only Securitas Healthcare / AeroScout manufacturer data (company-id 935) is forwarded. Default is false
+         */
+        locateBle?: pulumi.Input<boolean | undefined>;
+        /**
          * Whether to enable the feature to allow wireless clients data received and sent to AES server for location calculation
          */
         locateConnected?: pulumi.Input<boolean | undefined>;
@@ -5638,7 +5797,7 @@ export namespace org {
          */
         cacert?: pulumi.Input<string | undefined>;
         /**
-         * Only if `type`==`imagotag` or `type`==`native`
+         * Only if `type`==`imagotag` or `type`==`native`. Channel selection, 0-10, not needed by default, required for manual channel override only
          */
         channel?: pulumi.Input<number | undefined>;
         /**
@@ -5650,11 +5809,11 @@ export namespace org {
          */
         host?: pulumi.Input<string | undefined>;
         /**
-         * Only if `type`==`imagotag` or `type`==`native`
+         * Only if `type`==`imagotag` or `type`==`native`. Defaults to 0
          */
         port?: pulumi.Input<number | undefined>;
         /**
-         * ESL integration type to enable on the AP. enum: `hanshow`, `imagotag`, `native`, `solum`.
+         * ESL integration type to enable on the AP. enum: `hanshow`, `imagotag`, `native`, `solum`, `vusion`.
          */
         type?: pulumi.Input<string | undefined>;
         /**
@@ -5662,7 +5821,7 @@ export namespace org {
          */
         verifyCert?: pulumi.Input<boolean | undefined>;
         /**
-         * Only if `type`==`solum` or `type`==`hanshow`
+         * Only if `type`==`solum`, `type`==`hanshow` or `type`==`vusion`
          */
         vlanId?: pulumi.Input<number | undefined>;
     }
@@ -6115,7 +6274,7 @@ export namespace org {
          */
         antGain6?: pulumi.Input<number | undefined>;
         /**
-         * Selected radio chain mode for AP models that support antenna mode control. enum: `1x1`, `2x2`, `3x3`, `4x4`, `default`.
+         * Selected radio chain mode for AP models that support antenna mode control. enum: `1x1`, `1x4`, `2x2`, `3x3`, `4x4`, `default`.
          */
         antennaMode?: pulumi.Input<string | undefined>;
         /**
@@ -6170,7 +6329,7 @@ export namespace org {
          */
         antGain?: pulumi.Input<number | undefined>;
         /**
-         * Radio chain mode for the 2.4 GHz radio. enum: `1x1`, `2x2`, `3x3`, `4x4`, `default`.
+         * Radio chain mode for the 2.4 GHz radio. enum: `1x1`, `1x4`, `2x2`, `3x3`, `4x4`, `default`.
          */
         antennaMode?: pulumi.Input<string | undefined>;
         /**
@@ -6221,7 +6380,7 @@ export namespace org {
          */
         antennaBeamPattern?: pulumi.Input<string | undefined>;
         /**
-         * Radio chain mode for the 5 GHz radio. enum: `1x1`, `2x2`, `3x3`, `4x4`, `default`.
+         * Radio chain mode for the 5 GHz radio. enum: `1x1`, `1x4`, `2x2`, `3x3`, `4x4`, `default`.
          */
         antennaMode?: pulumi.Input<string | undefined>;
         /**
@@ -6272,7 +6431,7 @@ export namespace org {
          */
         antennaBeamPattern?: pulumi.Input<string | undefined>;
         /**
-         * Radio chain mode for the 5 GHz radio. enum: `1x1`, `2x2`, `3x3`, `4x4`, `default`.
+         * Radio chain mode for the 5 GHz radio. enum: `1x1`, `1x4`, `2x2`, `3x3`, `4x4`, `default`.
          */
         antennaMode?: pulumi.Input<string | undefined>;
         /**
@@ -6323,7 +6482,7 @@ export namespace org {
          */
         antennaBeamPattern?: pulumi.Input<string | undefined>;
         /**
-         * Radio chain mode for the 6 GHz radio. enum: `1x1`, `2x2`, `3x3`, `4x4`, `default`.
+         * Radio chain mode for the 6 GHz radio. enum: `1x1`, `1x4`, `2x2`, `3x3`, `4x4`, `default`.
          */
         antennaMode?: pulumi.Input<string | undefined>;
         /**
@@ -6381,7 +6540,7 @@ export namespace org {
          */
         cacert?: pulumi.Input<string | undefined>;
         /**
-         * Only if `type`==`imagotag`, channel selection, not needed by default, required for manual channel override only
+         * Only if `type`==`imagotag`, channel selection, 0-10, not needed by default, required for manual channel override only
          */
         channel?: pulumi.Input<number | undefined>;
         /**
@@ -6397,7 +6556,7 @@ export namespace org {
          */
         port?: pulumi.Input<number | undefined>;
         /**
-         * USB integration type for this legacy AP USB configuration. enum: `hanshow`, `imagotag`, `solum`.
+         * USB integration type for this legacy AP USB configuration. enum: `hanshow`, `imagotag`, `solum`, `vusion`.
          */
         type?: pulumi.Input<string | undefined>;
         /**
@@ -6405,7 +6564,7 @@ export namespace org {
          */
         verifyCert?: pulumi.Input<boolean | undefined>;
         /**
-         * Only if `type`==`solum` or `type`==`hanshow`
+         * Only if `type`==`solum`, `type`==`hanshow` or `type`==`vusion`
          */
         vlanId?: pulumi.Input<number | undefined>;
     }
@@ -6454,6 +6613,22 @@ export namespace org {
          * PAN ID in hex string format; if not specified, assigned automatically
          */
         panId?: pulumi.Input<string | undefined>;
+        /**
+         * Zigbee transmit power. Only if `powerMode`==`custom`
+         */
+        power?: pulumi.Input<number | undefined>;
+        /**
+         * Zigbee transmit power mode. enum: `custom`, `default`.
+         */
+        powerMode?: pulumi.Input<string | undefined>;
+        /**
+         * Zigbee integration type. enum: `visionline` (default), `vostio`.
+         */
+        type?: pulumi.Input<string | undefined>;
+        /**
+         * If `type`==`vostio`, which `vostio.networks` entry (netId) this AP belongs to
+         */
+        vostioNetworkId?: pulumi.Input<string | undefined>;
     }
 
     export interface DeviceprofileGatewayBgpConfig {
@@ -7296,7 +7471,7 @@ export namespace org {
          */
         trafficShaping?: pulumi.Input<inputs.org.DeviceprofileGatewayPortConfigTrafficShaping | undefined>;
         /**
-         * Logical usage assigned to the port. enum: `haControl`, `haData`, `lan`, `wan`.
+         * Logical usage assigned to the port. `haLink` is the MNHA link port. enum: `haControl`, `haData`, `haLink`, `lan`, `wan`.
          */
         usage: pulumi.Input<string>;
         /**
@@ -7374,6 +7549,10 @@ export namespace org {
          * Interface IPv6 Address (i.e. "2001:db8::123") or a Variable (i.e. "{{myvar}}")
          */
         ip6?: pulumi.Input<string | undefined>;
+        /**
+         * For SRX MNHA only. Virtual IP address shared by the two nodes on this interface
+         */
+        mnhaVip?: pulumi.Input<string | undefined>;
         /**
          * Used only if `subnet` is not specified in `networks`. Interface Netmask (i.e. "/24") or a Variable (i.e. "{{myvar}}")
          */
@@ -8575,6 +8754,10 @@ export namespace org {
          */
         preference?: pulumi.Input<number | undefined>;
         /**
+         * Optional route tag usable by routing policy. AOS-CX supports `1-4294967295`
+         */
+        tag?: pulumi.Input<number | undefined>;
+        /**
          * Next-hop IPv4 address or ECMP next-hop IPv4 addresses for the route
          */
         via: pulumi.Input<string>;
@@ -8726,6 +8909,7 @@ export namespace org {
     }
 
     export interface DeviceprofileSwitchNetworksMulticast {
+        disablePim?: pulumi.Input<string | undefined>;
         /**
          * Whether to enable IGMP snooping on this VLAN
          */
@@ -8754,15 +8938,50 @@ export namespace org {
          */
         network?: pulumi.Input<string | undefined>;
         /**
+         * Out-of-band management IP configuration override for node1 in an HA cluster
+         */
+        node1?: pulumi.Input<inputs.org.DeviceprofileSwitchOobIpConfigNode1 | undefined>;
+        /**
          * IP assignment mode for the out-of-band management interface. enum: `dhcp`, `static`.
          */
         type?: pulumi.Input<string | undefined>;
         /**
-         * If supported on the platform. If enabled, DNS will be using this routing-instance, too
+         * If supported on the platform. If enabled, DNS will be using this routing-instance, too. EX/Junos switches, user-configurable (default `false`). AOS-CX, driven by the model's OOB mgmt port (true when present) and this field is ignored
          */
         useMgmtVrf?: pulumi.Input<boolean | undefined>;
         /**
-         * For host-out traffic (NTP/TACPLUS/RADIUS/SYSLOG/SNMP), if alternative source network/ip is desired
+         * Whether to use `mgmtJunos` for host-out traffic (NTP/TACPLUS/RADIUS/SYSLOG/SNMP), if alternative source network/ip is desired
+         */
+        useMgmtVrfForHostOut?: pulumi.Input<boolean | undefined>;
+    }
+
+    export interface DeviceprofileSwitchOobIpConfigNode1 {
+        /**
+         * Default gateway for the node1 out-of-band management interface when `type`==`static`
+         */
+        gateway?: pulumi.Input<string | undefined>;
+        /**
+         * Static IPv4 address for the node1 out-of-band management interface when `type`==`static`
+         */
+        ip?: pulumi.Input<string | undefined>;
+        /**
+         * Used only if `subnet` is not specified in `networks`
+         */
+        netmask?: pulumi.Input<string | undefined>;
+        /**
+         * Optional, the network to be used for mgmt
+         */
+        network?: pulumi.Input<string | undefined>;
+        /**
+         * IP assignment mode for the node1 out-of-band management interface. enum: `dhcp`, `static`.
+         */
+        type?: pulumi.Input<string | undefined>;
+        /**
+         * If supported on the platform. If enabled, DNS will be using this routing-instance, too. Ignored on AOS-CX
+         */
+        useMgmtVrf?: pulumi.Input<boolean | undefined>;
+        /**
+         * Whether to use `mgmtJunos` for host-out traffic (NTP/TACPLUS/RADIUS/SYSLOG/SNMP), if alternative source network/ip is desired
          */
         useMgmtVrfForHostOut?: pulumi.Input<boolean | undefined>;
     }
@@ -9040,6 +9259,10 @@ export namespace org {
          */
         interSwitchLink?: pulumi.Input<boolean | undefined>;
         /**
+         * When `portAuth`==`dot1x`, enabling no-mac-table-binding keeps the authentication session active even after the client MAC ages out of the Ethernet switching table. Default is false
+         */
+        keepSessionForIdleClient?: pulumi.Input<boolean | undefined>;
+        /**
          * Only if `mode`!=`dynamic` and `enableMacAuth`==`true`
          */
         macAuthOnly?: pulumi.Input<boolean | undefined>;
@@ -9055,6 +9278,10 @@ export namespace org {
          * Only if `mode`!=`dynamic` max number of mac addresses, default is 0 for unlimited, otherwise range is 1 to 16383 (upper bound constrained by platform)
          */
         macLimit?: pulumi.Input<string | undefined>;
+        /**
+         * For a bridged-overlay fabric (no PIM/eOISM), flag a port (ESI-LAG or plain trunk) that faces an external PIM router. Every multicast-enabled network carried on the port gets `igmp-snooping <vlan> interface <intf> multicast-router-interface`, so IGMP reports and multicast traffic forward toward that external router
+         */
+        mcastRouterLink?: pulumi.Input<boolean | undefined>;
         /**
          * Switching mode for this port usage. enum: `access`, `dynamic`, `inet`, `trunk`.
          */
@@ -9096,7 +9323,7 @@ export namespace org {
          */
         portNetwork?: pulumi.Input<string | undefined>;
         /**
-         * Only if `mode`!=`dynamic` and `portAuth`=`dot1x` reauthentication interval range between 10 and 65535 (default: 3600)
+         * Only if `mode`!=`dynamic` and `portAuth`=`dot1x` reauthentication interval in seconds, `0` (disables reauthentication) or between 10 and 65535 (default: 3600)
          */
         reauthInterval?: pulumi.Input<string | undefined>;
         /**
@@ -9258,6 +9485,10 @@ export namespace org {
          * Use `network`or `sourceIp`. Which network the RADIUS server resides, if there's static IP for this network, we'd use it as source-ip
          */
         network?: pulumi.Input<string | undefined>;
+        /**
+         * By default, when a hostname is used for RADIUS, the hostname is resolved into an IP when generating configs, and failures to resolve prevent the config from being pushed. Set to `true` to not resolve the RADIUS hostname
+         */
+        noResolveRadiusHostname?: pulumi.Input<boolean | undefined>;
         /**
          * Use `network` or `sourceIp`. Explicit source IP address for RADIUS traffic
          */
@@ -9586,6 +9817,10 @@ export namespace org {
          * enum: `bgp`, `direct`, `evpn`, `ospf`, `static`
          */
         protocols?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * Optional route-tag values to match (1-4294967295), supported on AOS-CX. A route matches when its tag is any value in this list. `extra_routes.tag` remains a scalar integer that sets the tag on a static route
+         */
+        tags?: pulumi.Input<pulumi.Input<number>[] | undefined>;
     }
 
     export interface DeviceprofileSwitchRoutingPoliciesTermRoutingPolicyTermActions {
@@ -9994,6 +10229,10 @@ export namespace org {
          */
         disableOobDownAlarm?: pulumi.Input<boolean | undefined>;
         /**
+         * Alarm before a switch forwarding table (MAC, routes, next-hops) fills up, instead of silently dropping traffic
+         */
+        enableHwResourceMonitor?: pulumi.Input<boolean | undefined>;
+        /**
          * Whether FIPS mode is enabled on the switch
          */
         fipsEnabled?: pulumi.Input<boolean | undefined>;
@@ -10384,6 +10623,34 @@ export namespace org {
 
     export interface EvpnTopologySwitches {
         /**
+         * Associated device profile identifier for the switch. Use the Assign Org Device Profile endpoint to assign a Device Profile to the switch.
+         */
+        deviceprofileId?: pulumi.Input<string | undefined>;
+        /**
+         * IP addresses used by this switch for EVPN downlinks
+         */
+        downlinkIps?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * Switch MAC addresses connected as downlinks from this topology member
+         */
+        downlinks?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * Switch MAC addresses connected through ESI-LAG from this topology member
+         */
+        esilaglinks?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * Topology identifier number for this EVPN switch member
+         */
+        evpnId?: pulumi.Input<number | undefined>;
+        /**
+         * Switch MAC address used to identify the topology member
+         */
+        mac?: pulumi.Input<string | undefined>;
+        /**
+         * Switch model for this topology member
+         */
+        model?: pulumi.Input<string | undefined>;
+        /**
          * Optionally, for distribution / access / esilag-access, they can be placed into different pods. e.g.
          *   * for CLOS, to group dist / access switches into pods
          *   * for ERB/CRB, to group dist / esilag-access into pods
@@ -10397,6 +10664,30 @@ export namespace org {
          * EVPN topology role for this switch. enum: `access`, `border`, `collapsed-core`, `core`, `distribution`, `esilag-access`, `none`.
          */
         role: pulumi.Input<string>;
+        /**
+         * Routing identifier used by this switch for EVPN routing
+         */
+        routerId?: pulumi.Input<string | undefined>;
+        /**
+         * Associated site for this EVPN topology switch
+         */
+        siteId?: pulumi.Input<string | undefined>;
+        /**
+         * Builder-suggested downlink switch MAC addresses
+         */
+        suggestedDownlinks?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * Builder-suggested ESI-LAG switch MAC addresses
+         */
+        suggestedEsilaglinks?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * Builder-suggested uplink switch MAC addresses
+         */
+        suggestedUplinks?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * Switch MAC addresses connected as uplinks from this topology member
+         */
+        uplinks?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     }
 
     export interface GatewaytemplateBgpConfig {
@@ -10920,6 +11211,40 @@ export namespace org {
          * Whether MNHA mode is enabled
          */
         enabled?: pulumi.Input<boolean | undefined>;
+        /**
+         * Inter-Chassis Link (ICL) settings between the two MNHA nodes
+         */
+        icl?: pulumi.Input<inputs.org.GatewaytemplateMnhaConfigIcl | undefined>;
+        /**
+         * Cluster membership, positional. Index 0 is `node0`, index 1 is `node1`
+         */
+        nodeMacs?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * Redundancy groups (SRGs) overrides, keyed by the redundancy group number. Override-only: by default the primary node derives from the group number (odd > `node0`, even > `node1`, mirroring the chassis cluster RG1-node0/RG2-node1 convention, so active/active is SRG1 on `node0` and SRG2 on `node1`). Only list a group to override the default primary node or to set its shared `probeHost`
+         */
+        redundancyGroups?: pulumi.Input<{[key: string]: pulumi.Input<inputs.org.GatewaytemplateMnhaConfigRedundancyGroups>} | undefined>;
+    }
+
+    export interface GatewaytemplateMnhaConfigIcl {
+        /**
+         * Whether the ICL is directly wired between the two nodes
+         */
+        backToBack?: pulumi.Input<boolean | undefined>;
+        /**
+         * Whether the ICL is encrypted (IPsec)
+         */
+        encrypted?: pulumi.Input<boolean | undefined>;
+    }
+
+    export interface GatewaytemplateMnhaConfigRedundancyGroups {
+        /**
+         * Node that is primary for this redundancy group. enum: `node0`, `node1`.
+         */
+        primaryNode?: pulumi.Input<string | undefined>;
+        /**
+         * SRG activeness-probe destination IP, the same for all nodes. Defaults to the port's gateway. The source IP is automatically the node loopback router-id
+         */
+        probeHost?: pulumi.Input<string | undefined>;
     }
 
     export interface GatewaytemplateNetwork {
@@ -11426,7 +11751,7 @@ export namespace org {
          */
         trafficShaping?: pulumi.Input<inputs.org.GatewaytemplatePortConfigTrafficShaping | undefined>;
         /**
-         * Logical usage assigned to the port. enum: `haControl`, `haData`, `lan`, `wan`.
+         * Logical usage assigned to the port. `haLink` is the MNHA link port. enum: `haControl`, `haData`, `haLink`, `lan`, `wan`.
          */
         usage: pulumi.Input<string>;
         /**
@@ -11504,6 +11829,10 @@ export namespace org {
          * Interface IPv6 Address (i.e. "2001:db8::123") or a Variable (i.e. "{{myvar}}")
          */
         ip6?: pulumi.Input<string | undefined>;
+        /**
+         * For SRX MNHA only. Virtual IP address shared by the two nodes on this interface
+         */
+        mnhaVip?: pulumi.Input<string | undefined>;
         /**
          * Used only if `subnet` is not specified in `networks`. Interface Netmask (i.e. "/24") or a Variable (i.e. "{{myvar}}")
          */
@@ -11982,6 +12311,360 @@ export namespace org {
          * Names of syslog servers that receive logs for this service policy
          */
         serverNames?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    }
+
+    export interface GatewaytemplateSnmpConfig {
+        /**
+         * SNMP client allowlists that can be referenced by communities
+         */
+        clientLists?: pulumi.Input<pulumi.Input<inputs.org.GatewaytemplateSnmpConfigClientList>[] | undefined>;
+        /**
+         * Administrative contact string advertised through SNMP
+         */
+        contact?: pulumi.Input<string | undefined>;
+        /**
+         * Device description string advertised through SNMP
+         */
+        description?: pulumi.Input<string | undefined>;
+        /**
+         * Whether SNMP is enabled
+         */
+        enabled?: pulumi.Input<boolean | undefined>;
+        /**
+         * SNMP engine ID used for SNMPv3
+         */
+        engineId?: pulumi.Input<string | undefined>;
+        /**
+         * Method used to derive the SNMP engine ID. enum: `local`, `useMacAddress`.
+         */
+        engineIdType?: pulumi.Input<string | undefined>;
+        /**
+         * Physical location string advertised through SNMP
+         */
+        location?: pulumi.Input<string | undefined>;
+        /**
+         * System name advertised through SNMP
+         */
+        name?: pulumi.Input<string | undefined>;
+        /**
+         * Management network used for SNMP traffic
+         */
+        network?: pulumi.Input<string | undefined>;
+        /**
+         * SNMP trap group definitions
+         */
+        trapGroups?: pulumi.Input<pulumi.Input<inputs.org.GatewaytemplateSnmpConfigTrapGroup>[] | undefined>;
+        /**
+         * SNMPv2c community configuration entries for this SNMP profile
+         */
+        v2cConfigs?: pulumi.Input<pulumi.Input<inputs.org.GatewaytemplateSnmpConfigV2cConfig>[] | undefined>;
+        /**
+         * SNMPv3 user, VACM, notify, and target configuration
+         */
+        v3Config?: pulumi.Input<inputs.org.GatewaytemplateSnmpConfigV3Config | undefined>;
+        /**
+         * SNMP MIB view definitions
+         */
+        views?: pulumi.Input<pulumi.Input<inputs.org.GatewaytemplateSnmpConfigView>[] | undefined>;
+    }
+
+    export interface GatewaytemplateSnmpConfigClientList {
+        /**
+         * Name of the SNMP client list
+         */
+        clientListName?: pulumi.Input<string | undefined>;
+        /**
+         * SNMP client IP addresses or CIDR ranges allowed by this list
+         */
+        clients?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    }
+
+    export interface GatewaytemplateSnmpConfigTrapGroup {
+        /**
+         * Trap categories included in this SNMP trap group
+         */
+        categories?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * Trap group name for this SNMP trap group
+         */
+        groupName?: pulumi.Input<string | undefined>;
+        /**
+         * Trap target addresses for this SNMP trap group
+         */
+        targets?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * SNMP trap protocol version used by this group. enum: `all`, `v1`, `v2`.
+         */
+        version?: pulumi.Input<string | undefined>;
+    }
+
+    export interface GatewaytemplateSnmpConfigV2cConfig {
+        /**
+         * Access level for the SNMPv2c community
+         */
+        authorization?: pulumi.Input<string | undefined>;
+        /**
+         * SNMP client list name referenced by this community
+         */
+        clientListName?: pulumi.Input<string | undefined>;
+        /**
+         * SNMPv2c community string name
+         */
+        communityName?: pulumi.Input<string | undefined>;
+        /**
+         * SNMP view name that must be defined in the views list
+         */
+        view?: pulumi.Input<string | undefined>;
+    }
+
+    export interface GatewaytemplateSnmpConfigV3Config {
+        /**
+         * SNMPv3 notification definitions used for traps and informs
+         */
+        notifies?: pulumi.Input<pulumi.Input<inputs.org.GatewaytemplateSnmpConfigV3ConfigNotify>[] | undefined>;
+        /**
+         * SNMPv3 notification filter profiles
+         */
+        notifyFilters?: pulumi.Input<pulumi.Input<inputs.org.GatewaytemplateSnmpConfigV3ConfigNotifyFilter>[] | undefined>;
+        /**
+         * SNMPv3 notification target addresses
+         */
+        targetAddresses?: pulumi.Input<pulumi.Input<inputs.org.GatewaytemplateSnmpConfigV3ConfigTargetAddress>[] | undefined>;
+        /**
+         * SNMPv3 target parameter profiles
+         */
+        targetParameters?: pulumi.Input<pulumi.Input<inputs.org.GatewaytemplateSnmpConfigV3ConfigTargetParameter>[] | undefined>;
+        /**
+         * SNMPv3 USM engine configurations
+         */
+        usms?: pulumi.Input<pulumi.Input<inputs.org.GatewaytemplateSnmpConfigV3ConfigUsm>[] | undefined>;
+        /**
+         * SNMPv3 VACM access control configuration
+         */
+        vacm?: pulumi.Input<inputs.org.GatewaytemplateSnmpConfigV3ConfigVacm | undefined>;
+    }
+
+    export interface GatewaytemplateSnmpConfigV3ConfigNotify {
+        /**
+         * Identifier for this SNMPv3 notification definition
+         */
+        name?: pulumi.Input<string | undefined>;
+        /**
+         * Notification tag used to select target addresses
+         */
+        tag?: pulumi.Input<string | undefined>;
+        /**
+         * Delivery mode for this SNMPv3 notification, such as trap or inform
+         */
+        type?: pulumi.Input<string | undefined>;
+    }
+
+    export interface GatewaytemplateSnmpConfigV3ConfigNotifyFilter {
+        /**
+         * CX only. List of SNMP trap group categories included in this filter profile. See https://www.juniper.net/documentation/software/topics/task/configuration/snmp-trap-groups-configuring-junos-nm.html for valid category names.
+         */
+        categories?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * OID filter rules in this notification filter profile
+         */
+        contents?: pulumi.Input<pulumi.Input<inputs.org.GatewaytemplateSnmpConfigV3ConfigNotifyFilterContent>[] | undefined>;
+        /**
+         * Notification filter profile name
+         */
+        profileName?: pulumi.Input<string | undefined>;
+    }
+
+    export interface GatewaytemplateSnmpConfigV3ConfigNotifyFilterContent {
+        /**
+         * Whether the matching OID subtree is included
+         */
+        include?: pulumi.Input<boolean | undefined>;
+        /**
+         * Matched OID subtree for this notification filter rule
+         */
+        oid?: pulumi.Input<string | undefined>;
+    }
+
+    export interface GatewaytemplateSnmpConfigV3ConfigTargetAddress {
+        /**
+         * IP address or hostname of the SNMP target
+         */
+        address?: pulumi.Input<string | undefined>;
+        /**
+         * Mask applied to the SNMP target address
+         */
+        addressMask?: pulumi.Input<string | undefined>;
+        /**
+         * UDP port used by the SNMP target
+         */
+        port?: pulumi.Input<string | undefined>;
+        /**
+         * Set of notification tags for this target address; use spaces between multiple tags
+         */
+        tagList?: pulumi.Input<string | undefined>;
+        /**
+         * Name of the SNMP target address entry
+         */
+        targetAddressName?: pulumi.Input<string | undefined>;
+        /**
+         * Target parameter profile referenced by this target address
+         */
+        targetParameters?: pulumi.Input<string | undefined>;
+    }
+
+    export interface GatewaytemplateSnmpConfigV3ConfigTargetParameter {
+        /**
+         * SNMP message processing model used by this target parameter profile. enum: `v1`, `v2c`, `v3`.
+         */
+        messageProcessingModel?: pulumi.Input<string | undefined>;
+        /**
+         * Target parameter profile name
+         */
+        name?: pulumi.Input<string | undefined>;
+        /**
+         * Notification filter profile referenced by this target parameter profile
+         */
+        notifyFilter?: pulumi.Input<string | undefined>;
+        /**
+         * Required security level for this target parameter profile. enum: `authentication`, `none`, `privacy`.
+         */
+        securityLevel?: pulumi.Input<string | undefined>;
+        /**
+         * Required security model for this target parameter profile. enum: `usm`, `v1`, `v2c`.
+         */
+        securityModel?: pulumi.Input<string | undefined>;
+        /**
+         * USM security name referenced by this target parameter profile
+         */
+        securityName?: pulumi.Input<string | undefined>;
+    }
+
+    export interface GatewaytemplateSnmpConfigV3ConfigUsm {
+        /**
+         * SNMP engine type used for this USM configuration. enum: `localEngine`, `remoteEngine`.
+         */
+        engineType?: pulumi.Input<string | undefined>;
+        /**
+         * Required only if `engineType`==`remoteEngine`
+         */
+        remoteEngineId?: pulumi.Input<string | undefined>;
+        /**
+         * SNMPv3 USM users for this engine
+         */
+        users?: pulumi.Input<pulumi.Input<inputs.org.GatewaytemplateSnmpConfigV3ConfigUsmUser>[] | undefined>;
+    }
+
+    export interface GatewaytemplateSnmpConfigV3ConfigUsmUser {
+        /**
+         * Not required if `authenticationType`==`authentication-none`. Include alphabetic, numeric, and special characters, but it cannot include control characters.
+         */
+        authenticationPassword?: pulumi.Input<string | undefined>;
+        /**
+         * Authentication protocol used by this SNMPv3 USM user. enum: `authentication-md5`, `authentication-none`, `authentication-sha`, `authentication-sha224`, `authentication-sha256`, `authentication-sha384`, `authentication-sha512`.
+         */
+        authenticationType?: pulumi.Input<string | undefined>;
+        /**
+         * Not required if `encryptionType`==`privacy-none`. Include alphabetic, numeric, and special characters, but it cannot include control characters
+         */
+        encryptionPassword?: pulumi.Input<string | undefined>;
+        /**
+         * Privacy protocol used by this SNMPv3 USM user. enum: `privacy-3des`, `privacy-aes128`, `privacy-des`, `privacy-none`.
+         */
+        encryptionType?: pulumi.Input<string | undefined>;
+        /**
+         * Username for the SNMPv3 USM user
+         */
+        name?: pulumi.Input<string | undefined>;
+    }
+
+    export interface GatewaytemplateSnmpConfigV3ConfigVacm {
+        /**
+         * VACM access rules for SNMPv3
+         */
+        accesses?: pulumi.Input<pulumi.Input<inputs.org.GatewaytemplateSnmpConfigV3ConfigVacmAccess>[] | undefined>;
+        /**
+         * VACM security-name to group mappings
+         */
+        securityToGroup?: pulumi.Input<inputs.org.GatewaytemplateSnmpConfigV3ConfigVacmSecurityToGroup | undefined>;
+    }
+
+    export interface GatewaytemplateSnmpConfigV3ConfigVacmAccess {
+        /**
+         * SNMP VACM group name
+         */
+        groupName?: pulumi.Input<string | undefined>;
+        /**
+         * Context prefix rules for this VACM group
+         */
+        prefixLists?: pulumi.Input<pulumi.Input<inputs.org.GatewaytemplateSnmpConfigV3ConfigVacmAccessPrefixList>[] | undefined>;
+    }
+
+    export interface GatewaytemplateSnmpConfigV3ConfigVacmAccessPrefixList {
+        /**
+         * Context prefix for this VACM access rule. Required only if `type`==`contextPrefix`
+         */
+        contextPrefix?: pulumi.Input<string | undefined>;
+        /**
+         * Notify view name referenced by this VACM access rule
+         */
+        notifyView?: pulumi.Input<string | undefined>;
+        /**
+         * Read view name referenced by this VACM access rule
+         */
+        readView?: pulumi.Input<string | undefined>;
+        /**
+         * Required security level for this VACM access rule. enum: `authentication`, `none`, `privacy`.
+         */
+        securityLevel?: pulumi.Input<string | undefined>;
+        /**
+         * Required security model for this VACM access rule. enum: `any`, `usm`, `v1`, `v2c`.
+         */
+        securityModel?: pulumi.Input<string | undefined>;
+        /**
+         * VACM context matching type for this access rule. enum: `contextPrefix`, `defaultContextPrefix`.
+         */
+        type?: pulumi.Input<string | undefined>;
+        /**
+         * Write view name referenced by this VACM access rule
+         */
+        writeView?: pulumi.Input<string | undefined>;
+    }
+
+    export interface GatewaytemplateSnmpConfigV3ConfigVacmSecurityToGroup {
+        /**
+         * VACM security-name to group mapping entries
+         */
+        contents?: pulumi.Input<pulumi.Input<inputs.org.GatewaytemplateSnmpConfigV3ConfigVacmSecurityToGroupContent>[] | undefined>;
+        /**
+         * Required security model for these VACM group mappings. enum: `usm`, `v1`, `v2c`.
+         */
+        securityModel?: pulumi.Input<string | undefined>;
+    }
+
+    export interface GatewaytemplateSnmpConfigV3ConfigVacmSecurityToGroupContent {
+        /**
+         * VACM group name referenced by this mapping
+         */
+        group?: pulumi.Input<string | undefined>;
+        /**
+         * Name of the SNMP security principal mapped to a VACM group
+         */
+        securityName?: pulumi.Input<string | undefined>;
+    }
+
+    export interface GatewaytemplateSnmpConfigView {
+        /**
+         * Whether the root OID is included in this SNMP view
+         */
+        include?: pulumi.Input<boolean | undefined>;
+        /**
+         * Root OID for this SNMP view
+         */
+        oid?: pulumi.Input<string | undefined>;
+        /**
+         * Name of the SNMP MIB view definition
+         */
+        viewName?: pulumi.Input<string | undefined>;
     }
 
     export interface GatewaytemplateTunnelConfigs {
@@ -13599,7 +14282,7 @@ export namespace org {
          */
         exportPolicy?: pulumi.Input<string | undefined>;
         /**
-         * BGP hold time for this neighbor.
+         * BGP hold time for this neighbor. enum: `0`.
          */
         holdTime?: pulumi.Input<number | undefined>;
         /**
@@ -13660,6 +14343,10 @@ export namespace org {
          * Route preference for the IPv4 static route
          */
         preference?: pulumi.Input<number | undefined>;
+        /**
+         * Optional route tag usable by routing policy. AOS-CX supports `1-4294967295`
+         */
+        tag?: pulumi.Input<number | undefined>;
         /**
          * Next-hop IPv4 address or ECMP next-hop IPv4 addresses for the route
          */
@@ -13793,6 +14480,7 @@ export namespace org {
     }
 
     export interface NetworktemplateNetworksMulticast {
+        disablePim?: pulumi.Input<string | undefined>;
         /**
          * Whether to enable IGMP snooping on this VLAN
          */
@@ -13966,6 +14654,10 @@ export namespace org {
          */
         interSwitchLink?: pulumi.Input<boolean | undefined>;
         /**
+         * When `portAuth`==`dot1x`, enabling no-mac-table-binding keeps the authentication session active even after the client MAC ages out of the Ethernet switching table. Default is false
+         */
+        keepSessionForIdleClient?: pulumi.Input<boolean | undefined>;
+        /**
          * Only if `mode`!=`dynamic` and `enableMacAuth`==`true`
          */
         macAuthOnly?: pulumi.Input<boolean | undefined>;
@@ -13981,6 +14673,10 @@ export namespace org {
          * Only if `mode`!=`dynamic` max number of mac addresses, default is 0 for unlimited, otherwise range is 1 to 16383 (upper bound constrained by platform)
          */
         macLimit?: pulumi.Input<string | undefined>;
+        /**
+         * For a bridged-overlay fabric (no PIM/eOISM), flag a port (ESI-LAG or plain trunk) that faces an external PIM router. Every multicast-enabled network carried on the port gets `igmp-snooping <vlan> interface <intf> multicast-router-interface`, so IGMP reports and multicast traffic forward toward that external router
+         */
+        mcastRouterLink?: pulumi.Input<boolean | undefined>;
         /**
          * Switching mode for this port usage. enum: `access`, `dynamic`, `inet`, `trunk`.
          */
@@ -14022,7 +14718,7 @@ export namespace org {
          */
         portNetwork?: pulumi.Input<string | undefined>;
         /**
-         * Only if `mode`!=`dynamic` and `portAuth`=`dot1x` reauthentication interval range between 10 and 65535 (default: 3600)
+         * Only if `mode`!=`dynamic` and `portAuth`=`dot1x` reauthentication interval in seconds, `0` (disables reauthentication) or between 10 and 65535 (default: 3600)
          */
         reauthInterval?: pulumi.Input<string | undefined>;
         /**
@@ -14188,6 +14884,10 @@ export namespace org {
          * Use `network`or `sourceIp`. Which network the RADIUS server resides, if there's static IP for this network, we'd use it as source-ip
          */
         network?: pulumi.Input<string | undefined>;
+        /**
+         * By default, when a hostname is used for RADIUS, the hostname is resolved into an IP when generating configs, and failures to resolve prevent the config from being pushed. Set to `true` to not resolve the RADIUS hostname
+         */
+        noResolveRadiusHostname?: pulumi.Input<boolean | undefined>;
         /**
          * Use `network` or `sourceIp`. Explicit source IP address for RADIUS traffic
          */
@@ -14535,6 +15235,10 @@ export namespace org {
          * enum: `bgp`, `direct`, `evpn`, `ospf`, `static`
          */
         protocols?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * Optional route-tag values to match (1-4294967295), supported on AOS-CX. A route matches when its tag is any value in this list. `extra_routes.tag` remains a scalar integer that sets the tag on a static route
+         */
+        tags?: pulumi.Input<pulumi.Input<number>[] | undefined>;
     }
 
     export interface NetworktemplateSnmpConfig {
@@ -14908,6 +15612,10 @@ export namespace org {
          */
         additionalConfigCmds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
         /**
+         * AOS-CX only. VLAN IDs reserved for routed-only ports/L3 LAGs; set when no range exists or to avoid data-VLAN conflicts. Format `N-M` (empty string means unset) with 2 <= N < M <= 4094 (M <= 4090 for 10000). Inclusive range size limits: at most 256 IDs for 8320, and at most 1280 IDs for 8325/8325H/10000. When unset/invalid, 6200 silently emits `4041-4094`; the `4041-4094` defaults of 8320/8325/8325H and `4019-4090` of 10000 are factory-only
+         */
+        aoscxInternalVlanRange?: pulumi.Input<string | undefined>;
+        /**
          * Port usage to assign to switch ports without any port usage assigned. Default: `default` to preserve default behavior
          */
         defaultPortUsage?: pulumi.Input<string | undefined>;
@@ -15117,6 +15825,10 @@ export namespace org {
          * Whether to suppress alarms when the switch out-of-band management interface is down
          */
         disableOobDownAlarm?: pulumi.Input<boolean | undefined>;
+        /**
+         * Alarm before a switch forwarding table (MAC, routes, next-hops) fills up, instead of silently dropping traffic
+         */
+        enableHwResourceMonitor?: pulumi.Input<boolean | undefined>;
         /**
          * Whether FIPS mode is enabled on the switch
          */
@@ -15406,7 +16118,7 @@ export namespace org {
          */
         antGain?: pulumi.Input<number | undefined>;
         /**
-         * Radio chain mode for the 2.4 GHz radio. enum: `1x1`, `2x2`, `3x3`, `4x4`, `default`.
+         * Radio chain mode for the 2.4 GHz radio. enum: `1x1`, `1x4`, `2x2`, `3x3`, `4x4`, `default`.
          */
         antennaMode?: pulumi.Input<string | undefined>;
         /**
@@ -15449,7 +16161,7 @@ export namespace org {
          */
         antGain?: pulumi.Input<number | undefined>;
         /**
-         * Radio chain mode for the 5 GHz radio. enum: `1x1`, `2x2`, `3x3`, `4x4`, `default`.
+         * Radio chain mode for the 5 GHz radio. enum: `1x1`, `1x4`, `2x2`, `3x3`, `4x4`, `default`.
          */
         antennaMode?: pulumi.Input<string | undefined>;
         /**
@@ -15492,7 +16204,7 @@ export namespace org {
          */
         antGain?: pulumi.Input<number | undefined>;
         /**
-         * Radio chain mode for the 5 GHz radio. enum: `1x1`, `2x2`, `3x3`, `4x4`, `default`.
+         * Radio chain mode for the 5 GHz radio. enum: `1x1`, `1x4`, `2x2`, `3x3`, `4x4`, `default`.
          */
         antennaMode?: pulumi.Input<string | undefined>;
         /**
@@ -15535,7 +16247,7 @@ export namespace org {
          */
         antGain?: pulumi.Input<number | undefined>;
         /**
-         * Radio chain mode for the 6 GHz radio. enum: `1x1`, `2x2`, `3x3`, `4x4`, `default`.
+         * Radio chain mode for the 6 GHz radio. enum: `1x1`, `1x4`, `2x2`, `3x3`, `4x4`, `default`.
          */
         antennaMode?: pulumi.Input<string | undefined>;
         /**
@@ -15617,7 +16329,7 @@ export namespace org {
          */
         antGain?: pulumi.Input<number | undefined>;
         /**
-         * Radio chain mode for the 2.4 GHz radio. enum: `1x1`, `2x2`, `3x3`, `4x4`, `default`.
+         * Radio chain mode for the 2.4 GHz radio. enum: `1x1`, `1x4`, `2x2`, `3x3`, `4x4`, `default`.
          */
         antennaMode?: pulumi.Input<string | undefined>;
         /**
@@ -15660,7 +16372,7 @@ export namespace org {
          */
         antGain?: pulumi.Input<number | undefined>;
         /**
-         * Radio chain mode for the 5 GHz radio. enum: `1x1`, `2x2`, `3x3`, `4x4`, `default`.
+         * Radio chain mode for the 5 GHz radio. enum: `1x1`, `1x4`, `2x2`, `3x3`, `4x4`, `default`.
          */
         antennaMode?: pulumi.Input<string | undefined>;
         /**
@@ -15703,7 +16415,7 @@ export namespace org {
          */
         antGain?: pulumi.Input<number | undefined>;
         /**
-         * Radio chain mode for the 5 GHz radio. enum: `1x1`, `2x2`, `3x3`, `4x4`, `default`.
+         * Radio chain mode for the 5 GHz radio. enum: `1x1`, `1x4`, `2x2`, `3x3`, `4x4`, `default`.
          */
         antennaMode?: pulumi.Input<string | undefined>;
         /**
@@ -15746,7 +16458,7 @@ export namespace org {
          */
         antGain?: pulumi.Input<number | undefined>;
         /**
-         * Radio chain mode for the 6 GHz radio. enum: `1x1`, `2x2`, `3x3`, `4x4`, `default`.
+         * Radio chain mode for the 6 GHz radio. enum: `1x1`, `1x4`, `2x2`, `3x3`, `4x4`, `default`.
          */
         antennaMode?: pulumi.Input<string | undefined>;
         /**
@@ -16652,19 +17364,9 @@ export namespace org {
         maxTxKbps?: pulumi.Input<number | undefined>;
     }
 
-    export interface WebhookRule {
-        /**
-         * Action applied when the rule matches the incoming event. enum: `permit`, `block`.
-         */
-        action?: pulumi.Input<string | undefined>;
-        /**
-         * Optional event payload matching criteria. Property key is the event field name and the value is the list of accepted values
-         */
-        matching?: pulumi.Input<{[key: string]: pulumi.Input<pulumi.Input<string>[]>} | undefined>;
-        /**
-         * Webhook topic this rule applies to
-         */
-        topic: pulumi.Input<string>;
+    export interface WebhookRules {
+        action: pulumi.Input<string>;
+        matching: pulumi.Input<{[key: string]: pulumi.Input<pulumi.Input<string>[]>}>;
     }
 
     export interface WlanAcctServer {
@@ -16795,6 +17497,10 @@ export namespace org {
          * SAE anti-clogging token threshold
          */
         anticlogThreshold?: pulumi.Input<number | undefined>;
+        /**
+         * Whether to disable GTK/GMK group rekey (for broadcast/multicast traffic). Only honored on AP firmware < 0.15
+         */
+        disableGtkRekey?: pulumi.Input<boolean | undefined>;
         /**
          * Whether to trigger EAP reauth when the session ends
          */
@@ -18616,6 +19322,34 @@ export namespace site {
 
     export interface EvpnTopologySwitches {
         /**
+         * Associated device profile identifier for the switch. Use the Assign Org Device Profile endpoint to assign a Device Profile to the switch.
+         */
+        deviceprofileId?: pulumi.Input<string | undefined>;
+        /**
+         * IP addresses used by this switch for EVPN downlinks
+         */
+        downlinkIps?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * Switch MAC addresses connected as downlinks from this topology member
+         */
+        downlinks?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * Switch MAC addresses connected through ESI-LAG from this topology member
+         */
+        esilaglinks?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * Topology identifier number for this EVPN switch member
+         */
+        evpnId?: pulumi.Input<number | undefined>;
+        /**
+         * Switch MAC address used to identify the topology member
+         */
+        mac?: pulumi.Input<string | undefined>;
+        /**
+         * Switch model for this topology member
+         */
+        model?: pulumi.Input<string | undefined>;
+        /**
          * Optionally, for distribution / access / esilag-access, they can be placed into different pods. e.g.
          *   * for CLOS, to group dist / access switches into pods
          *   * for ERB/CRB, to group dist / esilag-access into pods
@@ -18629,6 +19363,30 @@ export namespace site {
          * EVPN topology role for this switch. enum: `access`, `border`, `collapsed-core`, `core`, `distribution`, `esilag-access`, `none`.
          */
         role: pulumi.Input<string>;
+        /**
+         * Routing identifier used by this switch for EVPN routing
+         */
+        routerId?: pulumi.Input<string | undefined>;
+        /**
+         * Associated site for this EVPN topology switch
+         */
+        siteId?: pulumi.Input<string | undefined>;
+        /**
+         * Builder-suggested downlink switch MAC addresses
+         */
+        suggestedDownlinks?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * Builder-suggested ESI-LAG switch MAC addresses
+         */
+        suggestedEsilaglinks?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * Builder-suggested uplink switch MAC addresses
+         */
+        suggestedUplinks?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * Switch MAC addresses connected as uplinks from this topology member
+         */
+        uplinks?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     }
 
     export interface NetworktemplateAclPolicy {
@@ -18768,6 +19526,10 @@ export namespace site {
          */
         preference?: pulumi.Input<number | undefined>;
         /**
+         * Optional route tag usable by routing policy. AOS-CX supports `1-4294967295`
+         */
+        tag?: pulumi.Input<number | undefined>;
+        /**
          * Next-hop IPv4 address or ECMP next-hop IPv4 addresses for the route
          */
         via: pulumi.Input<string>;
@@ -18833,6 +19595,47 @@ export namespace site {
         network?: pulumi.Input<string | undefined>;
     }
 
+    export interface NetworktemplateMnhaConfig {
+        /**
+         * Whether MNHA mode is enabled
+         */
+        enabled?: pulumi.Input<boolean | undefined>;
+        /**
+         * Inter-Chassis Link (ICL) settings between the two MNHA nodes
+         */
+        icl?: pulumi.Input<inputs.site.NetworktemplateMnhaConfigIcl | undefined>;
+        /**
+         * Cluster membership, positional. Index 0 is `node0`, index 1 is `node1`
+         */
+        nodeMacs?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * Redundancy groups (SRGs) overrides, keyed by the redundancy group number. Override-only: by default the primary node derives from the group number (odd > `node0`, even > `node1`, mirroring the chassis cluster RG1-node0/RG2-node1 convention, so active/active is SRG1 on `node0` and SRG2 on `node1`). Only list a group to override the default primary node or to set its shared `probeHost`
+         */
+        redundancyGroups?: pulumi.Input<{[key: string]: pulumi.Input<inputs.site.NetworktemplateMnhaConfigRedundancyGroups>} | undefined>;
+    }
+
+    export interface NetworktemplateMnhaConfigIcl {
+        /**
+         * Whether the ICL is directly wired between the two nodes
+         */
+        backToBack?: pulumi.Input<boolean | undefined>;
+        /**
+         * Whether the ICL is encrypted (IPsec)
+         */
+        encrypted?: pulumi.Input<boolean | undefined>;
+    }
+
+    export interface NetworktemplateMnhaConfigRedundancyGroups {
+        /**
+         * Node that is primary for this redundancy group. enum: `node0`, `node1`.
+         */
+        primaryNode?: pulumi.Input<string | undefined>;
+        /**
+         * SRG activeness-probe destination IP, the same for all nodes. Defaults to the port's gateway. The source IP is automatically the node loopback router-id
+         */
+        probeHost?: pulumi.Input<string | undefined>;
+    }
+
     export interface NetworktemplateNetworks {
         /**
          * Only required for EVPN-VXLAN networks, IPv4 Virtual Gateway
@@ -18869,6 +19672,7 @@ export namespace site {
     }
 
     export interface NetworktemplateNetworksMulticast {
+        disablePim?: pulumi.Input<string | undefined>;
         /**
          * Whether to enable IGMP snooping on this VLAN
          */
@@ -19042,6 +19846,10 @@ export namespace site {
          */
         interSwitchLink?: pulumi.Input<boolean | undefined>;
         /**
+         * When `portAuth`==`dot1x`, enabling no-mac-table-binding keeps the authentication session active even after the client MAC ages out of the Ethernet switching table. Default is false
+         */
+        keepSessionForIdleClient?: pulumi.Input<boolean | undefined>;
+        /**
          * Only if `mode`!=`dynamic` and `enableMacAuth`==`true`
          */
         macAuthOnly?: pulumi.Input<boolean | undefined>;
@@ -19057,6 +19865,10 @@ export namespace site {
          * Only if `mode`!=`dynamic` max number of mac addresses, default is 0 for unlimited, otherwise range is 1 to 16383 (upper bound constrained by platform)
          */
         macLimit?: pulumi.Input<string | undefined>;
+        /**
+         * For a bridged-overlay fabric (no PIM/eOISM), flag a port (ESI-LAG or plain trunk) that faces an external PIM router. Every multicast-enabled network carried on the port gets `igmp-snooping <vlan> interface <intf> multicast-router-interface`, so IGMP reports and multicast traffic forward toward that external router
+         */
+        mcastRouterLink?: pulumi.Input<boolean | undefined>;
         /**
          * Switching mode for this port usage. enum: `access`, `dynamic`, `inet`, `trunk`.
          */
@@ -19098,7 +19910,7 @@ export namespace site {
          */
         portNetwork?: pulumi.Input<string | undefined>;
         /**
-         * Only if `mode`!=`dynamic` and `portAuth`=`dot1x` reauthentication interval range between 10 and 65535 (default: 3600)
+         * Only if `mode`!=`dynamic` and `portAuth`=`dot1x` reauthentication interval in seconds, `0` (disables reauthentication) or between 10 and 65535 (default: 3600)
          */
         reauthInterval?: pulumi.Input<string | undefined>;
         /**
@@ -19264,6 +20076,10 @@ export namespace site {
          * Use `network`or `sourceIp`. Which network the RADIUS server resides, if there's static IP for this network, we'd use it as source-ip
          */
         network?: pulumi.Input<string | undefined>;
+        /**
+         * By default, when a hostname is used for RADIUS, the hostname is resolved into an IP when generating configs, and failures to resolve prevent the config from being pushed. Set to `true` to not resolve the RADIUS hostname
+         */
+        noResolveRadiusHostname?: pulumi.Input<boolean | undefined>;
         /**
          * Use `network` or `sourceIp`. Explicit source IP address for RADIUS traffic
          */
@@ -19611,6 +20427,10 @@ export namespace site {
          * enum: `bgp`, `direct`, `evpn`, `ospf`, `static`
          */
         protocols?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * Optional route-tag values to match (1-4294967295), supported on AOS-CX. A route matches when its tag is any value in this list. `extra_routes.tag` remains a scalar integer that sets the tag on a static route
+         */
+        tags?: pulumi.Input<pulumi.Input<number>[] | undefined>;
     }
 
     export interface NetworktemplateSnmpConfig {
@@ -19984,6 +20804,10 @@ export namespace site {
          */
         additionalConfigCmds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
         /**
+         * AOS-CX only. VLAN IDs reserved for routed-only ports/L3 LAGs; set when no range exists or to avoid data-VLAN conflicts. Format `N-M` (empty string means unset) with 2 <= N < M <= 4094 (M <= 4090 for 10000). Inclusive range size limits: at most 256 IDs for 8320, and at most 1280 IDs for 8325/8325H/10000. When unset/invalid, 6200 silently emits `4041-4094`; the `4041-4094` defaults of 8320/8325/8325H and `4019-4090` of 10000 are factory-only
+         */
+        aoscxInternalVlanRange?: pulumi.Input<string | undefined>;
+        /**
          * Port usage to assign to switch ports without any port usage assigned. Default: `default` to preserve default behavior
          */
         defaultPortUsage?: pulumi.Input<string | undefined>;
@@ -20193,6 +21017,10 @@ export namespace site {
          * Whether to suppress alarms when the switch out-of-band management interface is down
          */
         disableOobDownAlarm?: pulumi.Input<boolean | undefined>;
+        /**
+         * Alarm before a switch forwarding table (MAC, routes, next-hops) fills up, instead of silently dropping traffic
+         */
+        enableHwResourceMonitor?: pulumi.Input<boolean | undefined>;
         /**
          * Whether FIPS mode is enabled on the switch
          */
@@ -21142,6 +21970,47 @@ export namespace site {
         switchPortStuck?: pulumi.Input<boolean | undefined>;
     }
 
+    export interface SettingMnhaConfig {
+        /**
+         * Whether MNHA mode is enabled
+         */
+        enabled?: pulumi.Input<boolean | undefined>;
+        /**
+         * Inter-Chassis Link (ICL) settings between the two MNHA nodes
+         */
+        icl?: pulumi.Input<inputs.site.SettingMnhaConfigIcl | undefined>;
+        /**
+         * Cluster membership, positional. Index 0 is `node0`, index 1 is `node1`
+         */
+        nodeMacs?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * Redundancy groups (SRGs) overrides, keyed by the redundancy group number. Override-only: by default the primary node derives from the group number (odd > `node0`, even > `node1`, mirroring the chassis cluster RG1-node0/RG2-node1 convention, so active/active is SRG1 on `node0` and SRG2 on `node1`). Only list a group to override the default primary node or to set its shared `probeHost`
+         */
+        redundancyGroups?: pulumi.Input<{[key: string]: pulumi.Input<inputs.site.SettingMnhaConfigRedundancyGroups>} | undefined>;
+    }
+
+    export interface SettingMnhaConfigIcl {
+        /**
+         * Whether the ICL is directly wired between the two nodes
+         */
+        backToBack?: pulumi.Input<boolean | undefined>;
+        /**
+         * Whether the ICL is encrypted (IPsec)
+         */
+        encrypted?: pulumi.Input<boolean | undefined>;
+    }
+
+    export interface SettingMnhaConfigRedundancyGroups {
+        /**
+         * Node that is primary for this redundancy group. enum: `node0`, `node1`.
+         */
+        primaryNode?: pulumi.Input<string | undefined>;
+        /**
+         * SRG activeness-probe destination IP, the same for all nodes. Defaults to the port's gateway. The source IP is automatically the node loopback router-id
+         */
+        probeHost?: pulumi.Input<string | undefined>;
+    }
+
     export interface SettingMxedgeMgmt {
         /**
          * Whether the Mist Edge automatically reverts configuration changes if connectivity is lost
@@ -21953,19 +22822,9 @@ export namespace site {
         threshold?: pulumi.Input<number | undefined>;
     }
 
-    export interface WebhookRule {
-        /**
-         * Action applied when the rule matches the incoming event. enum: `permit`, `block`.
-         */
-        action?: pulumi.Input<string | undefined>;
-        /**
-         * Optional event payload matching criteria. Property key is the event field name and the value is the list of accepted values
-         */
-        matching?: pulumi.Input<{[key: string]: pulumi.Input<pulumi.Input<string>[]>} | undefined>;
-        /**
-         * Webhook topic this rule applies to
-         */
-        topic: pulumi.Input<string>;
+    export interface WebhookRules {
+        action: pulumi.Input<string>;
+        matching: pulumi.Input<{[key: string]: pulumi.Input<pulumi.Input<string>[]>}>;
     }
 
     export interface WlanAcctServer {
@@ -22096,6 +22955,10 @@ export namespace site {
          * SAE anti-clogging token threshold
          */
         anticlogThreshold?: pulumi.Input<number | undefined>;
+        /**
+         * Whether to disable GTK/GMK group rekey (for broadcast/multicast traffic). Only honored on AP firmware < 0.15
+         */
+        disableGtkRekey?: pulumi.Input<boolean | undefined>;
         /**
          * Whether to trigger EAP reauth when the session ends
          */

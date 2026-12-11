@@ -31,6 +31,9 @@ __all__ = [
     'NetworktemplateExtraRoutes',
     'NetworktemplateExtraRoutesNextQualified',
     'NetworktemplateMistNac',
+    'NetworktemplateMnhaConfig',
+    'NetworktemplateMnhaConfigIcl',
+    'NetworktemplateMnhaConfigRedundancyGroups',
     'NetworktemplateNetworks',
     'NetworktemplateNetworksMulticast',
     'NetworktemplateOspfAreas',
@@ -124,6 +127,9 @@ __all__ = [
     'SettingLed',
     'SettingMarvis',
     'SettingMarvisAutoOperations',
+    'SettingMnhaConfig',
+    'SettingMnhaConfigIcl',
+    'SettingMnhaConfigRedundancyGroups',
     'SettingMxedgeMgmt',
     'SettingMxtunnel',
     'SettingMxtunnelAdditionalMxtunnels',
@@ -167,7 +173,7 @@ __all__ = [
     'SettingWifi',
     'SettingWiredVna',
     'SettingZoneOccupancyAlert',
-    'WebhookRule',
+    'WebhookRules',
     'WlanAcctServer',
     'WlanAirwatch',
     'WlanAppLimit',
@@ -565,22 +571,105 @@ class EvpnTopologyEvpnOptionsVsInstances(dict):
 
 @pulumi.output_type
 class EvpnTopologySwitches(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "deviceprofileId":
+            suggest = "deviceprofile_id"
+        elif key == "downlinkIps":
+            suggest = "downlink_ips"
+        elif key == "evpnId":
+            suggest = "evpn_id"
+        elif key == "routerId":
+            suggest = "router_id"
+        elif key == "siteId":
+            suggest = "site_id"
+        elif key == "suggestedDownlinks":
+            suggest = "suggested_downlinks"
+        elif key == "suggestedEsilaglinks":
+            suggest = "suggested_esilaglinks"
+        elif key == "suggestedUplinks":
+            suggest = "suggested_uplinks"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in EvpnTopologySwitches. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        EvpnTopologySwitches.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        EvpnTopologySwitches.__key_warning(key)
+        return super().get(key, default)
+
     def __init__(__self__, *,
                  role: _builtins.str,
+                 deviceprofile_id: Optional[_builtins.str] = None,
+                 downlink_ips: Optional[Sequence[_builtins.str]] = None,
+                 downlinks: Optional[Sequence[_builtins.str]] = None,
+                 esilaglinks: Optional[Sequence[_builtins.str]] = None,
+                 evpn_id: Optional[_builtins.int] = None,
+                 mac: Optional[_builtins.str] = None,
+                 model: Optional[_builtins.str] = None,
                  pod: Optional[_builtins.int] = None,
-                 pods: Optional[Sequence[_builtins.int]] = None):
+                 pods: Optional[Sequence[_builtins.int]] = None,
+                 router_id: Optional[_builtins.str] = None,
+                 site_id: Optional[_builtins.str] = None,
+                 suggested_downlinks: Optional[Sequence[_builtins.str]] = None,
+                 suggested_esilaglinks: Optional[Sequence[_builtins.str]] = None,
+                 suggested_uplinks: Optional[Sequence[_builtins.str]] = None,
+                 uplinks: Optional[Sequence[_builtins.str]] = None):
         """
         :param _builtins.str role: EVPN topology role for this switch. enum: `access`, `border`, `collapsed-core`, `core`, `distribution`, `esilag-access`, `none`.
+        :param _builtins.str deviceprofile_id: Associated device profile identifier for the switch. Use the Assign Org Device Profile endpoint to assign a Device Profile to the switch.
+        :param Sequence[_builtins.str] downlink_ips: IP addresses used by this switch for EVPN downlinks
+        :param Sequence[_builtins.str] downlinks: Switch MAC addresses connected as downlinks from this topology member
+        :param Sequence[_builtins.str] esilaglinks: Switch MAC addresses connected through ESI-LAG from this topology member
+        :param _builtins.int evpn_id: Topology identifier number for this EVPN switch member
+        :param _builtins.str mac: Switch MAC address used to identify the topology member
+        :param _builtins.str model: Switch model for this topology member
         :param _builtins.int pod: Optionally, for distribution / access / esilag-access, they can be placed into different pods. e.g.
                  * for CLOS, to group dist / access switches into pods
                  * for ERB/CRB, to group dist / esilag-access into pods
         :param Sequence[_builtins.int] pods: List of pod numbers this switch participates in
+        :param _builtins.str router_id: Routing identifier used by this switch for EVPN routing
+        :param _builtins.str site_id: Associated site for this EVPN topology switch
+        :param Sequence[_builtins.str] suggested_downlinks: Builder-suggested downlink switch MAC addresses
+        :param Sequence[_builtins.str] suggested_esilaglinks: Builder-suggested ESI-LAG switch MAC addresses
+        :param Sequence[_builtins.str] suggested_uplinks: Builder-suggested uplink switch MAC addresses
+        :param Sequence[_builtins.str] uplinks: Switch MAC addresses connected as uplinks from this topology member
         """
         pulumi.set(__self__, "role", role)
+        if deviceprofile_id is not None:
+            pulumi.set(__self__, "deviceprofile_id", deviceprofile_id)
+        if downlink_ips is not None:
+            pulumi.set(__self__, "downlink_ips", downlink_ips)
+        if downlinks is not None:
+            pulumi.set(__self__, "downlinks", downlinks)
+        if esilaglinks is not None:
+            pulumi.set(__self__, "esilaglinks", esilaglinks)
+        if evpn_id is not None:
+            pulumi.set(__self__, "evpn_id", evpn_id)
+        if mac is not None:
+            pulumi.set(__self__, "mac", mac)
+        if model is not None:
+            pulumi.set(__self__, "model", model)
         if pod is not None:
             pulumi.set(__self__, "pod", pod)
         if pods is not None:
             pulumi.set(__self__, "pods", pods)
+        if router_id is not None:
+            pulumi.set(__self__, "router_id", router_id)
+        if site_id is not None:
+            pulumi.set(__self__, "site_id", site_id)
+        if suggested_downlinks is not None:
+            pulumi.set(__self__, "suggested_downlinks", suggested_downlinks)
+        if suggested_esilaglinks is not None:
+            pulumi.set(__self__, "suggested_esilaglinks", suggested_esilaglinks)
+        if suggested_uplinks is not None:
+            pulumi.set(__self__, "suggested_uplinks", suggested_uplinks)
+        if uplinks is not None:
+            pulumi.set(__self__, "uplinks", uplinks)
 
     @_builtins.property
     @pulumi.getter
@@ -589,6 +678,62 @@ class EvpnTopologySwitches(dict):
         EVPN topology role for this switch. enum: `access`, `border`, `collapsed-core`, `core`, `distribution`, `esilag-access`, `none`.
         """
         return pulumi.get(self, "role")
+
+    @_builtins.property
+    @pulumi.getter(name="deviceprofileId")
+    def deviceprofile_id(self) -> Optional[_builtins.str]:
+        """
+        Associated device profile identifier for the switch. Use the Assign Org Device Profile endpoint to assign a Device Profile to the switch.
+        """
+        return pulumi.get(self, "deviceprofile_id")
+
+    @_builtins.property
+    @pulumi.getter(name="downlinkIps")
+    def downlink_ips(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        IP addresses used by this switch for EVPN downlinks
+        """
+        return pulumi.get(self, "downlink_ips")
+
+    @_builtins.property
+    @pulumi.getter
+    def downlinks(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Switch MAC addresses connected as downlinks from this topology member
+        """
+        return pulumi.get(self, "downlinks")
+
+    @_builtins.property
+    @pulumi.getter
+    def esilaglinks(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Switch MAC addresses connected through ESI-LAG from this topology member
+        """
+        return pulumi.get(self, "esilaglinks")
+
+    @_builtins.property
+    @pulumi.getter(name="evpnId")
+    def evpn_id(self) -> Optional[_builtins.int]:
+        """
+        Topology identifier number for this EVPN switch member
+        """
+        return pulumi.get(self, "evpn_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def mac(self) -> Optional[_builtins.str]:
+        """
+        Switch MAC address used to identify the topology member
+        """
+        return pulumi.get(self, "mac")
+
+    @_builtins.property
+    @pulumi.getter
+    def model(self) -> Optional[_builtins.str]:
+        """
+        Switch model for this topology member
+        """
+        return pulumi.get(self, "model")
 
     @_builtins.property
     @pulumi.getter
@@ -607,6 +752,54 @@ class EvpnTopologySwitches(dict):
         List of pod numbers this switch participates in
         """
         return pulumi.get(self, "pods")
+
+    @_builtins.property
+    @pulumi.getter(name="routerId")
+    def router_id(self) -> Optional[_builtins.str]:
+        """
+        Routing identifier used by this switch for EVPN routing
+        """
+        return pulumi.get(self, "router_id")
+
+    @_builtins.property
+    @pulumi.getter(name="siteId")
+    def site_id(self) -> Optional[_builtins.str]:
+        """
+        Associated site for this EVPN topology switch
+        """
+        return pulumi.get(self, "site_id")
+
+    @_builtins.property
+    @pulumi.getter(name="suggestedDownlinks")
+    def suggested_downlinks(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Builder-suggested downlink switch MAC addresses
+        """
+        return pulumi.get(self, "suggested_downlinks")
+
+    @_builtins.property
+    @pulumi.getter(name="suggestedEsilaglinks")
+    def suggested_esilaglinks(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Builder-suggested ESI-LAG switch MAC addresses
+        """
+        return pulumi.get(self, "suggested_esilaglinks")
+
+    @_builtins.property
+    @pulumi.getter(name="suggestedUplinks")
+    def suggested_uplinks(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Builder-suggested uplink switch MAC addresses
+        """
+        return pulumi.get(self, "suggested_uplinks")
+
+    @_builtins.property
+    @pulumi.getter
+    def uplinks(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Switch MAC addresses connected as uplinks from this topology member
+        """
+        return pulumi.get(self, "uplinks")
 
 
 @pulumi.output_type
@@ -1180,7 +1373,8 @@ class NetworktemplateExtraRoutes(dict):
                  metric: Optional[_builtins.int] = None,
                  next_qualified: Optional[Mapping[str, 'outputs.NetworktemplateExtraRoutesNextQualified']] = None,
                  no_resolve: Optional[_builtins.bool] = None,
-                 preference: Optional[_builtins.int] = None):
+                 preference: Optional[_builtins.int] = None,
+                 tag: Optional[_builtins.int] = None):
         """
         :param _builtins.str via: Next-hop IPv4 address or ECMP next-hop IPv4 addresses for the route
         :param _builtins.bool discard: Whether to install a discard route; this takes precedence over next-hop settings
@@ -1188,6 +1382,7 @@ class NetworktemplateExtraRoutes(dict):
         :param Mapping[str, 'NetworktemplateExtraRoutesNextQualifiedArgs'] next_qualified: Qualified next-hop settings keyed by IPv4 next-hop address
         :param _builtins.bool no_resolve: Whether to prevent recursive next-hop resolution for the IPv4 static route
         :param _builtins.int preference: Route preference for the IPv4 static route
+        :param _builtins.int tag: Optional route tag usable by routing policy. AOS-CX supports `1-4294967295`
         """
         pulumi.set(__self__, "via", via)
         if discard is not None:
@@ -1200,6 +1395,8 @@ class NetworktemplateExtraRoutes(dict):
             pulumi.set(__self__, "no_resolve", no_resolve)
         if preference is not None:
             pulumi.set(__self__, "preference", preference)
+        if tag is not None:
+            pulumi.set(__self__, "tag", tag)
 
     @_builtins.property
     @pulumi.getter
@@ -1248,6 +1445,14 @@ class NetworktemplateExtraRoutes(dict):
         Route preference for the IPv4 static route
         """
         return pulumi.get(self, "preference")
+
+    @_builtins.property
+    @pulumi.getter
+    def tag(self) -> Optional[_builtins.int]:
+        """
+        Optional route tag usable by routing policy. AOS-CX supports `1-4294967295`
+        """
+        return pulumi.get(self, "tag")
 
 
 @pulumi.output_type
@@ -1310,6 +1515,178 @@ class NetworktemplateMistNac(dict):
         Switch network used for Mist NAC RadSec connectivity
         """
         return pulumi.get(self, "network")
+
+
+@pulumi.output_type
+class NetworktemplateMnhaConfig(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "nodeMacs":
+            suggest = "node_macs"
+        elif key == "redundancyGroups":
+            suggest = "redundancy_groups"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in NetworktemplateMnhaConfig. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        NetworktemplateMnhaConfig.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        NetworktemplateMnhaConfig.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 enabled: Optional[_builtins.bool] = None,
+                 icl: Optional['outputs.NetworktemplateMnhaConfigIcl'] = None,
+                 node_macs: Optional[Sequence[_builtins.str]] = None,
+                 redundancy_groups: Optional[Mapping[str, 'outputs.NetworktemplateMnhaConfigRedundancyGroups']] = None):
+        """
+        :param _builtins.bool enabled: Whether MNHA mode is enabled
+        :param 'NetworktemplateMnhaConfigIclArgs' icl: Inter-Chassis Link (ICL) settings between the two MNHA nodes
+        :param Sequence[_builtins.str] node_macs: Cluster membership, positional. Index 0 is `node0`, index 1 is `node1`
+        :param Mapping[str, 'NetworktemplateMnhaConfigRedundancyGroupsArgs'] redundancy_groups: Redundancy groups (SRGs) overrides, keyed by the redundancy group number. Override-only: by default the primary node derives from the group number (odd > `node0`, even > `node1`, mirroring the chassis cluster RG1-node0/RG2-node1 convention, so active/active is SRG1 on `node0` and SRG2 on `node1`). Only list a group to override the default primary node or to set its shared `probe_host`
+        """
+        if enabled is not None:
+            pulumi.set(__self__, "enabled", enabled)
+        if icl is not None:
+            pulumi.set(__self__, "icl", icl)
+        if node_macs is not None:
+            pulumi.set(__self__, "node_macs", node_macs)
+        if redundancy_groups is not None:
+            pulumi.set(__self__, "redundancy_groups", redundancy_groups)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> Optional[_builtins.bool]:
+        """
+        Whether MNHA mode is enabled
+        """
+        return pulumi.get(self, "enabled")
+
+    @_builtins.property
+    @pulumi.getter
+    def icl(self) -> Optional['outputs.NetworktemplateMnhaConfigIcl']:
+        """
+        Inter-Chassis Link (ICL) settings between the two MNHA nodes
+        """
+        return pulumi.get(self, "icl")
+
+    @_builtins.property
+    @pulumi.getter(name="nodeMacs")
+    def node_macs(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Cluster membership, positional. Index 0 is `node0`, index 1 is `node1`
+        """
+        return pulumi.get(self, "node_macs")
+
+    @_builtins.property
+    @pulumi.getter(name="redundancyGroups")
+    def redundancy_groups(self) -> Optional[Mapping[str, 'outputs.NetworktemplateMnhaConfigRedundancyGroups']]:
+        """
+        Redundancy groups (SRGs) overrides, keyed by the redundancy group number. Override-only: by default the primary node derives from the group number (odd > `node0`, even > `node1`, mirroring the chassis cluster RG1-node0/RG2-node1 convention, so active/active is SRG1 on `node0` and SRG2 on `node1`). Only list a group to override the default primary node or to set its shared `probe_host`
+        """
+        return pulumi.get(self, "redundancy_groups")
+
+
+@pulumi.output_type
+class NetworktemplateMnhaConfigIcl(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "backToBack":
+            suggest = "back_to_back"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in NetworktemplateMnhaConfigIcl. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        NetworktemplateMnhaConfigIcl.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        NetworktemplateMnhaConfigIcl.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 back_to_back: Optional[_builtins.bool] = None,
+                 encrypted: Optional[_builtins.bool] = None):
+        """
+        :param _builtins.bool back_to_back: Whether the ICL is directly wired between the two nodes
+        :param _builtins.bool encrypted: Whether the ICL is encrypted (IPsec)
+        """
+        if back_to_back is not None:
+            pulumi.set(__self__, "back_to_back", back_to_back)
+        if encrypted is not None:
+            pulumi.set(__self__, "encrypted", encrypted)
+
+    @_builtins.property
+    @pulumi.getter(name="backToBack")
+    def back_to_back(self) -> Optional[_builtins.bool]:
+        """
+        Whether the ICL is directly wired between the two nodes
+        """
+        return pulumi.get(self, "back_to_back")
+
+    @_builtins.property
+    @pulumi.getter
+    def encrypted(self) -> Optional[_builtins.bool]:
+        """
+        Whether the ICL is encrypted (IPsec)
+        """
+        return pulumi.get(self, "encrypted")
+
+
+@pulumi.output_type
+class NetworktemplateMnhaConfigRedundancyGroups(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "primaryNode":
+            suggest = "primary_node"
+        elif key == "probeHost":
+            suggest = "probe_host"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in NetworktemplateMnhaConfigRedundancyGroups. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        NetworktemplateMnhaConfigRedundancyGroups.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        NetworktemplateMnhaConfigRedundancyGroups.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 primary_node: Optional[_builtins.str] = None,
+                 probe_host: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str primary_node: Node that is primary for this redundancy group. enum: `node0`, `node1`.
+        :param _builtins.str probe_host: SRG activeness-probe destination IP, the same for all nodes. Defaults to the port's gateway. The source IP is automatically the node loopback router-id
+        """
+        if primary_node is not None:
+            pulumi.set(__self__, "primary_node", primary_node)
+        if probe_host is not None:
+            pulumi.set(__self__, "probe_host", probe_host)
+
+    @_builtins.property
+    @pulumi.getter(name="primaryNode")
+    def primary_node(self) -> Optional[_builtins.str]:
+        """
+        Node that is primary for this redundancy group. enum: `node0`, `node1`.
+        """
+        return pulumi.get(self, "primary_node")
+
+    @_builtins.property
+    @pulumi.getter(name="probeHost")
+    def probe_host(self) -> Optional[_builtins.str]:
+        """
+        SRG activeness-probe destination IP, the same for all nodes. Defaults to the port's gateway. The source IP is automatically the node loopback router-id
+        """
+        return pulumi.get(self, "probe_host")
 
 
 @pulumi.output_type
@@ -1438,7 +1815,9 @@ class NetworktemplateNetworksMulticast(dict):
     @staticmethod
     def __key_warning(key: str):
         suggest = None
-        if key == "igmpVersion":
+        if key == "disablePim":
+            suggest = "disable_pim"
+        elif key == "igmpVersion":
             suggest = "igmp_version"
 
         if suggest:
@@ -1453,16 +1832,24 @@ class NetworktemplateNetworksMulticast(dict):
         return super().get(key, default)
 
     def __init__(__self__, *,
+                 disable_pim: Optional[_builtins.str] = None,
                  enabled: Optional[_builtins.bool] = None,
                  igmp_version: Optional[_builtins.str] = None):
         """
         :param _builtins.bool enabled: Whether to enable IGMP snooping on this VLAN
         :param _builtins.str igmp_version: IGMP version. '2' (default, ASM/IGMPv2) / '3' (SSM/IGMPv3)
         """
+        if disable_pim is not None:
+            pulumi.set(__self__, "disable_pim", disable_pim)
         if enabled is not None:
             pulumi.set(__self__, "enabled", enabled)
         if igmp_version is not None:
             pulumi.set(__self__, "igmp_version", igmp_version)
+
+    @_builtins.property
+    @pulumi.getter(name="disablePim")
+    def disable_pim(self) -> Optional[_builtins.str]:
+        return pulumi.get(self, "disable_pim")
 
     @_builtins.property
     @pulumi.getter
@@ -1865,6 +2252,8 @@ class NetworktemplatePortUsages(dict):
             suggest = "inter_isolation_network_link"
         elif key == "interSwitchLink":
             suggest = "inter_switch_link"
+        elif key == "keepSessionForIdleClient":
+            suggest = "keep_session_for_idle_client"
         elif key == "macAuthOnly":
             suggest = "mac_auth_only"
         elif key == "macAuthPreferred":
@@ -1873,6 +2262,8 @@ class NetworktemplatePortUsages(dict):
             suggest = "mac_auth_protocol"
         elif key == "macLimit":
             suggest = "mac_limit"
+        elif key == "mcastRouterLink":
+            suggest = "mcast_router_link"
         elif key == "noLocalPortConfig":
             suggest = "no_local_port_config"
         elif key == "persistMac":
@@ -1945,10 +2336,12 @@ class NetworktemplatePortUsages(dict):
                  guest_network: Optional[_builtins.str] = None,
                  inter_isolation_network_link: Optional[_builtins.bool] = None,
                  inter_switch_link: Optional[_builtins.bool] = None,
+                 keep_session_for_idle_client: Optional[_builtins.bool] = None,
                  mac_auth_only: Optional[_builtins.bool] = None,
                  mac_auth_preferred: Optional[_builtins.bool] = None,
                  mac_auth_protocol: Optional[_builtins.str] = None,
                  mac_limit: Optional[_builtins.str] = None,
+                 mcast_router_link: Optional[_builtins.bool] = None,
                  mode: Optional[_builtins.str] = None,
                  mtu: Optional[_builtins.str] = None,
                  networks: Optional[Sequence[_builtins.str]] = None,
@@ -1993,10 +2386,12 @@ class NetworktemplatePortUsages(dict):
         :param _builtins.str guest_network: Only if `mode`!=`dynamic` and `port_auth`==`dot1x`. Which network to put the device into if the device cannot do dot1x. default is null (i.e. not allowed)
         :param _builtins.bool inter_isolation_network_link: Only if `mode`!=`dynamic`. `inter_isolation_network_link` is used together with `isolation` under networks, signaling that this port connects to isolated networks
         :param _builtins.bool inter_switch_link: Only if `mode`!=`dynamic`. `inter_switch_link` is used together with `isolation` under networks. NOTE: `inter_switch_link` works only between Juniper devices. This has to be applied to both ports connected together
+        :param _builtins.bool keep_session_for_idle_client: When `port_auth`==`dot1x`, enabling no-mac-table-binding keeps the authentication session active even after the client MAC ages out of the Ethernet switching table. Default is false
         :param _builtins.bool mac_auth_only: Only if `mode`!=`dynamic` and `enable_mac_auth`==`true`
         :param _builtins.bool mac_auth_preferred: Only if `mode`!=`dynamic` + `enable_mac_auth`==`true` + `mac_auth_only`==`false`, dot1x will be given priority then mac_auth. Enable this to prefer mac_auth over dot1x.
         :param _builtins.str mac_auth_protocol: Only if `mode`!=`dynamic` and `enable_mac_auth`==`true`. Select `pap`, `eap-peap`, or `eap-md5`. When Mist NAC is enabled, this is forced to `pap`, unless `mist_nac.enable_eap_md5_for_mab` is enabled; then `eap-md5` is kept and the port performs MAB (mac-radius) while sending EAP-MD5. enum: `eap-md5`, `eap-peap`, `pap`.
         :param _builtins.str mac_limit: Only if `mode`!=`dynamic` max number of mac addresses, default is 0 for unlimited, otherwise range is 1 to 16383 (upper bound constrained by platform)
+        :param _builtins.bool mcast_router_link: For a bridged-overlay fabric (no PIM/eOISM), flag a port (ESI-LAG or plain trunk) that faces an external PIM router. Every multicast-enabled network carried on the port gets `igmp-snooping <vlan> interface <intf> multicast-router-interface`, so IGMP reports and multicast traffic forward toward that external router
         :param _builtins.str mode: Switching mode for this port usage. enum: `access`, `dynamic`, `inet`, `trunk`.
         :param _builtins.str mtu: Only if `mode`!=`dynamic` media maximum transmission unit (MTU) is the largest data unit that can be forwarded without fragmentation. Value between 256 and 9216, default value is 1514.
         :param Sequence[_builtins.str] networks: Only if `mode`==`trunk`. Network or VLAN names to trunk
@@ -2007,7 +2402,7 @@ class NetworktemplatePortUsages(dict):
         :param _builtins.str poe_priority: Only if `mode`!=`dynamic`. PoE priority for ports using this port usage. enum: `low`, `high`.
         :param _builtins.str port_auth: Only if `mode`!=`dynamic`. 802.1X authentication mode for this port usage. enum: `dot1x`.
         :param _builtins.str port_network: Only if `mode`!=`dynamic`. Native network/vlan for untagged traffic
-        :param _builtins.str reauth_interval: Only if `mode`!=`dynamic` and `port_auth`=`dot1x` reauthentication interval range between 10 and 65535 (default: 3600)
+        :param _builtins.str reauth_interval: Only if `mode`!=`dynamic` and `port_auth`=`dot1x` reauthentication interval in seconds, `0` (disables reauthentication) or between 10 and 65535 (default: 3600)
         :param _builtins.str reset_default_when: Only if `mode`==`dynamic`. Condition that resets a dynamic port to the default port usage. enum: `link_down`, `none`.
         :param Sequence['NetworktemplatePortUsagesRuleArgs'] rules: Only if `mode`==`dynamic`. Dynamic matching rules that select the port usage to apply
         :param _builtins.str server_fail_network: Only if `mode`!=`dynamic` and `port_auth`==`dot1x`. Sets server fail fallback vlan
@@ -2058,6 +2453,8 @@ class NetworktemplatePortUsages(dict):
             pulumi.set(__self__, "inter_isolation_network_link", inter_isolation_network_link)
         if inter_switch_link is not None:
             pulumi.set(__self__, "inter_switch_link", inter_switch_link)
+        if keep_session_for_idle_client is not None:
+            pulumi.set(__self__, "keep_session_for_idle_client", keep_session_for_idle_client)
         if mac_auth_only is not None:
             pulumi.set(__self__, "mac_auth_only", mac_auth_only)
         if mac_auth_preferred is not None:
@@ -2066,6 +2463,8 @@ class NetworktemplatePortUsages(dict):
             pulumi.set(__self__, "mac_auth_protocol", mac_auth_protocol)
         if mac_limit is not None:
             pulumi.set(__self__, "mac_limit", mac_limit)
+        if mcast_router_link is not None:
+            pulumi.set(__self__, "mcast_router_link", mcast_router_link)
         if mode is not None:
             pulumi.set(__self__, "mode", mode)
         if mtu is not None:
@@ -2256,6 +2655,14 @@ class NetworktemplatePortUsages(dict):
         return pulumi.get(self, "inter_switch_link")
 
     @_builtins.property
+    @pulumi.getter(name="keepSessionForIdleClient")
+    def keep_session_for_idle_client(self) -> Optional[_builtins.bool]:
+        """
+        When `port_auth`==`dot1x`, enabling no-mac-table-binding keeps the authentication session active even after the client MAC ages out of the Ethernet switching table. Default is false
+        """
+        return pulumi.get(self, "keep_session_for_idle_client")
+
+    @_builtins.property
     @pulumi.getter(name="macAuthOnly")
     def mac_auth_only(self) -> Optional[_builtins.bool]:
         """
@@ -2286,6 +2693,14 @@ class NetworktemplatePortUsages(dict):
         Only if `mode`!=`dynamic` max number of mac addresses, default is 0 for unlimited, otherwise range is 1 to 16383 (upper bound constrained by platform)
         """
         return pulumi.get(self, "mac_limit")
+
+    @_builtins.property
+    @pulumi.getter(name="mcastRouterLink")
+    def mcast_router_link(self) -> Optional[_builtins.bool]:
+        """
+        For a bridged-overlay fabric (no PIM/eOISM), flag a port (ESI-LAG or plain trunk) that faces an external PIM router. Every multicast-enabled network carried on the port gets `igmp-snooping <vlan> interface <intf> multicast-router-interface`, so IGMP reports and multicast traffic forward toward that external router
+        """
+        return pulumi.get(self, "mcast_router_link")
 
     @_builtins.property
     @pulumi.getter
@@ -2371,7 +2786,7 @@ class NetworktemplatePortUsages(dict):
     @pulumi.getter(name="reauthInterval")
     def reauth_interval(self) -> Optional[_builtins.str]:
         """
-        Only if `mode`!=`dynamic` and `port_auth`=`dot1x` reauthentication interval range between 10 and 65535 (default: 3600)
+        Only if `mode`!=`dynamic` and `port_auth`=`dot1x` reauthentication interval in seconds, `0` (disables reauthentication) or between 10 and 65535 (default: 3600)
         """
         return pulumi.get(self, "reauth_interval")
 
@@ -2724,6 +3139,8 @@ class NetworktemplateRadiusConfig(dict):
             suggest = "coa_port"
         elif key == "fastDot1xTimers":
             suggest = "fast_dot1x_timers"
+        elif key == "noResolveRadiusHostname":
+            suggest = "no_resolve_radius_hostname"
         elif key == "sourceIp":
             suggest = "source_ip"
 
@@ -2750,6 +3167,7 @@ class NetworktemplateRadiusConfig(dict):
                  coa_port: Optional[_builtins.str] = None,
                  fast_dot1x_timers: Optional[_builtins.bool] = None,
                  network: Optional[_builtins.str] = None,
+                 no_resolve_radius_hostname: Optional[_builtins.bool] = None,
                  source_ip: Optional[_builtins.str] = None):
         """
         :param _builtins.bool acct_immediate_update: Whether immediate RADIUS accounting updates are sent
@@ -2763,6 +3181,7 @@ class NetworktemplateRadiusConfig(dict):
         :param _builtins.str coa_port: UDP port used for RADIUS Change of Authorization (CoA)
         :param _builtins.bool fast_dot1x_timers: Whether fast 802.1X timers are enabled for RADIUS authentication
         :param _builtins.str network: Use `network`or `source_ip`. Which network the RADIUS server resides, if there's static IP for this network, we'd use it as source-ip
+        :param _builtins.bool no_resolve_radius_hostname: By default, when a hostname is used for RADIUS, the hostname is resolved into an IP when generating configs, and failures to resolve prevent the config from being pushed. Set to `true` to not resolve the RADIUS hostname
         :param _builtins.str source_ip: Use `network` or `source_ip`. Explicit source IP address for RADIUS traffic
         """
         if acct_immediate_update is not None:
@@ -2787,6 +3206,8 @@ class NetworktemplateRadiusConfig(dict):
             pulumi.set(__self__, "fast_dot1x_timers", fast_dot1x_timers)
         if network is not None:
             pulumi.set(__self__, "network", network)
+        if no_resolve_radius_hostname is not None:
+            pulumi.set(__self__, "no_resolve_radius_hostname", no_resolve_radius_hostname)
         if source_ip is not None:
             pulumi.set(__self__, "source_ip", source_ip)
 
@@ -2877,6 +3298,14 @@ class NetworktemplateRadiusConfig(dict):
         Use `network`or `source_ip`. Which network the RADIUS server resides, if there's static IP for this network, we'd use it as source-ip
         """
         return pulumi.get(self, "network")
+
+    @_builtins.property
+    @pulumi.getter(name="noResolveRadiusHostname")
+    def no_resolve_radius_hostname(self) -> Optional[_builtins.bool]:
+        """
+        By default, when a hostname is used for RADIUS, the hostname is resolved into an IP when generating configs, and failures to resolve prevent the config from being pushed. Set to `true` to not resolve the RADIUS hostname
+        """
+        return pulumi.get(self, "no_resolve_radius_hostname")
 
     @_builtins.property
     @pulumi.getter(name="sourceIp")
@@ -3977,12 +4406,14 @@ class NetworktemplateRoutingPoliciesTermMatching(dict):
                  as_paths: Optional[Sequence[_builtins.str]] = None,
                  communities: Optional[Sequence[_builtins.str]] = None,
                  prefixes: Optional[Sequence[_builtins.str]] = None,
-                 protocols: Optional[Sequence[_builtins.str]] = None):
+                 protocols: Optional[Sequence[_builtins.str]] = None,
+                 tags: Optional[Sequence[_builtins.int]] = None):
         """
         :param Sequence[_builtins.str] as_paths: BGP AS, value in range 1-4294967294. Can be a Variable (e.g. `{{bgp_as}}`)
         :param Sequence[_builtins.str] communities: BGP communities that routes must match
         :param Sequence[_builtins.str] prefixes: Route prefixes that routes must match
         :param Sequence[_builtins.str] protocols: enum: `bgp`, `direct`, `evpn`, `ospf`, `static`
+        :param Sequence[_builtins.int] tags: Optional route-tag values to match (1-4294967295), supported on AOS-CX. A route matches when its tag is any value in this list. `extra_routes.tag` remains a scalar integer that sets the tag on a static route
         """
         if as_paths is not None:
             pulumi.set(__self__, "as_paths", as_paths)
@@ -3992,6 +4423,8 @@ class NetworktemplateRoutingPoliciesTermMatching(dict):
             pulumi.set(__self__, "prefixes", prefixes)
         if protocols is not None:
             pulumi.set(__self__, "protocols", protocols)
+        if tags is not None:
+            pulumi.set(__self__, "tags", tags)
 
     @_builtins.property
     @pulumi.getter(name="asPaths")
@@ -4024,6 +4457,14 @@ class NetworktemplateRoutingPoliciesTermMatching(dict):
         enum: `bgp`, `direct`, `evpn`, `ospf`, `static`
         """
         return pulumi.get(self, "protocols")
+
+    @_builtins.property
+    @pulumi.getter
+    def tags(self) -> Optional[Sequence[_builtins.int]]:
+        """
+        Optional route-tag values to match (1-4294967295), supported on AOS-CX. A route matches when its tag is any value in this list. `extra_routes.tag` remains a scalar integer that sets the tag on a static route
+        """
+        return pulumi.get(self, "tags")
 
 
 @pulumi.output_type
@@ -5402,6 +5843,8 @@ class NetworktemplateSwitchMatchingRule(dict):
         suggest = None
         if key == "additionalConfigCmds":
             suggest = "additional_config_cmds"
+        elif key == "aoscxInternalVlanRange":
+            suggest = "aoscx_internal_vlan_range"
         elif key == "defaultPortUsage":
             suggest = "default_port_usage"
         elif key == "ipConfig":
@@ -5436,6 +5879,7 @@ class NetworktemplateSwitchMatchingRule(dict):
 
     def __init__(__self__, *,
                  additional_config_cmds: Optional[Sequence[_builtins.str]] = None,
+                 aoscx_internal_vlan_range: Optional[_builtins.str] = None,
                  default_port_usage: Optional[_builtins.str] = None,
                  ip_config: Optional['outputs.NetworktemplateSwitchMatchingRuleIpConfig'] = None,
                  match_model: Optional[_builtins.str] = None,
@@ -5449,6 +5893,7 @@ class NetworktemplateSwitchMatchingRule(dict):
                  stp_config: Optional['outputs.NetworktemplateSwitchMatchingRuleStpConfig'] = None):
         """
         :param Sequence[_builtins.str] additional_config_cmds: Additional Junos CLI commands applied when this matching rule matches
+        :param _builtins.str aoscx_internal_vlan_range: AOS-CX only. VLAN IDs reserved for routed-only ports/L3 LAGs; set when no range exists or to avoid data-VLAN conflicts. Format `N-M` (empty string means unset) with 2 <= N < M <= 4094 (M <= 4090 for 10000). Inclusive range size limits: at most 256 IDs for 8320, and at most 1280 IDs for 8325/8325H/10000. When unset/invalid, 6200 silently emits `4041-4094`; the `4041-4094` defaults of 8320/8325/8325H and `4019-4090` of 10000 are factory-only
         :param _builtins.str default_port_usage: Port usage to assign to switch ports without any port usage assigned. Default: `default` to preserve default behavior
         :param 'NetworktemplateSwitchMatchingRuleIpConfigArgs' ip_config: In-band management IP configuration applied when this matching rule matches
         :param _builtins.str match_model: string the switch model must start with to use this rule. It is possible to combine with the `match_name` and `match_role` attributes
@@ -5463,6 +5908,8 @@ class NetworktemplateSwitchMatchingRule(dict):
         """
         if additional_config_cmds is not None:
             pulumi.set(__self__, "additional_config_cmds", additional_config_cmds)
+        if aoscx_internal_vlan_range is not None:
+            pulumi.set(__self__, "aoscx_internal_vlan_range", aoscx_internal_vlan_range)
         if default_port_usage is not None:
             pulumi.set(__self__, "default_port_usage", default_port_usage)
         if ip_config is not None:
@@ -5493,6 +5940,14 @@ class NetworktemplateSwitchMatchingRule(dict):
         Additional Junos CLI commands applied when this matching rule matches
         """
         return pulumi.get(self, "additional_config_cmds")
+
+    @_builtins.property
+    @pulumi.getter(name="aoscxInternalVlanRange")
+    def aoscx_internal_vlan_range(self) -> Optional[_builtins.str]:
+        """
+        AOS-CX only. VLAN IDs reserved for routed-only ports/L3 LAGs; set when no range exists or to avoid data-VLAN conflicts. Format `N-M` (empty string means unset) with 2 <= N < M <= 4094 (M <= 4090 for 10000). Inclusive range size limits: at most 256 IDs for 8320, and at most 1280 IDs for 8325/8325H/10000. When unset/invalid, 6200 silently emits `4041-4094`; the `4041-4094` defaults of 8320/8325/8325H and `4019-4090` of 10000 are factory-only
+        """
+        return pulumi.get(self, "aoscx_internal_vlan_range")
 
     @_builtins.property
     @pulumi.getter(name="defaultPortUsage")
@@ -6104,6 +6559,8 @@ class NetworktemplateSwitchMgmt(dict):
             suggest = "dhcp_option_fqdn"
         elif key == "disableOobDownAlarm":
             suggest = "disable_oob_down_alarm"
+        elif key == "enableHwResourceMonitor":
+            suggest = "enable_hw_resource_monitor"
         elif key == "fipsEnabled":
             suggest = "fips_enabled"
         elif key == "localAccounts":
@@ -6139,6 +6596,7 @@ class NetworktemplateSwitchMgmt(dict):
                  config_revert_timer: Optional[_builtins.int] = None,
                  dhcp_option_fqdn: Optional[_builtins.bool] = None,
                  disable_oob_down_alarm: Optional[_builtins.bool] = None,
+                 enable_hw_resource_monitor: Optional[_builtins.bool] = None,
                  fips_enabled: Optional[_builtins.bool] = None,
                  local_accounts: Optional[Mapping[str, 'outputs.NetworktemplateSwitchMgmtLocalAccounts']] = None,
                  mxedge_proxy_host: Optional[_builtins.str] = None,
@@ -6156,6 +6614,7 @@ class NetworktemplateSwitchMgmt(dict):
         :param _builtins.int config_revert_timer: Rollback timer for commit confirmed
         :param _builtins.bool dhcp_option_fqdn: Enable to provide the FQDN with DHCP option 81
         :param _builtins.bool disable_oob_down_alarm: Whether to suppress alarms when the switch out-of-band management interface is down
+        :param _builtins.bool enable_hw_resource_monitor: Alarm before a switch forwarding table (MAC, routes, next-hops) fills up, instead of silently dropping traffic
         :param _builtins.bool fips_enabled: Whether FIPS mode is enabled on the switch
         :param Mapping[str, 'NetworktemplateSwitchMgmtLocalAccountsArgs'] local_accounts: Local switch user accounts keyed by username
         :param _builtins.str mxedge_proxy_host: IP address or FQDN of the Mist Edge used to proxy the switch management traffic to the Mist Cloud
@@ -6179,6 +6638,8 @@ class NetworktemplateSwitchMgmt(dict):
             pulumi.set(__self__, "dhcp_option_fqdn", dhcp_option_fqdn)
         if disable_oob_down_alarm is not None:
             pulumi.set(__self__, "disable_oob_down_alarm", disable_oob_down_alarm)
+        if enable_hw_resource_monitor is not None:
+            pulumi.set(__self__, "enable_hw_resource_monitor", enable_hw_resource_monitor)
         if fips_enabled is not None:
             pulumi.set(__self__, "fips_enabled", fips_enabled)
         if local_accounts is not None:
@@ -6247,6 +6708,14 @@ class NetworktemplateSwitchMgmt(dict):
         Whether to suppress alarms when the switch out-of-band management interface is down
         """
         return pulumi.get(self, "disable_oob_down_alarm")
+
+    @_builtins.property
+    @pulumi.getter(name="enableHwResourceMonitor")
+    def enable_hw_resource_monitor(self) -> Optional[_builtins.bool]:
+        """
+        Alarm before a switch forwarding table (MAC, routes, next-hops) fills up, instead of silently dropping traffic
+        """
+        return pulumi.get(self, "enable_hw_resource_monitor")
 
     @_builtins.property
     @pulumi.getter(name="fipsEnabled")
@@ -9554,6 +10023,178 @@ class SettingMarvisAutoOperations(dict):
 
 
 @pulumi.output_type
+class SettingMnhaConfig(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "nodeMacs":
+            suggest = "node_macs"
+        elif key == "redundancyGroups":
+            suggest = "redundancy_groups"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in SettingMnhaConfig. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        SettingMnhaConfig.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        SettingMnhaConfig.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 enabled: Optional[_builtins.bool] = None,
+                 icl: Optional['outputs.SettingMnhaConfigIcl'] = None,
+                 node_macs: Optional[Sequence[_builtins.str]] = None,
+                 redundancy_groups: Optional[Mapping[str, 'outputs.SettingMnhaConfigRedundancyGroups']] = None):
+        """
+        :param _builtins.bool enabled: Whether MNHA mode is enabled
+        :param 'SettingMnhaConfigIclArgs' icl: Inter-Chassis Link (ICL) settings between the two MNHA nodes
+        :param Sequence[_builtins.str] node_macs: Cluster membership, positional. Index 0 is `node0`, index 1 is `node1`
+        :param Mapping[str, 'SettingMnhaConfigRedundancyGroupsArgs'] redundancy_groups: Redundancy groups (SRGs) overrides, keyed by the redundancy group number. Override-only: by default the primary node derives from the group number (odd > `node0`, even > `node1`, mirroring the chassis cluster RG1-node0/RG2-node1 convention, so active/active is SRG1 on `node0` and SRG2 on `node1`). Only list a group to override the default primary node or to set its shared `probe_host`
+        """
+        if enabled is not None:
+            pulumi.set(__self__, "enabled", enabled)
+        if icl is not None:
+            pulumi.set(__self__, "icl", icl)
+        if node_macs is not None:
+            pulumi.set(__self__, "node_macs", node_macs)
+        if redundancy_groups is not None:
+            pulumi.set(__self__, "redundancy_groups", redundancy_groups)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> Optional[_builtins.bool]:
+        """
+        Whether MNHA mode is enabled
+        """
+        return pulumi.get(self, "enabled")
+
+    @_builtins.property
+    @pulumi.getter
+    def icl(self) -> Optional['outputs.SettingMnhaConfigIcl']:
+        """
+        Inter-Chassis Link (ICL) settings between the two MNHA nodes
+        """
+        return pulumi.get(self, "icl")
+
+    @_builtins.property
+    @pulumi.getter(name="nodeMacs")
+    def node_macs(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Cluster membership, positional. Index 0 is `node0`, index 1 is `node1`
+        """
+        return pulumi.get(self, "node_macs")
+
+    @_builtins.property
+    @pulumi.getter(name="redundancyGroups")
+    def redundancy_groups(self) -> Optional[Mapping[str, 'outputs.SettingMnhaConfigRedundancyGroups']]:
+        """
+        Redundancy groups (SRGs) overrides, keyed by the redundancy group number. Override-only: by default the primary node derives from the group number (odd > `node0`, even > `node1`, mirroring the chassis cluster RG1-node0/RG2-node1 convention, so active/active is SRG1 on `node0` and SRG2 on `node1`). Only list a group to override the default primary node or to set its shared `probe_host`
+        """
+        return pulumi.get(self, "redundancy_groups")
+
+
+@pulumi.output_type
+class SettingMnhaConfigIcl(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "backToBack":
+            suggest = "back_to_back"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in SettingMnhaConfigIcl. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        SettingMnhaConfigIcl.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        SettingMnhaConfigIcl.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 back_to_back: Optional[_builtins.bool] = None,
+                 encrypted: Optional[_builtins.bool] = None):
+        """
+        :param _builtins.bool back_to_back: Whether the ICL is directly wired between the two nodes
+        :param _builtins.bool encrypted: Whether the ICL is encrypted (IPsec)
+        """
+        if back_to_back is not None:
+            pulumi.set(__self__, "back_to_back", back_to_back)
+        if encrypted is not None:
+            pulumi.set(__self__, "encrypted", encrypted)
+
+    @_builtins.property
+    @pulumi.getter(name="backToBack")
+    def back_to_back(self) -> Optional[_builtins.bool]:
+        """
+        Whether the ICL is directly wired between the two nodes
+        """
+        return pulumi.get(self, "back_to_back")
+
+    @_builtins.property
+    @pulumi.getter
+    def encrypted(self) -> Optional[_builtins.bool]:
+        """
+        Whether the ICL is encrypted (IPsec)
+        """
+        return pulumi.get(self, "encrypted")
+
+
+@pulumi.output_type
+class SettingMnhaConfigRedundancyGroups(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "primaryNode":
+            suggest = "primary_node"
+        elif key == "probeHost":
+            suggest = "probe_host"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in SettingMnhaConfigRedundancyGroups. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        SettingMnhaConfigRedundancyGroups.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        SettingMnhaConfigRedundancyGroups.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 primary_node: Optional[_builtins.str] = None,
+                 probe_host: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str primary_node: Node that is primary for this redundancy group. enum: `node0`, `node1`.
+        :param _builtins.str probe_host: SRG activeness-probe destination IP, the same for all nodes. Defaults to the port's gateway. The source IP is automatically the node loopback router-id
+        """
+        if primary_node is not None:
+            pulumi.set(__self__, "primary_node", primary_node)
+        if probe_host is not None:
+            pulumi.set(__self__, "probe_host", probe_host)
+
+    @_builtins.property
+    @pulumi.getter(name="primaryNode")
+    def primary_node(self) -> Optional[_builtins.str]:
+        """
+        Node that is primary for this redundancy group. enum: `node0`, `node1`.
+        """
+        return pulumi.get(self, "primary_node")
+
+    @_builtins.property
+    @pulumi.getter(name="probeHost")
+    def probe_host(self) -> Optional[_builtins.str]:
+        """
+        SRG activeness-probe destination IP, the same for all nodes. Defaults to the port's gateway. The source IP is automatically the node loopback router-id
+        """
+        return pulumi.get(self, "probe_host")
+
+
+@pulumi.output_type
 class SettingMxedgeMgmt(dict):
     @staticmethod
     def __key_warning(key: str):
@@ -12523,44 +13164,21 @@ class SettingZoneOccupancyAlert(dict):
 
 
 @pulumi.output_type
-class WebhookRule(dict):
+class WebhookRules(dict):
     def __init__(__self__, *,
-                 topic: _builtins.str,
-                 action: Optional[_builtins.str] = None,
-                 matching: Optional[Mapping[str, Sequence[_builtins.str]]] = None):
-        """
-        :param _builtins.str topic: Webhook topic this rule applies to
-        :param _builtins.str action: Action applied when the rule matches the incoming event. enum: `permit`, `block`.
-        :param Mapping[str, Sequence[_builtins.str]] matching: Optional event payload matching criteria. Property key is the event field name and the value is the list of accepted values
-        """
-        pulumi.set(__self__, "topic", topic)
-        if action is not None:
-            pulumi.set(__self__, "action", action)
-        if matching is not None:
-            pulumi.set(__self__, "matching", matching)
+                 action: _builtins.str,
+                 matching: Mapping[str, Sequence[_builtins.str]]):
+        pulumi.set(__self__, "action", action)
+        pulumi.set(__self__, "matching", matching)
 
     @_builtins.property
     @pulumi.getter
-    def topic(self) -> _builtins.str:
-        """
-        Webhook topic this rule applies to
-        """
-        return pulumi.get(self, "topic")
-
-    @_builtins.property
-    @pulumi.getter
-    def action(self) -> Optional[_builtins.str]:
-        """
-        Action applied when the rule matches the incoming event. enum: `permit`, `block`.
-        """
+    def action(self) -> _builtins.str:
         return pulumi.get(self, "action")
 
     @_builtins.property
     @pulumi.getter
-    def matching(self) -> Optional[Mapping[str, Sequence[_builtins.str]]]:
-        """
-        Optional event payload matching criteria. Property key is the event field name and the value is the list of accepted values
-        """
+    def matching(self) -> Mapping[str, Sequence[_builtins.str]]:
         return pulumi.get(self, "matching")
 
 
@@ -13024,6 +13642,8 @@ class WlanAuth(dict):
         suggest = None
         if key == "anticlogThreshold":
             suggest = "anticlog_threshold"
+        elif key == "disableGtkRekey":
+            suggest = "disable_gtk_rekey"
         elif key == "eapReauth":
             suggest = "eap_reauth"
         elif key == "enableBeaconProtection":
@@ -13054,6 +13674,7 @@ class WlanAuth(dict):
 
     def __init__(__self__, *,
                  anticlog_threshold: Optional[_builtins.int] = None,
+                 disable_gtk_rekey: Optional[_builtins.bool] = None,
                  eap_reauth: Optional[_builtins.bool] = None,
                  enable_beacon_protection: Optional[_builtins.bool] = None,
                  enable_gcmp256: Optional[_builtins.bool] = None,
@@ -13069,6 +13690,7 @@ class WlanAuth(dict):
                  wep_as_secondary_auth: Optional[_builtins.bool] = None):
         """
         :param _builtins.int anticlog_threshold: SAE anti-clogging token threshold
+        :param _builtins.bool disable_gtk_rekey: Whether to disable GTK/GMK group rekey (for broadcast/multicast traffic). Only honored on AP firmware < 0.15
         :param _builtins.bool eap_reauth: Whether to trigger EAP reauth when the session ends
         :param _builtins.bool enable_beacon_protection: Enable Beacon Protection; default is false for better compatibility
         :param _builtins.bool enable_gcmp256: Enable GCMP-256 encryption suite; default is false for better compatibility
@@ -13085,6 +13707,8 @@ class WlanAuth(dict):
         """
         if anticlog_threshold is not None:
             pulumi.set(__self__, "anticlog_threshold", anticlog_threshold)
+        if disable_gtk_rekey is not None:
+            pulumi.set(__self__, "disable_gtk_rekey", disable_gtk_rekey)
         if eap_reauth is not None:
             pulumi.set(__self__, "eap_reauth", eap_reauth)
         if enable_beacon_protection is not None:
@@ -13119,6 +13743,14 @@ class WlanAuth(dict):
         SAE anti-clogging token threshold
         """
         return pulumi.get(self, "anticlog_threshold")
+
+    @_builtins.property
+    @pulumi.getter(name="disableGtkRekey")
+    def disable_gtk_rekey(self) -> Optional[_builtins.bool]:
+        """
+        Whether to disable GTK/GMK group rekey (for broadcast/multicast traffic). Only honored on AP firmware < 0.15
+        """
+        return pulumi.get(self, "disable_gtk_rekey")
 
     @_builtins.property
     @pulumi.getter(name="eapReauth")

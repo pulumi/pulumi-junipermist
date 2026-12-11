@@ -49,6 +49,11 @@ public final class NetworktemplateSwitchMgmt {
      */
     private @Nullable Boolean disableOobDownAlarm;
     /**
+     * @return Alarm before a switch forwarding table (MAC, routes, next-hops) fills up, instead of silently dropping traffic
+     * 
+     */
+    private @Nullable Boolean enableHwResourceMonitor;
+    /**
      * @return Whether FIPS mode is enabled on the switch
      * 
      */
@@ -143,6 +148,13 @@ public final class NetworktemplateSwitchMgmt {
         return Optional.ofNullable(this.disableOobDownAlarm);
     }
     /**
+     * @return Alarm before a switch forwarding table (MAC, routes, next-hops) fills up, instead of silently dropping traffic
+     * 
+     */
+    public Optional<Boolean> enableHwResourceMonitor() {
+        return Optional.ofNullable(this.enableHwResourceMonitor);
+    }
+    /**
      * @return Whether FIPS mode is enabled on the switch
      * 
      */
@@ -228,6 +240,7 @@ public final class NetworktemplateSwitchMgmt {
         private @Nullable Integer configRevertTimer;
         private @Nullable Boolean dhcpOptionFqdn;
         private @Nullable Boolean disableOobDownAlarm;
+        private @Nullable Boolean enableHwResourceMonitor;
         private @Nullable Boolean fipsEnabled;
         private @Nullable Map<String,NetworktemplateSwitchMgmtLocalAccounts> localAccounts;
         private @Nullable String mxedgeProxyHost;
@@ -247,6 +260,7 @@ public final class NetworktemplateSwitchMgmt {
     	      this.configRevertTimer = defaults.configRevertTimer;
     	      this.dhcpOptionFqdn = defaults.dhcpOptionFqdn;
     	      this.disableOobDownAlarm = defaults.disableOobDownAlarm;
+    	      this.enableHwResourceMonitor = defaults.enableHwResourceMonitor;
     	      this.fipsEnabled = defaults.fipsEnabled;
     	      this.localAccounts = defaults.localAccounts;
     	      this.mxedgeProxyHost = defaults.mxedgeProxyHost;
@@ -293,6 +307,12 @@ public final class NetworktemplateSwitchMgmt {
         public Builder disableOobDownAlarm(@Nullable Boolean disableOobDownAlarm) {
 
             this.disableOobDownAlarm = disableOobDownAlarm;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder enableHwResourceMonitor(@Nullable Boolean enableHwResourceMonitor) {
+
+            this.enableHwResourceMonitor = enableHwResourceMonitor;
             return this;
         }
         @CustomType.Setter
@@ -363,6 +383,7 @@ public final class NetworktemplateSwitchMgmt {
             _resultValue.configRevertTimer = configRevertTimer;
             _resultValue.dhcpOptionFqdn = dhcpOptionFqdn;
             _resultValue.disableOobDownAlarm = disableOobDownAlarm;
+            _resultValue.enableHwResourceMonitor = enableHwResourceMonitor;
             _resultValue.fipsEnabled = fipsEnabled;
             _resultValue.localAccounts = localAccounts;
             _resultValue.mxedgeProxyHost = mxedgeProxyHost;

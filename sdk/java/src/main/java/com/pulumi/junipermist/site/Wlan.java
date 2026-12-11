@@ -754,6 +754,20 @@ public class Wlan extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.enableLocalKeycaching);
     }
     /**
+     * Enable Multi-Link Operation (MLO)
+     * 
+     */
+    @Export(name="enableMlo", refs={Boolean.class}, tree="[0]")
+    private Output</* @Nullable */ Boolean> enableMlo;
+
+    /**
+     * @return Enable Multi-Link Operation (MLO)
+     * 
+     */
+    public Output<Optional<Boolean>> enableMlo() {
+        return Codegen.optional(this.enableMlo);
+    }
+    /**
      * By default, we&#39;d inspect all DHCP packets and drop those unrelated to the wireless client itself in the case where client is a wireless bridge (DHCP packets for other MACs will need to be forwarded), wirelessBridging can be enabled
      * 
      */
@@ -1298,6 +1312,20 @@ public class Wlan extends com.pulumi.resources.CustomResource {
      */
     public Output<String> ssid() {
         return this.ssid;
+    }
+    /**
+     * Whether to include the Time Zone information element in beacons and probe responses
+     * 
+     */
+    @Export(name="timezoneIe", refs={Boolean.class}, tree="[0]")
+    private Output</* @Nullable */ Boolean> timezoneIe;
+
+    /**
+     * @return Whether to include the Time Zone information element in beacons and probe responses
+     * 
+     */
+    public Output<Optional<Boolean>> timezoneIe() {
+        return Codegen.optional(this.timezoneIe);
     }
     /**
      * If `auth.type`==`eap` or `auth.type`==`psk`, should only be set for legacy client, such as pre-2004, 802.11b devices

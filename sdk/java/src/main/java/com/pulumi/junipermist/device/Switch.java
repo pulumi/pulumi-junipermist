@@ -109,6 +109,20 @@ public class Switch extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.additionalConfigCmds);
     }
     /**
+     * AOS-CX only. VLAN IDs reserved for routed-only ports/L3 LAGs; set when no range exists or to avoid data-VLAN conflicts. Format `N-M` (empty string means unset) with 2 &lt;= N &lt; M &lt;= 4094 (M &lt;= 4090 for 10000). Inclusive range size limits: at most 256 IDs for 8320, and at most 1280 IDs for 8325/8325H/10000. When unset/invalid, 6200 silently emits `4041-4094`; the `4041-4094` defaults of 8320/8325/8325H and `4019-4090` of 10000 are factory-only
+     * 
+     */
+    @Export(name="aoscxInternalVlanRange", refs={String.class}, tree="[0]")
+    private Output</* @Nullable */ String> aoscxInternalVlanRange;
+
+    /**
+     * @return AOS-CX only. VLAN IDs reserved for routed-only ports/L3 LAGs; set when no range exists or to avoid data-VLAN conflicts. Format `N-M` (empty string means unset) with 2 &lt;= N &lt; M &lt;= 4094 (M &lt;= 4090 for 10000). Inclusive range size limits: at most 256 IDs for 8320, and at most 1280 IDs for 8325/8325H/10000. When unset/invalid, 6200 silently emits `4041-4094`; the `4041-4094` defaults of 8320/8325/8325H and `4019-4090` of 10000 are factory-only
+     * 
+     */
+    public Output<Optional<String>> aoscxInternalVlanRange() {
+        return Codegen.optional(this.aoscxInternalVlanRange);
+    }
+    /**
      * BGP routing configuration for this switch. Property key is the BGP session name
      * 
      */

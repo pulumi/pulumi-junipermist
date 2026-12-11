@@ -74,7 +74,7 @@ type Webhook struct {
 
 	// Asset filter identifiers used to restrict `asset-raw-rssi` webhook events
 	AssetfilterIds pulumi.StringArrayOutput `pulumi:"assetfilterIds"`
-	// Default action applied when none of the `rules` match the incoming event. enum: `permit`, `block`.
+	// Deprecated, replaced by per-topic `rules`: when no rule matches a message it is accepted by default. enum: `permit`, `block`.
 	DefaultAction pulumi.StringPtrOutput `pulumi:"defaultAction"`
 	// Whether webhook is enabled
 	Enabled pulumi.BoolOutput `pulumi:"enabled"`
@@ -98,8 +98,8 @@ type Webhook struct {
 	Oauth2Username pulumi.StringPtrOutput `pulumi:"oauth2Username"`
 	// Organization that owns the webhook
 	OrgId pulumi.StringOutput `pulumi:"orgId"`
-	// Optional filtering rules to override `topics`. Each rule permits or blocks events for a topic, optionally based on event payload matching criteria
-	Rules WebhookRuleArrayOutput `pulumi:"rules"`
+	// Optional per-topic filtering rules, `map<topic, list<rule>>`. Each rule accepts or drops messages of the topic, optionally based on message matching criteria. The first matching rule's `action` is applied, messages matching no rule are accepted
+	Rules WebhookRulesArrayMapOutput `pulumi:"rules"`
 	// Only if `type`=`http-post`
 	Secret pulumi.StringPtrOutput `pulumi:"secret"`
 	// Some solutions may not be able to parse multiple events from a single message (e.g. IBM Qradar, DSM). When set to `true`, only a single event will be sent per message. this feature is only available on certain topics (see List Webhook Topics)
@@ -178,7 +178,7 @@ func GetWebhook(ctx *pulumi.Context,
 type webhookState struct {
 	// Asset filter identifiers used to restrict `asset-raw-rssi` webhook events
 	AssetfilterIds []string `pulumi:"assetfilterIds"`
-	// Default action applied when none of the `rules` match the incoming event. enum: `permit`, `block`.
+	// Deprecated, replaced by per-topic `rules`: when no rule matches a message it is accepted by default. enum: `permit`, `block`.
 	DefaultAction *string `pulumi:"defaultAction"`
 	// Whether webhook is enabled
 	Enabled *bool `pulumi:"enabled"`
@@ -202,8 +202,8 @@ type webhookState struct {
 	Oauth2Username *string `pulumi:"oauth2Username"`
 	// Organization that owns the webhook
 	OrgId *string `pulumi:"orgId"`
-	// Optional filtering rules to override `topics`. Each rule permits or blocks events for a topic, optionally based on event payload matching criteria
-	Rules []WebhookRule `pulumi:"rules"`
+	// Optional per-topic filtering rules, `map<topic, list<rule>>`. Each rule accepts or drops messages of the topic, optionally based on message matching criteria. The first matching rule's `action` is applied, messages matching no rule are accepted
+	Rules map[string][]WebhookRules `pulumi:"rules"`
 	// Only if `type`=`http-post`
 	Secret *string `pulumi:"secret"`
 	// Some solutions may not be able to parse multiple events from a single message (e.g. IBM Qradar, DSM). When set to `true`, only a single event will be sent per message. this feature is only available on certain topics (see List Webhook Topics)
@@ -225,7 +225,7 @@ type webhookState struct {
 type WebhookState struct {
 	// Asset filter identifiers used to restrict `asset-raw-rssi` webhook events
 	AssetfilterIds pulumi.StringArrayInput
-	// Default action applied when none of the `rules` match the incoming event. enum: `permit`, `block`.
+	// Deprecated, replaced by per-topic `rules`: when no rule matches a message it is accepted by default. enum: `permit`, `block`.
 	DefaultAction pulumi.StringPtrInput
 	// Whether webhook is enabled
 	Enabled pulumi.BoolPtrInput
@@ -249,8 +249,8 @@ type WebhookState struct {
 	Oauth2Username pulumi.StringPtrInput
 	// Organization that owns the webhook
 	OrgId pulumi.StringPtrInput
-	// Optional filtering rules to override `topics`. Each rule permits or blocks events for a topic, optionally based on event payload matching criteria
-	Rules WebhookRuleArrayInput
+	// Optional per-topic filtering rules, `map<topic, list<rule>>`. Each rule accepts or drops messages of the topic, optionally based on message matching criteria. The first matching rule's `action` is applied, messages matching no rule are accepted
+	Rules WebhookRulesArrayMapInput
 	// Only if `type`=`http-post`
 	Secret pulumi.StringPtrInput
 	// Some solutions may not be able to parse multiple events from a single message (e.g. IBM Qradar, DSM). When set to `true`, only a single event will be sent per message. this feature is only available on certain topics (see List Webhook Topics)
@@ -282,7 +282,7 @@ func WebhookExists(ctx *pulumi.Context,
 type webhookArgs struct {
 	// Asset filter identifiers used to restrict `asset-raw-rssi` webhook events
 	AssetfilterIds []string `pulumi:"assetfilterIds"`
-	// Default action applied when none of the `rules` match the incoming event. enum: `permit`, `block`.
+	// Deprecated, replaced by per-topic `rules`: when no rule matches a message it is accepted by default. enum: `permit`, `block`.
 	DefaultAction *string `pulumi:"defaultAction"`
 	// Whether webhook is enabled
 	Enabled *bool `pulumi:"enabled"`
@@ -304,8 +304,8 @@ type webhookArgs struct {
 	Oauth2TokenUrl *string `pulumi:"oauth2TokenUrl"`
 	// Required when `oauth2GrantType`==`password`; username used for the OAuth2 token request
 	Oauth2Username *string `pulumi:"oauth2Username"`
-	// Optional filtering rules to override `topics`. Each rule permits or blocks events for a topic, optionally based on event payload matching criteria
-	Rules []WebhookRule `pulumi:"rules"`
+	// Optional per-topic filtering rules, `map<topic, list<rule>>`. Each rule accepts or drops messages of the topic, optionally based on message matching criteria. The first matching rule's `action` is applied, messages matching no rule are accepted
+	Rules map[string][]WebhookRules `pulumi:"rules"`
 	// Only if `type`=`http-post`
 	Secret *string `pulumi:"secret"`
 	// Some solutions may not be able to parse multiple events from a single message (e.g. IBM Qradar, DSM). When set to `true`, only a single event will be sent per message. this feature is only available on certain topics (see List Webhook Topics)
@@ -328,7 +328,7 @@ type webhookArgs struct {
 type WebhookArgs struct {
 	// Asset filter identifiers used to restrict `asset-raw-rssi` webhook events
 	AssetfilterIds pulumi.StringArrayInput
-	// Default action applied when none of the `rules` match the incoming event. enum: `permit`, `block`.
+	// Deprecated, replaced by per-topic `rules`: when no rule matches a message it is accepted by default. enum: `permit`, `block`.
 	DefaultAction pulumi.StringPtrInput
 	// Whether webhook is enabled
 	Enabled pulumi.BoolPtrInput
@@ -350,8 +350,8 @@ type WebhookArgs struct {
 	Oauth2TokenUrl pulumi.StringPtrInput
 	// Required when `oauth2GrantType`==`password`; username used for the OAuth2 token request
 	Oauth2Username pulumi.StringPtrInput
-	// Optional filtering rules to override `topics`. Each rule permits or blocks events for a topic, optionally based on event payload matching criteria
-	Rules WebhookRuleArrayInput
+	// Optional per-topic filtering rules, `map<topic, list<rule>>`. Each rule accepts or drops messages of the topic, optionally based on message matching criteria. The first matching rule's `action` is applied, messages matching no rule are accepted
+	Rules WebhookRulesArrayMapInput
 	// Only if `type`=`http-post`
 	Secret pulumi.StringPtrInput
 	// Some solutions may not be able to parse multiple events from a single message (e.g. IBM Qradar, DSM). When set to `true`, only a single event will be sent per message. this feature is only available on certain topics (see List Webhook Topics)
@@ -462,7 +462,7 @@ func (o WebhookOutput) AssetfilterIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *Webhook) pulumi.StringArrayOutput { return v.AssetfilterIds }).(pulumi.StringArrayOutput)
 }
 
-// Default action applied when none of the `rules` match the incoming event. enum: `permit`, `block`.
+// Deprecated, replaced by per-topic `rules`: when no rule matches a message it is accepted by default. enum: `permit`, `block`.
 func (o WebhookOutput) DefaultAction() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Webhook) pulumi.StringPtrOutput { return v.DefaultAction }).(pulumi.StringPtrOutput)
 }
@@ -522,9 +522,9 @@ func (o WebhookOutput) OrgId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Webhook) pulumi.StringOutput { return v.OrgId }).(pulumi.StringOutput)
 }
 
-// Optional filtering rules to override `topics`. Each rule permits or blocks events for a topic, optionally based on event payload matching criteria
-func (o WebhookOutput) Rules() WebhookRuleArrayOutput {
-	return o.ApplyT(func(v *Webhook) WebhookRuleArrayOutput { return v.Rules }).(WebhookRuleArrayOutput)
+// Optional per-topic filtering rules, `map<topic, list<rule>>`. Each rule accepts or drops messages of the topic, optionally based on message matching criteria. The first matching rule's `action` is applied, messages matching no rule are accepted
+func (o WebhookOutput) Rules() WebhookRulesArrayMapOutput {
+	return o.ApplyT(func(v *Webhook) WebhookRulesArrayMapOutput { return v.Rules }).(WebhookRulesArrayMapOutput)
 }
 
 // Only if `type`=`http-post`

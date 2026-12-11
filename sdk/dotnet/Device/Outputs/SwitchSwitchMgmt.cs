@@ -38,6 +38,10 @@ namespace Pulumi.JuniperMist.Device.Outputs
         /// </summary>
         public readonly bool? DisableOobDownAlarm;
         /// <summary>
+        /// Alarm before a switch forwarding table (MAC, routes, next-hops) fills up, instead of silently dropping traffic
+        /// </summary>
+        public readonly bool? EnableHwResourceMonitor;
+        /// <summary>
         /// Whether FIPS mode is enabled on the switch
         /// </summary>
         public readonly bool? FipsEnabled;
@@ -92,6 +96,8 @@ namespace Pulumi.JuniperMist.Device.Outputs
 
             bool? disableOobDownAlarm,
 
+            bool? enableHwResourceMonitor,
+
             bool? fipsEnabled,
 
             ImmutableDictionary<string, Outputs.SwitchSwitchMgmtLocalAccounts>? localAccounts,
@@ -118,6 +124,7 @@ namespace Pulumi.JuniperMist.Device.Outputs
             ConfigRevertTimer = configRevertTimer;
             DhcpOptionFqdn = dhcpOptionFqdn;
             DisableOobDownAlarm = disableOobDownAlarm;
+            EnableHwResourceMonitor = enableHwResourceMonitor;
             FipsEnabled = fipsEnabled;
             LocalAccounts = localAccounts;
             MxedgeProxyHost = mxedgeProxyHost;

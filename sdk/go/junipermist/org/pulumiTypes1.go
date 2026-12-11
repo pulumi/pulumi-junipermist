@@ -13,6 +13,8648 @@ import (
 
 var _ = internal.GetEnvOrDefault
 
+type WlanAppQosOther struct {
+	// Differentiated Services Code Point value applied to matching traffic
+	Dscp *string `pulumi:"dscp"`
+	// Destination subnet filter for this custom QoS rule
+	DstSubnet *string `pulumi:"dstSubnet"`
+	// TCP or UDP port ranges matched by this custom QoS rule
+	PortRanges *string `pulumi:"portRanges"`
+	// IP protocol matched by this custom QoS rule
+	Protocol *string `pulumi:"protocol"`
+	// Source subnet filter for this custom QoS rule
+	SrcSubnet *string `pulumi:"srcSubnet"`
+}
+
+// WlanAppQosOtherInput is an input type that accepts WlanAppQosOtherArgs and WlanAppQosOtherOutput values.
+// You can construct a concrete instance of `WlanAppQosOtherInput` via:
+//
+//	WlanAppQosOtherArgs{...}
+type WlanAppQosOtherInput interface {
+	pulumi.Input
+
+	ToWlanAppQosOtherOutput() WlanAppQosOtherOutput
+	ToWlanAppQosOtherOutputWithContext(context.Context) WlanAppQosOtherOutput
+}
+
+type WlanAppQosOtherArgs struct {
+	// Differentiated Services Code Point value applied to matching traffic
+	Dscp pulumi.StringPtrInput `pulumi:"dscp"`
+	// Destination subnet filter for this custom QoS rule
+	DstSubnet pulumi.StringPtrInput `pulumi:"dstSubnet"`
+	// TCP or UDP port ranges matched by this custom QoS rule
+	PortRanges pulumi.StringPtrInput `pulumi:"portRanges"`
+	// IP protocol matched by this custom QoS rule
+	Protocol pulumi.StringPtrInput `pulumi:"protocol"`
+	// Source subnet filter for this custom QoS rule
+	SrcSubnet pulumi.StringPtrInput `pulumi:"srcSubnet"`
+}
+
+func (WlanAppQosOtherArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*WlanAppQosOther)(nil)).Elem()
+}
+
+func (i WlanAppQosOtherArgs) ToWlanAppQosOtherOutput() WlanAppQosOtherOutput {
+	return i.ToWlanAppQosOtherOutputWithContext(context.Background())
+}
+
+func (i WlanAppQosOtherArgs) ToWlanAppQosOtherOutputWithContext(ctx context.Context) WlanAppQosOtherOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WlanAppQosOtherOutput)
+}
+
+// WlanAppQosOtherArrayInput is an input type that accepts WlanAppQosOtherArray and WlanAppQosOtherArrayOutput values.
+// You can construct a concrete instance of `WlanAppQosOtherArrayInput` via:
+//
+//	WlanAppQosOtherArray{ WlanAppQosOtherArgs{...} }
+type WlanAppQosOtherArrayInput interface {
+	pulumi.Input
+
+	ToWlanAppQosOtherArrayOutput() WlanAppQosOtherArrayOutput
+	ToWlanAppQosOtherArrayOutputWithContext(context.Context) WlanAppQosOtherArrayOutput
+}
+
+type WlanAppQosOtherArray []WlanAppQosOtherInput
+
+func (WlanAppQosOtherArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]WlanAppQosOther)(nil)).Elem()
+}
+
+func (i WlanAppQosOtherArray) ToWlanAppQosOtherArrayOutput() WlanAppQosOtherArrayOutput {
+	return i.ToWlanAppQosOtherArrayOutputWithContext(context.Background())
+}
+
+func (i WlanAppQosOtherArray) ToWlanAppQosOtherArrayOutputWithContext(ctx context.Context) WlanAppQosOtherArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WlanAppQosOtherArrayOutput)
+}
+
+type WlanAppQosOtherOutput struct{ *pulumi.OutputState }
+
+func (WlanAppQosOtherOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*WlanAppQosOther)(nil)).Elem()
+}
+
+func (o WlanAppQosOtherOutput) ToWlanAppQosOtherOutput() WlanAppQosOtherOutput {
+	return o
+}
+
+func (o WlanAppQosOtherOutput) ToWlanAppQosOtherOutputWithContext(ctx context.Context) WlanAppQosOtherOutput {
+	return o
+}
+
+// Differentiated Services Code Point value applied to matching traffic
+func (o WlanAppQosOtherOutput) Dscp() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanAppQosOther) *string { return v.Dscp }).(pulumi.StringPtrOutput)
+}
+
+// Destination subnet filter for this custom QoS rule
+func (o WlanAppQosOtherOutput) DstSubnet() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanAppQosOther) *string { return v.DstSubnet }).(pulumi.StringPtrOutput)
+}
+
+// TCP or UDP port ranges matched by this custom QoS rule
+func (o WlanAppQosOtherOutput) PortRanges() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanAppQosOther) *string { return v.PortRanges }).(pulumi.StringPtrOutput)
+}
+
+// IP protocol matched by this custom QoS rule
+func (o WlanAppQosOtherOutput) Protocol() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanAppQosOther) *string { return v.Protocol }).(pulumi.StringPtrOutput)
+}
+
+// Source subnet filter for this custom QoS rule
+func (o WlanAppQosOtherOutput) SrcSubnet() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanAppQosOther) *string { return v.SrcSubnet }).(pulumi.StringPtrOutput)
+}
+
+type WlanAppQosOtherArrayOutput struct{ *pulumi.OutputState }
+
+func (WlanAppQosOtherArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]WlanAppQosOther)(nil)).Elem()
+}
+
+func (o WlanAppQosOtherArrayOutput) ToWlanAppQosOtherArrayOutput() WlanAppQosOtherArrayOutput {
+	return o
+}
+
+func (o WlanAppQosOtherArrayOutput) ToWlanAppQosOtherArrayOutputWithContext(ctx context.Context) WlanAppQosOtherArrayOutput {
+	return o
+}
+
+func (o WlanAppQosOtherArrayOutput) Index(i pulumi.IntInput) WlanAppQosOtherOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) WlanAppQosOther {
+		return vs[0].([]WlanAppQosOther)[vs[1].(int)]
+	}).(WlanAppQosOtherOutput)
+}
+
+type WlanAuth struct {
+	// SAE anti-clogging token threshold
+	AnticlogThreshold *int `pulumi:"anticlogThreshold"`
+	// Whether to disable GTK/GMK group rekey (for broadcast/multicast traffic). Only honored on AP firmware < 0.15
+	DisableGtkRekey *bool `pulumi:"disableGtkRekey"`
+	// Whether to trigger EAP reauth when the session ends
+	EapReauth *bool `pulumi:"eapReauth"`
+	// Enable Beacon Protection; default is false for better compatibility
+	EnableBeaconProtection *bool `pulumi:"enableBeaconProtection"`
+	// Enable GCMP-256 encryption suite; default is false for better compatibility
+	EnableGcmp256 *bool `pulumi:"enableGcmp256"`
+	// Whether to enable MAC Auth, uses the same auth_servers
+	EnableMacAuth *bool `pulumi:"enableMacAuth"`
+	// When `type`==`wep`, index of the WEP key used as the default transmit key
+	KeyIdx *int `pulumi:"keyIdx"`
+	// When `type`==`wep`, WEP keys configured for this WLAN
+	Keys []string `pulumi:"keys"`
+	// When `type`==`psk`, whether to only use multi_psk
+	MultiPskOnly *bool `pulumi:"multiPskOnly"`
+	// When `type`==`open`, Opportunistic Wireless Encryption mode for this WLAN. enum: `disabled`, `enabled`, `required`.
+	Owe *string `pulumi:"owe"`
+	// When `type`==`psk` or `type`==`eap`, pairwise cipher suites allowed for this WLAN
+	Pairwises []string `pulumi:"pairwises"`
+	// When `multiPskOnly`==`true`, whether private wlan is enabled
+	PrivateWlan *bool `pulumi:"privateWlan"`
+	// When `type`==`psk`, 8-64 characters, or 64 hex characters
+	Psk *string `pulumi:"psk"`
+	// Authentication mode used by this WLAN. enum: `eap`, `eap192`, `open`, `psk`, `psk-tkip`, `psk-wpa2-tkip`, `wep`.
+	Type *string `pulumi:"type"`
+	// Enable WEP as secondary auth
+	WepAsSecondaryAuth *bool `pulumi:"wepAsSecondaryAuth"`
+}
+
+// WlanAuthInput is an input type that accepts WlanAuthArgs and WlanAuthOutput values.
+// You can construct a concrete instance of `WlanAuthInput` via:
+//
+//	WlanAuthArgs{...}
+type WlanAuthInput interface {
+	pulumi.Input
+
+	ToWlanAuthOutput() WlanAuthOutput
+	ToWlanAuthOutputWithContext(context.Context) WlanAuthOutput
+}
+
+type WlanAuthArgs struct {
+	// SAE anti-clogging token threshold
+	AnticlogThreshold pulumi.IntPtrInput `pulumi:"anticlogThreshold"`
+	// Whether to disable GTK/GMK group rekey (for broadcast/multicast traffic). Only honored on AP firmware < 0.15
+	DisableGtkRekey pulumi.BoolPtrInput `pulumi:"disableGtkRekey"`
+	// Whether to trigger EAP reauth when the session ends
+	EapReauth pulumi.BoolPtrInput `pulumi:"eapReauth"`
+	// Enable Beacon Protection; default is false for better compatibility
+	EnableBeaconProtection pulumi.BoolPtrInput `pulumi:"enableBeaconProtection"`
+	// Enable GCMP-256 encryption suite; default is false for better compatibility
+	EnableGcmp256 pulumi.BoolPtrInput `pulumi:"enableGcmp256"`
+	// Whether to enable MAC Auth, uses the same auth_servers
+	EnableMacAuth pulumi.BoolPtrInput `pulumi:"enableMacAuth"`
+	// When `type`==`wep`, index of the WEP key used as the default transmit key
+	KeyIdx pulumi.IntPtrInput `pulumi:"keyIdx"`
+	// When `type`==`wep`, WEP keys configured for this WLAN
+	Keys pulumi.StringArrayInput `pulumi:"keys"`
+	// When `type`==`psk`, whether to only use multi_psk
+	MultiPskOnly pulumi.BoolPtrInput `pulumi:"multiPskOnly"`
+	// When `type`==`open`, Opportunistic Wireless Encryption mode for this WLAN. enum: `disabled`, `enabled`, `required`.
+	Owe pulumi.StringPtrInput `pulumi:"owe"`
+	// When `type`==`psk` or `type`==`eap`, pairwise cipher suites allowed for this WLAN
+	Pairwises pulumi.StringArrayInput `pulumi:"pairwises"`
+	// When `multiPskOnly`==`true`, whether private wlan is enabled
+	PrivateWlan pulumi.BoolPtrInput `pulumi:"privateWlan"`
+	// When `type`==`psk`, 8-64 characters, or 64 hex characters
+	Psk pulumi.StringPtrInput `pulumi:"psk"`
+	// Authentication mode used by this WLAN. enum: `eap`, `eap192`, `open`, `psk`, `psk-tkip`, `psk-wpa2-tkip`, `wep`.
+	Type pulumi.StringPtrInput `pulumi:"type"`
+	// Enable WEP as secondary auth
+	WepAsSecondaryAuth pulumi.BoolPtrInput `pulumi:"wepAsSecondaryAuth"`
+}
+
+func (WlanAuthArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*WlanAuth)(nil)).Elem()
+}
+
+func (i WlanAuthArgs) ToWlanAuthOutput() WlanAuthOutput {
+	return i.ToWlanAuthOutputWithContext(context.Background())
+}
+
+func (i WlanAuthArgs) ToWlanAuthOutputWithContext(ctx context.Context) WlanAuthOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WlanAuthOutput)
+}
+
+func (i WlanAuthArgs) ToWlanAuthPtrOutput() WlanAuthPtrOutput {
+	return i.ToWlanAuthPtrOutputWithContext(context.Background())
+}
+
+func (i WlanAuthArgs) ToWlanAuthPtrOutputWithContext(ctx context.Context) WlanAuthPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WlanAuthOutput).ToWlanAuthPtrOutputWithContext(ctx)
+}
+
+// WlanAuthPtrInput is an input type that accepts WlanAuthArgs, WlanAuthPtr and WlanAuthPtrOutput values.
+// You can construct a concrete instance of `WlanAuthPtrInput` via:
+//
+//	        WlanAuthArgs{...}
+//
+//	or:
+//
+//	        nil
+type WlanAuthPtrInput interface {
+	pulumi.Input
+
+	ToWlanAuthPtrOutput() WlanAuthPtrOutput
+	ToWlanAuthPtrOutputWithContext(context.Context) WlanAuthPtrOutput
+}
+
+type wlanAuthPtrType WlanAuthArgs
+
+func WlanAuthPtr(v *WlanAuthArgs) WlanAuthPtrInput {
+	return (*wlanAuthPtrType)(v)
+}
+
+func (*wlanAuthPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**WlanAuth)(nil)).Elem()
+}
+
+func (i *wlanAuthPtrType) ToWlanAuthPtrOutput() WlanAuthPtrOutput {
+	return i.ToWlanAuthPtrOutputWithContext(context.Background())
+}
+
+func (i *wlanAuthPtrType) ToWlanAuthPtrOutputWithContext(ctx context.Context) WlanAuthPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WlanAuthPtrOutput)
+}
+
+type WlanAuthOutput struct{ *pulumi.OutputState }
+
+func (WlanAuthOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*WlanAuth)(nil)).Elem()
+}
+
+func (o WlanAuthOutput) ToWlanAuthOutput() WlanAuthOutput {
+	return o
+}
+
+func (o WlanAuthOutput) ToWlanAuthOutputWithContext(ctx context.Context) WlanAuthOutput {
+	return o
+}
+
+func (o WlanAuthOutput) ToWlanAuthPtrOutput() WlanAuthPtrOutput {
+	return o.ToWlanAuthPtrOutputWithContext(context.Background())
+}
+
+func (o WlanAuthOutput) ToWlanAuthPtrOutputWithContext(ctx context.Context) WlanAuthPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v WlanAuth) *WlanAuth {
+		return &v
+	}).(WlanAuthPtrOutput)
+}
+
+// SAE anti-clogging token threshold
+func (o WlanAuthOutput) AnticlogThreshold() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v WlanAuth) *int { return v.AnticlogThreshold }).(pulumi.IntPtrOutput)
+}
+
+// Whether to disable GTK/GMK group rekey (for broadcast/multicast traffic). Only honored on AP firmware < 0.15
+func (o WlanAuthOutput) DisableGtkRekey() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v WlanAuth) *bool { return v.DisableGtkRekey }).(pulumi.BoolPtrOutput)
+}
+
+// Whether to trigger EAP reauth when the session ends
+func (o WlanAuthOutput) EapReauth() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v WlanAuth) *bool { return v.EapReauth }).(pulumi.BoolPtrOutput)
+}
+
+// Enable Beacon Protection; default is false for better compatibility
+func (o WlanAuthOutput) EnableBeaconProtection() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v WlanAuth) *bool { return v.EnableBeaconProtection }).(pulumi.BoolPtrOutput)
+}
+
+// Enable GCMP-256 encryption suite; default is false for better compatibility
+func (o WlanAuthOutput) EnableGcmp256() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v WlanAuth) *bool { return v.EnableGcmp256 }).(pulumi.BoolPtrOutput)
+}
+
+// Whether to enable MAC Auth, uses the same auth_servers
+func (o WlanAuthOutput) EnableMacAuth() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v WlanAuth) *bool { return v.EnableMacAuth }).(pulumi.BoolPtrOutput)
+}
+
+// When `type`==`wep`, index of the WEP key used as the default transmit key
+func (o WlanAuthOutput) KeyIdx() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v WlanAuth) *int { return v.KeyIdx }).(pulumi.IntPtrOutput)
+}
+
+// When `type`==`wep`, WEP keys configured for this WLAN
+func (o WlanAuthOutput) Keys() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v WlanAuth) []string { return v.Keys }).(pulumi.StringArrayOutput)
+}
+
+// When `type`==`psk`, whether to only use multi_psk
+func (o WlanAuthOutput) MultiPskOnly() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v WlanAuth) *bool { return v.MultiPskOnly }).(pulumi.BoolPtrOutput)
+}
+
+// When `type`==`open`, Opportunistic Wireless Encryption mode for this WLAN. enum: `disabled`, `enabled`, `required`.
+func (o WlanAuthOutput) Owe() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanAuth) *string { return v.Owe }).(pulumi.StringPtrOutput)
+}
+
+// When `type`==`psk` or `type`==`eap`, pairwise cipher suites allowed for this WLAN
+func (o WlanAuthOutput) Pairwises() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v WlanAuth) []string { return v.Pairwises }).(pulumi.StringArrayOutput)
+}
+
+// When `multiPskOnly`==`true`, whether private wlan is enabled
+func (o WlanAuthOutput) PrivateWlan() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v WlanAuth) *bool { return v.PrivateWlan }).(pulumi.BoolPtrOutput)
+}
+
+// When `type`==`psk`, 8-64 characters, or 64 hex characters
+func (o WlanAuthOutput) Psk() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanAuth) *string { return v.Psk }).(pulumi.StringPtrOutput)
+}
+
+// Authentication mode used by this WLAN. enum: `eap`, `eap192`, `open`, `psk`, `psk-tkip`, `psk-wpa2-tkip`, `wep`.
+func (o WlanAuthOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanAuth) *string { return v.Type }).(pulumi.StringPtrOutput)
+}
+
+// Enable WEP as secondary auth
+func (o WlanAuthOutput) WepAsSecondaryAuth() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v WlanAuth) *bool { return v.WepAsSecondaryAuth }).(pulumi.BoolPtrOutput)
+}
+
+type WlanAuthPtrOutput struct{ *pulumi.OutputState }
+
+func (WlanAuthPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**WlanAuth)(nil)).Elem()
+}
+
+func (o WlanAuthPtrOutput) ToWlanAuthPtrOutput() WlanAuthPtrOutput {
+	return o
+}
+
+func (o WlanAuthPtrOutput) ToWlanAuthPtrOutputWithContext(ctx context.Context) WlanAuthPtrOutput {
+	return o
+}
+
+func (o WlanAuthPtrOutput) Elem() WlanAuthOutput {
+	return o.ApplyT(func(v *WlanAuth) WlanAuth {
+		if v != nil {
+			return *v
+		}
+		var ret WlanAuth
+		return ret
+	}).(WlanAuthOutput)
+}
+
+// SAE anti-clogging token threshold
+func (o WlanAuthPtrOutput) AnticlogThreshold() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *WlanAuth) *int {
+		if v == nil {
+			return nil
+		}
+		return v.AnticlogThreshold
+	}).(pulumi.IntPtrOutput)
+}
+
+// Whether to disable GTK/GMK group rekey (for broadcast/multicast traffic). Only honored on AP firmware < 0.15
+func (o WlanAuthPtrOutput) DisableGtkRekey() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *WlanAuth) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.DisableGtkRekey
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Whether to trigger EAP reauth when the session ends
+func (o WlanAuthPtrOutput) EapReauth() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *WlanAuth) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.EapReauth
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Enable Beacon Protection; default is false for better compatibility
+func (o WlanAuthPtrOutput) EnableBeaconProtection() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *WlanAuth) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.EnableBeaconProtection
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Enable GCMP-256 encryption suite; default is false for better compatibility
+func (o WlanAuthPtrOutput) EnableGcmp256() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *WlanAuth) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.EnableGcmp256
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Whether to enable MAC Auth, uses the same auth_servers
+func (o WlanAuthPtrOutput) EnableMacAuth() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *WlanAuth) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.EnableMacAuth
+	}).(pulumi.BoolPtrOutput)
+}
+
+// When `type`==`wep`, index of the WEP key used as the default transmit key
+func (o WlanAuthPtrOutput) KeyIdx() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *WlanAuth) *int {
+		if v == nil {
+			return nil
+		}
+		return v.KeyIdx
+	}).(pulumi.IntPtrOutput)
+}
+
+// When `type`==`wep`, WEP keys configured for this WLAN
+func (o WlanAuthPtrOutput) Keys() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *WlanAuth) []string {
+		if v == nil {
+			return nil
+		}
+		return v.Keys
+	}).(pulumi.StringArrayOutput)
+}
+
+// When `type`==`psk`, whether to only use multi_psk
+func (o WlanAuthPtrOutput) MultiPskOnly() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *WlanAuth) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.MultiPskOnly
+	}).(pulumi.BoolPtrOutput)
+}
+
+// When `type`==`open`, Opportunistic Wireless Encryption mode for this WLAN. enum: `disabled`, `enabled`, `required`.
+func (o WlanAuthPtrOutput) Owe() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanAuth) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Owe
+	}).(pulumi.StringPtrOutput)
+}
+
+// When `type`==`psk` or `type`==`eap`, pairwise cipher suites allowed for this WLAN
+func (o WlanAuthPtrOutput) Pairwises() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *WlanAuth) []string {
+		if v == nil {
+			return nil
+		}
+		return v.Pairwises
+	}).(pulumi.StringArrayOutput)
+}
+
+// When `multiPskOnly`==`true`, whether private wlan is enabled
+func (o WlanAuthPtrOutput) PrivateWlan() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *WlanAuth) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.PrivateWlan
+	}).(pulumi.BoolPtrOutput)
+}
+
+// When `type`==`psk`, 8-64 characters, or 64 hex characters
+func (o WlanAuthPtrOutput) Psk() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanAuth) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Psk
+	}).(pulumi.StringPtrOutput)
+}
+
+// Authentication mode used by this WLAN. enum: `eap`, `eap192`, `open`, `psk`, `psk-tkip`, `psk-wpa2-tkip`, `wep`.
+func (o WlanAuthPtrOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanAuth) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Type
+	}).(pulumi.StringPtrOutput)
+}
+
+// Enable WEP as secondary auth
+func (o WlanAuthPtrOutput) WepAsSecondaryAuth() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *WlanAuth) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.WepAsSecondaryAuth
+	}).(pulumi.BoolPtrOutput)
+}
+
+type WlanAuthServer struct {
+	// Address or hostname of the RADIUS authentication server
+	Host string `pulumi:"host"`
+	// Whether RADIUS keywrap is enabled for messages sent to this authentication server
+	KeywrapEnabled *bool `pulumi:"keywrapEnabled"`
+	// Encoding format for RADIUS keywrap KEK and MACK values. enum: `ascii`, `hex`.
+	KeywrapFormat *string `pulumi:"keywrapFormat"`
+	// RADIUS keywrap key encryption key (KEK)
+	KeywrapKek *string `pulumi:"keywrapKek"`
+	// RADIUS keywrap message authentication code key (MACK)
+	KeywrapMack *string `pulumi:"keywrapMack"`
+	// UDP port used by the RADIUS authentication server
+	Port *string `pulumi:"port"`
+	// Whether to require Message-Authenticator in requests
+	RequireMessageAuthenticator *bool `pulumi:"requireMessageAuthenticator"`
+	// Shared secret used with this RADIUS authentication server
+	Secret string `pulumi:"secret"`
+}
+
+// WlanAuthServerInput is an input type that accepts WlanAuthServerArgs and WlanAuthServerOutput values.
+// You can construct a concrete instance of `WlanAuthServerInput` via:
+//
+//	WlanAuthServerArgs{...}
+type WlanAuthServerInput interface {
+	pulumi.Input
+
+	ToWlanAuthServerOutput() WlanAuthServerOutput
+	ToWlanAuthServerOutputWithContext(context.Context) WlanAuthServerOutput
+}
+
+type WlanAuthServerArgs struct {
+	// Address or hostname of the RADIUS authentication server
+	Host pulumi.StringInput `pulumi:"host"`
+	// Whether RADIUS keywrap is enabled for messages sent to this authentication server
+	KeywrapEnabled pulumi.BoolPtrInput `pulumi:"keywrapEnabled"`
+	// Encoding format for RADIUS keywrap KEK and MACK values. enum: `ascii`, `hex`.
+	KeywrapFormat pulumi.StringPtrInput `pulumi:"keywrapFormat"`
+	// RADIUS keywrap key encryption key (KEK)
+	KeywrapKek pulumi.StringPtrInput `pulumi:"keywrapKek"`
+	// RADIUS keywrap message authentication code key (MACK)
+	KeywrapMack pulumi.StringPtrInput `pulumi:"keywrapMack"`
+	// UDP port used by the RADIUS authentication server
+	Port pulumi.StringPtrInput `pulumi:"port"`
+	// Whether to require Message-Authenticator in requests
+	RequireMessageAuthenticator pulumi.BoolPtrInput `pulumi:"requireMessageAuthenticator"`
+	// Shared secret used with this RADIUS authentication server
+	Secret pulumi.StringInput `pulumi:"secret"`
+}
+
+func (WlanAuthServerArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*WlanAuthServer)(nil)).Elem()
+}
+
+func (i WlanAuthServerArgs) ToWlanAuthServerOutput() WlanAuthServerOutput {
+	return i.ToWlanAuthServerOutputWithContext(context.Background())
+}
+
+func (i WlanAuthServerArgs) ToWlanAuthServerOutputWithContext(ctx context.Context) WlanAuthServerOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WlanAuthServerOutput)
+}
+
+// WlanAuthServerArrayInput is an input type that accepts WlanAuthServerArray and WlanAuthServerArrayOutput values.
+// You can construct a concrete instance of `WlanAuthServerArrayInput` via:
+//
+//	WlanAuthServerArray{ WlanAuthServerArgs{...} }
+type WlanAuthServerArrayInput interface {
+	pulumi.Input
+
+	ToWlanAuthServerArrayOutput() WlanAuthServerArrayOutput
+	ToWlanAuthServerArrayOutputWithContext(context.Context) WlanAuthServerArrayOutput
+}
+
+type WlanAuthServerArray []WlanAuthServerInput
+
+func (WlanAuthServerArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]WlanAuthServer)(nil)).Elem()
+}
+
+func (i WlanAuthServerArray) ToWlanAuthServerArrayOutput() WlanAuthServerArrayOutput {
+	return i.ToWlanAuthServerArrayOutputWithContext(context.Background())
+}
+
+func (i WlanAuthServerArray) ToWlanAuthServerArrayOutputWithContext(ctx context.Context) WlanAuthServerArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WlanAuthServerArrayOutput)
+}
+
+type WlanAuthServerOutput struct{ *pulumi.OutputState }
+
+func (WlanAuthServerOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*WlanAuthServer)(nil)).Elem()
+}
+
+func (o WlanAuthServerOutput) ToWlanAuthServerOutput() WlanAuthServerOutput {
+	return o
+}
+
+func (o WlanAuthServerOutput) ToWlanAuthServerOutputWithContext(ctx context.Context) WlanAuthServerOutput {
+	return o
+}
+
+// Address or hostname of the RADIUS authentication server
+func (o WlanAuthServerOutput) Host() pulumi.StringOutput {
+	return o.ApplyT(func(v WlanAuthServer) string { return v.Host }).(pulumi.StringOutput)
+}
+
+// Whether RADIUS keywrap is enabled for messages sent to this authentication server
+func (o WlanAuthServerOutput) KeywrapEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v WlanAuthServer) *bool { return v.KeywrapEnabled }).(pulumi.BoolPtrOutput)
+}
+
+// Encoding format for RADIUS keywrap KEK and MACK values. enum: `ascii`, `hex`.
+func (o WlanAuthServerOutput) KeywrapFormat() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanAuthServer) *string { return v.KeywrapFormat }).(pulumi.StringPtrOutput)
+}
+
+// RADIUS keywrap key encryption key (KEK)
+func (o WlanAuthServerOutput) KeywrapKek() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanAuthServer) *string { return v.KeywrapKek }).(pulumi.StringPtrOutput)
+}
+
+// RADIUS keywrap message authentication code key (MACK)
+func (o WlanAuthServerOutput) KeywrapMack() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanAuthServer) *string { return v.KeywrapMack }).(pulumi.StringPtrOutput)
+}
+
+// UDP port used by the RADIUS authentication server
+func (o WlanAuthServerOutput) Port() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanAuthServer) *string { return v.Port }).(pulumi.StringPtrOutput)
+}
+
+// Whether to require Message-Authenticator in requests
+func (o WlanAuthServerOutput) RequireMessageAuthenticator() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v WlanAuthServer) *bool { return v.RequireMessageAuthenticator }).(pulumi.BoolPtrOutput)
+}
+
+// Shared secret used with this RADIUS authentication server
+func (o WlanAuthServerOutput) Secret() pulumi.StringOutput {
+	return o.ApplyT(func(v WlanAuthServer) string { return v.Secret }).(pulumi.StringOutput)
+}
+
+type WlanAuthServerArrayOutput struct{ *pulumi.OutputState }
+
+func (WlanAuthServerArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]WlanAuthServer)(nil)).Elem()
+}
+
+func (o WlanAuthServerArrayOutput) ToWlanAuthServerArrayOutput() WlanAuthServerArrayOutput {
+	return o
+}
+
+func (o WlanAuthServerArrayOutput) ToWlanAuthServerArrayOutputWithContext(ctx context.Context) WlanAuthServerArrayOutput {
+	return o
+}
+
+func (o WlanAuthServerArrayOutput) Index(i pulumi.IntInput) WlanAuthServerOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) WlanAuthServer {
+		return vs[0].([]WlanAuthServer)[vs[1].(int)]
+	}).(WlanAuthServerOutput)
+}
+
+type WlanBonjour struct {
+	// additional VLAN IDs (on the LAN side or from other WLANs) should we be forwarding bonjour queries/responses
+	AdditionalVlanIds []string `pulumi:"additionalVlanIds"`
+	// Whether to enable bonjour for this WLAN. Once enabled, limitBcast is assumed true, allowMdns is assumed false
+	Enabled *bool `pulumi:"enabled"`
+	// What services are allowed.
+	// Property key is the service name
+	Services map[string]WlanBonjourServices `pulumi:"services"`
+}
+
+// WlanBonjourInput is an input type that accepts WlanBonjourArgs and WlanBonjourOutput values.
+// You can construct a concrete instance of `WlanBonjourInput` via:
+//
+//	WlanBonjourArgs{...}
+type WlanBonjourInput interface {
+	pulumi.Input
+
+	ToWlanBonjourOutput() WlanBonjourOutput
+	ToWlanBonjourOutputWithContext(context.Context) WlanBonjourOutput
+}
+
+type WlanBonjourArgs struct {
+	// additional VLAN IDs (on the LAN side or from other WLANs) should we be forwarding bonjour queries/responses
+	AdditionalVlanIds pulumi.StringArrayInput `pulumi:"additionalVlanIds"`
+	// Whether to enable bonjour for this WLAN. Once enabled, limitBcast is assumed true, allowMdns is assumed false
+	Enabled pulumi.BoolPtrInput `pulumi:"enabled"`
+	// What services are allowed.
+	// Property key is the service name
+	Services WlanBonjourServicesMapInput `pulumi:"services"`
+}
+
+func (WlanBonjourArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*WlanBonjour)(nil)).Elem()
+}
+
+func (i WlanBonjourArgs) ToWlanBonjourOutput() WlanBonjourOutput {
+	return i.ToWlanBonjourOutputWithContext(context.Background())
+}
+
+func (i WlanBonjourArgs) ToWlanBonjourOutputWithContext(ctx context.Context) WlanBonjourOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WlanBonjourOutput)
+}
+
+func (i WlanBonjourArgs) ToWlanBonjourPtrOutput() WlanBonjourPtrOutput {
+	return i.ToWlanBonjourPtrOutputWithContext(context.Background())
+}
+
+func (i WlanBonjourArgs) ToWlanBonjourPtrOutputWithContext(ctx context.Context) WlanBonjourPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WlanBonjourOutput).ToWlanBonjourPtrOutputWithContext(ctx)
+}
+
+// WlanBonjourPtrInput is an input type that accepts WlanBonjourArgs, WlanBonjourPtr and WlanBonjourPtrOutput values.
+// You can construct a concrete instance of `WlanBonjourPtrInput` via:
+//
+//	        WlanBonjourArgs{...}
+//
+//	or:
+//
+//	        nil
+type WlanBonjourPtrInput interface {
+	pulumi.Input
+
+	ToWlanBonjourPtrOutput() WlanBonjourPtrOutput
+	ToWlanBonjourPtrOutputWithContext(context.Context) WlanBonjourPtrOutput
+}
+
+type wlanBonjourPtrType WlanBonjourArgs
+
+func WlanBonjourPtr(v *WlanBonjourArgs) WlanBonjourPtrInput {
+	return (*wlanBonjourPtrType)(v)
+}
+
+func (*wlanBonjourPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**WlanBonjour)(nil)).Elem()
+}
+
+func (i *wlanBonjourPtrType) ToWlanBonjourPtrOutput() WlanBonjourPtrOutput {
+	return i.ToWlanBonjourPtrOutputWithContext(context.Background())
+}
+
+func (i *wlanBonjourPtrType) ToWlanBonjourPtrOutputWithContext(ctx context.Context) WlanBonjourPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WlanBonjourPtrOutput)
+}
+
+type WlanBonjourOutput struct{ *pulumi.OutputState }
+
+func (WlanBonjourOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*WlanBonjour)(nil)).Elem()
+}
+
+func (o WlanBonjourOutput) ToWlanBonjourOutput() WlanBonjourOutput {
+	return o
+}
+
+func (o WlanBonjourOutput) ToWlanBonjourOutputWithContext(ctx context.Context) WlanBonjourOutput {
+	return o
+}
+
+func (o WlanBonjourOutput) ToWlanBonjourPtrOutput() WlanBonjourPtrOutput {
+	return o.ToWlanBonjourPtrOutputWithContext(context.Background())
+}
+
+func (o WlanBonjourOutput) ToWlanBonjourPtrOutputWithContext(ctx context.Context) WlanBonjourPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v WlanBonjour) *WlanBonjour {
+		return &v
+	}).(WlanBonjourPtrOutput)
+}
+
+// additional VLAN IDs (on the LAN side or from other WLANs) should we be forwarding bonjour queries/responses
+func (o WlanBonjourOutput) AdditionalVlanIds() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v WlanBonjour) []string { return v.AdditionalVlanIds }).(pulumi.StringArrayOutput)
+}
+
+// Whether to enable bonjour for this WLAN. Once enabled, limitBcast is assumed true, allowMdns is assumed false
+func (o WlanBonjourOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v WlanBonjour) *bool { return v.Enabled }).(pulumi.BoolPtrOutput)
+}
+
+// What services are allowed.
+// Property key is the service name
+func (o WlanBonjourOutput) Services() WlanBonjourServicesMapOutput {
+	return o.ApplyT(func(v WlanBonjour) map[string]WlanBonjourServices { return v.Services }).(WlanBonjourServicesMapOutput)
+}
+
+type WlanBonjourPtrOutput struct{ *pulumi.OutputState }
+
+func (WlanBonjourPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**WlanBonjour)(nil)).Elem()
+}
+
+func (o WlanBonjourPtrOutput) ToWlanBonjourPtrOutput() WlanBonjourPtrOutput {
+	return o
+}
+
+func (o WlanBonjourPtrOutput) ToWlanBonjourPtrOutputWithContext(ctx context.Context) WlanBonjourPtrOutput {
+	return o
+}
+
+func (o WlanBonjourPtrOutput) Elem() WlanBonjourOutput {
+	return o.ApplyT(func(v *WlanBonjour) WlanBonjour {
+		if v != nil {
+			return *v
+		}
+		var ret WlanBonjour
+		return ret
+	}).(WlanBonjourOutput)
+}
+
+// additional VLAN IDs (on the LAN side or from other WLANs) should we be forwarding bonjour queries/responses
+func (o WlanBonjourPtrOutput) AdditionalVlanIds() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *WlanBonjour) []string {
+		if v == nil {
+			return nil
+		}
+		return v.AdditionalVlanIds
+	}).(pulumi.StringArrayOutput)
+}
+
+// Whether to enable bonjour for this WLAN. Once enabled, limitBcast is assumed true, allowMdns is assumed false
+func (o WlanBonjourPtrOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *WlanBonjour) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Enabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// What services are allowed.
+// Property key is the service name
+func (o WlanBonjourPtrOutput) Services() WlanBonjourServicesMapOutput {
+	return o.ApplyT(func(v *WlanBonjour) map[string]WlanBonjourServices {
+		if v == nil {
+			return nil
+		}
+		return v.Services
+	}).(WlanBonjourServicesMapOutput)
+}
+
+type WlanBonjourServices struct {
+	// Whether to prevent wireless clients to discover bonjour devices on the same WLAN
+	DisableLocal *bool `pulumi:"disableLocal"`
+	// RADIUS groups allowed to discover this Bonjour service, when restricted
+	RadiusGroups []string `pulumi:"radiusGroups"`
+	// Discovery scope for this Bonjour service on the WLAN. enum: `sameAp`, `sameMap`, `sameSite`.
+	Scope *string `pulumi:"scope"`
+}
+
+// WlanBonjourServicesInput is an input type that accepts WlanBonjourServicesArgs and WlanBonjourServicesOutput values.
+// You can construct a concrete instance of `WlanBonjourServicesInput` via:
+//
+//	WlanBonjourServicesArgs{...}
+type WlanBonjourServicesInput interface {
+	pulumi.Input
+
+	ToWlanBonjourServicesOutput() WlanBonjourServicesOutput
+	ToWlanBonjourServicesOutputWithContext(context.Context) WlanBonjourServicesOutput
+}
+
+type WlanBonjourServicesArgs struct {
+	// Whether to prevent wireless clients to discover bonjour devices on the same WLAN
+	DisableLocal pulumi.BoolPtrInput `pulumi:"disableLocal"`
+	// RADIUS groups allowed to discover this Bonjour service, when restricted
+	RadiusGroups pulumi.StringArrayInput `pulumi:"radiusGroups"`
+	// Discovery scope for this Bonjour service on the WLAN. enum: `sameAp`, `sameMap`, `sameSite`.
+	Scope pulumi.StringPtrInput `pulumi:"scope"`
+}
+
+func (WlanBonjourServicesArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*WlanBonjourServices)(nil)).Elem()
+}
+
+func (i WlanBonjourServicesArgs) ToWlanBonjourServicesOutput() WlanBonjourServicesOutput {
+	return i.ToWlanBonjourServicesOutputWithContext(context.Background())
+}
+
+func (i WlanBonjourServicesArgs) ToWlanBonjourServicesOutputWithContext(ctx context.Context) WlanBonjourServicesOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WlanBonjourServicesOutput)
+}
+
+// WlanBonjourServicesMapInput is an input type that accepts WlanBonjourServicesMap and WlanBonjourServicesMapOutput values.
+// You can construct a concrete instance of `WlanBonjourServicesMapInput` via:
+//
+//	WlanBonjourServicesMap{ "key": WlanBonjourServicesArgs{...} }
+type WlanBonjourServicesMapInput interface {
+	pulumi.Input
+
+	ToWlanBonjourServicesMapOutput() WlanBonjourServicesMapOutput
+	ToWlanBonjourServicesMapOutputWithContext(context.Context) WlanBonjourServicesMapOutput
+}
+
+type WlanBonjourServicesMap map[string]WlanBonjourServicesInput
+
+func (WlanBonjourServicesMap) ElementType() reflect.Type {
+	return reflect.TypeOf((*map[string]WlanBonjourServices)(nil)).Elem()
+}
+
+func (i WlanBonjourServicesMap) ToWlanBonjourServicesMapOutput() WlanBonjourServicesMapOutput {
+	return i.ToWlanBonjourServicesMapOutputWithContext(context.Background())
+}
+
+func (i WlanBonjourServicesMap) ToWlanBonjourServicesMapOutputWithContext(ctx context.Context) WlanBonjourServicesMapOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WlanBonjourServicesMapOutput)
+}
+
+type WlanBonjourServicesOutput struct{ *pulumi.OutputState }
+
+func (WlanBonjourServicesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*WlanBonjourServices)(nil)).Elem()
+}
+
+func (o WlanBonjourServicesOutput) ToWlanBonjourServicesOutput() WlanBonjourServicesOutput {
+	return o
+}
+
+func (o WlanBonjourServicesOutput) ToWlanBonjourServicesOutputWithContext(ctx context.Context) WlanBonjourServicesOutput {
+	return o
+}
+
+// Whether to prevent wireless clients to discover bonjour devices on the same WLAN
+func (o WlanBonjourServicesOutput) DisableLocal() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v WlanBonjourServices) *bool { return v.DisableLocal }).(pulumi.BoolPtrOutput)
+}
+
+// RADIUS groups allowed to discover this Bonjour service, when restricted
+func (o WlanBonjourServicesOutput) RadiusGroups() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v WlanBonjourServices) []string { return v.RadiusGroups }).(pulumi.StringArrayOutput)
+}
+
+// Discovery scope for this Bonjour service on the WLAN. enum: `sameAp`, `sameMap`, `sameSite`.
+func (o WlanBonjourServicesOutput) Scope() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanBonjourServices) *string { return v.Scope }).(pulumi.StringPtrOutput)
+}
+
+type WlanBonjourServicesMapOutput struct{ *pulumi.OutputState }
+
+func (WlanBonjourServicesMapOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*map[string]WlanBonjourServices)(nil)).Elem()
+}
+
+func (o WlanBonjourServicesMapOutput) ToWlanBonjourServicesMapOutput() WlanBonjourServicesMapOutput {
+	return o
+}
+
+func (o WlanBonjourServicesMapOutput) ToWlanBonjourServicesMapOutputWithContext(ctx context.Context) WlanBonjourServicesMapOutput {
+	return o
+}
+
+func (o WlanBonjourServicesMapOutput) MapIndex(k pulumi.StringInput) WlanBonjourServicesOutput {
+	return pulumi.All(o, k).ApplyT(func(vs []interface{}) WlanBonjourServices {
+		return vs[0].(map[string]WlanBonjourServices)[vs[1].(string)]
+	}).(WlanBonjourServicesOutput)
+}
+
+type WlanCiscoCwa struct {
+	// Hostnames allowed for Cisco CWA client access before authorization
+	AllowedHostnames []string `pulumi:"allowedHostnames"`
+	// CIDR subnets allowed for Cisco CWA client access before authorization
+	AllowedSubnets []string `pulumi:"allowedSubnets"`
+	// CIDR subnets blocked for Cisco CWA client access
+	BlockedSubnets []string `pulumi:"blockedSubnets"`
+	// Whether Cisco CWA is enabled for this WLAN
+	Enabled *bool `pulumi:"enabled"`
+}
+
+// WlanCiscoCwaInput is an input type that accepts WlanCiscoCwaArgs and WlanCiscoCwaOutput values.
+// You can construct a concrete instance of `WlanCiscoCwaInput` via:
+//
+//	WlanCiscoCwaArgs{...}
+type WlanCiscoCwaInput interface {
+	pulumi.Input
+
+	ToWlanCiscoCwaOutput() WlanCiscoCwaOutput
+	ToWlanCiscoCwaOutputWithContext(context.Context) WlanCiscoCwaOutput
+}
+
+type WlanCiscoCwaArgs struct {
+	// Hostnames allowed for Cisco CWA client access before authorization
+	AllowedHostnames pulumi.StringArrayInput `pulumi:"allowedHostnames"`
+	// CIDR subnets allowed for Cisco CWA client access before authorization
+	AllowedSubnets pulumi.StringArrayInput `pulumi:"allowedSubnets"`
+	// CIDR subnets blocked for Cisco CWA client access
+	BlockedSubnets pulumi.StringArrayInput `pulumi:"blockedSubnets"`
+	// Whether Cisco CWA is enabled for this WLAN
+	Enabled pulumi.BoolPtrInput `pulumi:"enabled"`
+}
+
+func (WlanCiscoCwaArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*WlanCiscoCwa)(nil)).Elem()
+}
+
+func (i WlanCiscoCwaArgs) ToWlanCiscoCwaOutput() WlanCiscoCwaOutput {
+	return i.ToWlanCiscoCwaOutputWithContext(context.Background())
+}
+
+func (i WlanCiscoCwaArgs) ToWlanCiscoCwaOutputWithContext(ctx context.Context) WlanCiscoCwaOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WlanCiscoCwaOutput)
+}
+
+func (i WlanCiscoCwaArgs) ToWlanCiscoCwaPtrOutput() WlanCiscoCwaPtrOutput {
+	return i.ToWlanCiscoCwaPtrOutputWithContext(context.Background())
+}
+
+func (i WlanCiscoCwaArgs) ToWlanCiscoCwaPtrOutputWithContext(ctx context.Context) WlanCiscoCwaPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WlanCiscoCwaOutput).ToWlanCiscoCwaPtrOutputWithContext(ctx)
+}
+
+// WlanCiscoCwaPtrInput is an input type that accepts WlanCiscoCwaArgs, WlanCiscoCwaPtr and WlanCiscoCwaPtrOutput values.
+// You can construct a concrete instance of `WlanCiscoCwaPtrInput` via:
+//
+//	        WlanCiscoCwaArgs{...}
+//
+//	or:
+//
+//	        nil
+type WlanCiscoCwaPtrInput interface {
+	pulumi.Input
+
+	ToWlanCiscoCwaPtrOutput() WlanCiscoCwaPtrOutput
+	ToWlanCiscoCwaPtrOutputWithContext(context.Context) WlanCiscoCwaPtrOutput
+}
+
+type wlanCiscoCwaPtrType WlanCiscoCwaArgs
+
+func WlanCiscoCwaPtr(v *WlanCiscoCwaArgs) WlanCiscoCwaPtrInput {
+	return (*wlanCiscoCwaPtrType)(v)
+}
+
+func (*wlanCiscoCwaPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**WlanCiscoCwa)(nil)).Elem()
+}
+
+func (i *wlanCiscoCwaPtrType) ToWlanCiscoCwaPtrOutput() WlanCiscoCwaPtrOutput {
+	return i.ToWlanCiscoCwaPtrOutputWithContext(context.Background())
+}
+
+func (i *wlanCiscoCwaPtrType) ToWlanCiscoCwaPtrOutputWithContext(ctx context.Context) WlanCiscoCwaPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WlanCiscoCwaPtrOutput)
+}
+
+type WlanCiscoCwaOutput struct{ *pulumi.OutputState }
+
+func (WlanCiscoCwaOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*WlanCiscoCwa)(nil)).Elem()
+}
+
+func (o WlanCiscoCwaOutput) ToWlanCiscoCwaOutput() WlanCiscoCwaOutput {
+	return o
+}
+
+func (o WlanCiscoCwaOutput) ToWlanCiscoCwaOutputWithContext(ctx context.Context) WlanCiscoCwaOutput {
+	return o
+}
+
+func (o WlanCiscoCwaOutput) ToWlanCiscoCwaPtrOutput() WlanCiscoCwaPtrOutput {
+	return o.ToWlanCiscoCwaPtrOutputWithContext(context.Background())
+}
+
+func (o WlanCiscoCwaOutput) ToWlanCiscoCwaPtrOutputWithContext(ctx context.Context) WlanCiscoCwaPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v WlanCiscoCwa) *WlanCiscoCwa {
+		return &v
+	}).(WlanCiscoCwaPtrOutput)
+}
+
+// Hostnames allowed for Cisco CWA client access before authorization
+func (o WlanCiscoCwaOutput) AllowedHostnames() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v WlanCiscoCwa) []string { return v.AllowedHostnames }).(pulumi.StringArrayOutput)
+}
+
+// CIDR subnets allowed for Cisco CWA client access before authorization
+func (o WlanCiscoCwaOutput) AllowedSubnets() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v WlanCiscoCwa) []string { return v.AllowedSubnets }).(pulumi.StringArrayOutput)
+}
+
+// CIDR subnets blocked for Cisco CWA client access
+func (o WlanCiscoCwaOutput) BlockedSubnets() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v WlanCiscoCwa) []string { return v.BlockedSubnets }).(pulumi.StringArrayOutput)
+}
+
+// Whether Cisco CWA is enabled for this WLAN
+func (o WlanCiscoCwaOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v WlanCiscoCwa) *bool { return v.Enabled }).(pulumi.BoolPtrOutput)
+}
+
+type WlanCiscoCwaPtrOutput struct{ *pulumi.OutputState }
+
+func (WlanCiscoCwaPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**WlanCiscoCwa)(nil)).Elem()
+}
+
+func (o WlanCiscoCwaPtrOutput) ToWlanCiscoCwaPtrOutput() WlanCiscoCwaPtrOutput {
+	return o
+}
+
+func (o WlanCiscoCwaPtrOutput) ToWlanCiscoCwaPtrOutputWithContext(ctx context.Context) WlanCiscoCwaPtrOutput {
+	return o
+}
+
+func (o WlanCiscoCwaPtrOutput) Elem() WlanCiscoCwaOutput {
+	return o.ApplyT(func(v *WlanCiscoCwa) WlanCiscoCwa {
+		if v != nil {
+			return *v
+		}
+		var ret WlanCiscoCwa
+		return ret
+	}).(WlanCiscoCwaOutput)
+}
+
+// Hostnames allowed for Cisco CWA client access before authorization
+func (o WlanCiscoCwaPtrOutput) AllowedHostnames() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *WlanCiscoCwa) []string {
+		if v == nil {
+			return nil
+		}
+		return v.AllowedHostnames
+	}).(pulumi.StringArrayOutput)
+}
+
+// CIDR subnets allowed for Cisco CWA client access before authorization
+func (o WlanCiscoCwaPtrOutput) AllowedSubnets() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *WlanCiscoCwa) []string {
+		if v == nil {
+			return nil
+		}
+		return v.AllowedSubnets
+	}).(pulumi.StringArrayOutput)
+}
+
+// CIDR subnets blocked for Cisco CWA client access
+func (o WlanCiscoCwaPtrOutput) BlockedSubnets() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *WlanCiscoCwa) []string {
+		if v == nil {
+			return nil
+		}
+		return v.BlockedSubnets
+	}).(pulumi.StringArrayOutput)
+}
+
+// Whether Cisco CWA is enabled for this WLAN
+func (o WlanCiscoCwaPtrOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *WlanCiscoCwa) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Enabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+type WlanCoaServer struct {
+	// Whether to disable Event-Timestamp Check
+	DisableEventTimestampCheck *bool `pulumi:"disableEventTimestampCheck"`
+	// Whether this RADIUS CoA server is enabled
+	Enabled *bool `pulumi:"enabled"`
+	// Server IPv4 address for RADIUS CoA messages
+	Ip string `pulumi:"ip"`
+	// UDP port used to send RADIUS CoA messages to the server
+	Port *string `pulumi:"port"`
+	// Shared secret used to authenticate RADIUS CoA messages
+	Secret string `pulumi:"secret"`
+}
+
+// WlanCoaServerInput is an input type that accepts WlanCoaServerArgs and WlanCoaServerOutput values.
+// You can construct a concrete instance of `WlanCoaServerInput` via:
+//
+//	WlanCoaServerArgs{...}
+type WlanCoaServerInput interface {
+	pulumi.Input
+
+	ToWlanCoaServerOutput() WlanCoaServerOutput
+	ToWlanCoaServerOutputWithContext(context.Context) WlanCoaServerOutput
+}
+
+type WlanCoaServerArgs struct {
+	// Whether to disable Event-Timestamp Check
+	DisableEventTimestampCheck pulumi.BoolPtrInput `pulumi:"disableEventTimestampCheck"`
+	// Whether this RADIUS CoA server is enabled
+	Enabled pulumi.BoolPtrInput `pulumi:"enabled"`
+	// Server IPv4 address for RADIUS CoA messages
+	Ip pulumi.StringInput `pulumi:"ip"`
+	// UDP port used to send RADIUS CoA messages to the server
+	Port pulumi.StringPtrInput `pulumi:"port"`
+	// Shared secret used to authenticate RADIUS CoA messages
+	Secret pulumi.StringInput `pulumi:"secret"`
+}
+
+func (WlanCoaServerArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*WlanCoaServer)(nil)).Elem()
+}
+
+func (i WlanCoaServerArgs) ToWlanCoaServerOutput() WlanCoaServerOutput {
+	return i.ToWlanCoaServerOutputWithContext(context.Background())
+}
+
+func (i WlanCoaServerArgs) ToWlanCoaServerOutputWithContext(ctx context.Context) WlanCoaServerOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WlanCoaServerOutput)
+}
+
+// WlanCoaServerArrayInput is an input type that accepts WlanCoaServerArray and WlanCoaServerArrayOutput values.
+// You can construct a concrete instance of `WlanCoaServerArrayInput` via:
+//
+//	WlanCoaServerArray{ WlanCoaServerArgs{...} }
+type WlanCoaServerArrayInput interface {
+	pulumi.Input
+
+	ToWlanCoaServerArrayOutput() WlanCoaServerArrayOutput
+	ToWlanCoaServerArrayOutputWithContext(context.Context) WlanCoaServerArrayOutput
+}
+
+type WlanCoaServerArray []WlanCoaServerInput
+
+func (WlanCoaServerArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]WlanCoaServer)(nil)).Elem()
+}
+
+func (i WlanCoaServerArray) ToWlanCoaServerArrayOutput() WlanCoaServerArrayOutput {
+	return i.ToWlanCoaServerArrayOutputWithContext(context.Background())
+}
+
+func (i WlanCoaServerArray) ToWlanCoaServerArrayOutputWithContext(ctx context.Context) WlanCoaServerArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WlanCoaServerArrayOutput)
+}
+
+type WlanCoaServerOutput struct{ *pulumi.OutputState }
+
+func (WlanCoaServerOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*WlanCoaServer)(nil)).Elem()
+}
+
+func (o WlanCoaServerOutput) ToWlanCoaServerOutput() WlanCoaServerOutput {
+	return o
+}
+
+func (o WlanCoaServerOutput) ToWlanCoaServerOutputWithContext(ctx context.Context) WlanCoaServerOutput {
+	return o
+}
+
+// Whether to disable Event-Timestamp Check
+func (o WlanCoaServerOutput) DisableEventTimestampCheck() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v WlanCoaServer) *bool { return v.DisableEventTimestampCheck }).(pulumi.BoolPtrOutput)
+}
+
+// Whether this RADIUS CoA server is enabled
+func (o WlanCoaServerOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v WlanCoaServer) *bool { return v.Enabled }).(pulumi.BoolPtrOutput)
+}
+
+// Server IPv4 address for RADIUS CoA messages
+func (o WlanCoaServerOutput) Ip() pulumi.StringOutput {
+	return o.ApplyT(func(v WlanCoaServer) string { return v.Ip }).(pulumi.StringOutput)
+}
+
+// UDP port used to send RADIUS CoA messages to the server
+func (o WlanCoaServerOutput) Port() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanCoaServer) *string { return v.Port }).(pulumi.StringPtrOutput)
+}
+
+// Shared secret used to authenticate RADIUS CoA messages
+func (o WlanCoaServerOutput) Secret() pulumi.StringOutput {
+	return o.ApplyT(func(v WlanCoaServer) string { return v.Secret }).(pulumi.StringOutput)
+}
+
+type WlanCoaServerArrayOutput struct{ *pulumi.OutputState }
+
+func (WlanCoaServerArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]WlanCoaServer)(nil)).Elem()
+}
+
+func (o WlanCoaServerArrayOutput) ToWlanCoaServerArrayOutput() WlanCoaServerArrayOutput {
+	return o
+}
+
+func (o WlanCoaServerArrayOutput) ToWlanCoaServerArrayOutputWithContext(ctx context.Context) WlanCoaServerArrayOutput {
+	return o
+}
+
+func (o WlanCoaServerArrayOutput) Index(i pulumi.IntInput) WlanCoaServerOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) WlanCoaServer {
+		return vs[0].([]WlanCoaServer)[vs[1].(int)]
+	}).(WlanCoaServerOutput)
+}
+
+type WlanDnsServerRewrite struct {
+	// Whether DNS server rewrite by RADIUS group is enabled for this WLAN
+	Enabled *bool `pulumi:"enabled"`
+	// Map between radiusGroup and the desired DNS server (IPv4 only). Property key is the RADIUS group, property value is the desired DNS Server
+	RadiusGroups map[string]string `pulumi:"radiusGroups"`
+}
+
+// WlanDnsServerRewriteInput is an input type that accepts WlanDnsServerRewriteArgs and WlanDnsServerRewriteOutput values.
+// You can construct a concrete instance of `WlanDnsServerRewriteInput` via:
+//
+//	WlanDnsServerRewriteArgs{...}
+type WlanDnsServerRewriteInput interface {
+	pulumi.Input
+
+	ToWlanDnsServerRewriteOutput() WlanDnsServerRewriteOutput
+	ToWlanDnsServerRewriteOutputWithContext(context.Context) WlanDnsServerRewriteOutput
+}
+
+type WlanDnsServerRewriteArgs struct {
+	// Whether DNS server rewrite by RADIUS group is enabled for this WLAN
+	Enabled pulumi.BoolPtrInput `pulumi:"enabled"`
+	// Map between radiusGroup and the desired DNS server (IPv4 only). Property key is the RADIUS group, property value is the desired DNS Server
+	RadiusGroups pulumi.StringMapInput `pulumi:"radiusGroups"`
+}
+
+func (WlanDnsServerRewriteArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*WlanDnsServerRewrite)(nil)).Elem()
+}
+
+func (i WlanDnsServerRewriteArgs) ToWlanDnsServerRewriteOutput() WlanDnsServerRewriteOutput {
+	return i.ToWlanDnsServerRewriteOutputWithContext(context.Background())
+}
+
+func (i WlanDnsServerRewriteArgs) ToWlanDnsServerRewriteOutputWithContext(ctx context.Context) WlanDnsServerRewriteOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WlanDnsServerRewriteOutput)
+}
+
+func (i WlanDnsServerRewriteArgs) ToWlanDnsServerRewritePtrOutput() WlanDnsServerRewritePtrOutput {
+	return i.ToWlanDnsServerRewritePtrOutputWithContext(context.Background())
+}
+
+func (i WlanDnsServerRewriteArgs) ToWlanDnsServerRewritePtrOutputWithContext(ctx context.Context) WlanDnsServerRewritePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WlanDnsServerRewriteOutput).ToWlanDnsServerRewritePtrOutputWithContext(ctx)
+}
+
+// WlanDnsServerRewritePtrInput is an input type that accepts WlanDnsServerRewriteArgs, WlanDnsServerRewritePtr and WlanDnsServerRewritePtrOutput values.
+// You can construct a concrete instance of `WlanDnsServerRewritePtrInput` via:
+//
+//	        WlanDnsServerRewriteArgs{...}
+//
+//	or:
+//
+//	        nil
+type WlanDnsServerRewritePtrInput interface {
+	pulumi.Input
+
+	ToWlanDnsServerRewritePtrOutput() WlanDnsServerRewritePtrOutput
+	ToWlanDnsServerRewritePtrOutputWithContext(context.Context) WlanDnsServerRewritePtrOutput
+}
+
+type wlanDnsServerRewritePtrType WlanDnsServerRewriteArgs
+
+func WlanDnsServerRewritePtr(v *WlanDnsServerRewriteArgs) WlanDnsServerRewritePtrInput {
+	return (*wlanDnsServerRewritePtrType)(v)
+}
+
+func (*wlanDnsServerRewritePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**WlanDnsServerRewrite)(nil)).Elem()
+}
+
+func (i *wlanDnsServerRewritePtrType) ToWlanDnsServerRewritePtrOutput() WlanDnsServerRewritePtrOutput {
+	return i.ToWlanDnsServerRewritePtrOutputWithContext(context.Background())
+}
+
+func (i *wlanDnsServerRewritePtrType) ToWlanDnsServerRewritePtrOutputWithContext(ctx context.Context) WlanDnsServerRewritePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WlanDnsServerRewritePtrOutput)
+}
+
+type WlanDnsServerRewriteOutput struct{ *pulumi.OutputState }
+
+func (WlanDnsServerRewriteOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*WlanDnsServerRewrite)(nil)).Elem()
+}
+
+func (o WlanDnsServerRewriteOutput) ToWlanDnsServerRewriteOutput() WlanDnsServerRewriteOutput {
+	return o
+}
+
+func (o WlanDnsServerRewriteOutput) ToWlanDnsServerRewriteOutputWithContext(ctx context.Context) WlanDnsServerRewriteOutput {
+	return o
+}
+
+func (o WlanDnsServerRewriteOutput) ToWlanDnsServerRewritePtrOutput() WlanDnsServerRewritePtrOutput {
+	return o.ToWlanDnsServerRewritePtrOutputWithContext(context.Background())
+}
+
+func (o WlanDnsServerRewriteOutput) ToWlanDnsServerRewritePtrOutputWithContext(ctx context.Context) WlanDnsServerRewritePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v WlanDnsServerRewrite) *WlanDnsServerRewrite {
+		return &v
+	}).(WlanDnsServerRewritePtrOutput)
+}
+
+// Whether DNS server rewrite by RADIUS group is enabled for this WLAN
+func (o WlanDnsServerRewriteOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v WlanDnsServerRewrite) *bool { return v.Enabled }).(pulumi.BoolPtrOutput)
+}
+
+// Map between radiusGroup and the desired DNS server (IPv4 only). Property key is the RADIUS group, property value is the desired DNS Server
+func (o WlanDnsServerRewriteOutput) RadiusGroups() pulumi.StringMapOutput {
+	return o.ApplyT(func(v WlanDnsServerRewrite) map[string]string { return v.RadiusGroups }).(pulumi.StringMapOutput)
+}
+
+type WlanDnsServerRewritePtrOutput struct{ *pulumi.OutputState }
+
+func (WlanDnsServerRewritePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**WlanDnsServerRewrite)(nil)).Elem()
+}
+
+func (o WlanDnsServerRewritePtrOutput) ToWlanDnsServerRewritePtrOutput() WlanDnsServerRewritePtrOutput {
+	return o
+}
+
+func (o WlanDnsServerRewritePtrOutput) ToWlanDnsServerRewritePtrOutputWithContext(ctx context.Context) WlanDnsServerRewritePtrOutput {
+	return o
+}
+
+func (o WlanDnsServerRewritePtrOutput) Elem() WlanDnsServerRewriteOutput {
+	return o.ApplyT(func(v *WlanDnsServerRewrite) WlanDnsServerRewrite {
+		if v != nil {
+			return *v
+		}
+		var ret WlanDnsServerRewrite
+		return ret
+	}).(WlanDnsServerRewriteOutput)
+}
+
+// Whether DNS server rewrite by RADIUS group is enabled for this WLAN
+func (o WlanDnsServerRewritePtrOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *WlanDnsServerRewrite) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Enabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Map between radiusGroup and the desired DNS server (IPv4 only). Property key is the RADIUS group, property value is the desired DNS Server
+func (o WlanDnsServerRewritePtrOutput) RadiusGroups() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *WlanDnsServerRewrite) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.RadiusGroups
+	}).(pulumi.StringMapOutput)
+}
+
+type WlanDynamicPsk struct {
+	// Default PSK to use if cloud WLC is not available, 8-63 characters
+	DefaultPsk *string `pulumi:"defaultPsk"`
+	// Default VLAN ID used when dynamic PSK lookup does not return a VLAN
+	DefaultVlanId *string `pulumi:"defaultVlanId"`
+	// Whether dynamic PSK is enabled for this WLAN
+	Enabled *bool `pulumi:"enabled"`
+	// When 11r is enabled, we'll try to use the cached PMK, this can be disabled. `false` means auto
+	ForceLookup *bool `pulumi:"forceLookup"`
+	// VLANs to be bridged locally when forwarding to mxtunnel or site mxedge
+	LocalVlanIds []string `pulumi:"localVlanIds"`
+	// Origin used to retrieve per-user PSKs. enum: `cloudPsks`, `radius`.
+	Source *string `pulumi:"source"`
+}
+
+// WlanDynamicPskInput is an input type that accepts WlanDynamicPskArgs and WlanDynamicPskOutput values.
+// You can construct a concrete instance of `WlanDynamicPskInput` via:
+//
+//	WlanDynamicPskArgs{...}
+type WlanDynamicPskInput interface {
+	pulumi.Input
+
+	ToWlanDynamicPskOutput() WlanDynamicPskOutput
+	ToWlanDynamicPskOutputWithContext(context.Context) WlanDynamicPskOutput
+}
+
+type WlanDynamicPskArgs struct {
+	// Default PSK to use if cloud WLC is not available, 8-63 characters
+	DefaultPsk pulumi.StringPtrInput `pulumi:"defaultPsk"`
+	// Default VLAN ID used when dynamic PSK lookup does not return a VLAN
+	DefaultVlanId pulumi.StringPtrInput `pulumi:"defaultVlanId"`
+	// Whether dynamic PSK is enabled for this WLAN
+	Enabled pulumi.BoolPtrInput `pulumi:"enabled"`
+	// When 11r is enabled, we'll try to use the cached PMK, this can be disabled. `false` means auto
+	ForceLookup pulumi.BoolPtrInput `pulumi:"forceLookup"`
+	// VLANs to be bridged locally when forwarding to mxtunnel or site mxedge
+	LocalVlanIds pulumi.StringArrayInput `pulumi:"localVlanIds"`
+	// Origin used to retrieve per-user PSKs. enum: `cloudPsks`, `radius`.
+	Source pulumi.StringPtrInput `pulumi:"source"`
+}
+
+func (WlanDynamicPskArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*WlanDynamicPsk)(nil)).Elem()
+}
+
+func (i WlanDynamicPskArgs) ToWlanDynamicPskOutput() WlanDynamicPskOutput {
+	return i.ToWlanDynamicPskOutputWithContext(context.Background())
+}
+
+func (i WlanDynamicPskArgs) ToWlanDynamicPskOutputWithContext(ctx context.Context) WlanDynamicPskOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WlanDynamicPskOutput)
+}
+
+func (i WlanDynamicPskArgs) ToWlanDynamicPskPtrOutput() WlanDynamicPskPtrOutput {
+	return i.ToWlanDynamicPskPtrOutputWithContext(context.Background())
+}
+
+func (i WlanDynamicPskArgs) ToWlanDynamicPskPtrOutputWithContext(ctx context.Context) WlanDynamicPskPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WlanDynamicPskOutput).ToWlanDynamicPskPtrOutputWithContext(ctx)
+}
+
+// WlanDynamicPskPtrInput is an input type that accepts WlanDynamicPskArgs, WlanDynamicPskPtr and WlanDynamicPskPtrOutput values.
+// You can construct a concrete instance of `WlanDynamicPskPtrInput` via:
+//
+//	        WlanDynamicPskArgs{...}
+//
+//	or:
+//
+//	        nil
+type WlanDynamicPskPtrInput interface {
+	pulumi.Input
+
+	ToWlanDynamicPskPtrOutput() WlanDynamicPskPtrOutput
+	ToWlanDynamicPskPtrOutputWithContext(context.Context) WlanDynamicPskPtrOutput
+}
+
+type wlanDynamicPskPtrType WlanDynamicPskArgs
+
+func WlanDynamicPskPtr(v *WlanDynamicPskArgs) WlanDynamicPskPtrInput {
+	return (*wlanDynamicPskPtrType)(v)
+}
+
+func (*wlanDynamicPskPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**WlanDynamicPsk)(nil)).Elem()
+}
+
+func (i *wlanDynamicPskPtrType) ToWlanDynamicPskPtrOutput() WlanDynamicPskPtrOutput {
+	return i.ToWlanDynamicPskPtrOutputWithContext(context.Background())
+}
+
+func (i *wlanDynamicPskPtrType) ToWlanDynamicPskPtrOutputWithContext(ctx context.Context) WlanDynamicPskPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WlanDynamicPskPtrOutput)
+}
+
+type WlanDynamicPskOutput struct{ *pulumi.OutputState }
+
+func (WlanDynamicPskOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*WlanDynamicPsk)(nil)).Elem()
+}
+
+func (o WlanDynamicPskOutput) ToWlanDynamicPskOutput() WlanDynamicPskOutput {
+	return o
+}
+
+func (o WlanDynamicPskOutput) ToWlanDynamicPskOutputWithContext(ctx context.Context) WlanDynamicPskOutput {
+	return o
+}
+
+func (o WlanDynamicPskOutput) ToWlanDynamicPskPtrOutput() WlanDynamicPskPtrOutput {
+	return o.ToWlanDynamicPskPtrOutputWithContext(context.Background())
+}
+
+func (o WlanDynamicPskOutput) ToWlanDynamicPskPtrOutputWithContext(ctx context.Context) WlanDynamicPskPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v WlanDynamicPsk) *WlanDynamicPsk {
+		return &v
+	}).(WlanDynamicPskPtrOutput)
+}
+
+// Default PSK to use if cloud WLC is not available, 8-63 characters
+func (o WlanDynamicPskOutput) DefaultPsk() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanDynamicPsk) *string { return v.DefaultPsk }).(pulumi.StringPtrOutput)
+}
+
+// Default VLAN ID used when dynamic PSK lookup does not return a VLAN
+func (o WlanDynamicPskOutput) DefaultVlanId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanDynamicPsk) *string { return v.DefaultVlanId }).(pulumi.StringPtrOutput)
+}
+
+// Whether dynamic PSK is enabled for this WLAN
+func (o WlanDynamicPskOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v WlanDynamicPsk) *bool { return v.Enabled }).(pulumi.BoolPtrOutput)
+}
+
+// When 11r is enabled, we'll try to use the cached PMK, this can be disabled. `false` means auto
+func (o WlanDynamicPskOutput) ForceLookup() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v WlanDynamicPsk) *bool { return v.ForceLookup }).(pulumi.BoolPtrOutput)
+}
+
+// VLANs to be bridged locally when forwarding to mxtunnel or site mxedge
+func (o WlanDynamicPskOutput) LocalVlanIds() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v WlanDynamicPsk) []string { return v.LocalVlanIds }).(pulumi.StringArrayOutput)
+}
+
+// Origin used to retrieve per-user PSKs. enum: `cloudPsks`, `radius`.
+func (o WlanDynamicPskOutput) Source() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanDynamicPsk) *string { return v.Source }).(pulumi.StringPtrOutput)
+}
+
+type WlanDynamicPskPtrOutput struct{ *pulumi.OutputState }
+
+func (WlanDynamicPskPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**WlanDynamicPsk)(nil)).Elem()
+}
+
+func (o WlanDynamicPskPtrOutput) ToWlanDynamicPskPtrOutput() WlanDynamicPskPtrOutput {
+	return o
+}
+
+func (o WlanDynamicPskPtrOutput) ToWlanDynamicPskPtrOutputWithContext(ctx context.Context) WlanDynamicPskPtrOutput {
+	return o
+}
+
+func (o WlanDynamicPskPtrOutput) Elem() WlanDynamicPskOutput {
+	return o.ApplyT(func(v *WlanDynamicPsk) WlanDynamicPsk {
+		if v != nil {
+			return *v
+		}
+		var ret WlanDynamicPsk
+		return ret
+	}).(WlanDynamicPskOutput)
+}
+
+// Default PSK to use if cloud WLC is not available, 8-63 characters
+func (o WlanDynamicPskPtrOutput) DefaultPsk() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanDynamicPsk) *string {
+		if v == nil {
+			return nil
+		}
+		return v.DefaultPsk
+	}).(pulumi.StringPtrOutput)
+}
+
+// Default VLAN ID used when dynamic PSK lookup does not return a VLAN
+func (o WlanDynamicPskPtrOutput) DefaultVlanId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanDynamicPsk) *string {
+		if v == nil {
+			return nil
+		}
+		return v.DefaultVlanId
+	}).(pulumi.StringPtrOutput)
+}
+
+// Whether dynamic PSK is enabled for this WLAN
+func (o WlanDynamicPskPtrOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *WlanDynamicPsk) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Enabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// When 11r is enabled, we'll try to use the cached PMK, this can be disabled. `false` means auto
+func (o WlanDynamicPskPtrOutput) ForceLookup() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *WlanDynamicPsk) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.ForceLookup
+	}).(pulumi.BoolPtrOutput)
+}
+
+// VLANs to be bridged locally when forwarding to mxtunnel or site mxedge
+func (o WlanDynamicPskPtrOutput) LocalVlanIds() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *WlanDynamicPsk) []string {
+		if v == nil {
+			return nil
+		}
+		return v.LocalVlanIds
+	}).(pulumi.StringArrayOutput)
+}
+
+// Origin used to retrieve per-user PSKs. enum: `cloudPsks`, `radius`.
+func (o WlanDynamicPskPtrOutput) Source() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanDynamicPsk) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Source
+	}).(pulumi.StringPtrOutput)
+}
+
+type WlanDynamicVlan struct {
+	// Fallback VLAN IDs, ranges, or variables used when no RADIUS VLAN match is returned
+	DefaultVlanIds []string `pulumi:"defaultVlanIds"`
+	// Requires `vlanEnabled`==`true` to be set to `true`. Whether to enable dynamic vlan
+	Enabled *bool `pulumi:"enabled"`
+	// VLAN IDs that should be locally bridged for dynamic VLAN assignment
+	LocalVlanIds []string `pulumi:"localVlanIds"`
+	// Dynamic VLAN mapping method used for RADIUS-provided VLAN attributes. enum: `airespace-interface-name`, `standard`.
+	Type *string `pulumi:"type"`
+	// Map between vlanId (as string) to airespace interface names (comma-separated) or null for standard mapping
+	//   * if `dynamic_vlan.type`==`standard`, property key is the VLAN ID and property value is \"\"
+	//   * if `dynamic_vlan.type`==`airespace-interface-name`, property key is the VLAN ID and property value is the Airespace Interface Name
+	Vlans map[string]string `pulumi:"vlans"`
+}
+
+// WlanDynamicVlanInput is an input type that accepts WlanDynamicVlanArgs and WlanDynamicVlanOutput values.
+// You can construct a concrete instance of `WlanDynamicVlanInput` via:
+//
+//	WlanDynamicVlanArgs{...}
+type WlanDynamicVlanInput interface {
+	pulumi.Input
+
+	ToWlanDynamicVlanOutput() WlanDynamicVlanOutput
+	ToWlanDynamicVlanOutputWithContext(context.Context) WlanDynamicVlanOutput
+}
+
+type WlanDynamicVlanArgs struct {
+	// Fallback VLAN IDs, ranges, or variables used when no RADIUS VLAN match is returned
+	DefaultVlanIds pulumi.StringArrayInput `pulumi:"defaultVlanIds"`
+	// Requires `vlanEnabled`==`true` to be set to `true`. Whether to enable dynamic vlan
+	Enabled pulumi.BoolPtrInput `pulumi:"enabled"`
+	// VLAN IDs that should be locally bridged for dynamic VLAN assignment
+	LocalVlanIds pulumi.StringArrayInput `pulumi:"localVlanIds"`
+	// Dynamic VLAN mapping method used for RADIUS-provided VLAN attributes. enum: `airespace-interface-name`, `standard`.
+	Type pulumi.StringPtrInput `pulumi:"type"`
+	// Map between vlanId (as string) to airespace interface names (comma-separated) or null for standard mapping
+	//   * if `dynamic_vlan.type`==`standard`, property key is the VLAN ID and property value is \"\"
+	//   * if `dynamic_vlan.type`==`airespace-interface-name`, property key is the VLAN ID and property value is the Airespace Interface Name
+	Vlans pulumi.StringMapInput `pulumi:"vlans"`
+}
+
+func (WlanDynamicVlanArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*WlanDynamicVlan)(nil)).Elem()
+}
+
+func (i WlanDynamicVlanArgs) ToWlanDynamicVlanOutput() WlanDynamicVlanOutput {
+	return i.ToWlanDynamicVlanOutputWithContext(context.Background())
+}
+
+func (i WlanDynamicVlanArgs) ToWlanDynamicVlanOutputWithContext(ctx context.Context) WlanDynamicVlanOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WlanDynamicVlanOutput)
+}
+
+func (i WlanDynamicVlanArgs) ToWlanDynamicVlanPtrOutput() WlanDynamicVlanPtrOutput {
+	return i.ToWlanDynamicVlanPtrOutputWithContext(context.Background())
+}
+
+func (i WlanDynamicVlanArgs) ToWlanDynamicVlanPtrOutputWithContext(ctx context.Context) WlanDynamicVlanPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WlanDynamicVlanOutput).ToWlanDynamicVlanPtrOutputWithContext(ctx)
+}
+
+// WlanDynamicVlanPtrInput is an input type that accepts WlanDynamicVlanArgs, WlanDynamicVlanPtr and WlanDynamicVlanPtrOutput values.
+// You can construct a concrete instance of `WlanDynamicVlanPtrInput` via:
+//
+//	        WlanDynamicVlanArgs{...}
+//
+//	or:
+//
+//	        nil
+type WlanDynamicVlanPtrInput interface {
+	pulumi.Input
+
+	ToWlanDynamicVlanPtrOutput() WlanDynamicVlanPtrOutput
+	ToWlanDynamicVlanPtrOutputWithContext(context.Context) WlanDynamicVlanPtrOutput
+}
+
+type wlanDynamicVlanPtrType WlanDynamicVlanArgs
+
+func WlanDynamicVlanPtr(v *WlanDynamicVlanArgs) WlanDynamicVlanPtrInput {
+	return (*wlanDynamicVlanPtrType)(v)
+}
+
+func (*wlanDynamicVlanPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**WlanDynamicVlan)(nil)).Elem()
+}
+
+func (i *wlanDynamicVlanPtrType) ToWlanDynamicVlanPtrOutput() WlanDynamicVlanPtrOutput {
+	return i.ToWlanDynamicVlanPtrOutputWithContext(context.Background())
+}
+
+func (i *wlanDynamicVlanPtrType) ToWlanDynamicVlanPtrOutputWithContext(ctx context.Context) WlanDynamicVlanPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WlanDynamicVlanPtrOutput)
+}
+
+type WlanDynamicVlanOutput struct{ *pulumi.OutputState }
+
+func (WlanDynamicVlanOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*WlanDynamicVlan)(nil)).Elem()
+}
+
+func (o WlanDynamicVlanOutput) ToWlanDynamicVlanOutput() WlanDynamicVlanOutput {
+	return o
+}
+
+func (o WlanDynamicVlanOutput) ToWlanDynamicVlanOutputWithContext(ctx context.Context) WlanDynamicVlanOutput {
+	return o
+}
+
+func (o WlanDynamicVlanOutput) ToWlanDynamicVlanPtrOutput() WlanDynamicVlanPtrOutput {
+	return o.ToWlanDynamicVlanPtrOutputWithContext(context.Background())
+}
+
+func (o WlanDynamicVlanOutput) ToWlanDynamicVlanPtrOutputWithContext(ctx context.Context) WlanDynamicVlanPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v WlanDynamicVlan) *WlanDynamicVlan {
+		return &v
+	}).(WlanDynamicVlanPtrOutput)
+}
+
+// Fallback VLAN IDs, ranges, or variables used when no RADIUS VLAN match is returned
+func (o WlanDynamicVlanOutput) DefaultVlanIds() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v WlanDynamicVlan) []string { return v.DefaultVlanIds }).(pulumi.StringArrayOutput)
+}
+
+// Requires `vlanEnabled`==`true` to be set to `true`. Whether to enable dynamic vlan
+func (o WlanDynamicVlanOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v WlanDynamicVlan) *bool { return v.Enabled }).(pulumi.BoolPtrOutput)
+}
+
+// VLAN IDs that should be locally bridged for dynamic VLAN assignment
+func (o WlanDynamicVlanOutput) LocalVlanIds() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v WlanDynamicVlan) []string { return v.LocalVlanIds }).(pulumi.StringArrayOutput)
+}
+
+// Dynamic VLAN mapping method used for RADIUS-provided VLAN attributes. enum: `airespace-interface-name`, `standard`.
+func (o WlanDynamicVlanOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanDynamicVlan) *string { return v.Type }).(pulumi.StringPtrOutput)
+}
+
+// Map between vlanId (as string) to airespace interface names (comma-separated) or null for standard mapping
+//   - if `dynamic_vlan.type`==`standard`, property key is the VLAN ID and property value is \"\"
+//   - if `dynamic_vlan.type`==`airespace-interface-name`, property key is the VLAN ID and property value is the Airespace Interface Name
+func (o WlanDynamicVlanOutput) Vlans() pulumi.StringMapOutput {
+	return o.ApplyT(func(v WlanDynamicVlan) map[string]string { return v.Vlans }).(pulumi.StringMapOutput)
+}
+
+type WlanDynamicVlanPtrOutput struct{ *pulumi.OutputState }
+
+func (WlanDynamicVlanPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**WlanDynamicVlan)(nil)).Elem()
+}
+
+func (o WlanDynamicVlanPtrOutput) ToWlanDynamicVlanPtrOutput() WlanDynamicVlanPtrOutput {
+	return o
+}
+
+func (o WlanDynamicVlanPtrOutput) ToWlanDynamicVlanPtrOutputWithContext(ctx context.Context) WlanDynamicVlanPtrOutput {
+	return o
+}
+
+func (o WlanDynamicVlanPtrOutput) Elem() WlanDynamicVlanOutput {
+	return o.ApplyT(func(v *WlanDynamicVlan) WlanDynamicVlan {
+		if v != nil {
+			return *v
+		}
+		var ret WlanDynamicVlan
+		return ret
+	}).(WlanDynamicVlanOutput)
+}
+
+// Fallback VLAN IDs, ranges, or variables used when no RADIUS VLAN match is returned
+func (o WlanDynamicVlanPtrOutput) DefaultVlanIds() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *WlanDynamicVlan) []string {
+		if v == nil {
+			return nil
+		}
+		return v.DefaultVlanIds
+	}).(pulumi.StringArrayOutput)
+}
+
+// Requires `vlanEnabled`==`true` to be set to `true`. Whether to enable dynamic vlan
+func (o WlanDynamicVlanPtrOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *WlanDynamicVlan) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Enabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// VLAN IDs that should be locally bridged for dynamic VLAN assignment
+func (o WlanDynamicVlanPtrOutput) LocalVlanIds() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *WlanDynamicVlan) []string {
+		if v == nil {
+			return nil
+		}
+		return v.LocalVlanIds
+	}).(pulumi.StringArrayOutput)
+}
+
+// Dynamic VLAN mapping method used for RADIUS-provided VLAN attributes. enum: `airespace-interface-name`, `standard`.
+func (o WlanDynamicVlanPtrOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanDynamicVlan) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Type
+	}).(pulumi.StringPtrOutput)
+}
+
+// Map between vlanId (as string) to airespace interface names (comma-separated) or null for standard mapping
+//   - if `dynamic_vlan.type`==`standard`, property key is the VLAN ID and property value is \"\"
+//   - if `dynamic_vlan.type`==`airespace-interface-name`, property key is the VLAN ID and property value is the Airespace Interface Name
+func (o WlanDynamicVlanPtrOutput) Vlans() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *WlanDynamicVlan) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.Vlans
+	}).(pulumi.StringMapOutput)
+}
+
+type WlanHotspot20 struct {
+	// Advertised domain names for Hotspot 2.0 clients
+	DomainNames []string `pulumi:"domainNames"`
+	// Whether to enable hotspot 2.0 config
+	Enabled *bool `pulumi:"enabled"`
+	// NAI realms advertised for Hotspot 2.0 authentication
+	NaiRealms []string `pulumi:"naiRealms"`
+	// Operator profiles supported by this Hotspot 2.0 configuration
+	Operators []string `pulumi:"operators"`
+	// Roaming Consortium Organization Identifiers advertised for Hotspot 2.0
+	Rcois []string `pulumi:"rcois"`
+	// Venue name, default is site name
+	VenueName *string `pulumi:"venueName"`
+}
+
+// WlanHotspot20Input is an input type that accepts WlanHotspot20Args and WlanHotspot20Output values.
+// You can construct a concrete instance of `WlanHotspot20Input` via:
+//
+//	WlanHotspot20Args{...}
+type WlanHotspot20Input interface {
+	pulumi.Input
+
+	ToWlanHotspot20Output() WlanHotspot20Output
+	ToWlanHotspot20OutputWithContext(context.Context) WlanHotspot20Output
+}
+
+type WlanHotspot20Args struct {
+	// Advertised domain names for Hotspot 2.0 clients
+	DomainNames pulumi.StringArrayInput `pulumi:"domainNames"`
+	// Whether to enable hotspot 2.0 config
+	Enabled pulumi.BoolPtrInput `pulumi:"enabled"`
+	// NAI realms advertised for Hotspot 2.0 authentication
+	NaiRealms pulumi.StringArrayInput `pulumi:"naiRealms"`
+	// Operator profiles supported by this Hotspot 2.0 configuration
+	Operators pulumi.StringArrayInput `pulumi:"operators"`
+	// Roaming Consortium Organization Identifiers advertised for Hotspot 2.0
+	Rcois pulumi.StringArrayInput `pulumi:"rcois"`
+	// Venue name, default is site name
+	VenueName pulumi.StringPtrInput `pulumi:"venueName"`
+}
+
+func (WlanHotspot20Args) ElementType() reflect.Type {
+	return reflect.TypeOf((*WlanHotspot20)(nil)).Elem()
+}
+
+func (i WlanHotspot20Args) ToWlanHotspot20Output() WlanHotspot20Output {
+	return i.ToWlanHotspot20OutputWithContext(context.Background())
+}
+
+func (i WlanHotspot20Args) ToWlanHotspot20OutputWithContext(ctx context.Context) WlanHotspot20Output {
+	return pulumi.ToOutputWithContext(ctx, i).(WlanHotspot20Output)
+}
+
+func (i WlanHotspot20Args) ToWlanHotspot20PtrOutput() WlanHotspot20PtrOutput {
+	return i.ToWlanHotspot20PtrOutputWithContext(context.Background())
+}
+
+func (i WlanHotspot20Args) ToWlanHotspot20PtrOutputWithContext(ctx context.Context) WlanHotspot20PtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WlanHotspot20Output).ToWlanHotspot20PtrOutputWithContext(ctx)
+}
+
+// WlanHotspot20PtrInput is an input type that accepts WlanHotspot20Args, WlanHotspot20Ptr and WlanHotspot20PtrOutput values.
+// You can construct a concrete instance of `WlanHotspot20PtrInput` via:
+//
+//	        WlanHotspot20Args{...}
+//
+//	or:
+//
+//	        nil
+type WlanHotspot20PtrInput interface {
+	pulumi.Input
+
+	ToWlanHotspot20PtrOutput() WlanHotspot20PtrOutput
+	ToWlanHotspot20PtrOutputWithContext(context.Context) WlanHotspot20PtrOutput
+}
+
+type wlanHotspot20PtrType WlanHotspot20Args
+
+func WlanHotspot20Ptr(v *WlanHotspot20Args) WlanHotspot20PtrInput {
+	return (*wlanHotspot20PtrType)(v)
+}
+
+func (*wlanHotspot20PtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**WlanHotspot20)(nil)).Elem()
+}
+
+func (i *wlanHotspot20PtrType) ToWlanHotspot20PtrOutput() WlanHotspot20PtrOutput {
+	return i.ToWlanHotspot20PtrOutputWithContext(context.Background())
+}
+
+func (i *wlanHotspot20PtrType) ToWlanHotspot20PtrOutputWithContext(ctx context.Context) WlanHotspot20PtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WlanHotspot20PtrOutput)
+}
+
+type WlanHotspot20Output struct{ *pulumi.OutputState }
+
+func (WlanHotspot20Output) ElementType() reflect.Type {
+	return reflect.TypeOf((*WlanHotspot20)(nil)).Elem()
+}
+
+func (o WlanHotspot20Output) ToWlanHotspot20Output() WlanHotspot20Output {
+	return o
+}
+
+func (o WlanHotspot20Output) ToWlanHotspot20OutputWithContext(ctx context.Context) WlanHotspot20Output {
+	return o
+}
+
+func (o WlanHotspot20Output) ToWlanHotspot20PtrOutput() WlanHotspot20PtrOutput {
+	return o.ToWlanHotspot20PtrOutputWithContext(context.Background())
+}
+
+func (o WlanHotspot20Output) ToWlanHotspot20PtrOutputWithContext(ctx context.Context) WlanHotspot20PtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v WlanHotspot20) *WlanHotspot20 {
+		return &v
+	}).(WlanHotspot20PtrOutput)
+}
+
+// Advertised domain names for Hotspot 2.0 clients
+func (o WlanHotspot20Output) DomainNames() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v WlanHotspot20) []string { return v.DomainNames }).(pulumi.StringArrayOutput)
+}
+
+// Whether to enable hotspot 2.0 config
+func (o WlanHotspot20Output) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v WlanHotspot20) *bool { return v.Enabled }).(pulumi.BoolPtrOutput)
+}
+
+// NAI realms advertised for Hotspot 2.0 authentication
+func (o WlanHotspot20Output) NaiRealms() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v WlanHotspot20) []string { return v.NaiRealms }).(pulumi.StringArrayOutput)
+}
+
+// Operator profiles supported by this Hotspot 2.0 configuration
+func (o WlanHotspot20Output) Operators() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v WlanHotspot20) []string { return v.Operators }).(pulumi.StringArrayOutput)
+}
+
+// Roaming Consortium Organization Identifiers advertised for Hotspot 2.0
+func (o WlanHotspot20Output) Rcois() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v WlanHotspot20) []string { return v.Rcois }).(pulumi.StringArrayOutput)
+}
+
+// Venue name, default is site name
+func (o WlanHotspot20Output) VenueName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanHotspot20) *string { return v.VenueName }).(pulumi.StringPtrOutput)
+}
+
+type WlanHotspot20PtrOutput struct{ *pulumi.OutputState }
+
+func (WlanHotspot20PtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**WlanHotspot20)(nil)).Elem()
+}
+
+func (o WlanHotspot20PtrOutput) ToWlanHotspot20PtrOutput() WlanHotspot20PtrOutput {
+	return o
+}
+
+func (o WlanHotspot20PtrOutput) ToWlanHotspot20PtrOutputWithContext(ctx context.Context) WlanHotspot20PtrOutput {
+	return o
+}
+
+func (o WlanHotspot20PtrOutput) Elem() WlanHotspot20Output {
+	return o.ApplyT(func(v *WlanHotspot20) WlanHotspot20 {
+		if v != nil {
+			return *v
+		}
+		var ret WlanHotspot20
+		return ret
+	}).(WlanHotspot20Output)
+}
+
+// Advertised domain names for Hotspot 2.0 clients
+func (o WlanHotspot20PtrOutput) DomainNames() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *WlanHotspot20) []string {
+		if v == nil {
+			return nil
+		}
+		return v.DomainNames
+	}).(pulumi.StringArrayOutput)
+}
+
+// Whether to enable hotspot 2.0 config
+func (o WlanHotspot20PtrOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *WlanHotspot20) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Enabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// NAI realms advertised for Hotspot 2.0 authentication
+func (o WlanHotspot20PtrOutput) NaiRealms() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *WlanHotspot20) []string {
+		if v == nil {
+			return nil
+		}
+		return v.NaiRealms
+	}).(pulumi.StringArrayOutput)
+}
+
+// Operator profiles supported by this Hotspot 2.0 configuration
+func (o WlanHotspot20PtrOutput) Operators() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *WlanHotspot20) []string {
+		if v == nil {
+			return nil
+		}
+		return v.Operators
+	}).(pulumi.StringArrayOutput)
+}
+
+// Roaming Consortium Organization Identifiers advertised for Hotspot 2.0
+func (o WlanHotspot20PtrOutput) Rcois() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *WlanHotspot20) []string {
+		if v == nil {
+			return nil
+		}
+		return v.Rcois
+	}).(pulumi.StringArrayOutput)
+}
+
+// Venue name, default is site name
+func (o WlanHotspot20PtrOutput) VenueName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanHotspot20) *string {
+		if v == nil {
+			return nil
+		}
+		return v.VenueName
+	}).(pulumi.StringPtrOutput)
+}
+
+type WlanInjectDhcpOption82 struct {
+	// Information to set in the `circuitId` field of the DHCP Option 82. It is possible to use static string or the following variables (e.g. `{{SSID}}:{{AP_MAC}}`):
+	//   * {{AP_MAC}}
+	//   * {{AP_MAC_DASHED}}
+	//   * {{AP_MODEL}}
+	//   * {{AP_NAME}}
+	//   * {{SITE_NAME}}
+	//   * {{SSID}}
+	CircuitId *string `pulumi:"circuitId"`
+	// Whether to inject option 82 when forwarding DHCP packets
+	Enabled *bool `pulumi:"enabled"`
+}
+
+// WlanInjectDhcpOption82Input is an input type that accepts WlanInjectDhcpOption82Args and WlanInjectDhcpOption82Output values.
+// You can construct a concrete instance of `WlanInjectDhcpOption82Input` via:
+//
+//	WlanInjectDhcpOption82Args{...}
+type WlanInjectDhcpOption82Input interface {
+	pulumi.Input
+
+	ToWlanInjectDhcpOption82Output() WlanInjectDhcpOption82Output
+	ToWlanInjectDhcpOption82OutputWithContext(context.Context) WlanInjectDhcpOption82Output
+}
+
+type WlanInjectDhcpOption82Args struct {
+	// Information to set in the `circuitId` field of the DHCP Option 82. It is possible to use static string or the following variables (e.g. `{{SSID}}:{{AP_MAC}}`):
+	//   * {{AP_MAC}}
+	//   * {{AP_MAC_DASHED}}
+	//   * {{AP_MODEL}}
+	//   * {{AP_NAME}}
+	//   * {{SITE_NAME}}
+	//   * {{SSID}}
+	CircuitId pulumi.StringPtrInput `pulumi:"circuitId"`
+	// Whether to inject option 82 when forwarding DHCP packets
+	Enabled pulumi.BoolPtrInput `pulumi:"enabled"`
+}
+
+func (WlanInjectDhcpOption82Args) ElementType() reflect.Type {
+	return reflect.TypeOf((*WlanInjectDhcpOption82)(nil)).Elem()
+}
+
+func (i WlanInjectDhcpOption82Args) ToWlanInjectDhcpOption82Output() WlanInjectDhcpOption82Output {
+	return i.ToWlanInjectDhcpOption82OutputWithContext(context.Background())
+}
+
+func (i WlanInjectDhcpOption82Args) ToWlanInjectDhcpOption82OutputWithContext(ctx context.Context) WlanInjectDhcpOption82Output {
+	return pulumi.ToOutputWithContext(ctx, i).(WlanInjectDhcpOption82Output)
+}
+
+func (i WlanInjectDhcpOption82Args) ToWlanInjectDhcpOption82PtrOutput() WlanInjectDhcpOption82PtrOutput {
+	return i.ToWlanInjectDhcpOption82PtrOutputWithContext(context.Background())
+}
+
+func (i WlanInjectDhcpOption82Args) ToWlanInjectDhcpOption82PtrOutputWithContext(ctx context.Context) WlanInjectDhcpOption82PtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WlanInjectDhcpOption82Output).ToWlanInjectDhcpOption82PtrOutputWithContext(ctx)
+}
+
+// WlanInjectDhcpOption82PtrInput is an input type that accepts WlanInjectDhcpOption82Args, WlanInjectDhcpOption82Ptr and WlanInjectDhcpOption82PtrOutput values.
+// You can construct a concrete instance of `WlanInjectDhcpOption82PtrInput` via:
+//
+//	        WlanInjectDhcpOption82Args{...}
+//
+//	or:
+//
+//	        nil
+type WlanInjectDhcpOption82PtrInput interface {
+	pulumi.Input
+
+	ToWlanInjectDhcpOption82PtrOutput() WlanInjectDhcpOption82PtrOutput
+	ToWlanInjectDhcpOption82PtrOutputWithContext(context.Context) WlanInjectDhcpOption82PtrOutput
+}
+
+type wlanInjectDhcpOption82PtrType WlanInjectDhcpOption82Args
+
+func WlanInjectDhcpOption82Ptr(v *WlanInjectDhcpOption82Args) WlanInjectDhcpOption82PtrInput {
+	return (*wlanInjectDhcpOption82PtrType)(v)
+}
+
+func (*wlanInjectDhcpOption82PtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**WlanInjectDhcpOption82)(nil)).Elem()
+}
+
+func (i *wlanInjectDhcpOption82PtrType) ToWlanInjectDhcpOption82PtrOutput() WlanInjectDhcpOption82PtrOutput {
+	return i.ToWlanInjectDhcpOption82PtrOutputWithContext(context.Background())
+}
+
+func (i *wlanInjectDhcpOption82PtrType) ToWlanInjectDhcpOption82PtrOutputWithContext(ctx context.Context) WlanInjectDhcpOption82PtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WlanInjectDhcpOption82PtrOutput)
+}
+
+type WlanInjectDhcpOption82Output struct{ *pulumi.OutputState }
+
+func (WlanInjectDhcpOption82Output) ElementType() reflect.Type {
+	return reflect.TypeOf((*WlanInjectDhcpOption82)(nil)).Elem()
+}
+
+func (o WlanInjectDhcpOption82Output) ToWlanInjectDhcpOption82Output() WlanInjectDhcpOption82Output {
+	return o
+}
+
+func (o WlanInjectDhcpOption82Output) ToWlanInjectDhcpOption82OutputWithContext(ctx context.Context) WlanInjectDhcpOption82Output {
+	return o
+}
+
+func (o WlanInjectDhcpOption82Output) ToWlanInjectDhcpOption82PtrOutput() WlanInjectDhcpOption82PtrOutput {
+	return o.ToWlanInjectDhcpOption82PtrOutputWithContext(context.Background())
+}
+
+func (o WlanInjectDhcpOption82Output) ToWlanInjectDhcpOption82PtrOutputWithContext(ctx context.Context) WlanInjectDhcpOption82PtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v WlanInjectDhcpOption82) *WlanInjectDhcpOption82 {
+		return &v
+	}).(WlanInjectDhcpOption82PtrOutput)
+}
+
+// Information to set in the `circuitId` field of the DHCP Option 82. It is possible to use static string or the following variables (e.g. `{{SSID}}:{{AP_MAC}}`):
+//   - {{AP_MAC}}
+//   - {{AP_MAC_DASHED}}
+//   - {{AP_MODEL}}
+//   - {{AP_NAME}}
+//   - {{SITE_NAME}}
+//   - {{SSID}}
+func (o WlanInjectDhcpOption82Output) CircuitId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanInjectDhcpOption82) *string { return v.CircuitId }).(pulumi.StringPtrOutput)
+}
+
+// Whether to inject option 82 when forwarding DHCP packets
+func (o WlanInjectDhcpOption82Output) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v WlanInjectDhcpOption82) *bool { return v.Enabled }).(pulumi.BoolPtrOutput)
+}
+
+type WlanInjectDhcpOption82PtrOutput struct{ *pulumi.OutputState }
+
+func (WlanInjectDhcpOption82PtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**WlanInjectDhcpOption82)(nil)).Elem()
+}
+
+func (o WlanInjectDhcpOption82PtrOutput) ToWlanInjectDhcpOption82PtrOutput() WlanInjectDhcpOption82PtrOutput {
+	return o
+}
+
+func (o WlanInjectDhcpOption82PtrOutput) ToWlanInjectDhcpOption82PtrOutputWithContext(ctx context.Context) WlanInjectDhcpOption82PtrOutput {
+	return o
+}
+
+func (o WlanInjectDhcpOption82PtrOutput) Elem() WlanInjectDhcpOption82Output {
+	return o.ApplyT(func(v *WlanInjectDhcpOption82) WlanInjectDhcpOption82 {
+		if v != nil {
+			return *v
+		}
+		var ret WlanInjectDhcpOption82
+		return ret
+	}).(WlanInjectDhcpOption82Output)
+}
+
+// Information to set in the `circuitId` field of the DHCP Option 82. It is possible to use static string or the following variables (e.g. `{{SSID}}:{{AP_MAC}}`):
+//   - {{AP_MAC}}
+//   - {{AP_MAC_DASHED}}
+//   - {{AP_MODEL}}
+//   - {{AP_NAME}}
+//   - {{SITE_NAME}}
+//   - {{SSID}}
+func (o WlanInjectDhcpOption82PtrOutput) CircuitId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanInjectDhcpOption82) *string {
+		if v == nil {
+			return nil
+		}
+		return v.CircuitId
+	}).(pulumi.StringPtrOutput)
+}
+
+// Whether to inject option 82 when forwarding DHCP packets
+func (o WlanInjectDhcpOption82PtrOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *WlanInjectDhcpOption82) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Enabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+type WlanMistNac struct {
+	// How frequently should interim accounting be reported, 60-65535. default is 0 (use one specified in Access-Accept request from Server). Very frequent messages can affect the performance of the RADIUS server, 600 and up is recommended when enabled.
+	AcctInterimInterval *int `pulumi:"acctInterimInterval"`
+	// RADIUS auth session retries. Following fast timers are set if `fastDot1xTimers` knob is enabled. "retries" are set to value of `authServersTimeout`. "max-requests" is also set when setting `authServersRetries` is set to default value to 3.
+	AuthServersRetries *int `pulumi:"authServersRetries"`
+	// RADIUS auth session timeout. Following fast timers are set if `fastDot1xTimers` knob is enabled. "quite-period" and "transmit-period" are set to half the value of `authServersTimeout`. "supplicant-timeout" is also set when setting `authServersTimeout` is set to default value of 10.
+	AuthServersTimeout *int `pulumi:"authServersTimeout"`
+	// Allows a RADIUS server to dynamically modify the authorization status of a user session.
+	CoaEnabled *bool `pulumi:"coaEnabled"`
+	// the communication port used for “Change of Authorization” (CoA) messages
+	CoaPort *int `pulumi:"coaPort"`
+	// When enabled:
+	//   * `authServers` is ignored
+	//   * `acctServers` is ignored
+	//   * `auth_servers_*` are ignored
+	//   * `coaServers` is ignored
+	//   * `radsec` is ignored
+	//   * `coaEnabled` is assumed
+	Enabled *bool `pulumi:"enabled"`
+	// If set to true, sets default fast-timers with values calculated from `authServersTimeout` and `authServerRetries`.
+	FastDot1xTimers *bool `pulumi:"fastDot1xTimers"`
+	// Which network the mist nac server resides in
+	Network *string `pulumi:"network"`
+	// In case there is a static IP for this network, we can specify it using source ip
+	SourceIp *string `pulumi:"sourceIp"`
+}
+
+// WlanMistNacInput is an input type that accepts WlanMistNacArgs and WlanMistNacOutput values.
+// You can construct a concrete instance of `WlanMistNacInput` via:
+//
+//	WlanMistNacArgs{...}
+type WlanMistNacInput interface {
+	pulumi.Input
+
+	ToWlanMistNacOutput() WlanMistNacOutput
+	ToWlanMistNacOutputWithContext(context.Context) WlanMistNacOutput
+}
+
+type WlanMistNacArgs struct {
+	// How frequently should interim accounting be reported, 60-65535. default is 0 (use one specified in Access-Accept request from Server). Very frequent messages can affect the performance of the RADIUS server, 600 and up is recommended when enabled.
+	AcctInterimInterval pulumi.IntPtrInput `pulumi:"acctInterimInterval"`
+	// RADIUS auth session retries. Following fast timers are set if `fastDot1xTimers` knob is enabled. "retries" are set to value of `authServersTimeout`. "max-requests" is also set when setting `authServersRetries` is set to default value to 3.
+	AuthServersRetries pulumi.IntPtrInput `pulumi:"authServersRetries"`
+	// RADIUS auth session timeout. Following fast timers are set if `fastDot1xTimers` knob is enabled. "quite-period" and "transmit-period" are set to half the value of `authServersTimeout`. "supplicant-timeout" is also set when setting `authServersTimeout` is set to default value of 10.
+	AuthServersTimeout pulumi.IntPtrInput `pulumi:"authServersTimeout"`
+	// Allows a RADIUS server to dynamically modify the authorization status of a user session.
+	CoaEnabled pulumi.BoolPtrInput `pulumi:"coaEnabled"`
+	// the communication port used for “Change of Authorization” (CoA) messages
+	CoaPort pulumi.IntPtrInput `pulumi:"coaPort"`
+	// When enabled:
+	//   * `authServers` is ignored
+	//   * `acctServers` is ignored
+	//   * `auth_servers_*` are ignored
+	//   * `coaServers` is ignored
+	//   * `radsec` is ignored
+	//   * `coaEnabled` is assumed
+	Enabled pulumi.BoolPtrInput `pulumi:"enabled"`
+	// If set to true, sets default fast-timers with values calculated from `authServersTimeout` and `authServerRetries`.
+	FastDot1xTimers pulumi.BoolPtrInput `pulumi:"fastDot1xTimers"`
+	// Which network the mist nac server resides in
+	Network pulumi.StringPtrInput `pulumi:"network"`
+	// In case there is a static IP for this network, we can specify it using source ip
+	SourceIp pulumi.StringPtrInput `pulumi:"sourceIp"`
+}
+
+func (WlanMistNacArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*WlanMistNac)(nil)).Elem()
+}
+
+func (i WlanMistNacArgs) ToWlanMistNacOutput() WlanMistNacOutput {
+	return i.ToWlanMistNacOutputWithContext(context.Background())
+}
+
+func (i WlanMistNacArgs) ToWlanMistNacOutputWithContext(ctx context.Context) WlanMistNacOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WlanMistNacOutput)
+}
+
+func (i WlanMistNacArgs) ToWlanMistNacPtrOutput() WlanMistNacPtrOutput {
+	return i.ToWlanMistNacPtrOutputWithContext(context.Background())
+}
+
+func (i WlanMistNacArgs) ToWlanMistNacPtrOutputWithContext(ctx context.Context) WlanMistNacPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WlanMistNacOutput).ToWlanMistNacPtrOutputWithContext(ctx)
+}
+
+// WlanMistNacPtrInput is an input type that accepts WlanMistNacArgs, WlanMistNacPtr and WlanMistNacPtrOutput values.
+// You can construct a concrete instance of `WlanMistNacPtrInput` via:
+//
+//	        WlanMistNacArgs{...}
+//
+//	or:
+//
+//	        nil
+type WlanMistNacPtrInput interface {
+	pulumi.Input
+
+	ToWlanMistNacPtrOutput() WlanMistNacPtrOutput
+	ToWlanMistNacPtrOutputWithContext(context.Context) WlanMistNacPtrOutput
+}
+
+type wlanMistNacPtrType WlanMistNacArgs
+
+func WlanMistNacPtr(v *WlanMistNacArgs) WlanMistNacPtrInput {
+	return (*wlanMistNacPtrType)(v)
+}
+
+func (*wlanMistNacPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**WlanMistNac)(nil)).Elem()
+}
+
+func (i *wlanMistNacPtrType) ToWlanMistNacPtrOutput() WlanMistNacPtrOutput {
+	return i.ToWlanMistNacPtrOutputWithContext(context.Background())
+}
+
+func (i *wlanMistNacPtrType) ToWlanMistNacPtrOutputWithContext(ctx context.Context) WlanMistNacPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WlanMistNacPtrOutput)
+}
+
+type WlanMistNacOutput struct{ *pulumi.OutputState }
+
+func (WlanMistNacOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*WlanMistNac)(nil)).Elem()
+}
+
+func (o WlanMistNacOutput) ToWlanMistNacOutput() WlanMistNacOutput {
+	return o
+}
+
+func (o WlanMistNacOutput) ToWlanMistNacOutputWithContext(ctx context.Context) WlanMistNacOutput {
+	return o
+}
+
+func (o WlanMistNacOutput) ToWlanMistNacPtrOutput() WlanMistNacPtrOutput {
+	return o.ToWlanMistNacPtrOutputWithContext(context.Background())
+}
+
+func (o WlanMistNacOutput) ToWlanMistNacPtrOutputWithContext(ctx context.Context) WlanMistNacPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v WlanMistNac) *WlanMistNac {
+		return &v
+	}).(WlanMistNacPtrOutput)
+}
+
+// How frequently should interim accounting be reported, 60-65535. default is 0 (use one specified in Access-Accept request from Server). Very frequent messages can affect the performance of the RADIUS server, 600 and up is recommended when enabled.
+func (o WlanMistNacOutput) AcctInterimInterval() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v WlanMistNac) *int { return v.AcctInterimInterval }).(pulumi.IntPtrOutput)
+}
+
+// RADIUS auth session retries. Following fast timers are set if `fastDot1xTimers` knob is enabled. "retries" are set to value of `authServersTimeout`. "max-requests" is also set when setting `authServersRetries` is set to default value to 3.
+func (o WlanMistNacOutput) AuthServersRetries() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v WlanMistNac) *int { return v.AuthServersRetries }).(pulumi.IntPtrOutput)
+}
+
+// RADIUS auth session timeout. Following fast timers are set if `fastDot1xTimers` knob is enabled. "quite-period" and "transmit-period" are set to half the value of `authServersTimeout`. "supplicant-timeout" is also set when setting `authServersTimeout` is set to default value of 10.
+func (o WlanMistNacOutput) AuthServersTimeout() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v WlanMistNac) *int { return v.AuthServersTimeout }).(pulumi.IntPtrOutput)
+}
+
+// Allows a RADIUS server to dynamically modify the authorization status of a user session.
+func (o WlanMistNacOutput) CoaEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v WlanMistNac) *bool { return v.CoaEnabled }).(pulumi.BoolPtrOutput)
+}
+
+// the communication port used for “Change of Authorization” (CoA) messages
+func (o WlanMistNacOutput) CoaPort() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v WlanMistNac) *int { return v.CoaPort }).(pulumi.IntPtrOutput)
+}
+
+// When enabled:
+//   - `authServers` is ignored
+//   - `acctServers` is ignored
+//   - `auth_servers_*` are ignored
+//   - `coaServers` is ignored
+//   - `radsec` is ignored
+//   - `coaEnabled` is assumed
+func (o WlanMistNacOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v WlanMistNac) *bool { return v.Enabled }).(pulumi.BoolPtrOutput)
+}
+
+// If set to true, sets default fast-timers with values calculated from `authServersTimeout` and `authServerRetries`.
+func (o WlanMistNacOutput) FastDot1xTimers() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v WlanMistNac) *bool { return v.FastDot1xTimers }).(pulumi.BoolPtrOutput)
+}
+
+// Which network the mist nac server resides in
+func (o WlanMistNacOutput) Network() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanMistNac) *string { return v.Network }).(pulumi.StringPtrOutput)
+}
+
+// In case there is a static IP for this network, we can specify it using source ip
+func (o WlanMistNacOutput) SourceIp() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanMistNac) *string { return v.SourceIp }).(pulumi.StringPtrOutput)
+}
+
+type WlanMistNacPtrOutput struct{ *pulumi.OutputState }
+
+func (WlanMistNacPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**WlanMistNac)(nil)).Elem()
+}
+
+func (o WlanMistNacPtrOutput) ToWlanMistNacPtrOutput() WlanMistNacPtrOutput {
+	return o
+}
+
+func (o WlanMistNacPtrOutput) ToWlanMistNacPtrOutputWithContext(ctx context.Context) WlanMistNacPtrOutput {
+	return o
+}
+
+func (o WlanMistNacPtrOutput) Elem() WlanMistNacOutput {
+	return o.ApplyT(func(v *WlanMistNac) WlanMistNac {
+		if v != nil {
+			return *v
+		}
+		var ret WlanMistNac
+		return ret
+	}).(WlanMistNacOutput)
+}
+
+// How frequently should interim accounting be reported, 60-65535. default is 0 (use one specified in Access-Accept request from Server). Very frequent messages can affect the performance of the RADIUS server, 600 and up is recommended when enabled.
+func (o WlanMistNacPtrOutput) AcctInterimInterval() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *WlanMistNac) *int {
+		if v == nil {
+			return nil
+		}
+		return v.AcctInterimInterval
+	}).(pulumi.IntPtrOutput)
+}
+
+// RADIUS auth session retries. Following fast timers are set if `fastDot1xTimers` knob is enabled. "retries" are set to value of `authServersTimeout`. "max-requests" is also set when setting `authServersRetries` is set to default value to 3.
+func (o WlanMistNacPtrOutput) AuthServersRetries() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *WlanMistNac) *int {
+		if v == nil {
+			return nil
+		}
+		return v.AuthServersRetries
+	}).(pulumi.IntPtrOutput)
+}
+
+// RADIUS auth session timeout. Following fast timers are set if `fastDot1xTimers` knob is enabled. "quite-period" and "transmit-period" are set to half the value of `authServersTimeout`. "supplicant-timeout" is also set when setting `authServersTimeout` is set to default value of 10.
+func (o WlanMistNacPtrOutput) AuthServersTimeout() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *WlanMistNac) *int {
+		if v == nil {
+			return nil
+		}
+		return v.AuthServersTimeout
+	}).(pulumi.IntPtrOutput)
+}
+
+// Allows a RADIUS server to dynamically modify the authorization status of a user session.
+func (o WlanMistNacPtrOutput) CoaEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *WlanMistNac) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.CoaEnabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// the communication port used for “Change of Authorization” (CoA) messages
+func (o WlanMistNacPtrOutput) CoaPort() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *WlanMistNac) *int {
+		if v == nil {
+			return nil
+		}
+		return v.CoaPort
+	}).(pulumi.IntPtrOutput)
+}
+
+// When enabled:
+//   - `authServers` is ignored
+//   - `acctServers` is ignored
+//   - `auth_servers_*` are ignored
+//   - `coaServers` is ignored
+//   - `radsec` is ignored
+//   - `coaEnabled` is assumed
+func (o WlanMistNacPtrOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *WlanMistNac) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Enabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// If set to true, sets default fast-timers with values calculated from `authServersTimeout` and `authServerRetries`.
+func (o WlanMistNacPtrOutput) FastDot1xTimers() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *WlanMistNac) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.FastDot1xTimers
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Which network the mist nac server resides in
+func (o WlanMistNacPtrOutput) Network() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanMistNac) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Network
+	}).(pulumi.StringPtrOutput)
+}
+
+// In case there is a static IP for this network, we can specify it using source ip
+func (o WlanMistNacPtrOutput) SourceIp() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanMistNac) *string {
+		if v == nil {
+			return nil
+		}
+		return v.SourceIp
+	}).(pulumi.StringPtrOutput)
+}
+
+type WlanPortal struct {
+	// Optional if `amazonEnabled`==`true`. Whether to allow guest to connect to other Guest WLANs (with different `WLAN.ssid`) of same org without reauthentication (disable randomMac for seamless roaming)
+	AllowWlanIdRoam *bool `pulumi:"allowWlanIdRoam"`
+	// Optional if `amazonEnabled`==`true`. Amazon OAuth2 client id. This is optional. If not provided, it will use a default one.
+	AmazonClientId *string `pulumi:"amazonClientId"`
+	// Optional if `amazonEnabled`==`true`. Amazon OAuth2 client secret. If amazonClientId was provided, provide a corresponding value. Else leave blank.
+	AmazonClientSecret *string `pulumi:"amazonClientSecret"`
+	// Optional if `amazonEnabled`==`true`. Email domains allowed for Amazon-authenticated guest users. If null or empty, any authenticated Amazon email domain is allowed.
+	AmazonEmailDomains []string `pulumi:"amazonEmailDomains"`
+	// Whether amazon is enabled as a login method
+	AmazonEnabled *bool `pulumi:"amazonEnabled"`
+	// Optional if `amazonEnabled`==`true`. Interval for which guest remains authorized using amazon auth (in minutes), if not provided, uses expire`
+	AmazonExpire *int `pulumi:"amazonExpire"`
+	// Guest portal login scheme used by the WLAN. enum: `amazon`, `azure`, `email`, `external`, `facebook`, `google`, `microsoft`, `multi`, `none`, `password`, `sms`, `sponsor`, `sso`.
+	Auth *string `pulumi:"auth"`
+	// Required if `azureEnabled`==`true`. Azure active directory app client id
+	AzureClientId *string `pulumi:"azureClientId"`
+	// Required if `azureEnabled`==`true`. Azure active directory app client secret
+	AzureClientSecret *string `pulumi:"azureClientSecret"`
+	// Whether Azure Active Directory is enabled as a login method
+	AzureEnabled *bool `pulumi:"azureEnabled"`
+	// Interval for which guest remains authorized using azure auth (in minutes), if not provided, uses expire`
+	AzureExpire *int `pulumi:"azureExpire"`
+	// Required if `azureEnabled`==`true`. Azure active directory tenant id.
+	AzureTenantId *string `pulumi:"azureTenantId"`
+	// Required if `smsProvider`==`broadnet`. Password for the Broadnet SMS provider account
+	BroadnetPassword *string `pulumi:"broadnetPassword"`
+	// Required if `smsProvider`==`broadnet`. SID for the Broadnet SMS provider account
+	BroadnetSid *string `pulumi:"broadnetSid"`
+	// Required if `smsProvider`==`broadnet`. User ID for the Broadnet SMS provider account
+	BroadnetUserId *string `pulumi:"broadnetUserId"`
+	// Whether to bypass the guest portal when cloud not reachable (and apply the default policies)
+	BypassWhenCloudDown *bool `pulumi:"bypassWhenCloudDown"`
+	// Required if `smsProvider`==`clickatell`. API key for the Clickatell SMS provider account
+	ClickatellApiKey *string `pulumi:"clickatellApiKey"`
+	// Whether to allow guest to roam between WLANs (with same `WLAN.ssid`, regardless of variables) of different sites of same org without reauthentication (disable randomMac for seamless roaming)
+	CrossSite *bool `pulumi:"crossSite"`
+	// Whether email (access code verification) is enabled as a login method
+	EmailEnabled *bool `pulumi:"emailEnabled"`
+	// Whether guest portal is enabled
+	Enabled *bool `pulumi:"enabled"`
+	// How long to remain authorized, in minutes
+	Expire *int `pulumi:"expire"`
+	// Required if `wlanPortalAuth`==`external`. External portal URL (e.g. https://host/url) where we can append our query parameters to
+	ExternalPortalUrl *string `pulumi:"externalPortalUrl"`
+	// Required if `facebookEnabled`==`true`. Facebook OAuth2 app id. This is optional. If not provided, it will use a default one.
+	FacebookClientId *string `pulumi:"facebookClientId"`
+	// Required if `facebookEnabled`==`true`. Facebook OAuth2 app secret. If facebookClientId was provided, provide a corresponding value. Else leave blank.
+	FacebookClientSecret *string `pulumi:"facebookClientSecret"`
+	// Optional if `facebookEnabled`==`true`. Email domains allowed for Facebook-authenticated guest users. If null or empty, any authenticated Facebook email domain is allowed.
+	FacebookEmailDomains []string `pulumi:"facebookEmailDomains"`
+	// Whether facebook is enabled as a login method
+	FacebookEnabled *bool `pulumi:"facebookEnabled"`
+	// Optional if `facebookEnabled`==`true`. Interval for which guest remains authorized using facebook auth (in minutes), if not provided, uses expire`
+	FacebookExpire *int `pulumi:"facebookExpire"`
+	// Whether to forward the user to another URL after authorized
+	Forward *bool `pulumi:"forward"`
+	// URL to forward the user to
+	ForwardUrl *string `pulumi:"forwardUrl"`
+	// Google OAuth2 app id. This is optional. If not provided, it will use a default one.
+	GoogleClientId *string `pulumi:"googleClientId"`
+	// Optional if `googleEnabled`==`true`. Google OAuth2 app secret. If googleClientId was provided, provide a corresponding value. Else leave blank.
+	GoogleClientSecret *string `pulumi:"googleClientSecret"`
+	// Optional if `googleEnabled`==`true`. Email domains allowed for Google-authenticated guest users. If null or empty, any authenticated Google email domain is allowed.
+	GoogleEmailDomains []string `pulumi:"googleEmailDomains"`
+	// Whether Google is enabled as login method
+	GoogleEnabled *bool `pulumi:"googleEnabled"`
+	// Optional if `googleEnabled`==`true`. Interval for which guest remains authorized using Google Auth (in minutes), if not provided, uses expire`
+	GoogleExpire *int `pulumi:"googleExpire"`
+	// Required if `smsProvider`==`gupshup`. Password for the Gupshup SMS provider account
+	GupshupPassword *string `pulumi:"gupshupPassword"`
+	// Required if `smsProvider`==`gupshup`. User ID for the Gupshup SMS provider account
+	GupshupUserid *string `pulumi:"gupshupUserid"`
+	// Optional if `microsoftEnabled`==`true`. Microsoft 365 OAuth2 client id. This is optional. If not provided, it will use a default one.
+	MicrosoftClientId *string `pulumi:"microsoftClientId"`
+	// Optional if `microsoftEnabled`==`true`. Microsoft 365 OAuth2 client secret. If microsoftClientId was provided, provide a corresponding value. Else leave blank.
+	MicrosoftClientSecret *string `pulumi:"microsoftClientSecret"`
+	// Optional if `microsoftEnabled`==`true`. Email domains allowed for Microsoft 365-authenticated guest users. If null or empty, any authenticated Microsoft 365 email domain is allowed.
+	MicrosoftEmailDomains []string `pulumi:"microsoftEmailDomains"`
+	// Whether microsoft 365 is enabled as a login method
+	MicrosoftEnabled *bool `pulumi:"microsoftEnabled"`
+	// Optional if `microsoftEnabled`==`true`. Interval for which guest remains authorized using microsoft auth (in minutes), if not provided, uses expire`
+	MicrosoftExpire *int `pulumi:"microsoftExpire"`
+	// Whether password is enabled
+	PassphraseEnabled *bool `pulumi:"passphraseEnabled"`
+	// Optional if `passphraseEnabled`==`true`. Interval for which guest remains authorized using passphrase auth (in minutes), if not provided, uses `expire`
+	PassphraseExpire *int `pulumi:"passphraseExpire"`
+	// Required if `passphraseEnabled`==`true`. Passphrase guests must enter when passphrase authentication is enabled
+	Password *string `pulumi:"password"`
+	// Whether to show list of sponsor emails mentioned in `sponsors` object as a dropdown. If both `sponsorNotifyAll` and `predefinedSponsorsEnabled` are false, behavior is acc to `sponsorEmailDomains`
+	PredefinedSponsorsEnabled *bool `pulumi:"predefinedSponsorsEnabled"`
+	// Whether to hide sponsor’s email from list of sponsors
+	PredefinedSponsorsHideEmail *bool `pulumi:"predefinedSponsorsHideEmail"`
+	// Whether to show the privacy policy in the WLAN guest portal
+	Privacy *bool `pulumi:"privacy"`
+	// Required if `smsProvider`==`puzzel`. Password for the Puzzel SMS provider account
+	PuzzelPassword *string `pulumi:"puzzelPassword"`
+	// Required if `smsProvider`==`puzzel`. Service ID for the Puzzel SMS provider account
+	PuzzelServiceId *string `pulumi:"puzzelServiceId"`
+	// Required if `smsProvider`==`puzzel`. Username for the Puzzel SMS provider account
+	PuzzelUsername *string `pulumi:"puzzelUsername"`
+	// Whether sms is enabled as a login method
+	SmsEnabled *bool `pulumi:"smsEnabled"`
+	// Optional if `smsEnabled`==`true`. Interval for which guest remains authorized using sms auth (in minutes), if not provided, uses expire`
+	SmsExpire *int `pulumi:"smsExpire"`
+	// Optional if `smsEnabled`==`true`. SMS Message format
+	SmsMessageFormat *string `pulumi:"smsMessageFormat"`
+	// Optional if `smsEnabled`==`true`. SMS provider used to deliver guest portal access codes. enum: `broadnet`, `clickatell`, `gupshup`, `manual`, `puzzel`, `telstra`, `twilio`, `smsglobal`.
+	SmsProvider *string `pulumi:"smsProvider"`
+	// Required if `smsProvider`==`smsglobal`, Client API Key
+	SmsglobalApiKey *string `pulumi:"smsglobalApiKey"`
+	// Required if `smsProvider`==`smsglobal`, Client secret
+	SmsglobalApiSecret *string `pulumi:"smsglobalApiSecret"`
+	// Optional sender's number or sender ID for SMSGlobal. If not provided, uses the default number associated with the account
+	SmsglobalSender *string `pulumi:"smsglobalSender"`
+	// Optional if `sponsorEnabled`==`true`. Whether to automatically approve guest and allow sponsor to revoke guest access, needs predefinedSponsorsEnabled enabled and sponsorNotifyAll disabled
+	SponsorAutoApprove *bool `pulumi:"sponsorAutoApprove"`
+	// Email domains allowed for sponsor email addresses. Required if `sponsorEnabled` is `true` and `sponsors` is empty.
+	SponsorEmailDomains []string `pulumi:"sponsorEmailDomains"`
+	// Whether sponsor is enabled
+	SponsorEnabled *bool `pulumi:"sponsorEnabled"`
+	// Optional if `sponsorEnabled`==`true`. Interval for which guest remains authorized using sponsor auth (in minutes), if not provided, uses expire`
+	SponsorExpire *int `pulumi:"sponsorExpire"`
+	// Optional if `sponsorEnabled`==`true`. How long to remain valid sponsored guest request approve/deny link received in email, in minutes. Default is 60 minutes.
+	SponsorLinkValidityDuration *string `pulumi:"sponsorLinkValidityDuration"`
+	// Optional if `sponsorEnabled`==`true`. whether to notify all sponsors that are mentioned in `sponsors` object. Both `sponsorNotifyAll` and `predefinedSponsorsEnabled` should be true in order to notify sponsors. If true, email sent to 10 sponsors in no particular order.
+	SponsorNotifyAll *bool `pulumi:"sponsorNotifyAll"`
+	// Optional if `sponsorEnabled`==`true`. If enabled, guest will get email about sponsor's action (approve/deny)
+	SponsorStatusNotify *bool `pulumi:"sponsorStatusNotify"`
+	// object of allowed sponsors email with name. Required if `sponsorEnabled`
+	//             is `true` and `sponsorEmailDomains` is empty.
+	//
+	//             Property key is the sponsor email, Property value is the sponsor name
+	Sponsors map[string]string `pulumi:"sponsors"`
+	// Optional if `wlanPortalAuth`==`sso`, default role to assign if there’s no match. By default, an assertion is treated as invalid when there’s no role matched
+	SsoDefaultRole *string `pulumi:"ssoDefaultRole"`
+	// Optional if `wlanPortalAuth`==`sso`. Role assigned to authenticated users when guest SSO is used
+	SsoForcedRole *string `pulumi:"ssoForcedRole"`
+	// Required if `wlanPortalAuth`==`sso`. IDP Cert (used to verify the signed response)
+	SsoIdpCert *string `pulumi:"ssoIdpCert"`
+	// Optional if `wlanPortalAuth`==`sso`. Signing algorithm used for SAML assertions from the identity provider. enum: `sha1`, `sha256`, `sha384`, `sha512`.
+	SsoIdpSignAlgo *string `pulumi:"ssoIdpSignAlgo"`
+	// Required if `wlanPortalAuth`==`sso`, IDP Single-Sign-On URL
+	SsoIdpSsoUrl *string `pulumi:"ssoIdpSsoUrl"`
+	// Required if `wlanPortalAuth`==`sso`, IDP issuer URL
+	SsoIssuer *string `pulumi:"ssoIssuer"`
+	// Optional if `wlanPortalAuth`==`sso`. SAML NameID format expected from the identity provider. enum: `email`, `unspecified`.
+	SsoNameidFormat *string `pulumi:"ssoNameidFormat"`
+	// Required if `smsProvider`==`telstra`, Client ID provided by Telstra
+	TelstraClientId *string `pulumi:"telstraClientId"`
+	// Required if `smsProvider`==`telstra`, Client secret provided by Telstra
+	TelstraClientSecret *string `pulumi:"telstraClientSecret"`
+	// Required if `smsProvider`==`twilio`, Auth token account with twilio account
+	TwilioAuthToken *string `pulumi:"twilioAuthToken"`
+	// Required if `smsProvider`==`twilio`, Twilio phone number associated with the account. See example for accepted format.
+	TwilioPhoneNumber *string `pulumi:"twilioPhoneNumber"`
+	// Required if `smsProvider`==`twilio`, Account SID provided by Twilio
+	TwilioSid *string `pulumi:"twilioSid"`
+}
+
+// WlanPortalInput is an input type that accepts WlanPortalArgs and WlanPortalOutput values.
+// You can construct a concrete instance of `WlanPortalInput` via:
+//
+//	WlanPortalArgs{...}
+type WlanPortalInput interface {
+	pulumi.Input
+
+	ToWlanPortalOutput() WlanPortalOutput
+	ToWlanPortalOutputWithContext(context.Context) WlanPortalOutput
+}
+
+type WlanPortalArgs struct {
+	// Optional if `amazonEnabled`==`true`. Whether to allow guest to connect to other Guest WLANs (with different `WLAN.ssid`) of same org without reauthentication (disable randomMac for seamless roaming)
+	AllowWlanIdRoam pulumi.BoolPtrInput `pulumi:"allowWlanIdRoam"`
+	// Optional if `amazonEnabled`==`true`. Amazon OAuth2 client id. This is optional. If not provided, it will use a default one.
+	AmazonClientId pulumi.StringPtrInput `pulumi:"amazonClientId"`
+	// Optional if `amazonEnabled`==`true`. Amazon OAuth2 client secret. If amazonClientId was provided, provide a corresponding value. Else leave blank.
+	AmazonClientSecret pulumi.StringPtrInput `pulumi:"amazonClientSecret"`
+	// Optional if `amazonEnabled`==`true`. Email domains allowed for Amazon-authenticated guest users. If null or empty, any authenticated Amazon email domain is allowed.
+	AmazonEmailDomains pulumi.StringArrayInput `pulumi:"amazonEmailDomains"`
+	// Whether amazon is enabled as a login method
+	AmazonEnabled pulumi.BoolPtrInput `pulumi:"amazonEnabled"`
+	// Optional if `amazonEnabled`==`true`. Interval for which guest remains authorized using amazon auth (in minutes), if not provided, uses expire`
+	AmazonExpire pulumi.IntPtrInput `pulumi:"amazonExpire"`
+	// Guest portal login scheme used by the WLAN. enum: `amazon`, `azure`, `email`, `external`, `facebook`, `google`, `microsoft`, `multi`, `none`, `password`, `sms`, `sponsor`, `sso`.
+	Auth pulumi.StringPtrInput `pulumi:"auth"`
+	// Required if `azureEnabled`==`true`. Azure active directory app client id
+	AzureClientId pulumi.StringPtrInput `pulumi:"azureClientId"`
+	// Required if `azureEnabled`==`true`. Azure active directory app client secret
+	AzureClientSecret pulumi.StringPtrInput `pulumi:"azureClientSecret"`
+	// Whether Azure Active Directory is enabled as a login method
+	AzureEnabled pulumi.BoolPtrInput `pulumi:"azureEnabled"`
+	// Interval for which guest remains authorized using azure auth (in minutes), if not provided, uses expire`
+	AzureExpire pulumi.IntPtrInput `pulumi:"azureExpire"`
+	// Required if `azureEnabled`==`true`. Azure active directory tenant id.
+	AzureTenantId pulumi.StringPtrInput `pulumi:"azureTenantId"`
+	// Required if `smsProvider`==`broadnet`. Password for the Broadnet SMS provider account
+	BroadnetPassword pulumi.StringPtrInput `pulumi:"broadnetPassword"`
+	// Required if `smsProvider`==`broadnet`. SID for the Broadnet SMS provider account
+	BroadnetSid pulumi.StringPtrInput `pulumi:"broadnetSid"`
+	// Required if `smsProvider`==`broadnet`. User ID for the Broadnet SMS provider account
+	BroadnetUserId pulumi.StringPtrInput `pulumi:"broadnetUserId"`
+	// Whether to bypass the guest portal when cloud not reachable (and apply the default policies)
+	BypassWhenCloudDown pulumi.BoolPtrInput `pulumi:"bypassWhenCloudDown"`
+	// Required if `smsProvider`==`clickatell`. API key for the Clickatell SMS provider account
+	ClickatellApiKey pulumi.StringPtrInput `pulumi:"clickatellApiKey"`
+	// Whether to allow guest to roam between WLANs (with same `WLAN.ssid`, regardless of variables) of different sites of same org without reauthentication (disable randomMac for seamless roaming)
+	CrossSite pulumi.BoolPtrInput `pulumi:"crossSite"`
+	// Whether email (access code verification) is enabled as a login method
+	EmailEnabled pulumi.BoolPtrInput `pulumi:"emailEnabled"`
+	// Whether guest portal is enabled
+	Enabled pulumi.BoolPtrInput `pulumi:"enabled"`
+	// How long to remain authorized, in minutes
+	Expire pulumi.IntPtrInput `pulumi:"expire"`
+	// Required if `wlanPortalAuth`==`external`. External portal URL (e.g. https://host/url) where we can append our query parameters to
+	ExternalPortalUrl pulumi.StringPtrInput `pulumi:"externalPortalUrl"`
+	// Required if `facebookEnabled`==`true`. Facebook OAuth2 app id. This is optional. If not provided, it will use a default one.
+	FacebookClientId pulumi.StringPtrInput `pulumi:"facebookClientId"`
+	// Required if `facebookEnabled`==`true`. Facebook OAuth2 app secret. If facebookClientId was provided, provide a corresponding value. Else leave blank.
+	FacebookClientSecret pulumi.StringPtrInput `pulumi:"facebookClientSecret"`
+	// Optional if `facebookEnabled`==`true`. Email domains allowed for Facebook-authenticated guest users. If null or empty, any authenticated Facebook email domain is allowed.
+	FacebookEmailDomains pulumi.StringArrayInput `pulumi:"facebookEmailDomains"`
+	// Whether facebook is enabled as a login method
+	FacebookEnabled pulumi.BoolPtrInput `pulumi:"facebookEnabled"`
+	// Optional if `facebookEnabled`==`true`. Interval for which guest remains authorized using facebook auth (in minutes), if not provided, uses expire`
+	FacebookExpire pulumi.IntPtrInput `pulumi:"facebookExpire"`
+	// Whether to forward the user to another URL after authorized
+	Forward pulumi.BoolPtrInput `pulumi:"forward"`
+	// URL to forward the user to
+	ForwardUrl pulumi.StringPtrInput `pulumi:"forwardUrl"`
+	// Google OAuth2 app id. This is optional. If not provided, it will use a default one.
+	GoogleClientId pulumi.StringPtrInput `pulumi:"googleClientId"`
+	// Optional if `googleEnabled`==`true`. Google OAuth2 app secret. If googleClientId was provided, provide a corresponding value. Else leave blank.
+	GoogleClientSecret pulumi.StringPtrInput `pulumi:"googleClientSecret"`
+	// Optional if `googleEnabled`==`true`. Email domains allowed for Google-authenticated guest users. If null or empty, any authenticated Google email domain is allowed.
+	GoogleEmailDomains pulumi.StringArrayInput `pulumi:"googleEmailDomains"`
+	// Whether Google is enabled as login method
+	GoogleEnabled pulumi.BoolPtrInput `pulumi:"googleEnabled"`
+	// Optional if `googleEnabled`==`true`. Interval for which guest remains authorized using Google Auth (in minutes), if not provided, uses expire`
+	GoogleExpire pulumi.IntPtrInput `pulumi:"googleExpire"`
+	// Required if `smsProvider`==`gupshup`. Password for the Gupshup SMS provider account
+	GupshupPassword pulumi.StringPtrInput `pulumi:"gupshupPassword"`
+	// Required if `smsProvider`==`gupshup`. User ID for the Gupshup SMS provider account
+	GupshupUserid pulumi.StringPtrInput `pulumi:"gupshupUserid"`
+	// Optional if `microsoftEnabled`==`true`. Microsoft 365 OAuth2 client id. This is optional. If not provided, it will use a default one.
+	MicrosoftClientId pulumi.StringPtrInput `pulumi:"microsoftClientId"`
+	// Optional if `microsoftEnabled`==`true`. Microsoft 365 OAuth2 client secret. If microsoftClientId was provided, provide a corresponding value. Else leave blank.
+	MicrosoftClientSecret pulumi.StringPtrInput `pulumi:"microsoftClientSecret"`
+	// Optional if `microsoftEnabled`==`true`. Email domains allowed for Microsoft 365-authenticated guest users. If null or empty, any authenticated Microsoft 365 email domain is allowed.
+	MicrosoftEmailDomains pulumi.StringArrayInput `pulumi:"microsoftEmailDomains"`
+	// Whether microsoft 365 is enabled as a login method
+	MicrosoftEnabled pulumi.BoolPtrInput `pulumi:"microsoftEnabled"`
+	// Optional if `microsoftEnabled`==`true`. Interval for which guest remains authorized using microsoft auth (in minutes), if not provided, uses expire`
+	MicrosoftExpire pulumi.IntPtrInput `pulumi:"microsoftExpire"`
+	// Whether password is enabled
+	PassphraseEnabled pulumi.BoolPtrInput `pulumi:"passphraseEnabled"`
+	// Optional if `passphraseEnabled`==`true`. Interval for which guest remains authorized using passphrase auth (in minutes), if not provided, uses `expire`
+	PassphraseExpire pulumi.IntPtrInput `pulumi:"passphraseExpire"`
+	// Required if `passphraseEnabled`==`true`. Passphrase guests must enter when passphrase authentication is enabled
+	Password pulumi.StringPtrInput `pulumi:"password"`
+	// Whether to show list of sponsor emails mentioned in `sponsors` object as a dropdown. If both `sponsorNotifyAll` and `predefinedSponsorsEnabled` are false, behavior is acc to `sponsorEmailDomains`
+	PredefinedSponsorsEnabled pulumi.BoolPtrInput `pulumi:"predefinedSponsorsEnabled"`
+	// Whether to hide sponsor’s email from list of sponsors
+	PredefinedSponsorsHideEmail pulumi.BoolPtrInput `pulumi:"predefinedSponsorsHideEmail"`
+	// Whether to show the privacy policy in the WLAN guest portal
+	Privacy pulumi.BoolPtrInput `pulumi:"privacy"`
+	// Required if `smsProvider`==`puzzel`. Password for the Puzzel SMS provider account
+	PuzzelPassword pulumi.StringPtrInput `pulumi:"puzzelPassword"`
+	// Required if `smsProvider`==`puzzel`. Service ID for the Puzzel SMS provider account
+	PuzzelServiceId pulumi.StringPtrInput `pulumi:"puzzelServiceId"`
+	// Required if `smsProvider`==`puzzel`. Username for the Puzzel SMS provider account
+	PuzzelUsername pulumi.StringPtrInput `pulumi:"puzzelUsername"`
+	// Whether sms is enabled as a login method
+	SmsEnabled pulumi.BoolPtrInput `pulumi:"smsEnabled"`
+	// Optional if `smsEnabled`==`true`. Interval for which guest remains authorized using sms auth (in minutes), if not provided, uses expire`
+	SmsExpire pulumi.IntPtrInput `pulumi:"smsExpire"`
+	// Optional if `smsEnabled`==`true`. SMS Message format
+	SmsMessageFormat pulumi.StringPtrInput `pulumi:"smsMessageFormat"`
+	// Optional if `smsEnabled`==`true`. SMS provider used to deliver guest portal access codes. enum: `broadnet`, `clickatell`, `gupshup`, `manual`, `puzzel`, `telstra`, `twilio`, `smsglobal`.
+	SmsProvider pulumi.StringPtrInput `pulumi:"smsProvider"`
+	// Required if `smsProvider`==`smsglobal`, Client API Key
+	SmsglobalApiKey pulumi.StringPtrInput `pulumi:"smsglobalApiKey"`
+	// Required if `smsProvider`==`smsglobal`, Client secret
+	SmsglobalApiSecret pulumi.StringPtrInput `pulumi:"smsglobalApiSecret"`
+	// Optional sender's number or sender ID for SMSGlobal. If not provided, uses the default number associated with the account
+	SmsglobalSender pulumi.StringPtrInput `pulumi:"smsglobalSender"`
+	// Optional if `sponsorEnabled`==`true`. Whether to automatically approve guest and allow sponsor to revoke guest access, needs predefinedSponsorsEnabled enabled and sponsorNotifyAll disabled
+	SponsorAutoApprove pulumi.BoolPtrInput `pulumi:"sponsorAutoApprove"`
+	// Email domains allowed for sponsor email addresses. Required if `sponsorEnabled` is `true` and `sponsors` is empty.
+	SponsorEmailDomains pulumi.StringArrayInput `pulumi:"sponsorEmailDomains"`
+	// Whether sponsor is enabled
+	SponsorEnabled pulumi.BoolPtrInput `pulumi:"sponsorEnabled"`
+	// Optional if `sponsorEnabled`==`true`. Interval for which guest remains authorized using sponsor auth (in minutes), if not provided, uses expire`
+	SponsorExpire pulumi.IntPtrInput `pulumi:"sponsorExpire"`
+	// Optional if `sponsorEnabled`==`true`. How long to remain valid sponsored guest request approve/deny link received in email, in minutes. Default is 60 minutes.
+	SponsorLinkValidityDuration pulumi.StringPtrInput `pulumi:"sponsorLinkValidityDuration"`
+	// Optional if `sponsorEnabled`==`true`. whether to notify all sponsors that are mentioned in `sponsors` object. Both `sponsorNotifyAll` and `predefinedSponsorsEnabled` should be true in order to notify sponsors. If true, email sent to 10 sponsors in no particular order.
+	SponsorNotifyAll pulumi.BoolPtrInput `pulumi:"sponsorNotifyAll"`
+	// Optional if `sponsorEnabled`==`true`. If enabled, guest will get email about sponsor's action (approve/deny)
+	SponsorStatusNotify pulumi.BoolPtrInput `pulumi:"sponsorStatusNotify"`
+	// object of allowed sponsors email with name. Required if `sponsorEnabled`
+	//             is `true` and `sponsorEmailDomains` is empty.
+	//
+	//             Property key is the sponsor email, Property value is the sponsor name
+	Sponsors pulumi.StringMapInput `pulumi:"sponsors"`
+	// Optional if `wlanPortalAuth`==`sso`, default role to assign if there’s no match. By default, an assertion is treated as invalid when there’s no role matched
+	SsoDefaultRole pulumi.StringPtrInput `pulumi:"ssoDefaultRole"`
+	// Optional if `wlanPortalAuth`==`sso`. Role assigned to authenticated users when guest SSO is used
+	SsoForcedRole pulumi.StringPtrInput `pulumi:"ssoForcedRole"`
+	// Required if `wlanPortalAuth`==`sso`. IDP Cert (used to verify the signed response)
+	SsoIdpCert pulumi.StringPtrInput `pulumi:"ssoIdpCert"`
+	// Optional if `wlanPortalAuth`==`sso`. Signing algorithm used for SAML assertions from the identity provider. enum: `sha1`, `sha256`, `sha384`, `sha512`.
+	SsoIdpSignAlgo pulumi.StringPtrInput `pulumi:"ssoIdpSignAlgo"`
+	// Required if `wlanPortalAuth`==`sso`, IDP Single-Sign-On URL
+	SsoIdpSsoUrl pulumi.StringPtrInput `pulumi:"ssoIdpSsoUrl"`
+	// Required if `wlanPortalAuth`==`sso`, IDP issuer URL
+	SsoIssuer pulumi.StringPtrInput `pulumi:"ssoIssuer"`
+	// Optional if `wlanPortalAuth`==`sso`. SAML NameID format expected from the identity provider. enum: `email`, `unspecified`.
+	SsoNameidFormat pulumi.StringPtrInput `pulumi:"ssoNameidFormat"`
+	// Required if `smsProvider`==`telstra`, Client ID provided by Telstra
+	TelstraClientId pulumi.StringPtrInput `pulumi:"telstraClientId"`
+	// Required if `smsProvider`==`telstra`, Client secret provided by Telstra
+	TelstraClientSecret pulumi.StringPtrInput `pulumi:"telstraClientSecret"`
+	// Required if `smsProvider`==`twilio`, Auth token account with twilio account
+	TwilioAuthToken pulumi.StringPtrInput `pulumi:"twilioAuthToken"`
+	// Required if `smsProvider`==`twilio`, Twilio phone number associated with the account. See example for accepted format.
+	TwilioPhoneNumber pulumi.StringPtrInput `pulumi:"twilioPhoneNumber"`
+	// Required if `smsProvider`==`twilio`, Account SID provided by Twilio
+	TwilioSid pulumi.StringPtrInput `pulumi:"twilioSid"`
+}
+
+func (WlanPortalArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*WlanPortal)(nil)).Elem()
+}
+
+func (i WlanPortalArgs) ToWlanPortalOutput() WlanPortalOutput {
+	return i.ToWlanPortalOutputWithContext(context.Background())
+}
+
+func (i WlanPortalArgs) ToWlanPortalOutputWithContext(ctx context.Context) WlanPortalOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WlanPortalOutput)
+}
+
+func (i WlanPortalArgs) ToWlanPortalPtrOutput() WlanPortalPtrOutput {
+	return i.ToWlanPortalPtrOutputWithContext(context.Background())
+}
+
+func (i WlanPortalArgs) ToWlanPortalPtrOutputWithContext(ctx context.Context) WlanPortalPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WlanPortalOutput).ToWlanPortalPtrOutputWithContext(ctx)
+}
+
+// WlanPortalPtrInput is an input type that accepts WlanPortalArgs, WlanPortalPtr and WlanPortalPtrOutput values.
+// You can construct a concrete instance of `WlanPortalPtrInput` via:
+//
+//	        WlanPortalArgs{...}
+//
+//	or:
+//
+//	        nil
+type WlanPortalPtrInput interface {
+	pulumi.Input
+
+	ToWlanPortalPtrOutput() WlanPortalPtrOutput
+	ToWlanPortalPtrOutputWithContext(context.Context) WlanPortalPtrOutput
+}
+
+type wlanPortalPtrType WlanPortalArgs
+
+func WlanPortalPtr(v *WlanPortalArgs) WlanPortalPtrInput {
+	return (*wlanPortalPtrType)(v)
+}
+
+func (*wlanPortalPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**WlanPortal)(nil)).Elem()
+}
+
+func (i *wlanPortalPtrType) ToWlanPortalPtrOutput() WlanPortalPtrOutput {
+	return i.ToWlanPortalPtrOutputWithContext(context.Background())
+}
+
+func (i *wlanPortalPtrType) ToWlanPortalPtrOutputWithContext(ctx context.Context) WlanPortalPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WlanPortalPtrOutput)
+}
+
+type WlanPortalOutput struct{ *pulumi.OutputState }
+
+func (WlanPortalOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*WlanPortal)(nil)).Elem()
+}
+
+func (o WlanPortalOutput) ToWlanPortalOutput() WlanPortalOutput {
+	return o
+}
+
+func (o WlanPortalOutput) ToWlanPortalOutputWithContext(ctx context.Context) WlanPortalOutput {
+	return o
+}
+
+func (o WlanPortalOutput) ToWlanPortalPtrOutput() WlanPortalPtrOutput {
+	return o.ToWlanPortalPtrOutputWithContext(context.Background())
+}
+
+func (o WlanPortalOutput) ToWlanPortalPtrOutputWithContext(ctx context.Context) WlanPortalPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v WlanPortal) *WlanPortal {
+		return &v
+	}).(WlanPortalPtrOutput)
+}
+
+// Optional if `amazonEnabled`==`true`. Whether to allow guest to connect to other Guest WLANs (with different `WLAN.ssid`) of same org without reauthentication (disable randomMac for seamless roaming)
+func (o WlanPortalOutput) AllowWlanIdRoam() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v WlanPortal) *bool { return v.AllowWlanIdRoam }).(pulumi.BoolPtrOutput)
+}
+
+// Optional if `amazonEnabled`==`true`. Amazon OAuth2 client id. This is optional. If not provided, it will use a default one.
+func (o WlanPortalOutput) AmazonClientId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortal) *string { return v.AmazonClientId }).(pulumi.StringPtrOutput)
+}
+
+// Optional if `amazonEnabled`==`true`. Amazon OAuth2 client secret. If amazonClientId was provided, provide a corresponding value. Else leave blank.
+func (o WlanPortalOutput) AmazonClientSecret() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortal) *string { return v.AmazonClientSecret }).(pulumi.StringPtrOutput)
+}
+
+// Optional if `amazonEnabled`==`true`. Email domains allowed for Amazon-authenticated guest users. If null or empty, any authenticated Amazon email domain is allowed.
+func (o WlanPortalOutput) AmazonEmailDomains() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v WlanPortal) []string { return v.AmazonEmailDomains }).(pulumi.StringArrayOutput)
+}
+
+// Whether amazon is enabled as a login method
+func (o WlanPortalOutput) AmazonEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v WlanPortal) *bool { return v.AmazonEnabled }).(pulumi.BoolPtrOutput)
+}
+
+// Optional if `amazonEnabled`==`true`. Interval for which guest remains authorized using amazon auth (in minutes), if not provided, uses expire`
+func (o WlanPortalOutput) AmazonExpire() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v WlanPortal) *int { return v.AmazonExpire }).(pulumi.IntPtrOutput)
+}
+
+// Guest portal login scheme used by the WLAN. enum: `amazon`, `azure`, `email`, `external`, `facebook`, `google`, `microsoft`, `multi`, `none`, `password`, `sms`, `sponsor`, `sso`.
+func (o WlanPortalOutput) Auth() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortal) *string { return v.Auth }).(pulumi.StringPtrOutput)
+}
+
+// Required if `azureEnabled`==`true`. Azure active directory app client id
+func (o WlanPortalOutput) AzureClientId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortal) *string { return v.AzureClientId }).(pulumi.StringPtrOutput)
+}
+
+// Required if `azureEnabled`==`true`. Azure active directory app client secret
+func (o WlanPortalOutput) AzureClientSecret() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortal) *string { return v.AzureClientSecret }).(pulumi.StringPtrOutput)
+}
+
+// Whether Azure Active Directory is enabled as a login method
+func (o WlanPortalOutput) AzureEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v WlanPortal) *bool { return v.AzureEnabled }).(pulumi.BoolPtrOutput)
+}
+
+// Interval for which guest remains authorized using azure auth (in minutes), if not provided, uses expire`
+func (o WlanPortalOutput) AzureExpire() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v WlanPortal) *int { return v.AzureExpire }).(pulumi.IntPtrOutput)
+}
+
+// Required if `azureEnabled`==`true`. Azure active directory tenant id.
+func (o WlanPortalOutput) AzureTenantId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortal) *string { return v.AzureTenantId }).(pulumi.StringPtrOutput)
+}
+
+// Required if `smsProvider`==`broadnet`. Password for the Broadnet SMS provider account
+func (o WlanPortalOutput) BroadnetPassword() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortal) *string { return v.BroadnetPassword }).(pulumi.StringPtrOutput)
+}
+
+// Required if `smsProvider`==`broadnet`. SID for the Broadnet SMS provider account
+func (o WlanPortalOutput) BroadnetSid() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortal) *string { return v.BroadnetSid }).(pulumi.StringPtrOutput)
+}
+
+// Required if `smsProvider`==`broadnet`. User ID for the Broadnet SMS provider account
+func (o WlanPortalOutput) BroadnetUserId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortal) *string { return v.BroadnetUserId }).(pulumi.StringPtrOutput)
+}
+
+// Whether to bypass the guest portal when cloud not reachable (and apply the default policies)
+func (o WlanPortalOutput) BypassWhenCloudDown() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v WlanPortal) *bool { return v.BypassWhenCloudDown }).(pulumi.BoolPtrOutput)
+}
+
+// Required if `smsProvider`==`clickatell`. API key for the Clickatell SMS provider account
+func (o WlanPortalOutput) ClickatellApiKey() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortal) *string { return v.ClickatellApiKey }).(pulumi.StringPtrOutput)
+}
+
+// Whether to allow guest to roam between WLANs (with same `WLAN.ssid`, regardless of variables) of different sites of same org without reauthentication (disable randomMac for seamless roaming)
+func (o WlanPortalOutput) CrossSite() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v WlanPortal) *bool { return v.CrossSite }).(pulumi.BoolPtrOutput)
+}
+
+// Whether email (access code verification) is enabled as a login method
+func (o WlanPortalOutput) EmailEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v WlanPortal) *bool { return v.EmailEnabled }).(pulumi.BoolPtrOutput)
+}
+
+// Whether guest portal is enabled
+func (o WlanPortalOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v WlanPortal) *bool { return v.Enabled }).(pulumi.BoolPtrOutput)
+}
+
+// How long to remain authorized, in minutes
+func (o WlanPortalOutput) Expire() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v WlanPortal) *int { return v.Expire }).(pulumi.IntPtrOutput)
+}
+
+// Required if `wlanPortalAuth`==`external`. External portal URL (e.g. https://host/url) where we can append our query parameters to
+func (o WlanPortalOutput) ExternalPortalUrl() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortal) *string { return v.ExternalPortalUrl }).(pulumi.StringPtrOutput)
+}
+
+// Required if `facebookEnabled`==`true`. Facebook OAuth2 app id. This is optional. If not provided, it will use a default one.
+func (o WlanPortalOutput) FacebookClientId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortal) *string { return v.FacebookClientId }).(pulumi.StringPtrOutput)
+}
+
+// Required if `facebookEnabled`==`true`. Facebook OAuth2 app secret. If facebookClientId was provided, provide a corresponding value. Else leave blank.
+func (o WlanPortalOutput) FacebookClientSecret() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortal) *string { return v.FacebookClientSecret }).(pulumi.StringPtrOutput)
+}
+
+// Optional if `facebookEnabled`==`true`. Email domains allowed for Facebook-authenticated guest users. If null or empty, any authenticated Facebook email domain is allowed.
+func (o WlanPortalOutput) FacebookEmailDomains() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v WlanPortal) []string { return v.FacebookEmailDomains }).(pulumi.StringArrayOutput)
+}
+
+// Whether facebook is enabled as a login method
+func (o WlanPortalOutput) FacebookEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v WlanPortal) *bool { return v.FacebookEnabled }).(pulumi.BoolPtrOutput)
+}
+
+// Optional if `facebookEnabled`==`true`. Interval for which guest remains authorized using facebook auth (in minutes), if not provided, uses expire`
+func (o WlanPortalOutput) FacebookExpire() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v WlanPortal) *int { return v.FacebookExpire }).(pulumi.IntPtrOutput)
+}
+
+// Whether to forward the user to another URL after authorized
+func (o WlanPortalOutput) Forward() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v WlanPortal) *bool { return v.Forward }).(pulumi.BoolPtrOutput)
+}
+
+// URL to forward the user to
+func (o WlanPortalOutput) ForwardUrl() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortal) *string { return v.ForwardUrl }).(pulumi.StringPtrOutput)
+}
+
+// Google OAuth2 app id. This is optional. If not provided, it will use a default one.
+func (o WlanPortalOutput) GoogleClientId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortal) *string { return v.GoogleClientId }).(pulumi.StringPtrOutput)
+}
+
+// Optional if `googleEnabled`==`true`. Google OAuth2 app secret. If googleClientId was provided, provide a corresponding value. Else leave blank.
+func (o WlanPortalOutput) GoogleClientSecret() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortal) *string { return v.GoogleClientSecret }).(pulumi.StringPtrOutput)
+}
+
+// Optional if `googleEnabled`==`true`. Email domains allowed for Google-authenticated guest users. If null or empty, any authenticated Google email domain is allowed.
+func (o WlanPortalOutput) GoogleEmailDomains() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v WlanPortal) []string { return v.GoogleEmailDomains }).(pulumi.StringArrayOutput)
+}
+
+// Whether Google is enabled as login method
+func (o WlanPortalOutput) GoogleEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v WlanPortal) *bool { return v.GoogleEnabled }).(pulumi.BoolPtrOutput)
+}
+
+// Optional if `googleEnabled`==`true`. Interval for which guest remains authorized using Google Auth (in minutes), if not provided, uses expire`
+func (o WlanPortalOutput) GoogleExpire() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v WlanPortal) *int { return v.GoogleExpire }).(pulumi.IntPtrOutput)
+}
+
+// Required if `smsProvider`==`gupshup`. Password for the Gupshup SMS provider account
+func (o WlanPortalOutput) GupshupPassword() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortal) *string { return v.GupshupPassword }).(pulumi.StringPtrOutput)
+}
+
+// Required if `smsProvider`==`gupshup`. User ID for the Gupshup SMS provider account
+func (o WlanPortalOutput) GupshupUserid() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortal) *string { return v.GupshupUserid }).(pulumi.StringPtrOutput)
+}
+
+// Optional if `microsoftEnabled`==`true`. Microsoft 365 OAuth2 client id. This is optional. If not provided, it will use a default one.
+func (o WlanPortalOutput) MicrosoftClientId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortal) *string { return v.MicrosoftClientId }).(pulumi.StringPtrOutput)
+}
+
+// Optional if `microsoftEnabled`==`true`. Microsoft 365 OAuth2 client secret. If microsoftClientId was provided, provide a corresponding value. Else leave blank.
+func (o WlanPortalOutput) MicrosoftClientSecret() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortal) *string { return v.MicrosoftClientSecret }).(pulumi.StringPtrOutput)
+}
+
+// Optional if `microsoftEnabled`==`true`. Email domains allowed for Microsoft 365-authenticated guest users. If null or empty, any authenticated Microsoft 365 email domain is allowed.
+func (o WlanPortalOutput) MicrosoftEmailDomains() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v WlanPortal) []string { return v.MicrosoftEmailDomains }).(pulumi.StringArrayOutput)
+}
+
+// Whether microsoft 365 is enabled as a login method
+func (o WlanPortalOutput) MicrosoftEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v WlanPortal) *bool { return v.MicrosoftEnabled }).(pulumi.BoolPtrOutput)
+}
+
+// Optional if `microsoftEnabled`==`true`. Interval for which guest remains authorized using microsoft auth (in minutes), if not provided, uses expire`
+func (o WlanPortalOutput) MicrosoftExpire() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v WlanPortal) *int { return v.MicrosoftExpire }).(pulumi.IntPtrOutput)
+}
+
+// Whether password is enabled
+func (o WlanPortalOutput) PassphraseEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v WlanPortal) *bool { return v.PassphraseEnabled }).(pulumi.BoolPtrOutput)
+}
+
+// Optional if `passphraseEnabled`==`true`. Interval for which guest remains authorized using passphrase auth (in minutes), if not provided, uses `expire`
+func (o WlanPortalOutput) PassphraseExpire() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v WlanPortal) *int { return v.PassphraseExpire }).(pulumi.IntPtrOutput)
+}
+
+// Required if `passphraseEnabled`==`true`. Passphrase guests must enter when passphrase authentication is enabled
+func (o WlanPortalOutput) Password() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortal) *string { return v.Password }).(pulumi.StringPtrOutput)
+}
+
+// Whether to show list of sponsor emails mentioned in `sponsors` object as a dropdown. If both `sponsorNotifyAll` and `predefinedSponsorsEnabled` are false, behavior is acc to `sponsorEmailDomains`
+func (o WlanPortalOutput) PredefinedSponsorsEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v WlanPortal) *bool { return v.PredefinedSponsorsEnabled }).(pulumi.BoolPtrOutput)
+}
+
+// Whether to hide sponsor’s email from list of sponsors
+func (o WlanPortalOutput) PredefinedSponsorsHideEmail() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v WlanPortal) *bool { return v.PredefinedSponsorsHideEmail }).(pulumi.BoolPtrOutput)
+}
+
+// Whether to show the privacy policy in the WLAN guest portal
+func (o WlanPortalOutput) Privacy() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v WlanPortal) *bool { return v.Privacy }).(pulumi.BoolPtrOutput)
+}
+
+// Required if `smsProvider`==`puzzel`. Password for the Puzzel SMS provider account
+func (o WlanPortalOutput) PuzzelPassword() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortal) *string { return v.PuzzelPassword }).(pulumi.StringPtrOutput)
+}
+
+// Required if `smsProvider`==`puzzel`. Service ID for the Puzzel SMS provider account
+func (o WlanPortalOutput) PuzzelServiceId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortal) *string { return v.PuzzelServiceId }).(pulumi.StringPtrOutput)
+}
+
+// Required if `smsProvider`==`puzzel`. Username for the Puzzel SMS provider account
+func (o WlanPortalOutput) PuzzelUsername() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortal) *string { return v.PuzzelUsername }).(pulumi.StringPtrOutput)
+}
+
+// Whether sms is enabled as a login method
+func (o WlanPortalOutput) SmsEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v WlanPortal) *bool { return v.SmsEnabled }).(pulumi.BoolPtrOutput)
+}
+
+// Optional if `smsEnabled`==`true`. Interval for which guest remains authorized using sms auth (in minutes), if not provided, uses expire`
+func (o WlanPortalOutput) SmsExpire() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v WlanPortal) *int { return v.SmsExpire }).(pulumi.IntPtrOutput)
+}
+
+// Optional if `smsEnabled`==`true`. SMS Message format
+func (o WlanPortalOutput) SmsMessageFormat() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortal) *string { return v.SmsMessageFormat }).(pulumi.StringPtrOutput)
+}
+
+// Optional if `smsEnabled`==`true`. SMS provider used to deliver guest portal access codes. enum: `broadnet`, `clickatell`, `gupshup`, `manual`, `puzzel`, `telstra`, `twilio`, `smsglobal`.
+func (o WlanPortalOutput) SmsProvider() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortal) *string { return v.SmsProvider }).(pulumi.StringPtrOutput)
+}
+
+// Required if `smsProvider`==`smsglobal`, Client API Key
+func (o WlanPortalOutput) SmsglobalApiKey() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortal) *string { return v.SmsglobalApiKey }).(pulumi.StringPtrOutput)
+}
+
+// Required if `smsProvider`==`smsglobal`, Client secret
+func (o WlanPortalOutput) SmsglobalApiSecret() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortal) *string { return v.SmsglobalApiSecret }).(pulumi.StringPtrOutput)
+}
+
+// Optional sender's number or sender ID for SMSGlobal. If not provided, uses the default number associated with the account
+func (o WlanPortalOutput) SmsglobalSender() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortal) *string { return v.SmsglobalSender }).(pulumi.StringPtrOutput)
+}
+
+// Optional if `sponsorEnabled`==`true`. Whether to automatically approve guest and allow sponsor to revoke guest access, needs predefinedSponsorsEnabled enabled and sponsorNotifyAll disabled
+func (o WlanPortalOutput) SponsorAutoApprove() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v WlanPortal) *bool { return v.SponsorAutoApprove }).(pulumi.BoolPtrOutput)
+}
+
+// Email domains allowed for sponsor email addresses. Required if `sponsorEnabled` is `true` and `sponsors` is empty.
+func (o WlanPortalOutput) SponsorEmailDomains() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v WlanPortal) []string { return v.SponsorEmailDomains }).(pulumi.StringArrayOutput)
+}
+
+// Whether sponsor is enabled
+func (o WlanPortalOutput) SponsorEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v WlanPortal) *bool { return v.SponsorEnabled }).(pulumi.BoolPtrOutput)
+}
+
+// Optional if `sponsorEnabled`==`true`. Interval for which guest remains authorized using sponsor auth (in minutes), if not provided, uses expire`
+func (o WlanPortalOutput) SponsorExpire() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v WlanPortal) *int { return v.SponsorExpire }).(pulumi.IntPtrOutput)
+}
+
+// Optional if `sponsorEnabled`==`true`. How long to remain valid sponsored guest request approve/deny link received in email, in minutes. Default is 60 minutes.
+func (o WlanPortalOutput) SponsorLinkValidityDuration() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortal) *string { return v.SponsorLinkValidityDuration }).(pulumi.StringPtrOutput)
+}
+
+// Optional if `sponsorEnabled`==`true`. whether to notify all sponsors that are mentioned in `sponsors` object. Both `sponsorNotifyAll` and `predefinedSponsorsEnabled` should be true in order to notify sponsors. If true, email sent to 10 sponsors in no particular order.
+func (o WlanPortalOutput) SponsorNotifyAll() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v WlanPortal) *bool { return v.SponsorNotifyAll }).(pulumi.BoolPtrOutput)
+}
+
+// Optional if `sponsorEnabled`==`true`. If enabled, guest will get email about sponsor's action (approve/deny)
+func (o WlanPortalOutput) SponsorStatusNotify() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v WlanPortal) *bool { return v.SponsorStatusNotify }).(pulumi.BoolPtrOutput)
+}
+
+// object of allowed sponsors email with name. Required if `sponsorEnabled`
+//
+//	is `true` and `sponsorEmailDomains` is empty.
+//
+//	Property key is the sponsor email, Property value is the sponsor name
+func (o WlanPortalOutput) Sponsors() pulumi.StringMapOutput {
+	return o.ApplyT(func(v WlanPortal) map[string]string { return v.Sponsors }).(pulumi.StringMapOutput)
+}
+
+// Optional if `wlanPortalAuth`==`sso`, default role to assign if there’s no match. By default, an assertion is treated as invalid when there’s no role matched
+func (o WlanPortalOutput) SsoDefaultRole() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortal) *string { return v.SsoDefaultRole }).(pulumi.StringPtrOutput)
+}
+
+// Optional if `wlanPortalAuth`==`sso`. Role assigned to authenticated users when guest SSO is used
+func (o WlanPortalOutput) SsoForcedRole() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortal) *string { return v.SsoForcedRole }).(pulumi.StringPtrOutput)
+}
+
+// Required if `wlanPortalAuth`==`sso`. IDP Cert (used to verify the signed response)
+func (o WlanPortalOutput) SsoIdpCert() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortal) *string { return v.SsoIdpCert }).(pulumi.StringPtrOutput)
+}
+
+// Optional if `wlanPortalAuth`==`sso`. Signing algorithm used for SAML assertions from the identity provider. enum: `sha1`, `sha256`, `sha384`, `sha512`.
+func (o WlanPortalOutput) SsoIdpSignAlgo() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortal) *string { return v.SsoIdpSignAlgo }).(pulumi.StringPtrOutput)
+}
+
+// Required if `wlanPortalAuth`==`sso`, IDP Single-Sign-On URL
+func (o WlanPortalOutput) SsoIdpSsoUrl() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortal) *string { return v.SsoIdpSsoUrl }).(pulumi.StringPtrOutput)
+}
+
+// Required if `wlanPortalAuth`==`sso`, IDP issuer URL
+func (o WlanPortalOutput) SsoIssuer() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortal) *string { return v.SsoIssuer }).(pulumi.StringPtrOutput)
+}
+
+// Optional if `wlanPortalAuth`==`sso`. SAML NameID format expected from the identity provider. enum: `email`, `unspecified`.
+func (o WlanPortalOutput) SsoNameidFormat() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortal) *string { return v.SsoNameidFormat }).(pulumi.StringPtrOutput)
+}
+
+// Required if `smsProvider`==`telstra`, Client ID provided by Telstra
+func (o WlanPortalOutput) TelstraClientId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortal) *string { return v.TelstraClientId }).(pulumi.StringPtrOutput)
+}
+
+// Required if `smsProvider`==`telstra`, Client secret provided by Telstra
+func (o WlanPortalOutput) TelstraClientSecret() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortal) *string { return v.TelstraClientSecret }).(pulumi.StringPtrOutput)
+}
+
+// Required if `smsProvider`==`twilio`, Auth token account with twilio account
+func (o WlanPortalOutput) TwilioAuthToken() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortal) *string { return v.TwilioAuthToken }).(pulumi.StringPtrOutput)
+}
+
+// Required if `smsProvider`==`twilio`, Twilio phone number associated with the account. See example for accepted format.
+func (o WlanPortalOutput) TwilioPhoneNumber() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortal) *string { return v.TwilioPhoneNumber }).(pulumi.StringPtrOutput)
+}
+
+// Required if `smsProvider`==`twilio`, Account SID provided by Twilio
+func (o WlanPortalOutput) TwilioSid() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortal) *string { return v.TwilioSid }).(pulumi.StringPtrOutput)
+}
+
+type WlanPortalPtrOutput struct{ *pulumi.OutputState }
+
+func (WlanPortalPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**WlanPortal)(nil)).Elem()
+}
+
+func (o WlanPortalPtrOutput) ToWlanPortalPtrOutput() WlanPortalPtrOutput {
+	return o
+}
+
+func (o WlanPortalPtrOutput) ToWlanPortalPtrOutputWithContext(ctx context.Context) WlanPortalPtrOutput {
+	return o
+}
+
+func (o WlanPortalPtrOutput) Elem() WlanPortalOutput {
+	return o.ApplyT(func(v *WlanPortal) WlanPortal {
+		if v != nil {
+			return *v
+		}
+		var ret WlanPortal
+		return ret
+	}).(WlanPortalOutput)
+}
+
+// Optional if `amazonEnabled`==`true`. Whether to allow guest to connect to other Guest WLANs (with different `WLAN.ssid`) of same org without reauthentication (disable randomMac for seamless roaming)
+func (o WlanPortalPtrOutput) AllowWlanIdRoam() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *WlanPortal) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.AllowWlanIdRoam
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Optional if `amazonEnabled`==`true`. Amazon OAuth2 client id. This is optional. If not provided, it will use a default one.
+func (o WlanPortalPtrOutput) AmazonClientId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortal) *string {
+		if v == nil {
+			return nil
+		}
+		return v.AmazonClientId
+	}).(pulumi.StringPtrOutput)
+}
+
+// Optional if `amazonEnabled`==`true`. Amazon OAuth2 client secret. If amazonClientId was provided, provide a corresponding value. Else leave blank.
+func (o WlanPortalPtrOutput) AmazonClientSecret() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortal) *string {
+		if v == nil {
+			return nil
+		}
+		return v.AmazonClientSecret
+	}).(pulumi.StringPtrOutput)
+}
+
+// Optional if `amazonEnabled`==`true`. Email domains allowed for Amazon-authenticated guest users. If null or empty, any authenticated Amazon email domain is allowed.
+func (o WlanPortalPtrOutput) AmazonEmailDomains() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *WlanPortal) []string {
+		if v == nil {
+			return nil
+		}
+		return v.AmazonEmailDomains
+	}).(pulumi.StringArrayOutput)
+}
+
+// Whether amazon is enabled as a login method
+func (o WlanPortalPtrOutput) AmazonEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *WlanPortal) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.AmazonEnabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Optional if `amazonEnabled`==`true`. Interval for which guest remains authorized using amazon auth (in minutes), if not provided, uses expire`
+func (o WlanPortalPtrOutput) AmazonExpire() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *WlanPortal) *int {
+		if v == nil {
+			return nil
+		}
+		return v.AmazonExpire
+	}).(pulumi.IntPtrOutput)
+}
+
+// Guest portal login scheme used by the WLAN. enum: `amazon`, `azure`, `email`, `external`, `facebook`, `google`, `microsoft`, `multi`, `none`, `password`, `sms`, `sponsor`, `sso`.
+func (o WlanPortalPtrOutput) Auth() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortal) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Auth
+	}).(pulumi.StringPtrOutput)
+}
+
+// Required if `azureEnabled`==`true`. Azure active directory app client id
+func (o WlanPortalPtrOutput) AzureClientId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortal) *string {
+		if v == nil {
+			return nil
+		}
+		return v.AzureClientId
+	}).(pulumi.StringPtrOutput)
+}
+
+// Required if `azureEnabled`==`true`. Azure active directory app client secret
+func (o WlanPortalPtrOutput) AzureClientSecret() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortal) *string {
+		if v == nil {
+			return nil
+		}
+		return v.AzureClientSecret
+	}).(pulumi.StringPtrOutput)
+}
+
+// Whether Azure Active Directory is enabled as a login method
+func (o WlanPortalPtrOutput) AzureEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *WlanPortal) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.AzureEnabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Interval for which guest remains authorized using azure auth (in minutes), if not provided, uses expire`
+func (o WlanPortalPtrOutput) AzureExpire() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *WlanPortal) *int {
+		if v == nil {
+			return nil
+		}
+		return v.AzureExpire
+	}).(pulumi.IntPtrOutput)
+}
+
+// Required if `azureEnabled`==`true`. Azure active directory tenant id.
+func (o WlanPortalPtrOutput) AzureTenantId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortal) *string {
+		if v == nil {
+			return nil
+		}
+		return v.AzureTenantId
+	}).(pulumi.StringPtrOutput)
+}
+
+// Required if `smsProvider`==`broadnet`. Password for the Broadnet SMS provider account
+func (o WlanPortalPtrOutput) BroadnetPassword() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortal) *string {
+		if v == nil {
+			return nil
+		}
+		return v.BroadnetPassword
+	}).(pulumi.StringPtrOutput)
+}
+
+// Required if `smsProvider`==`broadnet`. SID for the Broadnet SMS provider account
+func (o WlanPortalPtrOutput) BroadnetSid() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortal) *string {
+		if v == nil {
+			return nil
+		}
+		return v.BroadnetSid
+	}).(pulumi.StringPtrOutput)
+}
+
+// Required if `smsProvider`==`broadnet`. User ID for the Broadnet SMS provider account
+func (o WlanPortalPtrOutput) BroadnetUserId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortal) *string {
+		if v == nil {
+			return nil
+		}
+		return v.BroadnetUserId
+	}).(pulumi.StringPtrOutput)
+}
+
+// Whether to bypass the guest portal when cloud not reachable (and apply the default policies)
+func (o WlanPortalPtrOutput) BypassWhenCloudDown() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *WlanPortal) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.BypassWhenCloudDown
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Required if `smsProvider`==`clickatell`. API key for the Clickatell SMS provider account
+func (o WlanPortalPtrOutput) ClickatellApiKey() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortal) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ClickatellApiKey
+	}).(pulumi.StringPtrOutput)
+}
+
+// Whether to allow guest to roam between WLANs (with same `WLAN.ssid`, regardless of variables) of different sites of same org without reauthentication (disable randomMac for seamless roaming)
+func (o WlanPortalPtrOutput) CrossSite() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *WlanPortal) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.CrossSite
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Whether email (access code verification) is enabled as a login method
+func (o WlanPortalPtrOutput) EmailEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *WlanPortal) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.EmailEnabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Whether guest portal is enabled
+func (o WlanPortalPtrOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *WlanPortal) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Enabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// How long to remain authorized, in minutes
+func (o WlanPortalPtrOutput) Expire() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *WlanPortal) *int {
+		if v == nil {
+			return nil
+		}
+		return v.Expire
+	}).(pulumi.IntPtrOutput)
+}
+
+// Required if `wlanPortalAuth`==`external`. External portal URL (e.g. https://host/url) where we can append our query parameters to
+func (o WlanPortalPtrOutput) ExternalPortalUrl() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortal) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ExternalPortalUrl
+	}).(pulumi.StringPtrOutput)
+}
+
+// Required if `facebookEnabled`==`true`. Facebook OAuth2 app id. This is optional. If not provided, it will use a default one.
+func (o WlanPortalPtrOutput) FacebookClientId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortal) *string {
+		if v == nil {
+			return nil
+		}
+		return v.FacebookClientId
+	}).(pulumi.StringPtrOutput)
+}
+
+// Required if `facebookEnabled`==`true`. Facebook OAuth2 app secret. If facebookClientId was provided, provide a corresponding value. Else leave blank.
+func (o WlanPortalPtrOutput) FacebookClientSecret() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortal) *string {
+		if v == nil {
+			return nil
+		}
+		return v.FacebookClientSecret
+	}).(pulumi.StringPtrOutput)
+}
+
+// Optional if `facebookEnabled`==`true`. Email domains allowed for Facebook-authenticated guest users. If null or empty, any authenticated Facebook email domain is allowed.
+func (o WlanPortalPtrOutput) FacebookEmailDomains() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *WlanPortal) []string {
+		if v == nil {
+			return nil
+		}
+		return v.FacebookEmailDomains
+	}).(pulumi.StringArrayOutput)
+}
+
+// Whether facebook is enabled as a login method
+func (o WlanPortalPtrOutput) FacebookEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *WlanPortal) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.FacebookEnabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Optional if `facebookEnabled`==`true`. Interval for which guest remains authorized using facebook auth (in minutes), if not provided, uses expire`
+func (o WlanPortalPtrOutput) FacebookExpire() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *WlanPortal) *int {
+		if v == nil {
+			return nil
+		}
+		return v.FacebookExpire
+	}).(pulumi.IntPtrOutput)
+}
+
+// Whether to forward the user to another URL after authorized
+func (o WlanPortalPtrOutput) Forward() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *WlanPortal) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Forward
+	}).(pulumi.BoolPtrOutput)
+}
+
+// URL to forward the user to
+func (o WlanPortalPtrOutput) ForwardUrl() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortal) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ForwardUrl
+	}).(pulumi.StringPtrOutput)
+}
+
+// Google OAuth2 app id. This is optional. If not provided, it will use a default one.
+func (o WlanPortalPtrOutput) GoogleClientId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortal) *string {
+		if v == nil {
+			return nil
+		}
+		return v.GoogleClientId
+	}).(pulumi.StringPtrOutput)
+}
+
+// Optional if `googleEnabled`==`true`. Google OAuth2 app secret. If googleClientId was provided, provide a corresponding value. Else leave blank.
+func (o WlanPortalPtrOutput) GoogleClientSecret() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortal) *string {
+		if v == nil {
+			return nil
+		}
+		return v.GoogleClientSecret
+	}).(pulumi.StringPtrOutput)
+}
+
+// Optional if `googleEnabled`==`true`. Email domains allowed for Google-authenticated guest users. If null or empty, any authenticated Google email domain is allowed.
+func (o WlanPortalPtrOutput) GoogleEmailDomains() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *WlanPortal) []string {
+		if v == nil {
+			return nil
+		}
+		return v.GoogleEmailDomains
+	}).(pulumi.StringArrayOutput)
+}
+
+// Whether Google is enabled as login method
+func (o WlanPortalPtrOutput) GoogleEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *WlanPortal) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.GoogleEnabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Optional if `googleEnabled`==`true`. Interval for which guest remains authorized using Google Auth (in minutes), if not provided, uses expire`
+func (o WlanPortalPtrOutput) GoogleExpire() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *WlanPortal) *int {
+		if v == nil {
+			return nil
+		}
+		return v.GoogleExpire
+	}).(pulumi.IntPtrOutput)
+}
+
+// Required if `smsProvider`==`gupshup`. Password for the Gupshup SMS provider account
+func (o WlanPortalPtrOutput) GupshupPassword() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortal) *string {
+		if v == nil {
+			return nil
+		}
+		return v.GupshupPassword
+	}).(pulumi.StringPtrOutput)
+}
+
+// Required if `smsProvider`==`gupshup`. User ID for the Gupshup SMS provider account
+func (o WlanPortalPtrOutput) GupshupUserid() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortal) *string {
+		if v == nil {
+			return nil
+		}
+		return v.GupshupUserid
+	}).(pulumi.StringPtrOutput)
+}
+
+// Optional if `microsoftEnabled`==`true`. Microsoft 365 OAuth2 client id. This is optional. If not provided, it will use a default one.
+func (o WlanPortalPtrOutput) MicrosoftClientId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortal) *string {
+		if v == nil {
+			return nil
+		}
+		return v.MicrosoftClientId
+	}).(pulumi.StringPtrOutput)
+}
+
+// Optional if `microsoftEnabled`==`true`. Microsoft 365 OAuth2 client secret. If microsoftClientId was provided, provide a corresponding value. Else leave blank.
+func (o WlanPortalPtrOutput) MicrosoftClientSecret() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortal) *string {
+		if v == nil {
+			return nil
+		}
+		return v.MicrosoftClientSecret
+	}).(pulumi.StringPtrOutput)
+}
+
+// Optional if `microsoftEnabled`==`true`. Email domains allowed for Microsoft 365-authenticated guest users. If null or empty, any authenticated Microsoft 365 email domain is allowed.
+func (o WlanPortalPtrOutput) MicrosoftEmailDomains() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *WlanPortal) []string {
+		if v == nil {
+			return nil
+		}
+		return v.MicrosoftEmailDomains
+	}).(pulumi.StringArrayOutput)
+}
+
+// Whether microsoft 365 is enabled as a login method
+func (o WlanPortalPtrOutput) MicrosoftEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *WlanPortal) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.MicrosoftEnabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Optional if `microsoftEnabled`==`true`. Interval for which guest remains authorized using microsoft auth (in minutes), if not provided, uses expire`
+func (o WlanPortalPtrOutput) MicrosoftExpire() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *WlanPortal) *int {
+		if v == nil {
+			return nil
+		}
+		return v.MicrosoftExpire
+	}).(pulumi.IntPtrOutput)
+}
+
+// Whether password is enabled
+func (o WlanPortalPtrOutput) PassphraseEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *WlanPortal) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.PassphraseEnabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Optional if `passphraseEnabled`==`true`. Interval for which guest remains authorized using passphrase auth (in minutes), if not provided, uses `expire`
+func (o WlanPortalPtrOutput) PassphraseExpire() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *WlanPortal) *int {
+		if v == nil {
+			return nil
+		}
+		return v.PassphraseExpire
+	}).(pulumi.IntPtrOutput)
+}
+
+// Required if `passphraseEnabled`==`true`. Passphrase guests must enter when passphrase authentication is enabled
+func (o WlanPortalPtrOutput) Password() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortal) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Password
+	}).(pulumi.StringPtrOutput)
+}
+
+// Whether to show list of sponsor emails mentioned in `sponsors` object as a dropdown. If both `sponsorNotifyAll` and `predefinedSponsorsEnabled` are false, behavior is acc to `sponsorEmailDomains`
+func (o WlanPortalPtrOutput) PredefinedSponsorsEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *WlanPortal) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.PredefinedSponsorsEnabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Whether to hide sponsor’s email from list of sponsors
+func (o WlanPortalPtrOutput) PredefinedSponsorsHideEmail() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *WlanPortal) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.PredefinedSponsorsHideEmail
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Whether to show the privacy policy in the WLAN guest portal
+func (o WlanPortalPtrOutput) Privacy() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *WlanPortal) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Privacy
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Required if `smsProvider`==`puzzel`. Password for the Puzzel SMS provider account
+func (o WlanPortalPtrOutput) PuzzelPassword() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortal) *string {
+		if v == nil {
+			return nil
+		}
+		return v.PuzzelPassword
+	}).(pulumi.StringPtrOutput)
+}
+
+// Required if `smsProvider`==`puzzel`. Service ID for the Puzzel SMS provider account
+func (o WlanPortalPtrOutput) PuzzelServiceId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortal) *string {
+		if v == nil {
+			return nil
+		}
+		return v.PuzzelServiceId
+	}).(pulumi.StringPtrOutput)
+}
+
+// Required if `smsProvider`==`puzzel`. Username for the Puzzel SMS provider account
+func (o WlanPortalPtrOutput) PuzzelUsername() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortal) *string {
+		if v == nil {
+			return nil
+		}
+		return v.PuzzelUsername
+	}).(pulumi.StringPtrOutput)
+}
+
+// Whether sms is enabled as a login method
+func (o WlanPortalPtrOutput) SmsEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *WlanPortal) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.SmsEnabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Optional if `smsEnabled`==`true`. Interval for which guest remains authorized using sms auth (in minutes), if not provided, uses expire`
+func (o WlanPortalPtrOutput) SmsExpire() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *WlanPortal) *int {
+		if v == nil {
+			return nil
+		}
+		return v.SmsExpire
+	}).(pulumi.IntPtrOutput)
+}
+
+// Optional if `smsEnabled`==`true`. SMS Message format
+func (o WlanPortalPtrOutput) SmsMessageFormat() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortal) *string {
+		if v == nil {
+			return nil
+		}
+		return v.SmsMessageFormat
+	}).(pulumi.StringPtrOutput)
+}
+
+// Optional if `smsEnabled`==`true`. SMS provider used to deliver guest portal access codes. enum: `broadnet`, `clickatell`, `gupshup`, `manual`, `puzzel`, `telstra`, `twilio`, `smsglobal`.
+func (o WlanPortalPtrOutput) SmsProvider() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortal) *string {
+		if v == nil {
+			return nil
+		}
+		return v.SmsProvider
+	}).(pulumi.StringPtrOutput)
+}
+
+// Required if `smsProvider`==`smsglobal`, Client API Key
+func (o WlanPortalPtrOutput) SmsglobalApiKey() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortal) *string {
+		if v == nil {
+			return nil
+		}
+		return v.SmsglobalApiKey
+	}).(pulumi.StringPtrOutput)
+}
+
+// Required if `smsProvider`==`smsglobal`, Client secret
+func (o WlanPortalPtrOutput) SmsglobalApiSecret() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortal) *string {
+		if v == nil {
+			return nil
+		}
+		return v.SmsglobalApiSecret
+	}).(pulumi.StringPtrOutput)
+}
+
+// Optional sender's number or sender ID for SMSGlobal. If not provided, uses the default number associated with the account
+func (o WlanPortalPtrOutput) SmsglobalSender() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortal) *string {
+		if v == nil {
+			return nil
+		}
+		return v.SmsglobalSender
+	}).(pulumi.StringPtrOutput)
+}
+
+// Optional if `sponsorEnabled`==`true`. Whether to automatically approve guest and allow sponsor to revoke guest access, needs predefinedSponsorsEnabled enabled and sponsorNotifyAll disabled
+func (o WlanPortalPtrOutput) SponsorAutoApprove() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *WlanPortal) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.SponsorAutoApprove
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Email domains allowed for sponsor email addresses. Required if `sponsorEnabled` is `true` and `sponsors` is empty.
+func (o WlanPortalPtrOutput) SponsorEmailDomains() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *WlanPortal) []string {
+		if v == nil {
+			return nil
+		}
+		return v.SponsorEmailDomains
+	}).(pulumi.StringArrayOutput)
+}
+
+// Whether sponsor is enabled
+func (o WlanPortalPtrOutput) SponsorEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *WlanPortal) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.SponsorEnabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Optional if `sponsorEnabled`==`true`. Interval for which guest remains authorized using sponsor auth (in minutes), if not provided, uses expire`
+func (o WlanPortalPtrOutput) SponsorExpire() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *WlanPortal) *int {
+		if v == nil {
+			return nil
+		}
+		return v.SponsorExpire
+	}).(pulumi.IntPtrOutput)
+}
+
+// Optional if `sponsorEnabled`==`true`. How long to remain valid sponsored guest request approve/deny link received in email, in minutes. Default is 60 minutes.
+func (o WlanPortalPtrOutput) SponsorLinkValidityDuration() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortal) *string {
+		if v == nil {
+			return nil
+		}
+		return v.SponsorLinkValidityDuration
+	}).(pulumi.StringPtrOutput)
+}
+
+// Optional if `sponsorEnabled`==`true`. whether to notify all sponsors that are mentioned in `sponsors` object. Both `sponsorNotifyAll` and `predefinedSponsorsEnabled` should be true in order to notify sponsors. If true, email sent to 10 sponsors in no particular order.
+func (o WlanPortalPtrOutput) SponsorNotifyAll() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *WlanPortal) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.SponsorNotifyAll
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Optional if `sponsorEnabled`==`true`. If enabled, guest will get email about sponsor's action (approve/deny)
+func (o WlanPortalPtrOutput) SponsorStatusNotify() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *WlanPortal) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.SponsorStatusNotify
+	}).(pulumi.BoolPtrOutput)
+}
+
+// object of allowed sponsors email with name. Required if `sponsorEnabled`
+//
+//	is `true` and `sponsorEmailDomains` is empty.
+//
+//	Property key is the sponsor email, Property value is the sponsor name
+func (o WlanPortalPtrOutput) Sponsors() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *WlanPortal) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.Sponsors
+	}).(pulumi.StringMapOutput)
+}
+
+// Optional if `wlanPortalAuth`==`sso`, default role to assign if there’s no match. By default, an assertion is treated as invalid when there’s no role matched
+func (o WlanPortalPtrOutput) SsoDefaultRole() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortal) *string {
+		if v == nil {
+			return nil
+		}
+		return v.SsoDefaultRole
+	}).(pulumi.StringPtrOutput)
+}
+
+// Optional if `wlanPortalAuth`==`sso`. Role assigned to authenticated users when guest SSO is used
+func (o WlanPortalPtrOutput) SsoForcedRole() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortal) *string {
+		if v == nil {
+			return nil
+		}
+		return v.SsoForcedRole
+	}).(pulumi.StringPtrOutput)
+}
+
+// Required if `wlanPortalAuth`==`sso`. IDP Cert (used to verify the signed response)
+func (o WlanPortalPtrOutput) SsoIdpCert() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortal) *string {
+		if v == nil {
+			return nil
+		}
+		return v.SsoIdpCert
+	}).(pulumi.StringPtrOutput)
+}
+
+// Optional if `wlanPortalAuth`==`sso`. Signing algorithm used for SAML assertions from the identity provider. enum: `sha1`, `sha256`, `sha384`, `sha512`.
+func (o WlanPortalPtrOutput) SsoIdpSignAlgo() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortal) *string {
+		if v == nil {
+			return nil
+		}
+		return v.SsoIdpSignAlgo
+	}).(pulumi.StringPtrOutput)
+}
+
+// Required if `wlanPortalAuth`==`sso`, IDP Single-Sign-On URL
+func (o WlanPortalPtrOutput) SsoIdpSsoUrl() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortal) *string {
+		if v == nil {
+			return nil
+		}
+		return v.SsoIdpSsoUrl
+	}).(pulumi.StringPtrOutput)
+}
+
+// Required if `wlanPortalAuth`==`sso`, IDP issuer URL
+func (o WlanPortalPtrOutput) SsoIssuer() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortal) *string {
+		if v == nil {
+			return nil
+		}
+		return v.SsoIssuer
+	}).(pulumi.StringPtrOutput)
+}
+
+// Optional if `wlanPortalAuth`==`sso`. SAML NameID format expected from the identity provider. enum: `email`, `unspecified`.
+func (o WlanPortalPtrOutput) SsoNameidFormat() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortal) *string {
+		if v == nil {
+			return nil
+		}
+		return v.SsoNameidFormat
+	}).(pulumi.StringPtrOutput)
+}
+
+// Required if `smsProvider`==`telstra`, Client ID provided by Telstra
+func (o WlanPortalPtrOutput) TelstraClientId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortal) *string {
+		if v == nil {
+			return nil
+		}
+		return v.TelstraClientId
+	}).(pulumi.StringPtrOutput)
+}
+
+// Required if `smsProvider`==`telstra`, Client secret provided by Telstra
+func (o WlanPortalPtrOutput) TelstraClientSecret() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortal) *string {
+		if v == nil {
+			return nil
+		}
+		return v.TelstraClientSecret
+	}).(pulumi.StringPtrOutput)
+}
+
+// Required if `smsProvider`==`twilio`, Auth token account with twilio account
+func (o WlanPortalPtrOutput) TwilioAuthToken() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortal) *string {
+		if v == nil {
+			return nil
+		}
+		return v.TwilioAuthToken
+	}).(pulumi.StringPtrOutput)
+}
+
+// Required if `smsProvider`==`twilio`, Twilio phone number associated with the account. See example for accepted format.
+func (o WlanPortalPtrOutput) TwilioPhoneNumber() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortal) *string {
+		if v == nil {
+			return nil
+		}
+		return v.TwilioPhoneNumber
+	}).(pulumi.StringPtrOutput)
+}
+
+// Required if `smsProvider`==`twilio`, Account SID provided by Twilio
+func (o WlanPortalPtrOutput) TwilioSid() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortal) *string {
+		if v == nil {
+			return nil
+		}
+		return v.TwilioSid
+	}).(pulumi.StringPtrOutput)
+}
+
+type WlanPortalTemplatePortalTemplate struct {
+	// Link text for using an alternate email address during access-code login
+	AccessCodeAlternateEmail *string `pulumi:"accessCodeAlternateEmail"`
+	// Text and content alignment used by the guest portal template. enum: `center`, `left`, `right`.
+	Alignment *string `pulumi:"alignment"`
+	// Label for Amazon auth button
+	AuthButtonAmazon *string `pulumi:"authButtonAmazon"`
+	// Label for Azure auth button
+	AuthButtonAzure *string `pulumi:"authButtonAzure"`
+	// Label for Email auth button
+	AuthButtonEmail *string `pulumi:"authButtonEmail"`
+	// Label for Facebook auth button
+	AuthButtonFacebook *string `pulumi:"authButtonFacebook"`
+	// Label for Google auth button
+	AuthButtonGoogle *string `pulumi:"authButtonGoogle"`
+	// Label for Microsoft auth button
+	AuthButtonMicrosoft *string `pulumi:"authButtonMicrosoft"`
+	// Label for passphrase auth button
+	AuthButtonPassphrase *string `pulumi:"authButtonPassphrase"`
+	// Label for SMS auth button
+	AuthButtonSms *string `pulumi:"authButtonSms"`
+	// Label for Sponsor auth button
+	AuthButtonSponsor *string `pulumi:"authButtonSponsor"`
+	// Heading text displayed above portal authentication options
+	AuthLabel *string `pulumi:"authLabel"`
+	// Label of the link to go back to /logon
+	BackLink *string `pulumi:"backLink"`
+	// Primary color used by the portal template
+	Color *string `pulumi:"color"`
+	// Darker accent color used by the portal template
+	ColorDark *string `pulumi:"colorDark"`
+	// Lighter accent color used by the portal template
+	ColorLight *string `pulumi:"colorLight"`
+	// Whether company field is required
+	Company *bool `pulumi:"company"`
+	// Error message when company not provided
+	CompanyError *string `pulumi:"companyError"`
+	// Label displayed for the company input field
+	CompanyLabel *string `pulumi:"companyLabel"`
+	// Whether email field is required
+	Email *bool `pulumi:"email"`
+	// Error message when a user has valid social login but doesn't match specified email domains.
+	EmailAccessDomainError *string `pulumi:"emailAccessDomainError"`
+	// Label for cancel confirmation code submission using email auth
+	EmailCancel *string `pulumi:"emailCancel"`
+	// Link text for requesting help when the email access code was not received
+	EmailCodeCancel *string `pulumi:"emailCodeCancel"`
+	// Error message shown when the alternate email address for access-code delivery is invalid
+	EmailCodeError *string `pulumi:"emailCodeError"`
+	// Label for the email access-code input field
+	EmailCodeFieldLabel *string `pulumi:"emailCodeFieldLabel"`
+	// Instructional text shown before entering the email access code
+	EmailCodeMessage *string `pulumi:"emailCodeMessage"`
+	// Button label for submitting the email access code
+	EmailCodeSubmit *string `pulumi:"emailCodeSubmit"`
+	// Title shown on the email access-code entry page
+	EmailCodeTitle *string `pulumi:"emailCodeTitle"`
+	// Error message when email not provided
+	EmailError *string `pulumi:"emailError"`
+	// Label for the email address input field
+	EmailFieldLabel *string `pulumi:"emailFieldLabel"`
+	// Label displayed for the email input field
+	EmailLabel *string `pulumi:"emailLabel"`
+	// Instructional text explaining email access-code delivery
+	EmailMessage *string `pulumi:"emailMessage"`
+	// Label for confirmation code submit button using email auth
+	EmailSubmit *string `pulumi:"emailSubmit"`
+	// Title for the Email registration
+	EmailTitle *string `pulumi:"emailTitle"`
+	// Whether to ask field1
+	Field1 *bool `pulumi:"field1"`
+	// Error message when field1 not provided
+	Field1error *string `pulumi:"field1error"`
+	// Label for custom field 1 input
+	Field1label *string `pulumi:"field1label"`
+	// Whether custom field 1 must be provided when the field is shown
+	Field1required *bool `pulumi:"field1required"`
+	// Whether to ask field2
+	Field2 *bool `pulumi:"field2"`
+	// Error message when field2 not provided
+	Field2error *string `pulumi:"field2error"`
+	// Label for custom field 2 input
+	Field2label *string `pulumi:"field2label"`
+	// Whether custom field 2 must be provided when the field is shown
+	Field2required *bool `pulumi:"field2required"`
+	// Whether to ask field3
+	Field3 *bool `pulumi:"field3"`
+	// Error message when field3 not provided
+	Field3error *string `pulumi:"field3error"`
+	// Label for custom field 3 input
+	Field3label *string `pulumi:"field3label"`
+	// Whether custom field 3 must be provided when the field is shown
+	Field3required *bool `pulumi:"field3required"`
+	// Whether to ask field4
+	Field4 *bool `pulumi:"field4"`
+	// Error message when field4 not provided
+	Field4error *string `pulumi:"field4error"`
+	// Label for custom field 4 input
+	Field4label *string `pulumi:"field4label"`
+	// Whether custom field 4 must be provided when the field is shown
+	Field4required *bool `pulumi:"field4required"`
+	// Can be used to localize the portal based on the User Agent. Allowed property key values are:
+	//   `ar`, `ca-ES`, `cs-CZ`, `da-DK`, `de-DE`, `el-GR`, `en-GB`, `en-US`, `es-ES`, `fi-FI`, `fr-FR`,
+	//   `he-IL`, `hi-IN`, `hr-HR`, `hu-HU`, `id-ID`, `it-IT`, `ja-J^`, `ko-KT`, `ms-MY`, `nb-NO`, `nl-NL`,
+	//   `pl-PL`, `pt-BR`, `pt-PT`, `ro-RO`, `ru-RU`, `sk-SK`, `sv-SE`, `th-TH`, `tr-TR`, `uk-UA`, `vi-VN`,
+	//   `zh-Hans`, `zh-Hant`
+	Locales map[string]WlanPortalTemplatePortalTemplateLocales `pulumi:"locales"`
+	// path to the background image file. File must be a `png` image less than 100kB and image dimension must be less 500px x 200px (width x height).
+	Logo *string `pulumi:"logo"`
+	// label of the link to go to /marketing_policy
+	MarketingPolicyLink *string `pulumi:"marketingPolicyLink"`
+	// Whether marketing policy optin is enabled
+	MarketingPolicyOptIn *bool `pulumi:"marketingPolicyOptIn"`
+	// label for marketing optin
+	MarketingPolicyOptInLabel *string `pulumi:"marketingPolicyOptInLabel"`
+	// Text of the marketing policy opt-in content
+	MarketingPolicyOptInText *string `pulumi:"marketingPolicyOptInText"`
+	// Main message displayed on the guest portal sign-in page
+	Message *string `pulumi:"message"`
+	// Whether the portal presents multiple authentication methods
+	MultiAuth *bool `pulumi:"multiAuth"`
+	// Whether name field is required
+	Name *bool `pulumi:"name"`
+	// Error message when name not provided
+	NameError *string `pulumi:"nameError"`
+	// Label displayed for the name input field
+	NameLabel *string `pulumi:"nameLabel"`
+	// Default value for the `Do not store` checkbox
+	OptOutDefault *bool `pulumi:"optOutDefault"`
+	// Whether to display Do Not Store My Personal Information
+	Optout *bool `pulumi:"optout"`
+	// Label for Do Not Store My Personal Information
+	OptoutLabel *string `pulumi:"optoutLabel"`
+	// Browser or page title shown for the guest portal
+	PageTitle *string `pulumi:"pageTitle"`
+	// Label for the Passphrase cancel button
+	PassphraseCancel *string `pulumi:"passphraseCancel"`
+	// Error message when invalid passphrase is provided
+	PassphraseError *string `pulumi:"passphraseError"`
+	// Label for the passphrase input field
+	PassphraseLabel *string `pulumi:"passphraseLabel"`
+	// Instructional text shown on the passphrase sign-in page
+	PassphraseMessage *string `pulumi:"passphraseMessage"`
+	// Label for the Passphrase submit button
+	PassphraseSubmit *string `pulumi:"passphraseSubmit"`
+	// Title for passphrase details page
+	PassphraseTitle *string `pulumi:"passphraseTitle"`
+	// Whether to show \"Powered by Mist\"
+	PoweredBy *bool `pulumi:"poweredBy"`
+	// Whether to require the Privacy Term acceptance
+	Privacy *bool `pulumi:"privacy"`
+	// Prefix of the label of the link to go to Privacy Policy
+	PrivacyPolicyAcceptLabel *string `pulumi:"privacyPolicyAcceptLabel"`
+	// Error message when Privacy Policy not accepted
+	PrivacyPolicyError *string `pulumi:"privacyPolicyError"`
+	// Label of the link to go to Privacy Policy
+	PrivacyPolicyLink *string `pulumi:"privacyPolicyLink"`
+	// Text of the Privacy Policy
+	PrivacyPolicyText *string `pulumi:"privacyPolicyText"`
+	// Text used to mark a form field as required
+	RequiredFieldLabel *string `pulumi:"requiredFieldLabel"`
+	// Whether the portal template uses a responsive layout
+	ResponsiveLayout *bool `pulumi:"responsiveLayout"`
+	// Label of the button to signin
+	SignInLabel *string `pulumi:"signInLabel"`
+	// Default option text shown in the SMS carrier selector
+	SmsCarrierDefault *string `pulumi:"smsCarrierDefault"`
+	// Error message shown when no mobile carrier is selected
+	SmsCarrierError *string `pulumi:"smsCarrierError"`
+	// Label for mobile carrier drop-down list
+	SmsCarrierFieldLabel *string `pulumi:"smsCarrierFieldLabel"`
+	// Label for cancel confirmation code submission
+	SmsCodeCancel *string `pulumi:"smsCodeCancel"`
+	// Error message when confirmation code is invalid
+	SmsCodeError *string `pulumi:"smsCodeError"`
+	// Label for the SMS confirmation-code input field
+	SmsCodeFieldLabel *string `pulumi:"smsCodeFieldLabel"`
+	// Instructional text shown before entering the SMS access code
+	SmsCodeMessage *string `pulumi:"smsCodeMessage"`
+	// Label for confirmation code submit button
+	SmsCodeSubmit *string `pulumi:"smsCodeSubmit"`
+	// Title shown on the SMS access-code entry page
+	SmsCodeTitle *string `pulumi:"smsCodeTitle"`
+	// Label for the SMS country-code input field
+	SmsCountryFieldLabel *string `pulumi:"smsCountryFieldLabel"`
+	// Example country code format shown for SMS authentication
+	SmsCountryFormat *string `pulumi:"smsCountryFormat"`
+	// Label for checkbox to specify that the user has access code
+	SmsHaveAccessCode *string `pulumi:"smsHaveAccessCode"`
+	// Whether the SMS portal flow uses Twilio-specific behavior
+	SmsIsTwilio *bool `pulumi:"smsIsTwilio"`
+	// Format of access code sms message. {{code}} and {{duration}} are placeholders and should be retained as is.
+	SmsMessageFormat *string `pulumi:"smsMessageFormat"`
+	// Label for canceling mobile details for SMS auth
+	SmsNumberCancel *string `pulumi:"smsNumberCancel"`
+	// Error message shown when the mobile number is invalid
+	SmsNumberError *string `pulumi:"smsNumberError"`
+	// Label for field to provide mobile number
+	SmsNumberFieldLabel *string `pulumi:"smsNumberFieldLabel"`
+	// Example mobile number format shown for SMS authentication
+	SmsNumberFormat *string `pulumi:"smsNumberFormat"`
+	// Instructional text explaining SMS access-code delivery
+	SmsNumberMessage *string `pulumi:"smsNumberMessage"`
+	// Label for submit button for code generation
+	SmsNumberSubmit *string `pulumi:"smsNumberSubmit"`
+	// Title for phone number details
+	SmsNumberTitle *string `pulumi:"smsNumberTitle"`
+	// Example username format shown for SMS authentication
+	SmsUsernameFormat *string `pulumi:"smsUsernameFormat"`
+	// How long confirmation code should be considered valid (in minutes)
+	SmsValidityDuration *int `pulumi:"smsValidityDuration"`
+	// Link text for returning to edit the sponsor request form
+	SponsorBackLink *string `pulumi:"sponsorBackLink"`
+	// Button label for canceling sponsor authentication
+	SponsorCancel *string `pulumi:"sponsorCancel"`
+	// Label for Sponsor Email
+	SponsorEmail *string `pulumi:"sponsorEmail"`
+	// Error message shown when the sponsor email address is invalid
+	SponsorEmailError *string `pulumi:"sponsorEmailError"`
+	// HTML template to replace/override default sponsor email template
+	// Sponsor Email Template supports following template variables:
+	//   * `approveUrl`: Renders URL to approve the request; optionally &minutes=N query param can be appended to change the Authorization period of the guest, where N is a valid integer denoting number of minutes a guest remains authorized
+	//   * `denyUrl`: Renders URL to reject the request
+	//   * `guestEmail`: Renders Email ID of the guest
+	//   * `guestName`: Renders Name of the guest
+	//   * `field1`: Renders value of the Custom Field 1
+	//   * `field2`: Renders value of the Custom Field 2
+	//   * `sponsorLinkValidityDuration`: Renders validity time of the request (i.e. Approve/Deny URL)
+	//   * `authExpireMinutes`: Renders Wlan-level configured Guest Authorization Expiration time period (in minutes), If not configured then default (1 day in minutes)
+	SponsorEmailTemplate *string `pulumi:"sponsorEmailTemplate"`
+	// Status message prefix shown when a sponsor approves the request
+	SponsorInfoApproved *string `pulumi:"sponsorInfoApproved"`
+	// Status message prefix shown when a sponsor denies the request
+	SponsorInfoDenied *string `pulumi:"sponsorInfoDenied"`
+	// Status message prefix shown after a sponsor notification is sent
+	SponsorInfoPending *string `pulumi:"sponsorInfoPending"`
+	// Label for Sponsor Name
+	SponsorName *string `pulumi:"sponsorName"`
+	// Error message shown when the sponsor name is missing
+	SponsorNameError *string `pulumi:"sponsorNameError"`
+	// Additional status text shown while sponsor approval is pending
+	SponsorNotePending *string `pulumi:"sponsorNotePending"`
+	// Submit button label request Wifi Access and notify sponsor about guest request
+	SponsorRequestAccess *string `pulumi:"sponsorRequestAccess"`
+	// Text to display if sponsor approves request
+	SponsorStatusApproved *string `pulumi:"sponsorStatusApproved"`
+	// Text to display when sponsor denies request
+	SponsorStatusDenied *string `pulumi:"sponsorStatusDenied"`
+	// Text to display if request is still pending
+	SponsorStatusPending *string `pulumi:"sponsorStatusPending"`
+	// Submit button label to notify sponsor about guest request
+	SponsorSubmit *string `pulumi:"sponsorSubmit"`
+	// Error message shown when no sponsor is selected
+	SponsorsError *string `pulumi:"sponsorsError"`
+	// Label for the sponsor selection field
+	SponsorsFieldLabel *string `pulumi:"sponsorsFieldLabel"`
+	// Whether the portal requires Terms of Service acceptance
+	Tos *bool `pulumi:"tos"`
+	// Prefix of the label of the link to go to tos
+	TosAcceptLabel *string `pulumi:"tosAcceptLabel"`
+	// Error message when tos not accepted
+	TosError *string `pulumi:"tosError"`
+	// Label of the link to go to tos
+	TosLink *string `pulumi:"tosLink"`
+	// Text of the Terms of Service
+	TosText *string `pulumi:"tosText"`
+}
+
+// WlanPortalTemplatePortalTemplateInput is an input type that accepts WlanPortalTemplatePortalTemplateArgs and WlanPortalTemplatePortalTemplateOutput values.
+// You can construct a concrete instance of `WlanPortalTemplatePortalTemplateInput` via:
+//
+//	WlanPortalTemplatePortalTemplateArgs{...}
+type WlanPortalTemplatePortalTemplateInput interface {
+	pulumi.Input
+
+	ToWlanPortalTemplatePortalTemplateOutput() WlanPortalTemplatePortalTemplateOutput
+	ToWlanPortalTemplatePortalTemplateOutputWithContext(context.Context) WlanPortalTemplatePortalTemplateOutput
+}
+
+type WlanPortalTemplatePortalTemplateArgs struct {
+	// Link text for using an alternate email address during access-code login
+	AccessCodeAlternateEmail pulumi.StringPtrInput `pulumi:"accessCodeAlternateEmail"`
+	// Text and content alignment used by the guest portal template. enum: `center`, `left`, `right`.
+	Alignment pulumi.StringPtrInput `pulumi:"alignment"`
+	// Label for Amazon auth button
+	AuthButtonAmazon pulumi.StringPtrInput `pulumi:"authButtonAmazon"`
+	// Label for Azure auth button
+	AuthButtonAzure pulumi.StringPtrInput `pulumi:"authButtonAzure"`
+	// Label for Email auth button
+	AuthButtonEmail pulumi.StringPtrInput `pulumi:"authButtonEmail"`
+	// Label for Facebook auth button
+	AuthButtonFacebook pulumi.StringPtrInput `pulumi:"authButtonFacebook"`
+	// Label for Google auth button
+	AuthButtonGoogle pulumi.StringPtrInput `pulumi:"authButtonGoogle"`
+	// Label for Microsoft auth button
+	AuthButtonMicrosoft pulumi.StringPtrInput `pulumi:"authButtonMicrosoft"`
+	// Label for passphrase auth button
+	AuthButtonPassphrase pulumi.StringPtrInput `pulumi:"authButtonPassphrase"`
+	// Label for SMS auth button
+	AuthButtonSms pulumi.StringPtrInput `pulumi:"authButtonSms"`
+	// Label for Sponsor auth button
+	AuthButtonSponsor pulumi.StringPtrInput `pulumi:"authButtonSponsor"`
+	// Heading text displayed above portal authentication options
+	AuthLabel pulumi.StringPtrInput `pulumi:"authLabel"`
+	// Label of the link to go back to /logon
+	BackLink pulumi.StringPtrInput `pulumi:"backLink"`
+	// Primary color used by the portal template
+	Color pulumi.StringPtrInput `pulumi:"color"`
+	// Darker accent color used by the portal template
+	ColorDark pulumi.StringPtrInput `pulumi:"colorDark"`
+	// Lighter accent color used by the portal template
+	ColorLight pulumi.StringPtrInput `pulumi:"colorLight"`
+	// Whether company field is required
+	Company pulumi.BoolPtrInput `pulumi:"company"`
+	// Error message when company not provided
+	CompanyError pulumi.StringPtrInput `pulumi:"companyError"`
+	// Label displayed for the company input field
+	CompanyLabel pulumi.StringPtrInput `pulumi:"companyLabel"`
+	// Whether email field is required
+	Email pulumi.BoolPtrInput `pulumi:"email"`
+	// Error message when a user has valid social login but doesn't match specified email domains.
+	EmailAccessDomainError pulumi.StringPtrInput `pulumi:"emailAccessDomainError"`
+	// Label for cancel confirmation code submission using email auth
+	EmailCancel pulumi.StringPtrInput `pulumi:"emailCancel"`
+	// Link text for requesting help when the email access code was not received
+	EmailCodeCancel pulumi.StringPtrInput `pulumi:"emailCodeCancel"`
+	// Error message shown when the alternate email address for access-code delivery is invalid
+	EmailCodeError pulumi.StringPtrInput `pulumi:"emailCodeError"`
+	// Label for the email access-code input field
+	EmailCodeFieldLabel pulumi.StringPtrInput `pulumi:"emailCodeFieldLabel"`
+	// Instructional text shown before entering the email access code
+	EmailCodeMessage pulumi.StringPtrInput `pulumi:"emailCodeMessage"`
+	// Button label for submitting the email access code
+	EmailCodeSubmit pulumi.StringPtrInput `pulumi:"emailCodeSubmit"`
+	// Title shown on the email access-code entry page
+	EmailCodeTitle pulumi.StringPtrInput `pulumi:"emailCodeTitle"`
+	// Error message when email not provided
+	EmailError pulumi.StringPtrInput `pulumi:"emailError"`
+	// Label for the email address input field
+	EmailFieldLabel pulumi.StringPtrInput `pulumi:"emailFieldLabel"`
+	// Label displayed for the email input field
+	EmailLabel pulumi.StringPtrInput `pulumi:"emailLabel"`
+	// Instructional text explaining email access-code delivery
+	EmailMessage pulumi.StringPtrInput `pulumi:"emailMessage"`
+	// Label for confirmation code submit button using email auth
+	EmailSubmit pulumi.StringPtrInput `pulumi:"emailSubmit"`
+	// Title for the Email registration
+	EmailTitle pulumi.StringPtrInput `pulumi:"emailTitle"`
+	// Whether to ask field1
+	Field1 pulumi.BoolPtrInput `pulumi:"field1"`
+	// Error message when field1 not provided
+	Field1error pulumi.StringPtrInput `pulumi:"field1error"`
+	// Label for custom field 1 input
+	Field1label pulumi.StringPtrInput `pulumi:"field1label"`
+	// Whether custom field 1 must be provided when the field is shown
+	Field1required pulumi.BoolPtrInput `pulumi:"field1required"`
+	// Whether to ask field2
+	Field2 pulumi.BoolPtrInput `pulumi:"field2"`
+	// Error message when field2 not provided
+	Field2error pulumi.StringPtrInput `pulumi:"field2error"`
+	// Label for custom field 2 input
+	Field2label pulumi.StringPtrInput `pulumi:"field2label"`
+	// Whether custom field 2 must be provided when the field is shown
+	Field2required pulumi.BoolPtrInput `pulumi:"field2required"`
+	// Whether to ask field3
+	Field3 pulumi.BoolPtrInput `pulumi:"field3"`
+	// Error message when field3 not provided
+	Field3error pulumi.StringPtrInput `pulumi:"field3error"`
+	// Label for custom field 3 input
+	Field3label pulumi.StringPtrInput `pulumi:"field3label"`
+	// Whether custom field 3 must be provided when the field is shown
+	Field3required pulumi.BoolPtrInput `pulumi:"field3required"`
+	// Whether to ask field4
+	Field4 pulumi.BoolPtrInput `pulumi:"field4"`
+	// Error message when field4 not provided
+	Field4error pulumi.StringPtrInput `pulumi:"field4error"`
+	// Label for custom field 4 input
+	Field4label pulumi.StringPtrInput `pulumi:"field4label"`
+	// Whether custom field 4 must be provided when the field is shown
+	Field4required pulumi.BoolPtrInput `pulumi:"field4required"`
+	// Can be used to localize the portal based on the User Agent. Allowed property key values are:
+	//   `ar`, `ca-ES`, `cs-CZ`, `da-DK`, `de-DE`, `el-GR`, `en-GB`, `en-US`, `es-ES`, `fi-FI`, `fr-FR`,
+	//   `he-IL`, `hi-IN`, `hr-HR`, `hu-HU`, `id-ID`, `it-IT`, `ja-J^`, `ko-KT`, `ms-MY`, `nb-NO`, `nl-NL`,
+	//   `pl-PL`, `pt-BR`, `pt-PT`, `ro-RO`, `ru-RU`, `sk-SK`, `sv-SE`, `th-TH`, `tr-TR`, `uk-UA`, `vi-VN`,
+	//   `zh-Hans`, `zh-Hant`
+	Locales WlanPortalTemplatePortalTemplateLocalesMapInput `pulumi:"locales"`
+	// path to the background image file. File must be a `png` image less than 100kB and image dimension must be less 500px x 200px (width x height).
+	Logo pulumi.StringPtrInput `pulumi:"logo"`
+	// label of the link to go to /marketing_policy
+	MarketingPolicyLink pulumi.StringPtrInput `pulumi:"marketingPolicyLink"`
+	// Whether marketing policy optin is enabled
+	MarketingPolicyOptIn pulumi.BoolPtrInput `pulumi:"marketingPolicyOptIn"`
+	// label for marketing optin
+	MarketingPolicyOptInLabel pulumi.StringPtrInput `pulumi:"marketingPolicyOptInLabel"`
+	// Text of the marketing policy opt-in content
+	MarketingPolicyOptInText pulumi.StringPtrInput `pulumi:"marketingPolicyOptInText"`
+	// Main message displayed on the guest portal sign-in page
+	Message pulumi.StringPtrInput `pulumi:"message"`
+	// Whether the portal presents multiple authentication methods
+	MultiAuth pulumi.BoolPtrInput `pulumi:"multiAuth"`
+	// Whether name field is required
+	Name pulumi.BoolPtrInput `pulumi:"name"`
+	// Error message when name not provided
+	NameError pulumi.StringPtrInput `pulumi:"nameError"`
+	// Label displayed for the name input field
+	NameLabel pulumi.StringPtrInput `pulumi:"nameLabel"`
+	// Default value for the `Do not store` checkbox
+	OptOutDefault pulumi.BoolPtrInput `pulumi:"optOutDefault"`
+	// Whether to display Do Not Store My Personal Information
+	Optout pulumi.BoolPtrInput `pulumi:"optout"`
+	// Label for Do Not Store My Personal Information
+	OptoutLabel pulumi.StringPtrInput `pulumi:"optoutLabel"`
+	// Browser or page title shown for the guest portal
+	PageTitle pulumi.StringPtrInput `pulumi:"pageTitle"`
+	// Label for the Passphrase cancel button
+	PassphraseCancel pulumi.StringPtrInput `pulumi:"passphraseCancel"`
+	// Error message when invalid passphrase is provided
+	PassphraseError pulumi.StringPtrInput `pulumi:"passphraseError"`
+	// Label for the passphrase input field
+	PassphraseLabel pulumi.StringPtrInput `pulumi:"passphraseLabel"`
+	// Instructional text shown on the passphrase sign-in page
+	PassphraseMessage pulumi.StringPtrInput `pulumi:"passphraseMessage"`
+	// Label for the Passphrase submit button
+	PassphraseSubmit pulumi.StringPtrInput `pulumi:"passphraseSubmit"`
+	// Title for passphrase details page
+	PassphraseTitle pulumi.StringPtrInput `pulumi:"passphraseTitle"`
+	// Whether to show \"Powered by Mist\"
+	PoweredBy pulumi.BoolPtrInput `pulumi:"poweredBy"`
+	// Whether to require the Privacy Term acceptance
+	Privacy pulumi.BoolPtrInput `pulumi:"privacy"`
+	// Prefix of the label of the link to go to Privacy Policy
+	PrivacyPolicyAcceptLabel pulumi.StringPtrInput `pulumi:"privacyPolicyAcceptLabel"`
+	// Error message when Privacy Policy not accepted
+	PrivacyPolicyError pulumi.StringPtrInput `pulumi:"privacyPolicyError"`
+	// Label of the link to go to Privacy Policy
+	PrivacyPolicyLink pulumi.StringPtrInput `pulumi:"privacyPolicyLink"`
+	// Text of the Privacy Policy
+	PrivacyPolicyText pulumi.StringPtrInput `pulumi:"privacyPolicyText"`
+	// Text used to mark a form field as required
+	RequiredFieldLabel pulumi.StringPtrInput `pulumi:"requiredFieldLabel"`
+	// Whether the portal template uses a responsive layout
+	ResponsiveLayout pulumi.BoolPtrInput `pulumi:"responsiveLayout"`
+	// Label of the button to signin
+	SignInLabel pulumi.StringPtrInput `pulumi:"signInLabel"`
+	// Default option text shown in the SMS carrier selector
+	SmsCarrierDefault pulumi.StringPtrInput `pulumi:"smsCarrierDefault"`
+	// Error message shown when no mobile carrier is selected
+	SmsCarrierError pulumi.StringPtrInput `pulumi:"smsCarrierError"`
+	// Label for mobile carrier drop-down list
+	SmsCarrierFieldLabel pulumi.StringPtrInput `pulumi:"smsCarrierFieldLabel"`
+	// Label for cancel confirmation code submission
+	SmsCodeCancel pulumi.StringPtrInput `pulumi:"smsCodeCancel"`
+	// Error message when confirmation code is invalid
+	SmsCodeError pulumi.StringPtrInput `pulumi:"smsCodeError"`
+	// Label for the SMS confirmation-code input field
+	SmsCodeFieldLabel pulumi.StringPtrInput `pulumi:"smsCodeFieldLabel"`
+	// Instructional text shown before entering the SMS access code
+	SmsCodeMessage pulumi.StringPtrInput `pulumi:"smsCodeMessage"`
+	// Label for confirmation code submit button
+	SmsCodeSubmit pulumi.StringPtrInput `pulumi:"smsCodeSubmit"`
+	// Title shown on the SMS access-code entry page
+	SmsCodeTitle pulumi.StringPtrInput `pulumi:"smsCodeTitle"`
+	// Label for the SMS country-code input field
+	SmsCountryFieldLabel pulumi.StringPtrInput `pulumi:"smsCountryFieldLabel"`
+	// Example country code format shown for SMS authentication
+	SmsCountryFormat pulumi.StringPtrInput `pulumi:"smsCountryFormat"`
+	// Label for checkbox to specify that the user has access code
+	SmsHaveAccessCode pulumi.StringPtrInput `pulumi:"smsHaveAccessCode"`
+	// Whether the SMS portal flow uses Twilio-specific behavior
+	SmsIsTwilio pulumi.BoolPtrInput `pulumi:"smsIsTwilio"`
+	// Format of access code sms message. {{code}} and {{duration}} are placeholders and should be retained as is.
+	SmsMessageFormat pulumi.StringPtrInput `pulumi:"smsMessageFormat"`
+	// Label for canceling mobile details for SMS auth
+	SmsNumberCancel pulumi.StringPtrInput `pulumi:"smsNumberCancel"`
+	// Error message shown when the mobile number is invalid
+	SmsNumberError pulumi.StringPtrInput `pulumi:"smsNumberError"`
+	// Label for field to provide mobile number
+	SmsNumberFieldLabel pulumi.StringPtrInput `pulumi:"smsNumberFieldLabel"`
+	// Example mobile number format shown for SMS authentication
+	SmsNumberFormat pulumi.StringPtrInput `pulumi:"smsNumberFormat"`
+	// Instructional text explaining SMS access-code delivery
+	SmsNumberMessage pulumi.StringPtrInput `pulumi:"smsNumberMessage"`
+	// Label for submit button for code generation
+	SmsNumberSubmit pulumi.StringPtrInput `pulumi:"smsNumberSubmit"`
+	// Title for phone number details
+	SmsNumberTitle pulumi.StringPtrInput `pulumi:"smsNumberTitle"`
+	// Example username format shown for SMS authentication
+	SmsUsernameFormat pulumi.StringPtrInput `pulumi:"smsUsernameFormat"`
+	// How long confirmation code should be considered valid (in minutes)
+	SmsValidityDuration pulumi.IntPtrInput `pulumi:"smsValidityDuration"`
+	// Link text for returning to edit the sponsor request form
+	SponsorBackLink pulumi.StringPtrInput `pulumi:"sponsorBackLink"`
+	// Button label for canceling sponsor authentication
+	SponsorCancel pulumi.StringPtrInput `pulumi:"sponsorCancel"`
+	// Label for Sponsor Email
+	SponsorEmail pulumi.StringPtrInput `pulumi:"sponsorEmail"`
+	// Error message shown when the sponsor email address is invalid
+	SponsorEmailError pulumi.StringPtrInput `pulumi:"sponsorEmailError"`
+	// HTML template to replace/override default sponsor email template
+	// Sponsor Email Template supports following template variables:
+	//   * `approveUrl`: Renders URL to approve the request; optionally &minutes=N query param can be appended to change the Authorization period of the guest, where N is a valid integer denoting number of minutes a guest remains authorized
+	//   * `denyUrl`: Renders URL to reject the request
+	//   * `guestEmail`: Renders Email ID of the guest
+	//   * `guestName`: Renders Name of the guest
+	//   * `field1`: Renders value of the Custom Field 1
+	//   * `field2`: Renders value of the Custom Field 2
+	//   * `sponsorLinkValidityDuration`: Renders validity time of the request (i.e. Approve/Deny URL)
+	//   * `authExpireMinutes`: Renders Wlan-level configured Guest Authorization Expiration time period (in minutes), If not configured then default (1 day in minutes)
+	SponsorEmailTemplate pulumi.StringPtrInput `pulumi:"sponsorEmailTemplate"`
+	// Status message prefix shown when a sponsor approves the request
+	SponsorInfoApproved pulumi.StringPtrInput `pulumi:"sponsorInfoApproved"`
+	// Status message prefix shown when a sponsor denies the request
+	SponsorInfoDenied pulumi.StringPtrInput `pulumi:"sponsorInfoDenied"`
+	// Status message prefix shown after a sponsor notification is sent
+	SponsorInfoPending pulumi.StringPtrInput `pulumi:"sponsorInfoPending"`
+	// Label for Sponsor Name
+	SponsorName pulumi.StringPtrInput `pulumi:"sponsorName"`
+	// Error message shown when the sponsor name is missing
+	SponsorNameError pulumi.StringPtrInput `pulumi:"sponsorNameError"`
+	// Additional status text shown while sponsor approval is pending
+	SponsorNotePending pulumi.StringPtrInput `pulumi:"sponsorNotePending"`
+	// Submit button label request Wifi Access and notify sponsor about guest request
+	SponsorRequestAccess pulumi.StringPtrInput `pulumi:"sponsorRequestAccess"`
+	// Text to display if sponsor approves request
+	SponsorStatusApproved pulumi.StringPtrInput `pulumi:"sponsorStatusApproved"`
+	// Text to display when sponsor denies request
+	SponsorStatusDenied pulumi.StringPtrInput `pulumi:"sponsorStatusDenied"`
+	// Text to display if request is still pending
+	SponsorStatusPending pulumi.StringPtrInput `pulumi:"sponsorStatusPending"`
+	// Submit button label to notify sponsor about guest request
+	SponsorSubmit pulumi.StringPtrInput `pulumi:"sponsorSubmit"`
+	// Error message shown when no sponsor is selected
+	SponsorsError pulumi.StringPtrInput `pulumi:"sponsorsError"`
+	// Label for the sponsor selection field
+	SponsorsFieldLabel pulumi.StringPtrInput `pulumi:"sponsorsFieldLabel"`
+	// Whether the portal requires Terms of Service acceptance
+	Tos pulumi.BoolPtrInput `pulumi:"tos"`
+	// Prefix of the label of the link to go to tos
+	TosAcceptLabel pulumi.StringPtrInput `pulumi:"tosAcceptLabel"`
+	// Error message when tos not accepted
+	TosError pulumi.StringPtrInput `pulumi:"tosError"`
+	// Label of the link to go to tos
+	TosLink pulumi.StringPtrInput `pulumi:"tosLink"`
+	// Text of the Terms of Service
+	TosText pulumi.StringPtrInput `pulumi:"tosText"`
+}
+
+func (WlanPortalTemplatePortalTemplateArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*WlanPortalTemplatePortalTemplate)(nil)).Elem()
+}
+
+func (i WlanPortalTemplatePortalTemplateArgs) ToWlanPortalTemplatePortalTemplateOutput() WlanPortalTemplatePortalTemplateOutput {
+	return i.ToWlanPortalTemplatePortalTemplateOutputWithContext(context.Background())
+}
+
+func (i WlanPortalTemplatePortalTemplateArgs) ToWlanPortalTemplatePortalTemplateOutputWithContext(ctx context.Context) WlanPortalTemplatePortalTemplateOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WlanPortalTemplatePortalTemplateOutput)
+}
+
+func (i WlanPortalTemplatePortalTemplateArgs) ToWlanPortalTemplatePortalTemplatePtrOutput() WlanPortalTemplatePortalTemplatePtrOutput {
+	return i.ToWlanPortalTemplatePortalTemplatePtrOutputWithContext(context.Background())
+}
+
+func (i WlanPortalTemplatePortalTemplateArgs) ToWlanPortalTemplatePortalTemplatePtrOutputWithContext(ctx context.Context) WlanPortalTemplatePortalTemplatePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WlanPortalTemplatePortalTemplateOutput).ToWlanPortalTemplatePortalTemplatePtrOutputWithContext(ctx)
+}
+
+// WlanPortalTemplatePortalTemplatePtrInput is an input type that accepts WlanPortalTemplatePortalTemplateArgs, WlanPortalTemplatePortalTemplatePtr and WlanPortalTemplatePortalTemplatePtrOutput values.
+// You can construct a concrete instance of `WlanPortalTemplatePortalTemplatePtrInput` via:
+//
+//	        WlanPortalTemplatePortalTemplateArgs{...}
+//
+//	or:
+//
+//	        nil
+type WlanPortalTemplatePortalTemplatePtrInput interface {
+	pulumi.Input
+
+	ToWlanPortalTemplatePortalTemplatePtrOutput() WlanPortalTemplatePortalTemplatePtrOutput
+	ToWlanPortalTemplatePortalTemplatePtrOutputWithContext(context.Context) WlanPortalTemplatePortalTemplatePtrOutput
+}
+
+type wlanPortalTemplatePortalTemplatePtrType WlanPortalTemplatePortalTemplateArgs
+
+func WlanPortalTemplatePortalTemplatePtr(v *WlanPortalTemplatePortalTemplateArgs) WlanPortalTemplatePortalTemplatePtrInput {
+	return (*wlanPortalTemplatePortalTemplatePtrType)(v)
+}
+
+func (*wlanPortalTemplatePortalTemplatePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**WlanPortalTemplatePortalTemplate)(nil)).Elem()
+}
+
+func (i *wlanPortalTemplatePortalTemplatePtrType) ToWlanPortalTemplatePortalTemplatePtrOutput() WlanPortalTemplatePortalTemplatePtrOutput {
+	return i.ToWlanPortalTemplatePortalTemplatePtrOutputWithContext(context.Background())
+}
+
+func (i *wlanPortalTemplatePortalTemplatePtrType) ToWlanPortalTemplatePortalTemplatePtrOutputWithContext(ctx context.Context) WlanPortalTemplatePortalTemplatePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WlanPortalTemplatePortalTemplatePtrOutput)
+}
+
+type WlanPortalTemplatePortalTemplateOutput struct{ *pulumi.OutputState }
+
+func (WlanPortalTemplatePortalTemplateOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*WlanPortalTemplatePortalTemplate)(nil)).Elem()
+}
+
+func (o WlanPortalTemplatePortalTemplateOutput) ToWlanPortalTemplatePortalTemplateOutput() WlanPortalTemplatePortalTemplateOutput {
+	return o
+}
+
+func (o WlanPortalTemplatePortalTemplateOutput) ToWlanPortalTemplatePortalTemplateOutputWithContext(ctx context.Context) WlanPortalTemplatePortalTemplateOutput {
+	return o
+}
+
+func (o WlanPortalTemplatePortalTemplateOutput) ToWlanPortalTemplatePortalTemplatePtrOutput() WlanPortalTemplatePortalTemplatePtrOutput {
+	return o.ToWlanPortalTemplatePortalTemplatePtrOutputWithContext(context.Background())
+}
+
+func (o WlanPortalTemplatePortalTemplateOutput) ToWlanPortalTemplatePortalTemplatePtrOutputWithContext(ctx context.Context) WlanPortalTemplatePortalTemplatePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v WlanPortalTemplatePortalTemplate) *WlanPortalTemplatePortalTemplate {
+		return &v
+	}).(WlanPortalTemplatePortalTemplatePtrOutput)
+}
+
+// Link text for using an alternate email address during access-code login
+func (o WlanPortalTemplatePortalTemplateOutput) AccessCodeAlternateEmail() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *string { return v.AccessCodeAlternateEmail }).(pulumi.StringPtrOutput)
+}
+
+// Text and content alignment used by the guest portal template. enum: `center`, `left`, `right`.
+func (o WlanPortalTemplatePortalTemplateOutput) Alignment() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *string { return v.Alignment }).(pulumi.StringPtrOutput)
+}
+
+// Label for Amazon auth button
+func (o WlanPortalTemplatePortalTemplateOutput) AuthButtonAmazon() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *string { return v.AuthButtonAmazon }).(pulumi.StringPtrOutput)
+}
+
+// Label for Azure auth button
+func (o WlanPortalTemplatePortalTemplateOutput) AuthButtonAzure() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *string { return v.AuthButtonAzure }).(pulumi.StringPtrOutput)
+}
+
+// Label for Email auth button
+func (o WlanPortalTemplatePortalTemplateOutput) AuthButtonEmail() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *string { return v.AuthButtonEmail }).(pulumi.StringPtrOutput)
+}
+
+// Label for Facebook auth button
+func (o WlanPortalTemplatePortalTemplateOutput) AuthButtonFacebook() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *string { return v.AuthButtonFacebook }).(pulumi.StringPtrOutput)
+}
+
+// Label for Google auth button
+func (o WlanPortalTemplatePortalTemplateOutput) AuthButtonGoogle() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *string { return v.AuthButtonGoogle }).(pulumi.StringPtrOutput)
+}
+
+// Label for Microsoft auth button
+func (o WlanPortalTemplatePortalTemplateOutput) AuthButtonMicrosoft() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *string { return v.AuthButtonMicrosoft }).(pulumi.StringPtrOutput)
+}
+
+// Label for passphrase auth button
+func (o WlanPortalTemplatePortalTemplateOutput) AuthButtonPassphrase() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *string { return v.AuthButtonPassphrase }).(pulumi.StringPtrOutput)
+}
+
+// Label for SMS auth button
+func (o WlanPortalTemplatePortalTemplateOutput) AuthButtonSms() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *string { return v.AuthButtonSms }).(pulumi.StringPtrOutput)
+}
+
+// Label for Sponsor auth button
+func (o WlanPortalTemplatePortalTemplateOutput) AuthButtonSponsor() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *string { return v.AuthButtonSponsor }).(pulumi.StringPtrOutput)
+}
+
+// Heading text displayed above portal authentication options
+func (o WlanPortalTemplatePortalTemplateOutput) AuthLabel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *string { return v.AuthLabel }).(pulumi.StringPtrOutput)
+}
+
+// Label of the link to go back to /logon
+func (o WlanPortalTemplatePortalTemplateOutput) BackLink() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *string { return v.BackLink }).(pulumi.StringPtrOutput)
+}
+
+// Primary color used by the portal template
+func (o WlanPortalTemplatePortalTemplateOutput) Color() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *string { return v.Color }).(pulumi.StringPtrOutput)
+}
+
+// Darker accent color used by the portal template
+func (o WlanPortalTemplatePortalTemplateOutput) ColorDark() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *string { return v.ColorDark }).(pulumi.StringPtrOutput)
+}
+
+// Lighter accent color used by the portal template
+func (o WlanPortalTemplatePortalTemplateOutput) ColorLight() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *string { return v.ColorLight }).(pulumi.StringPtrOutput)
+}
+
+// Whether company field is required
+func (o WlanPortalTemplatePortalTemplateOutput) Company() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *bool { return v.Company }).(pulumi.BoolPtrOutput)
+}
+
+// Error message when company not provided
+func (o WlanPortalTemplatePortalTemplateOutput) CompanyError() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *string { return v.CompanyError }).(pulumi.StringPtrOutput)
+}
+
+// Label displayed for the company input field
+func (o WlanPortalTemplatePortalTemplateOutput) CompanyLabel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *string { return v.CompanyLabel }).(pulumi.StringPtrOutput)
+}
+
+// Whether email field is required
+func (o WlanPortalTemplatePortalTemplateOutput) Email() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *bool { return v.Email }).(pulumi.BoolPtrOutput)
+}
+
+// Error message when a user has valid social login but doesn't match specified email domains.
+func (o WlanPortalTemplatePortalTemplateOutput) EmailAccessDomainError() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *string { return v.EmailAccessDomainError }).(pulumi.StringPtrOutput)
+}
+
+// Label for cancel confirmation code submission using email auth
+func (o WlanPortalTemplatePortalTemplateOutput) EmailCancel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *string { return v.EmailCancel }).(pulumi.StringPtrOutput)
+}
+
+// Link text for requesting help when the email access code was not received
+func (o WlanPortalTemplatePortalTemplateOutput) EmailCodeCancel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *string { return v.EmailCodeCancel }).(pulumi.StringPtrOutput)
+}
+
+// Error message shown when the alternate email address for access-code delivery is invalid
+func (o WlanPortalTemplatePortalTemplateOutput) EmailCodeError() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *string { return v.EmailCodeError }).(pulumi.StringPtrOutput)
+}
+
+// Label for the email access-code input field
+func (o WlanPortalTemplatePortalTemplateOutput) EmailCodeFieldLabel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *string { return v.EmailCodeFieldLabel }).(pulumi.StringPtrOutput)
+}
+
+// Instructional text shown before entering the email access code
+func (o WlanPortalTemplatePortalTemplateOutput) EmailCodeMessage() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *string { return v.EmailCodeMessage }).(pulumi.StringPtrOutput)
+}
+
+// Button label for submitting the email access code
+func (o WlanPortalTemplatePortalTemplateOutput) EmailCodeSubmit() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *string { return v.EmailCodeSubmit }).(pulumi.StringPtrOutput)
+}
+
+// Title shown on the email access-code entry page
+func (o WlanPortalTemplatePortalTemplateOutput) EmailCodeTitle() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *string { return v.EmailCodeTitle }).(pulumi.StringPtrOutput)
+}
+
+// Error message when email not provided
+func (o WlanPortalTemplatePortalTemplateOutput) EmailError() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *string { return v.EmailError }).(pulumi.StringPtrOutput)
+}
+
+// Label for the email address input field
+func (o WlanPortalTemplatePortalTemplateOutput) EmailFieldLabel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *string { return v.EmailFieldLabel }).(pulumi.StringPtrOutput)
+}
+
+// Label displayed for the email input field
+func (o WlanPortalTemplatePortalTemplateOutput) EmailLabel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *string { return v.EmailLabel }).(pulumi.StringPtrOutput)
+}
+
+// Instructional text explaining email access-code delivery
+func (o WlanPortalTemplatePortalTemplateOutput) EmailMessage() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *string { return v.EmailMessage }).(pulumi.StringPtrOutput)
+}
+
+// Label for confirmation code submit button using email auth
+func (o WlanPortalTemplatePortalTemplateOutput) EmailSubmit() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *string { return v.EmailSubmit }).(pulumi.StringPtrOutput)
+}
+
+// Title for the Email registration
+func (o WlanPortalTemplatePortalTemplateOutput) EmailTitle() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *string { return v.EmailTitle }).(pulumi.StringPtrOutput)
+}
+
+// Whether to ask field1
+func (o WlanPortalTemplatePortalTemplateOutput) Field1() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *bool { return v.Field1 }).(pulumi.BoolPtrOutput)
+}
+
+// Error message when field1 not provided
+func (o WlanPortalTemplatePortalTemplateOutput) Field1error() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *string { return v.Field1error }).(pulumi.StringPtrOutput)
+}
+
+// Label for custom field 1 input
+func (o WlanPortalTemplatePortalTemplateOutput) Field1label() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *string { return v.Field1label }).(pulumi.StringPtrOutput)
+}
+
+// Whether custom field 1 must be provided when the field is shown
+func (o WlanPortalTemplatePortalTemplateOutput) Field1required() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *bool { return v.Field1required }).(pulumi.BoolPtrOutput)
+}
+
+// Whether to ask field2
+func (o WlanPortalTemplatePortalTemplateOutput) Field2() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *bool { return v.Field2 }).(pulumi.BoolPtrOutput)
+}
+
+// Error message when field2 not provided
+func (o WlanPortalTemplatePortalTemplateOutput) Field2error() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *string { return v.Field2error }).(pulumi.StringPtrOutput)
+}
+
+// Label for custom field 2 input
+func (o WlanPortalTemplatePortalTemplateOutput) Field2label() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *string { return v.Field2label }).(pulumi.StringPtrOutput)
+}
+
+// Whether custom field 2 must be provided when the field is shown
+func (o WlanPortalTemplatePortalTemplateOutput) Field2required() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *bool { return v.Field2required }).(pulumi.BoolPtrOutput)
+}
+
+// Whether to ask field3
+func (o WlanPortalTemplatePortalTemplateOutput) Field3() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *bool { return v.Field3 }).(pulumi.BoolPtrOutput)
+}
+
+// Error message when field3 not provided
+func (o WlanPortalTemplatePortalTemplateOutput) Field3error() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *string { return v.Field3error }).(pulumi.StringPtrOutput)
+}
+
+// Label for custom field 3 input
+func (o WlanPortalTemplatePortalTemplateOutput) Field3label() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *string { return v.Field3label }).(pulumi.StringPtrOutput)
+}
+
+// Whether custom field 3 must be provided when the field is shown
+func (o WlanPortalTemplatePortalTemplateOutput) Field3required() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *bool { return v.Field3required }).(pulumi.BoolPtrOutput)
+}
+
+// Whether to ask field4
+func (o WlanPortalTemplatePortalTemplateOutput) Field4() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *bool { return v.Field4 }).(pulumi.BoolPtrOutput)
+}
+
+// Error message when field4 not provided
+func (o WlanPortalTemplatePortalTemplateOutput) Field4error() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *string { return v.Field4error }).(pulumi.StringPtrOutput)
+}
+
+// Label for custom field 4 input
+func (o WlanPortalTemplatePortalTemplateOutput) Field4label() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *string { return v.Field4label }).(pulumi.StringPtrOutput)
+}
+
+// Whether custom field 4 must be provided when the field is shown
+func (o WlanPortalTemplatePortalTemplateOutput) Field4required() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *bool { return v.Field4required }).(pulumi.BoolPtrOutput)
+}
+
+// Can be used to localize the portal based on the User Agent. Allowed property key values are:
+//
+//	`ar`, `ca-ES`, `cs-CZ`, `da-DK`, `de-DE`, `el-GR`, `en-GB`, `en-US`, `es-ES`, `fi-FI`, `fr-FR`,
+//	`he-IL`, `hi-IN`, `hr-HR`, `hu-HU`, `id-ID`, `it-IT`, `ja-J^`, `ko-KT`, `ms-MY`, `nb-NO`, `nl-NL`,
+//	`pl-PL`, `pt-BR`, `pt-PT`, `ro-RO`, `ru-RU`, `sk-SK`, `sv-SE`, `th-TH`, `tr-TR`, `uk-UA`, `vi-VN`,
+//	`zh-Hans`, `zh-Hant`
+func (o WlanPortalTemplatePortalTemplateOutput) Locales() WlanPortalTemplatePortalTemplateLocalesMapOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) map[string]WlanPortalTemplatePortalTemplateLocales {
+		return v.Locales
+	}).(WlanPortalTemplatePortalTemplateLocalesMapOutput)
+}
+
+// path to the background image file. File must be a `png` image less than 100kB and image dimension must be less 500px x 200px (width x height).
+func (o WlanPortalTemplatePortalTemplateOutput) Logo() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *string { return v.Logo }).(pulumi.StringPtrOutput)
+}
+
+// label of the link to go to /marketing_policy
+func (o WlanPortalTemplatePortalTemplateOutput) MarketingPolicyLink() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *string { return v.MarketingPolicyLink }).(pulumi.StringPtrOutput)
+}
+
+// Whether marketing policy optin is enabled
+func (o WlanPortalTemplatePortalTemplateOutput) MarketingPolicyOptIn() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *bool { return v.MarketingPolicyOptIn }).(pulumi.BoolPtrOutput)
+}
+
+// label for marketing optin
+func (o WlanPortalTemplatePortalTemplateOutput) MarketingPolicyOptInLabel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *string { return v.MarketingPolicyOptInLabel }).(pulumi.StringPtrOutput)
+}
+
+// Text of the marketing policy opt-in content
+func (o WlanPortalTemplatePortalTemplateOutput) MarketingPolicyOptInText() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *string { return v.MarketingPolicyOptInText }).(pulumi.StringPtrOutput)
+}
+
+// Main message displayed on the guest portal sign-in page
+func (o WlanPortalTemplatePortalTemplateOutput) Message() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *string { return v.Message }).(pulumi.StringPtrOutput)
+}
+
+// Whether the portal presents multiple authentication methods
+func (o WlanPortalTemplatePortalTemplateOutput) MultiAuth() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *bool { return v.MultiAuth }).(pulumi.BoolPtrOutput)
+}
+
+// Whether name field is required
+func (o WlanPortalTemplatePortalTemplateOutput) Name() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *bool { return v.Name }).(pulumi.BoolPtrOutput)
+}
+
+// Error message when name not provided
+func (o WlanPortalTemplatePortalTemplateOutput) NameError() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *string { return v.NameError }).(pulumi.StringPtrOutput)
+}
+
+// Label displayed for the name input field
+func (o WlanPortalTemplatePortalTemplateOutput) NameLabel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *string { return v.NameLabel }).(pulumi.StringPtrOutput)
+}
+
+// Default value for the `Do not store` checkbox
+func (o WlanPortalTemplatePortalTemplateOutput) OptOutDefault() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *bool { return v.OptOutDefault }).(pulumi.BoolPtrOutput)
+}
+
+// Whether to display Do Not Store My Personal Information
+func (o WlanPortalTemplatePortalTemplateOutput) Optout() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *bool { return v.Optout }).(pulumi.BoolPtrOutput)
+}
+
+// Label for Do Not Store My Personal Information
+func (o WlanPortalTemplatePortalTemplateOutput) OptoutLabel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *string { return v.OptoutLabel }).(pulumi.StringPtrOutput)
+}
+
+// Browser or page title shown for the guest portal
+func (o WlanPortalTemplatePortalTemplateOutput) PageTitle() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *string { return v.PageTitle }).(pulumi.StringPtrOutput)
+}
+
+// Label for the Passphrase cancel button
+func (o WlanPortalTemplatePortalTemplateOutput) PassphraseCancel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *string { return v.PassphraseCancel }).(pulumi.StringPtrOutput)
+}
+
+// Error message when invalid passphrase is provided
+func (o WlanPortalTemplatePortalTemplateOutput) PassphraseError() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *string { return v.PassphraseError }).(pulumi.StringPtrOutput)
+}
+
+// Label for the passphrase input field
+func (o WlanPortalTemplatePortalTemplateOutput) PassphraseLabel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *string { return v.PassphraseLabel }).(pulumi.StringPtrOutput)
+}
+
+// Instructional text shown on the passphrase sign-in page
+func (o WlanPortalTemplatePortalTemplateOutput) PassphraseMessage() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *string { return v.PassphraseMessage }).(pulumi.StringPtrOutput)
+}
+
+// Label for the Passphrase submit button
+func (o WlanPortalTemplatePortalTemplateOutput) PassphraseSubmit() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *string { return v.PassphraseSubmit }).(pulumi.StringPtrOutput)
+}
+
+// Title for passphrase details page
+func (o WlanPortalTemplatePortalTemplateOutput) PassphraseTitle() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *string { return v.PassphraseTitle }).(pulumi.StringPtrOutput)
+}
+
+// Whether to show \"Powered by Mist\"
+func (o WlanPortalTemplatePortalTemplateOutput) PoweredBy() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *bool { return v.PoweredBy }).(pulumi.BoolPtrOutput)
+}
+
+// Whether to require the Privacy Term acceptance
+func (o WlanPortalTemplatePortalTemplateOutput) Privacy() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *bool { return v.Privacy }).(pulumi.BoolPtrOutput)
+}
+
+// Prefix of the label of the link to go to Privacy Policy
+func (o WlanPortalTemplatePortalTemplateOutput) PrivacyPolicyAcceptLabel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *string { return v.PrivacyPolicyAcceptLabel }).(pulumi.StringPtrOutput)
+}
+
+// Error message when Privacy Policy not accepted
+func (o WlanPortalTemplatePortalTemplateOutput) PrivacyPolicyError() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *string { return v.PrivacyPolicyError }).(pulumi.StringPtrOutput)
+}
+
+// Label of the link to go to Privacy Policy
+func (o WlanPortalTemplatePortalTemplateOutput) PrivacyPolicyLink() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *string { return v.PrivacyPolicyLink }).(pulumi.StringPtrOutput)
+}
+
+// Text of the Privacy Policy
+func (o WlanPortalTemplatePortalTemplateOutput) PrivacyPolicyText() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *string { return v.PrivacyPolicyText }).(pulumi.StringPtrOutput)
+}
+
+// Text used to mark a form field as required
+func (o WlanPortalTemplatePortalTemplateOutput) RequiredFieldLabel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *string { return v.RequiredFieldLabel }).(pulumi.StringPtrOutput)
+}
+
+// Whether the portal template uses a responsive layout
+func (o WlanPortalTemplatePortalTemplateOutput) ResponsiveLayout() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *bool { return v.ResponsiveLayout }).(pulumi.BoolPtrOutput)
+}
+
+// Label of the button to signin
+func (o WlanPortalTemplatePortalTemplateOutput) SignInLabel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *string { return v.SignInLabel }).(pulumi.StringPtrOutput)
+}
+
+// Default option text shown in the SMS carrier selector
+func (o WlanPortalTemplatePortalTemplateOutput) SmsCarrierDefault() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *string { return v.SmsCarrierDefault }).(pulumi.StringPtrOutput)
+}
+
+// Error message shown when no mobile carrier is selected
+func (o WlanPortalTemplatePortalTemplateOutput) SmsCarrierError() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *string { return v.SmsCarrierError }).(pulumi.StringPtrOutput)
+}
+
+// Label for mobile carrier drop-down list
+func (o WlanPortalTemplatePortalTemplateOutput) SmsCarrierFieldLabel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *string { return v.SmsCarrierFieldLabel }).(pulumi.StringPtrOutput)
+}
+
+// Label for cancel confirmation code submission
+func (o WlanPortalTemplatePortalTemplateOutput) SmsCodeCancel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *string { return v.SmsCodeCancel }).(pulumi.StringPtrOutput)
+}
+
+// Error message when confirmation code is invalid
+func (o WlanPortalTemplatePortalTemplateOutput) SmsCodeError() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *string { return v.SmsCodeError }).(pulumi.StringPtrOutput)
+}
+
+// Label for the SMS confirmation-code input field
+func (o WlanPortalTemplatePortalTemplateOutput) SmsCodeFieldLabel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *string { return v.SmsCodeFieldLabel }).(pulumi.StringPtrOutput)
+}
+
+// Instructional text shown before entering the SMS access code
+func (o WlanPortalTemplatePortalTemplateOutput) SmsCodeMessage() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *string { return v.SmsCodeMessage }).(pulumi.StringPtrOutput)
+}
+
+// Label for confirmation code submit button
+func (o WlanPortalTemplatePortalTemplateOutput) SmsCodeSubmit() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *string { return v.SmsCodeSubmit }).(pulumi.StringPtrOutput)
+}
+
+// Title shown on the SMS access-code entry page
+func (o WlanPortalTemplatePortalTemplateOutput) SmsCodeTitle() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *string { return v.SmsCodeTitle }).(pulumi.StringPtrOutput)
+}
+
+// Label for the SMS country-code input field
+func (o WlanPortalTemplatePortalTemplateOutput) SmsCountryFieldLabel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *string { return v.SmsCountryFieldLabel }).(pulumi.StringPtrOutput)
+}
+
+// Example country code format shown for SMS authentication
+func (o WlanPortalTemplatePortalTemplateOutput) SmsCountryFormat() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *string { return v.SmsCountryFormat }).(pulumi.StringPtrOutput)
+}
+
+// Label for checkbox to specify that the user has access code
+func (o WlanPortalTemplatePortalTemplateOutput) SmsHaveAccessCode() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *string { return v.SmsHaveAccessCode }).(pulumi.StringPtrOutput)
+}
+
+// Whether the SMS portal flow uses Twilio-specific behavior
+func (o WlanPortalTemplatePortalTemplateOutput) SmsIsTwilio() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *bool { return v.SmsIsTwilio }).(pulumi.BoolPtrOutput)
+}
+
+// Format of access code sms message. {{code}} and {{duration}} are placeholders and should be retained as is.
+func (o WlanPortalTemplatePortalTemplateOutput) SmsMessageFormat() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *string { return v.SmsMessageFormat }).(pulumi.StringPtrOutput)
+}
+
+// Label for canceling mobile details for SMS auth
+func (o WlanPortalTemplatePortalTemplateOutput) SmsNumberCancel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *string { return v.SmsNumberCancel }).(pulumi.StringPtrOutput)
+}
+
+// Error message shown when the mobile number is invalid
+func (o WlanPortalTemplatePortalTemplateOutput) SmsNumberError() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *string { return v.SmsNumberError }).(pulumi.StringPtrOutput)
+}
+
+// Label for field to provide mobile number
+func (o WlanPortalTemplatePortalTemplateOutput) SmsNumberFieldLabel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *string { return v.SmsNumberFieldLabel }).(pulumi.StringPtrOutput)
+}
+
+// Example mobile number format shown for SMS authentication
+func (o WlanPortalTemplatePortalTemplateOutput) SmsNumberFormat() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *string { return v.SmsNumberFormat }).(pulumi.StringPtrOutput)
+}
+
+// Instructional text explaining SMS access-code delivery
+func (o WlanPortalTemplatePortalTemplateOutput) SmsNumberMessage() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *string { return v.SmsNumberMessage }).(pulumi.StringPtrOutput)
+}
+
+// Label for submit button for code generation
+func (o WlanPortalTemplatePortalTemplateOutput) SmsNumberSubmit() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *string { return v.SmsNumberSubmit }).(pulumi.StringPtrOutput)
+}
+
+// Title for phone number details
+func (o WlanPortalTemplatePortalTemplateOutput) SmsNumberTitle() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *string { return v.SmsNumberTitle }).(pulumi.StringPtrOutput)
+}
+
+// Example username format shown for SMS authentication
+func (o WlanPortalTemplatePortalTemplateOutput) SmsUsernameFormat() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *string { return v.SmsUsernameFormat }).(pulumi.StringPtrOutput)
+}
+
+// How long confirmation code should be considered valid (in minutes)
+func (o WlanPortalTemplatePortalTemplateOutput) SmsValidityDuration() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *int { return v.SmsValidityDuration }).(pulumi.IntPtrOutput)
+}
+
+// Link text for returning to edit the sponsor request form
+func (o WlanPortalTemplatePortalTemplateOutput) SponsorBackLink() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *string { return v.SponsorBackLink }).(pulumi.StringPtrOutput)
+}
+
+// Button label for canceling sponsor authentication
+func (o WlanPortalTemplatePortalTemplateOutput) SponsorCancel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *string { return v.SponsorCancel }).(pulumi.StringPtrOutput)
+}
+
+// Label for Sponsor Email
+func (o WlanPortalTemplatePortalTemplateOutput) SponsorEmail() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *string { return v.SponsorEmail }).(pulumi.StringPtrOutput)
+}
+
+// Error message shown when the sponsor email address is invalid
+func (o WlanPortalTemplatePortalTemplateOutput) SponsorEmailError() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *string { return v.SponsorEmailError }).(pulumi.StringPtrOutput)
+}
+
+// HTML template to replace/override default sponsor email template
+// Sponsor Email Template supports following template variables:
+//   - `approveUrl`: Renders URL to approve the request; optionally &minutes=N query param can be appended to change the Authorization period of the guest, where N is a valid integer denoting number of minutes a guest remains authorized
+//   - `denyUrl`: Renders URL to reject the request
+//   - `guestEmail`: Renders Email ID of the guest
+//   - `guestName`: Renders Name of the guest
+//   - `field1`: Renders value of the Custom Field 1
+//   - `field2`: Renders value of the Custom Field 2
+//   - `sponsorLinkValidityDuration`: Renders validity time of the request (i.e. Approve/Deny URL)
+//   - `authExpireMinutes`: Renders Wlan-level configured Guest Authorization Expiration time period (in minutes), If not configured then default (1 day in minutes)
+func (o WlanPortalTemplatePortalTemplateOutput) SponsorEmailTemplate() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *string { return v.SponsorEmailTemplate }).(pulumi.StringPtrOutput)
+}
+
+// Status message prefix shown when a sponsor approves the request
+func (o WlanPortalTemplatePortalTemplateOutput) SponsorInfoApproved() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *string { return v.SponsorInfoApproved }).(pulumi.StringPtrOutput)
+}
+
+// Status message prefix shown when a sponsor denies the request
+func (o WlanPortalTemplatePortalTemplateOutput) SponsorInfoDenied() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *string { return v.SponsorInfoDenied }).(pulumi.StringPtrOutput)
+}
+
+// Status message prefix shown after a sponsor notification is sent
+func (o WlanPortalTemplatePortalTemplateOutput) SponsorInfoPending() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *string { return v.SponsorInfoPending }).(pulumi.StringPtrOutput)
+}
+
+// Label for Sponsor Name
+func (o WlanPortalTemplatePortalTemplateOutput) SponsorName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *string { return v.SponsorName }).(pulumi.StringPtrOutput)
+}
+
+// Error message shown when the sponsor name is missing
+func (o WlanPortalTemplatePortalTemplateOutput) SponsorNameError() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *string { return v.SponsorNameError }).(pulumi.StringPtrOutput)
+}
+
+// Additional status text shown while sponsor approval is pending
+func (o WlanPortalTemplatePortalTemplateOutput) SponsorNotePending() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *string { return v.SponsorNotePending }).(pulumi.StringPtrOutput)
+}
+
+// Submit button label request Wifi Access and notify sponsor about guest request
+func (o WlanPortalTemplatePortalTemplateOutput) SponsorRequestAccess() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *string { return v.SponsorRequestAccess }).(pulumi.StringPtrOutput)
+}
+
+// Text to display if sponsor approves request
+func (o WlanPortalTemplatePortalTemplateOutput) SponsorStatusApproved() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *string { return v.SponsorStatusApproved }).(pulumi.StringPtrOutput)
+}
+
+// Text to display when sponsor denies request
+func (o WlanPortalTemplatePortalTemplateOutput) SponsorStatusDenied() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *string { return v.SponsorStatusDenied }).(pulumi.StringPtrOutput)
+}
+
+// Text to display if request is still pending
+func (o WlanPortalTemplatePortalTemplateOutput) SponsorStatusPending() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *string { return v.SponsorStatusPending }).(pulumi.StringPtrOutput)
+}
+
+// Submit button label to notify sponsor about guest request
+func (o WlanPortalTemplatePortalTemplateOutput) SponsorSubmit() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *string { return v.SponsorSubmit }).(pulumi.StringPtrOutput)
+}
+
+// Error message shown when no sponsor is selected
+func (o WlanPortalTemplatePortalTemplateOutput) SponsorsError() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *string { return v.SponsorsError }).(pulumi.StringPtrOutput)
+}
+
+// Label for the sponsor selection field
+func (o WlanPortalTemplatePortalTemplateOutput) SponsorsFieldLabel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *string { return v.SponsorsFieldLabel }).(pulumi.StringPtrOutput)
+}
+
+// Whether the portal requires Terms of Service acceptance
+func (o WlanPortalTemplatePortalTemplateOutput) Tos() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *bool { return v.Tos }).(pulumi.BoolPtrOutput)
+}
+
+// Prefix of the label of the link to go to tos
+func (o WlanPortalTemplatePortalTemplateOutput) TosAcceptLabel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *string { return v.TosAcceptLabel }).(pulumi.StringPtrOutput)
+}
+
+// Error message when tos not accepted
+func (o WlanPortalTemplatePortalTemplateOutput) TosError() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *string { return v.TosError }).(pulumi.StringPtrOutput)
+}
+
+// Label of the link to go to tos
+func (o WlanPortalTemplatePortalTemplateOutput) TosLink() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *string { return v.TosLink }).(pulumi.StringPtrOutput)
+}
+
+// Text of the Terms of Service
+func (o WlanPortalTemplatePortalTemplateOutput) TosText() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplate) *string { return v.TosText }).(pulumi.StringPtrOutput)
+}
+
+type WlanPortalTemplatePortalTemplatePtrOutput struct{ *pulumi.OutputState }
+
+func (WlanPortalTemplatePortalTemplatePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**WlanPortalTemplatePortalTemplate)(nil)).Elem()
+}
+
+func (o WlanPortalTemplatePortalTemplatePtrOutput) ToWlanPortalTemplatePortalTemplatePtrOutput() WlanPortalTemplatePortalTemplatePtrOutput {
+	return o
+}
+
+func (o WlanPortalTemplatePortalTemplatePtrOutput) ToWlanPortalTemplatePortalTemplatePtrOutputWithContext(ctx context.Context) WlanPortalTemplatePortalTemplatePtrOutput {
+	return o
+}
+
+func (o WlanPortalTemplatePortalTemplatePtrOutput) Elem() WlanPortalTemplatePortalTemplateOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) WlanPortalTemplatePortalTemplate {
+		if v != nil {
+			return *v
+		}
+		var ret WlanPortalTemplatePortalTemplate
+		return ret
+	}).(WlanPortalTemplatePortalTemplateOutput)
+}
+
+// Link text for using an alternate email address during access-code login
+func (o WlanPortalTemplatePortalTemplatePtrOutput) AccessCodeAlternateEmail() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.AccessCodeAlternateEmail
+	}).(pulumi.StringPtrOutput)
+}
+
+// Text and content alignment used by the guest portal template. enum: `center`, `left`, `right`.
+func (o WlanPortalTemplatePortalTemplatePtrOutput) Alignment() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Alignment
+	}).(pulumi.StringPtrOutput)
+}
+
+// Label for Amazon auth button
+func (o WlanPortalTemplatePortalTemplatePtrOutput) AuthButtonAmazon() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.AuthButtonAmazon
+	}).(pulumi.StringPtrOutput)
+}
+
+// Label for Azure auth button
+func (o WlanPortalTemplatePortalTemplatePtrOutput) AuthButtonAzure() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.AuthButtonAzure
+	}).(pulumi.StringPtrOutput)
+}
+
+// Label for Email auth button
+func (o WlanPortalTemplatePortalTemplatePtrOutput) AuthButtonEmail() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.AuthButtonEmail
+	}).(pulumi.StringPtrOutput)
+}
+
+// Label for Facebook auth button
+func (o WlanPortalTemplatePortalTemplatePtrOutput) AuthButtonFacebook() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.AuthButtonFacebook
+	}).(pulumi.StringPtrOutput)
+}
+
+// Label for Google auth button
+func (o WlanPortalTemplatePortalTemplatePtrOutput) AuthButtonGoogle() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.AuthButtonGoogle
+	}).(pulumi.StringPtrOutput)
+}
+
+// Label for Microsoft auth button
+func (o WlanPortalTemplatePortalTemplatePtrOutput) AuthButtonMicrosoft() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.AuthButtonMicrosoft
+	}).(pulumi.StringPtrOutput)
+}
+
+// Label for passphrase auth button
+func (o WlanPortalTemplatePortalTemplatePtrOutput) AuthButtonPassphrase() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.AuthButtonPassphrase
+	}).(pulumi.StringPtrOutput)
+}
+
+// Label for SMS auth button
+func (o WlanPortalTemplatePortalTemplatePtrOutput) AuthButtonSms() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.AuthButtonSms
+	}).(pulumi.StringPtrOutput)
+}
+
+// Label for Sponsor auth button
+func (o WlanPortalTemplatePortalTemplatePtrOutput) AuthButtonSponsor() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.AuthButtonSponsor
+	}).(pulumi.StringPtrOutput)
+}
+
+// Heading text displayed above portal authentication options
+func (o WlanPortalTemplatePortalTemplatePtrOutput) AuthLabel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.AuthLabel
+	}).(pulumi.StringPtrOutput)
+}
+
+// Label of the link to go back to /logon
+func (o WlanPortalTemplatePortalTemplatePtrOutput) BackLink() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.BackLink
+	}).(pulumi.StringPtrOutput)
+}
+
+// Primary color used by the portal template
+func (o WlanPortalTemplatePortalTemplatePtrOutput) Color() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Color
+	}).(pulumi.StringPtrOutput)
+}
+
+// Darker accent color used by the portal template
+func (o WlanPortalTemplatePortalTemplatePtrOutput) ColorDark() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ColorDark
+	}).(pulumi.StringPtrOutput)
+}
+
+// Lighter accent color used by the portal template
+func (o WlanPortalTemplatePortalTemplatePtrOutput) ColorLight() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ColorLight
+	}).(pulumi.StringPtrOutput)
+}
+
+// Whether company field is required
+func (o WlanPortalTemplatePortalTemplatePtrOutput) Company() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Company
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Error message when company not provided
+func (o WlanPortalTemplatePortalTemplatePtrOutput) CompanyError() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.CompanyError
+	}).(pulumi.StringPtrOutput)
+}
+
+// Label displayed for the company input field
+func (o WlanPortalTemplatePortalTemplatePtrOutput) CompanyLabel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.CompanyLabel
+	}).(pulumi.StringPtrOutput)
+}
+
+// Whether email field is required
+func (o WlanPortalTemplatePortalTemplatePtrOutput) Email() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Email
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Error message when a user has valid social login but doesn't match specified email domains.
+func (o WlanPortalTemplatePortalTemplatePtrOutput) EmailAccessDomainError() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.EmailAccessDomainError
+	}).(pulumi.StringPtrOutput)
+}
+
+// Label for cancel confirmation code submission using email auth
+func (o WlanPortalTemplatePortalTemplatePtrOutput) EmailCancel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.EmailCancel
+	}).(pulumi.StringPtrOutput)
+}
+
+// Link text for requesting help when the email access code was not received
+func (o WlanPortalTemplatePortalTemplatePtrOutput) EmailCodeCancel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.EmailCodeCancel
+	}).(pulumi.StringPtrOutput)
+}
+
+// Error message shown when the alternate email address for access-code delivery is invalid
+func (o WlanPortalTemplatePortalTemplatePtrOutput) EmailCodeError() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.EmailCodeError
+	}).(pulumi.StringPtrOutput)
+}
+
+// Label for the email access-code input field
+func (o WlanPortalTemplatePortalTemplatePtrOutput) EmailCodeFieldLabel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.EmailCodeFieldLabel
+	}).(pulumi.StringPtrOutput)
+}
+
+// Instructional text shown before entering the email access code
+func (o WlanPortalTemplatePortalTemplatePtrOutput) EmailCodeMessage() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.EmailCodeMessage
+	}).(pulumi.StringPtrOutput)
+}
+
+// Button label for submitting the email access code
+func (o WlanPortalTemplatePortalTemplatePtrOutput) EmailCodeSubmit() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.EmailCodeSubmit
+	}).(pulumi.StringPtrOutput)
+}
+
+// Title shown on the email access-code entry page
+func (o WlanPortalTemplatePortalTemplatePtrOutput) EmailCodeTitle() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.EmailCodeTitle
+	}).(pulumi.StringPtrOutput)
+}
+
+// Error message when email not provided
+func (o WlanPortalTemplatePortalTemplatePtrOutput) EmailError() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.EmailError
+	}).(pulumi.StringPtrOutput)
+}
+
+// Label for the email address input field
+func (o WlanPortalTemplatePortalTemplatePtrOutput) EmailFieldLabel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.EmailFieldLabel
+	}).(pulumi.StringPtrOutput)
+}
+
+// Label displayed for the email input field
+func (o WlanPortalTemplatePortalTemplatePtrOutput) EmailLabel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.EmailLabel
+	}).(pulumi.StringPtrOutput)
+}
+
+// Instructional text explaining email access-code delivery
+func (o WlanPortalTemplatePortalTemplatePtrOutput) EmailMessage() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.EmailMessage
+	}).(pulumi.StringPtrOutput)
+}
+
+// Label for confirmation code submit button using email auth
+func (o WlanPortalTemplatePortalTemplatePtrOutput) EmailSubmit() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.EmailSubmit
+	}).(pulumi.StringPtrOutput)
+}
+
+// Title for the Email registration
+func (o WlanPortalTemplatePortalTemplatePtrOutput) EmailTitle() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.EmailTitle
+	}).(pulumi.StringPtrOutput)
+}
+
+// Whether to ask field1
+func (o WlanPortalTemplatePortalTemplatePtrOutput) Field1() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Field1
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Error message when field1 not provided
+func (o WlanPortalTemplatePortalTemplatePtrOutput) Field1error() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Field1error
+	}).(pulumi.StringPtrOutput)
+}
+
+// Label for custom field 1 input
+func (o WlanPortalTemplatePortalTemplatePtrOutput) Field1label() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Field1label
+	}).(pulumi.StringPtrOutput)
+}
+
+// Whether custom field 1 must be provided when the field is shown
+func (o WlanPortalTemplatePortalTemplatePtrOutput) Field1required() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Field1required
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Whether to ask field2
+func (o WlanPortalTemplatePortalTemplatePtrOutput) Field2() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Field2
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Error message when field2 not provided
+func (o WlanPortalTemplatePortalTemplatePtrOutput) Field2error() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Field2error
+	}).(pulumi.StringPtrOutput)
+}
+
+// Label for custom field 2 input
+func (o WlanPortalTemplatePortalTemplatePtrOutput) Field2label() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Field2label
+	}).(pulumi.StringPtrOutput)
+}
+
+// Whether custom field 2 must be provided when the field is shown
+func (o WlanPortalTemplatePortalTemplatePtrOutput) Field2required() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Field2required
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Whether to ask field3
+func (o WlanPortalTemplatePortalTemplatePtrOutput) Field3() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Field3
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Error message when field3 not provided
+func (o WlanPortalTemplatePortalTemplatePtrOutput) Field3error() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Field3error
+	}).(pulumi.StringPtrOutput)
+}
+
+// Label for custom field 3 input
+func (o WlanPortalTemplatePortalTemplatePtrOutput) Field3label() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Field3label
+	}).(pulumi.StringPtrOutput)
+}
+
+// Whether custom field 3 must be provided when the field is shown
+func (o WlanPortalTemplatePortalTemplatePtrOutput) Field3required() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Field3required
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Whether to ask field4
+func (o WlanPortalTemplatePortalTemplatePtrOutput) Field4() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Field4
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Error message when field4 not provided
+func (o WlanPortalTemplatePortalTemplatePtrOutput) Field4error() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Field4error
+	}).(pulumi.StringPtrOutput)
+}
+
+// Label for custom field 4 input
+func (o WlanPortalTemplatePortalTemplatePtrOutput) Field4label() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Field4label
+	}).(pulumi.StringPtrOutput)
+}
+
+// Whether custom field 4 must be provided when the field is shown
+func (o WlanPortalTemplatePortalTemplatePtrOutput) Field4required() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Field4required
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Can be used to localize the portal based on the User Agent. Allowed property key values are:
+//
+//	`ar`, `ca-ES`, `cs-CZ`, `da-DK`, `de-DE`, `el-GR`, `en-GB`, `en-US`, `es-ES`, `fi-FI`, `fr-FR`,
+//	`he-IL`, `hi-IN`, `hr-HR`, `hu-HU`, `id-ID`, `it-IT`, `ja-J^`, `ko-KT`, `ms-MY`, `nb-NO`, `nl-NL`,
+//	`pl-PL`, `pt-BR`, `pt-PT`, `ro-RO`, `ru-RU`, `sk-SK`, `sv-SE`, `th-TH`, `tr-TR`, `uk-UA`, `vi-VN`,
+//	`zh-Hans`, `zh-Hant`
+func (o WlanPortalTemplatePortalTemplatePtrOutput) Locales() WlanPortalTemplatePortalTemplateLocalesMapOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) map[string]WlanPortalTemplatePortalTemplateLocales {
+		if v == nil {
+			return nil
+		}
+		return v.Locales
+	}).(WlanPortalTemplatePortalTemplateLocalesMapOutput)
+}
+
+// path to the background image file. File must be a `png` image less than 100kB and image dimension must be less 500px x 200px (width x height).
+func (o WlanPortalTemplatePortalTemplatePtrOutput) Logo() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Logo
+	}).(pulumi.StringPtrOutput)
+}
+
+// label of the link to go to /marketing_policy
+func (o WlanPortalTemplatePortalTemplatePtrOutput) MarketingPolicyLink() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.MarketingPolicyLink
+	}).(pulumi.StringPtrOutput)
+}
+
+// Whether marketing policy optin is enabled
+func (o WlanPortalTemplatePortalTemplatePtrOutput) MarketingPolicyOptIn() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.MarketingPolicyOptIn
+	}).(pulumi.BoolPtrOutput)
+}
+
+// label for marketing optin
+func (o WlanPortalTemplatePortalTemplatePtrOutput) MarketingPolicyOptInLabel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.MarketingPolicyOptInLabel
+	}).(pulumi.StringPtrOutput)
+}
+
+// Text of the marketing policy opt-in content
+func (o WlanPortalTemplatePortalTemplatePtrOutput) MarketingPolicyOptInText() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.MarketingPolicyOptInText
+	}).(pulumi.StringPtrOutput)
+}
+
+// Main message displayed on the guest portal sign-in page
+func (o WlanPortalTemplatePortalTemplatePtrOutput) Message() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Message
+	}).(pulumi.StringPtrOutput)
+}
+
+// Whether the portal presents multiple authentication methods
+func (o WlanPortalTemplatePortalTemplatePtrOutput) MultiAuth() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.MultiAuth
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Whether name field is required
+func (o WlanPortalTemplatePortalTemplatePtrOutput) Name() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Name
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Error message when name not provided
+func (o WlanPortalTemplatePortalTemplatePtrOutput) NameError() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.NameError
+	}).(pulumi.StringPtrOutput)
+}
+
+// Label displayed for the name input field
+func (o WlanPortalTemplatePortalTemplatePtrOutput) NameLabel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.NameLabel
+	}).(pulumi.StringPtrOutput)
+}
+
+// Default value for the `Do not store` checkbox
+func (o WlanPortalTemplatePortalTemplatePtrOutput) OptOutDefault() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.OptOutDefault
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Whether to display Do Not Store My Personal Information
+func (o WlanPortalTemplatePortalTemplatePtrOutput) Optout() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Optout
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Label for Do Not Store My Personal Information
+func (o WlanPortalTemplatePortalTemplatePtrOutput) OptoutLabel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.OptoutLabel
+	}).(pulumi.StringPtrOutput)
+}
+
+// Browser or page title shown for the guest portal
+func (o WlanPortalTemplatePortalTemplatePtrOutput) PageTitle() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.PageTitle
+	}).(pulumi.StringPtrOutput)
+}
+
+// Label for the Passphrase cancel button
+func (o WlanPortalTemplatePortalTemplatePtrOutput) PassphraseCancel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.PassphraseCancel
+	}).(pulumi.StringPtrOutput)
+}
+
+// Error message when invalid passphrase is provided
+func (o WlanPortalTemplatePortalTemplatePtrOutput) PassphraseError() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.PassphraseError
+	}).(pulumi.StringPtrOutput)
+}
+
+// Label for the passphrase input field
+func (o WlanPortalTemplatePortalTemplatePtrOutput) PassphraseLabel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.PassphraseLabel
+	}).(pulumi.StringPtrOutput)
+}
+
+// Instructional text shown on the passphrase sign-in page
+func (o WlanPortalTemplatePortalTemplatePtrOutput) PassphraseMessage() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.PassphraseMessage
+	}).(pulumi.StringPtrOutput)
+}
+
+// Label for the Passphrase submit button
+func (o WlanPortalTemplatePortalTemplatePtrOutput) PassphraseSubmit() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.PassphraseSubmit
+	}).(pulumi.StringPtrOutput)
+}
+
+// Title for passphrase details page
+func (o WlanPortalTemplatePortalTemplatePtrOutput) PassphraseTitle() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.PassphraseTitle
+	}).(pulumi.StringPtrOutput)
+}
+
+// Whether to show \"Powered by Mist\"
+func (o WlanPortalTemplatePortalTemplatePtrOutput) PoweredBy() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.PoweredBy
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Whether to require the Privacy Term acceptance
+func (o WlanPortalTemplatePortalTemplatePtrOutput) Privacy() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Privacy
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Prefix of the label of the link to go to Privacy Policy
+func (o WlanPortalTemplatePortalTemplatePtrOutput) PrivacyPolicyAcceptLabel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.PrivacyPolicyAcceptLabel
+	}).(pulumi.StringPtrOutput)
+}
+
+// Error message when Privacy Policy not accepted
+func (o WlanPortalTemplatePortalTemplatePtrOutput) PrivacyPolicyError() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.PrivacyPolicyError
+	}).(pulumi.StringPtrOutput)
+}
+
+// Label of the link to go to Privacy Policy
+func (o WlanPortalTemplatePortalTemplatePtrOutput) PrivacyPolicyLink() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.PrivacyPolicyLink
+	}).(pulumi.StringPtrOutput)
+}
+
+// Text of the Privacy Policy
+func (o WlanPortalTemplatePortalTemplatePtrOutput) PrivacyPolicyText() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.PrivacyPolicyText
+	}).(pulumi.StringPtrOutput)
+}
+
+// Text used to mark a form field as required
+func (o WlanPortalTemplatePortalTemplatePtrOutput) RequiredFieldLabel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.RequiredFieldLabel
+	}).(pulumi.StringPtrOutput)
+}
+
+// Whether the portal template uses a responsive layout
+func (o WlanPortalTemplatePortalTemplatePtrOutput) ResponsiveLayout() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.ResponsiveLayout
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Label of the button to signin
+func (o WlanPortalTemplatePortalTemplatePtrOutput) SignInLabel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.SignInLabel
+	}).(pulumi.StringPtrOutput)
+}
+
+// Default option text shown in the SMS carrier selector
+func (o WlanPortalTemplatePortalTemplatePtrOutput) SmsCarrierDefault() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.SmsCarrierDefault
+	}).(pulumi.StringPtrOutput)
+}
+
+// Error message shown when no mobile carrier is selected
+func (o WlanPortalTemplatePortalTemplatePtrOutput) SmsCarrierError() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.SmsCarrierError
+	}).(pulumi.StringPtrOutput)
+}
+
+// Label for mobile carrier drop-down list
+func (o WlanPortalTemplatePortalTemplatePtrOutput) SmsCarrierFieldLabel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.SmsCarrierFieldLabel
+	}).(pulumi.StringPtrOutput)
+}
+
+// Label for cancel confirmation code submission
+func (o WlanPortalTemplatePortalTemplatePtrOutput) SmsCodeCancel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.SmsCodeCancel
+	}).(pulumi.StringPtrOutput)
+}
+
+// Error message when confirmation code is invalid
+func (o WlanPortalTemplatePortalTemplatePtrOutput) SmsCodeError() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.SmsCodeError
+	}).(pulumi.StringPtrOutput)
+}
+
+// Label for the SMS confirmation-code input field
+func (o WlanPortalTemplatePortalTemplatePtrOutput) SmsCodeFieldLabel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.SmsCodeFieldLabel
+	}).(pulumi.StringPtrOutput)
+}
+
+// Instructional text shown before entering the SMS access code
+func (o WlanPortalTemplatePortalTemplatePtrOutput) SmsCodeMessage() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.SmsCodeMessage
+	}).(pulumi.StringPtrOutput)
+}
+
+// Label for confirmation code submit button
+func (o WlanPortalTemplatePortalTemplatePtrOutput) SmsCodeSubmit() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.SmsCodeSubmit
+	}).(pulumi.StringPtrOutput)
+}
+
+// Title shown on the SMS access-code entry page
+func (o WlanPortalTemplatePortalTemplatePtrOutput) SmsCodeTitle() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.SmsCodeTitle
+	}).(pulumi.StringPtrOutput)
+}
+
+// Label for the SMS country-code input field
+func (o WlanPortalTemplatePortalTemplatePtrOutput) SmsCountryFieldLabel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.SmsCountryFieldLabel
+	}).(pulumi.StringPtrOutput)
+}
+
+// Example country code format shown for SMS authentication
+func (o WlanPortalTemplatePortalTemplatePtrOutput) SmsCountryFormat() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.SmsCountryFormat
+	}).(pulumi.StringPtrOutput)
+}
+
+// Label for checkbox to specify that the user has access code
+func (o WlanPortalTemplatePortalTemplatePtrOutput) SmsHaveAccessCode() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.SmsHaveAccessCode
+	}).(pulumi.StringPtrOutput)
+}
+
+// Whether the SMS portal flow uses Twilio-specific behavior
+func (o WlanPortalTemplatePortalTemplatePtrOutput) SmsIsTwilio() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.SmsIsTwilio
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Format of access code sms message. {{code}} and {{duration}} are placeholders and should be retained as is.
+func (o WlanPortalTemplatePortalTemplatePtrOutput) SmsMessageFormat() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.SmsMessageFormat
+	}).(pulumi.StringPtrOutput)
+}
+
+// Label for canceling mobile details for SMS auth
+func (o WlanPortalTemplatePortalTemplatePtrOutput) SmsNumberCancel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.SmsNumberCancel
+	}).(pulumi.StringPtrOutput)
+}
+
+// Error message shown when the mobile number is invalid
+func (o WlanPortalTemplatePortalTemplatePtrOutput) SmsNumberError() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.SmsNumberError
+	}).(pulumi.StringPtrOutput)
+}
+
+// Label for field to provide mobile number
+func (o WlanPortalTemplatePortalTemplatePtrOutput) SmsNumberFieldLabel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.SmsNumberFieldLabel
+	}).(pulumi.StringPtrOutput)
+}
+
+// Example mobile number format shown for SMS authentication
+func (o WlanPortalTemplatePortalTemplatePtrOutput) SmsNumberFormat() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.SmsNumberFormat
+	}).(pulumi.StringPtrOutput)
+}
+
+// Instructional text explaining SMS access-code delivery
+func (o WlanPortalTemplatePortalTemplatePtrOutput) SmsNumberMessage() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.SmsNumberMessage
+	}).(pulumi.StringPtrOutput)
+}
+
+// Label for submit button for code generation
+func (o WlanPortalTemplatePortalTemplatePtrOutput) SmsNumberSubmit() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.SmsNumberSubmit
+	}).(pulumi.StringPtrOutput)
+}
+
+// Title for phone number details
+func (o WlanPortalTemplatePortalTemplatePtrOutput) SmsNumberTitle() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.SmsNumberTitle
+	}).(pulumi.StringPtrOutput)
+}
+
+// Example username format shown for SMS authentication
+func (o WlanPortalTemplatePortalTemplatePtrOutput) SmsUsernameFormat() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.SmsUsernameFormat
+	}).(pulumi.StringPtrOutput)
+}
+
+// How long confirmation code should be considered valid (in minutes)
+func (o WlanPortalTemplatePortalTemplatePtrOutput) SmsValidityDuration() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *int {
+		if v == nil {
+			return nil
+		}
+		return v.SmsValidityDuration
+	}).(pulumi.IntPtrOutput)
+}
+
+// Link text for returning to edit the sponsor request form
+func (o WlanPortalTemplatePortalTemplatePtrOutput) SponsorBackLink() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.SponsorBackLink
+	}).(pulumi.StringPtrOutput)
+}
+
+// Button label for canceling sponsor authentication
+func (o WlanPortalTemplatePortalTemplatePtrOutput) SponsorCancel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.SponsorCancel
+	}).(pulumi.StringPtrOutput)
+}
+
+// Label for Sponsor Email
+func (o WlanPortalTemplatePortalTemplatePtrOutput) SponsorEmail() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.SponsorEmail
+	}).(pulumi.StringPtrOutput)
+}
+
+// Error message shown when the sponsor email address is invalid
+func (o WlanPortalTemplatePortalTemplatePtrOutput) SponsorEmailError() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.SponsorEmailError
+	}).(pulumi.StringPtrOutput)
+}
+
+// HTML template to replace/override default sponsor email template
+// Sponsor Email Template supports following template variables:
+//   - `approveUrl`: Renders URL to approve the request; optionally &minutes=N query param can be appended to change the Authorization period of the guest, where N is a valid integer denoting number of minutes a guest remains authorized
+//   - `denyUrl`: Renders URL to reject the request
+//   - `guestEmail`: Renders Email ID of the guest
+//   - `guestName`: Renders Name of the guest
+//   - `field1`: Renders value of the Custom Field 1
+//   - `field2`: Renders value of the Custom Field 2
+//   - `sponsorLinkValidityDuration`: Renders validity time of the request (i.e. Approve/Deny URL)
+//   - `authExpireMinutes`: Renders Wlan-level configured Guest Authorization Expiration time period (in minutes), If not configured then default (1 day in minutes)
+func (o WlanPortalTemplatePortalTemplatePtrOutput) SponsorEmailTemplate() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.SponsorEmailTemplate
+	}).(pulumi.StringPtrOutput)
+}
+
+// Status message prefix shown when a sponsor approves the request
+func (o WlanPortalTemplatePortalTemplatePtrOutput) SponsorInfoApproved() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.SponsorInfoApproved
+	}).(pulumi.StringPtrOutput)
+}
+
+// Status message prefix shown when a sponsor denies the request
+func (o WlanPortalTemplatePortalTemplatePtrOutput) SponsorInfoDenied() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.SponsorInfoDenied
+	}).(pulumi.StringPtrOutput)
+}
+
+// Status message prefix shown after a sponsor notification is sent
+func (o WlanPortalTemplatePortalTemplatePtrOutput) SponsorInfoPending() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.SponsorInfoPending
+	}).(pulumi.StringPtrOutput)
+}
+
+// Label for Sponsor Name
+func (o WlanPortalTemplatePortalTemplatePtrOutput) SponsorName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.SponsorName
+	}).(pulumi.StringPtrOutput)
+}
+
+// Error message shown when the sponsor name is missing
+func (o WlanPortalTemplatePortalTemplatePtrOutput) SponsorNameError() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.SponsorNameError
+	}).(pulumi.StringPtrOutput)
+}
+
+// Additional status text shown while sponsor approval is pending
+func (o WlanPortalTemplatePortalTemplatePtrOutput) SponsorNotePending() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.SponsorNotePending
+	}).(pulumi.StringPtrOutput)
+}
+
+// Submit button label request Wifi Access and notify sponsor about guest request
+func (o WlanPortalTemplatePortalTemplatePtrOutput) SponsorRequestAccess() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.SponsorRequestAccess
+	}).(pulumi.StringPtrOutput)
+}
+
+// Text to display if sponsor approves request
+func (o WlanPortalTemplatePortalTemplatePtrOutput) SponsorStatusApproved() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.SponsorStatusApproved
+	}).(pulumi.StringPtrOutput)
+}
+
+// Text to display when sponsor denies request
+func (o WlanPortalTemplatePortalTemplatePtrOutput) SponsorStatusDenied() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.SponsorStatusDenied
+	}).(pulumi.StringPtrOutput)
+}
+
+// Text to display if request is still pending
+func (o WlanPortalTemplatePortalTemplatePtrOutput) SponsorStatusPending() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.SponsorStatusPending
+	}).(pulumi.StringPtrOutput)
+}
+
+// Submit button label to notify sponsor about guest request
+func (o WlanPortalTemplatePortalTemplatePtrOutput) SponsorSubmit() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.SponsorSubmit
+	}).(pulumi.StringPtrOutput)
+}
+
+// Error message shown when no sponsor is selected
+func (o WlanPortalTemplatePortalTemplatePtrOutput) SponsorsError() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.SponsorsError
+	}).(pulumi.StringPtrOutput)
+}
+
+// Label for the sponsor selection field
+func (o WlanPortalTemplatePortalTemplatePtrOutput) SponsorsFieldLabel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.SponsorsFieldLabel
+	}).(pulumi.StringPtrOutput)
+}
+
+// Whether the portal requires Terms of Service acceptance
+func (o WlanPortalTemplatePortalTemplatePtrOutput) Tos() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Tos
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Prefix of the label of the link to go to tos
+func (o WlanPortalTemplatePortalTemplatePtrOutput) TosAcceptLabel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.TosAcceptLabel
+	}).(pulumi.StringPtrOutput)
+}
+
+// Error message when tos not accepted
+func (o WlanPortalTemplatePortalTemplatePtrOutput) TosError() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.TosError
+	}).(pulumi.StringPtrOutput)
+}
+
+// Label of the link to go to tos
+func (o WlanPortalTemplatePortalTemplatePtrOutput) TosLink() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.TosLink
+	}).(pulumi.StringPtrOutput)
+}
+
+// Text of the Terms of Service
+func (o WlanPortalTemplatePortalTemplatePtrOutput) TosText() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanPortalTemplatePortalTemplate) *string {
+		if v == nil {
+			return nil
+		}
+		return v.TosText
+	}).(pulumi.StringPtrOutput)
+}
+
+type WlanPortalTemplatePortalTemplateLocales struct {
+	// Label for Amazon auth button
+	AuthButtonAmazon *string `pulumi:"authButtonAmazon"`
+	// Label for Azure auth button
+	AuthButtonAzure *string `pulumi:"authButtonAzure"`
+	// Label for Email auth button
+	AuthButtonEmail *string `pulumi:"authButtonEmail"`
+	// Label for Facebook auth button
+	AuthButtonFacebook *string `pulumi:"authButtonFacebook"`
+	// Label for Google auth button
+	AuthButtonGoogle *string `pulumi:"authButtonGoogle"`
+	// Label for Microsoft auth button
+	AuthButtonMicrosoft *string `pulumi:"authButtonMicrosoft"`
+	// Label for passphrase auth button
+	AuthButtonPassphrase *string `pulumi:"authButtonPassphrase"`
+	// Label for SMS auth button
+	AuthButtonSms *string `pulumi:"authButtonSms"`
+	// Label for Sponsor auth button
+	AuthButtonSponsor *string `pulumi:"authButtonSponsor"`
+	// Localized heading text displayed above portal authentication options
+	AuthLabel *string `pulumi:"authLabel"`
+	// Label of the link to go back to /logon
+	BackLink *string `pulumi:"backLink"`
+	// Error message when company not provided
+	CompanyError *string `pulumi:"companyError"`
+	// Localized label displayed for the company input field
+	CompanyLabel *string `pulumi:"companyLabel"`
+	// Error message when a user has valid social login but doesn't match specified email domains.
+	EmailAccessDomainError *string `pulumi:"emailAccessDomainError"`
+	// Label for cancel confirmation code submission using email auth
+	EmailCancel *string `pulumi:"emailCancel"`
+	// Localized link text for requesting help when the email access code was not received
+	EmailCodeCancel *string `pulumi:"emailCodeCancel"`
+	// Localized error message shown when the alternate email address for access-code delivery is invalid
+	EmailCodeError *string `pulumi:"emailCodeError"`
+	// Localized label for the email access-code input field
+	EmailCodeFieldLabel *string `pulumi:"emailCodeFieldLabel"`
+	// Localized instructional text shown before entering the email access code
+	EmailCodeMessage *string `pulumi:"emailCodeMessage"`
+	// Localized button label for submitting the email access code
+	EmailCodeSubmit *string `pulumi:"emailCodeSubmit"`
+	// Localized title shown on the email access-code entry page
+	EmailCodeTitle *string `pulumi:"emailCodeTitle"`
+	// Error message when email not provided
+	EmailError *string `pulumi:"emailError"`
+	// Localized label for the email address input field
+	EmailFieldLabel *string `pulumi:"emailFieldLabel"`
+	// Localized label displayed for the email input field
+	EmailLabel *string `pulumi:"emailLabel"`
+	// Localized instructional text explaining email access-code delivery
+	EmailMessage *string `pulumi:"emailMessage"`
+	// Label for confirmation code submit button using email auth
+	EmailSubmit *string `pulumi:"emailSubmit"`
+	// Title for the Email registration
+	EmailTitle *string `pulumi:"emailTitle"`
+	// Error message when field1 not provided
+	Field1error *string `pulumi:"field1error"`
+	// Localized label for custom field 1 input
+	Field1label *string `pulumi:"field1label"`
+	// Error message when field2 not provided
+	Field2error *string `pulumi:"field2error"`
+	// Localized label for custom field 2 input
+	Field2label *string `pulumi:"field2label"`
+	// Error message when field3 not provided
+	Field3error *string `pulumi:"field3error"`
+	// Localized label for custom field 3 input
+	Field3label *string `pulumi:"field3label"`
+	// Error message when field4 not provided
+	Field4error *string `pulumi:"field4error"`
+	// Localized label for custom field 4 input
+	Field4label *string `pulumi:"field4label"`
+	// label of the link to go to /marketing_policy
+	MarketingPolicyLink *string `pulumi:"marketingPolicyLink"`
+	// Whether marketing policy optin is enabled
+	MarketingPolicyOptIn *bool `pulumi:"marketingPolicyOptIn"`
+	// label for marketing optin
+	MarketingPolicyOptInLabel *string `pulumi:"marketingPolicyOptInLabel"`
+	// Localized text of the marketing policy opt-in content
+	MarketingPolicyOptInText *string `pulumi:"marketingPolicyOptInText"`
+	// Localized main message displayed on the guest portal sign-in page
+	Message *string `pulumi:"message"`
+	// Error message when name not provided
+	NameError *string `pulumi:"nameError"`
+	// Localized label displayed for the name input field
+	NameLabel *string `pulumi:"nameLabel"`
+	// Label for Do Not Store My Personal Information
+	OptoutLabel *string `pulumi:"optoutLabel"`
+	// Localized browser or page title shown for the guest portal
+	PageTitle *string `pulumi:"pageTitle"`
+	// Label for the Passphrase cancel button
+	PassphraseCancel *string `pulumi:"passphraseCancel"`
+	// Error message when invalid passphrase is provided
+	PassphraseError *string `pulumi:"passphraseError"`
+	// Localized label for the passphrase input field
+	PassphraseLabel *string `pulumi:"passphraseLabel"`
+	// Localized instructional text shown on the passphrase sign-in page
+	PassphraseMessage *string `pulumi:"passphraseMessage"`
+	// Label for the Passphrase submit button
+	PassphraseSubmit *string `pulumi:"passphraseSubmit"`
+	// Title for passphrase details page
+	PassphraseTitle *string `pulumi:"passphraseTitle"`
+	// Prefix of the label of the link to go to Privacy Policy
+	PrivacyPolicyAcceptLabel *string `pulumi:"privacyPolicyAcceptLabel"`
+	// Error message when Privacy Policy not accepted
+	PrivacyPolicyError *string `pulumi:"privacyPolicyError"`
+	// Label of the link to go to Privacy Policy
+	PrivacyPolicyLink *string `pulumi:"privacyPolicyLink"`
+	// Text of the Privacy Policy
+	PrivacyPolicyText *string `pulumi:"privacyPolicyText"`
+	// Localized text used to mark a form field as required
+	RequiredFieldLabel *string `pulumi:"requiredFieldLabel"`
+	// Label of the button to signin
+	SignInLabel *string `pulumi:"signInLabel"`
+	// Localized default option text shown in the SMS carrier selector
+	SmsCarrierDefault *string `pulumi:"smsCarrierDefault"`
+	// Localized error message shown when no mobile carrier is selected
+	SmsCarrierError *string `pulumi:"smsCarrierError"`
+	// Label for mobile carrier drop-down list
+	SmsCarrierFieldLabel *string `pulumi:"smsCarrierFieldLabel"`
+	// Label for cancel confirmation code submission
+	SmsCodeCancel *string `pulumi:"smsCodeCancel"`
+	// Error message when confirmation code is invalid
+	SmsCodeError *string `pulumi:"smsCodeError"`
+	// Localized label for the SMS confirmation-code input field
+	SmsCodeFieldLabel *string `pulumi:"smsCodeFieldLabel"`
+	// Localized instructional text shown before entering the SMS access code
+	SmsCodeMessage *string `pulumi:"smsCodeMessage"`
+	// Label for confirmation code submit button
+	SmsCodeSubmit *string `pulumi:"smsCodeSubmit"`
+	// Localized title shown on the SMS access-code entry page
+	SmsCodeTitle *string `pulumi:"smsCodeTitle"`
+	// Localized label for the SMS country-code input field
+	SmsCountryFieldLabel *string `pulumi:"smsCountryFieldLabel"`
+	// Localized example country code format shown for SMS authentication
+	SmsCountryFormat *string `pulumi:"smsCountryFormat"`
+	// Label for checkbox to specify that the user has access code
+	SmsHaveAccessCode *string `pulumi:"smsHaveAccessCode"`
+	// Format of access code sms message. {{code}} and {{duration}} are placeholders and should be retained as is.
+	SmsMessageFormat *string `pulumi:"smsMessageFormat"`
+	// Label for canceling mobile details for SMS auth
+	SmsNumberCancel *string `pulumi:"smsNumberCancel"`
+	// Localized error message shown when the mobile number is invalid
+	SmsNumberError *string `pulumi:"smsNumberError"`
+	// Label for field to provide mobile number
+	SmsNumberFieldLabel *string `pulumi:"smsNumberFieldLabel"`
+	// Localized example mobile number format shown for SMS authentication
+	SmsNumberFormat *string `pulumi:"smsNumberFormat"`
+	// Localized instructional text explaining SMS access-code delivery
+	SmsNumberMessage *string `pulumi:"smsNumberMessage"`
+	// Label for submit button for code generation
+	SmsNumberSubmit *string `pulumi:"smsNumberSubmit"`
+	// Title for phone number details
+	SmsNumberTitle *string `pulumi:"smsNumberTitle"`
+	// Localized example username format shown for SMS authentication
+	SmsUsernameFormat *string `pulumi:"smsUsernameFormat"`
+	// Localized link text for returning to edit the sponsor request form
+	SponsorBackLink *string `pulumi:"sponsorBackLink"`
+	// Localized button label for canceling sponsor authentication
+	SponsorCancel *string `pulumi:"sponsorCancel"`
+	// Label for Sponsor Email
+	SponsorEmail *string `pulumi:"sponsorEmail"`
+	// Localized error message shown when the sponsor email address is invalid
+	SponsorEmailError *string `pulumi:"sponsorEmailError"`
+	// Localized status message prefix shown when a sponsor approves the request
+	SponsorInfoApproved *string `pulumi:"sponsorInfoApproved"`
+	// Localized status message prefix shown when a sponsor denies the request
+	SponsorInfoDenied *string `pulumi:"sponsorInfoDenied"`
+	// Localized status message prefix shown after a sponsor notification is sent
+	SponsorInfoPending *string `pulumi:"sponsorInfoPending"`
+	// Label for Sponsor Name
+	SponsorName *string `pulumi:"sponsorName"`
+	// Localized error message shown when the sponsor name is missing
+	SponsorNameError *string `pulumi:"sponsorNameError"`
+	// Localized additional status text shown while sponsor approval is pending
+	SponsorNotePending *string `pulumi:"sponsorNotePending"`
+	// Submit button label request Wifi Access and notify sponsor about guest request
+	SponsorRequestAccess *string `pulumi:"sponsorRequestAccess"`
+	// Text to display if sponsor approves request
+	SponsorStatusApproved *string `pulumi:"sponsorStatusApproved"`
+	// Text to display when sponsor denies request
+	SponsorStatusDenied *string `pulumi:"sponsorStatusDenied"`
+	// Text to display if request is still pending
+	SponsorStatusPending *string `pulumi:"sponsorStatusPending"`
+	// Submit button label to notify sponsor about guest request
+	SponsorSubmit *string `pulumi:"sponsorSubmit"`
+	// Localized error message shown when no sponsor is selected
+	SponsorsError *string `pulumi:"sponsorsError"`
+	// Localized label for the sponsor selection field
+	SponsorsFieldLabel *string `pulumi:"sponsorsFieldLabel"`
+	// Prefix of the label of the link to go to tos
+	TosAcceptLabel *string `pulumi:"tosAcceptLabel"`
+	// Error message when tos not accepted
+	TosError *string `pulumi:"tosError"`
+	// Label of the link to go to tos
+	TosLink *string `pulumi:"tosLink"`
+	// Text of the Terms of Service
+	TosText *string `pulumi:"tosText"`
+}
+
+// WlanPortalTemplatePortalTemplateLocalesInput is an input type that accepts WlanPortalTemplatePortalTemplateLocalesArgs and WlanPortalTemplatePortalTemplateLocalesOutput values.
+// You can construct a concrete instance of `WlanPortalTemplatePortalTemplateLocalesInput` via:
+//
+//	WlanPortalTemplatePortalTemplateLocalesArgs{...}
+type WlanPortalTemplatePortalTemplateLocalesInput interface {
+	pulumi.Input
+
+	ToWlanPortalTemplatePortalTemplateLocalesOutput() WlanPortalTemplatePortalTemplateLocalesOutput
+	ToWlanPortalTemplatePortalTemplateLocalesOutputWithContext(context.Context) WlanPortalTemplatePortalTemplateLocalesOutput
+}
+
+type WlanPortalTemplatePortalTemplateLocalesArgs struct {
+	// Label for Amazon auth button
+	AuthButtonAmazon pulumi.StringPtrInput `pulumi:"authButtonAmazon"`
+	// Label for Azure auth button
+	AuthButtonAzure pulumi.StringPtrInput `pulumi:"authButtonAzure"`
+	// Label for Email auth button
+	AuthButtonEmail pulumi.StringPtrInput `pulumi:"authButtonEmail"`
+	// Label for Facebook auth button
+	AuthButtonFacebook pulumi.StringPtrInput `pulumi:"authButtonFacebook"`
+	// Label for Google auth button
+	AuthButtonGoogle pulumi.StringPtrInput `pulumi:"authButtonGoogle"`
+	// Label for Microsoft auth button
+	AuthButtonMicrosoft pulumi.StringPtrInput `pulumi:"authButtonMicrosoft"`
+	// Label for passphrase auth button
+	AuthButtonPassphrase pulumi.StringPtrInput `pulumi:"authButtonPassphrase"`
+	// Label for SMS auth button
+	AuthButtonSms pulumi.StringPtrInput `pulumi:"authButtonSms"`
+	// Label for Sponsor auth button
+	AuthButtonSponsor pulumi.StringPtrInput `pulumi:"authButtonSponsor"`
+	// Localized heading text displayed above portal authentication options
+	AuthLabel pulumi.StringPtrInput `pulumi:"authLabel"`
+	// Label of the link to go back to /logon
+	BackLink pulumi.StringPtrInput `pulumi:"backLink"`
+	// Error message when company not provided
+	CompanyError pulumi.StringPtrInput `pulumi:"companyError"`
+	// Localized label displayed for the company input field
+	CompanyLabel pulumi.StringPtrInput `pulumi:"companyLabel"`
+	// Error message when a user has valid social login but doesn't match specified email domains.
+	EmailAccessDomainError pulumi.StringPtrInput `pulumi:"emailAccessDomainError"`
+	// Label for cancel confirmation code submission using email auth
+	EmailCancel pulumi.StringPtrInput `pulumi:"emailCancel"`
+	// Localized link text for requesting help when the email access code was not received
+	EmailCodeCancel pulumi.StringPtrInput `pulumi:"emailCodeCancel"`
+	// Localized error message shown when the alternate email address for access-code delivery is invalid
+	EmailCodeError pulumi.StringPtrInput `pulumi:"emailCodeError"`
+	// Localized label for the email access-code input field
+	EmailCodeFieldLabel pulumi.StringPtrInput `pulumi:"emailCodeFieldLabel"`
+	// Localized instructional text shown before entering the email access code
+	EmailCodeMessage pulumi.StringPtrInput `pulumi:"emailCodeMessage"`
+	// Localized button label for submitting the email access code
+	EmailCodeSubmit pulumi.StringPtrInput `pulumi:"emailCodeSubmit"`
+	// Localized title shown on the email access-code entry page
+	EmailCodeTitle pulumi.StringPtrInput `pulumi:"emailCodeTitle"`
+	// Error message when email not provided
+	EmailError pulumi.StringPtrInput `pulumi:"emailError"`
+	// Localized label for the email address input field
+	EmailFieldLabel pulumi.StringPtrInput `pulumi:"emailFieldLabel"`
+	// Localized label displayed for the email input field
+	EmailLabel pulumi.StringPtrInput `pulumi:"emailLabel"`
+	// Localized instructional text explaining email access-code delivery
+	EmailMessage pulumi.StringPtrInput `pulumi:"emailMessage"`
+	// Label for confirmation code submit button using email auth
+	EmailSubmit pulumi.StringPtrInput `pulumi:"emailSubmit"`
+	// Title for the Email registration
+	EmailTitle pulumi.StringPtrInput `pulumi:"emailTitle"`
+	// Error message when field1 not provided
+	Field1error pulumi.StringPtrInput `pulumi:"field1error"`
+	// Localized label for custom field 1 input
+	Field1label pulumi.StringPtrInput `pulumi:"field1label"`
+	// Error message when field2 not provided
+	Field2error pulumi.StringPtrInput `pulumi:"field2error"`
+	// Localized label for custom field 2 input
+	Field2label pulumi.StringPtrInput `pulumi:"field2label"`
+	// Error message when field3 not provided
+	Field3error pulumi.StringPtrInput `pulumi:"field3error"`
+	// Localized label for custom field 3 input
+	Field3label pulumi.StringPtrInput `pulumi:"field3label"`
+	// Error message when field4 not provided
+	Field4error pulumi.StringPtrInput `pulumi:"field4error"`
+	// Localized label for custom field 4 input
+	Field4label pulumi.StringPtrInput `pulumi:"field4label"`
+	// label of the link to go to /marketing_policy
+	MarketingPolicyLink pulumi.StringPtrInput `pulumi:"marketingPolicyLink"`
+	// Whether marketing policy optin is enabled
+	MarketingPolicyOptIn pulumi.BoolPtrInput `pulumi:"marketingPolicyOptIn"`
+	// label for marketing optin
+	MarketingPolicyOptInLabel pulumi.StringPtrInput `pulumi:"marketingPolicyOptInLabel"`
+	// Localized text of the marketing policy opt-in content
+	MarketingPolicyOptInText pulumi.StringPtrInput `pulumi:"marketingPolicyOptInText"`
+	// Localized main message displayed on the guest portal sign-in page
+	Message pulumi.StringPtrInput `pulumi:"message"`
+	// Error message when name not provided
+	NameError pulumi.StringPtrInput `pulumi:"nameError"`
+	// Localized label displayed for the name input field
+	NameLabel pulumi.StringPtrInput `pulumi:"nameLabel"`
+	// Label for Do Not Store My Personal Information
+	OptoutLabel pulumi.StringPtrInput `pulumi:"optoutLabel"`
+	// Localized browser or page title shown for the guest portal
+	PageTitle pulumi.StringPtrInput `pulumi:"pageTitle"`
+	// Label for the Passphrase cancel button
+	PassphraseCancel pulumi.StringPtrInput `pulumi:"passphraseCancel"`
+	// Error message when invalid passphrase is provided
+	PassphraseError pulumi.StringPtrInput `pulumi:"passphraseError"`
+	// Localized label for the passphrase input field
+	PassphraseLabel pulumi.StringPtrInput `pulumi:"passphraseLabel"`
+	// Localized instructional text shown on the passphrase sign-in page
+	PassphraseMessage pulumi.StringPtrInput `pulumi:"passphraseMessage"`
+	// Label for the Passphrase submit button
+	PassphraseSubmit pulumi.StringPtrInput `pulumi:"passphraseSubmit"`
+	// Title for passphrase details page
+	PassphraseTitle pulumi.StringPtrInput `pulumi:"passphraseTitle"`
+	// Prefix of the label of the link to go to Privacy Policy
+	PrivacyPolicyAcceptLabel pulumi.StringPtrInput `pulumi:"privacyPolicyAcceptLabel"`
+	// Error message when Privacy Policy not accepted
+	PrivacyPolicyError pulumi.StringPtrInput `pulumi:"privacyPolicyError"`
+	// Label of the link to go to Privacy Policy
+	PrivacyPolicyLink pulumi.StringPtrInput `pulumi:"privacyPolicyLink"`
+	// Text of the Privacy Policy
+	PrivacyPolicyText pulumi.StringPtrInput `pulumi:"privacyPolicyText"`
+	// Localized text used to mark a form field as required
+	RequiredFieldLabel pulumi.StringPtrInput `pulumi:"requiredFieldLabel"`
+	// Label of the button to signin
+	SignInLabel pulumi.StringPtrInput `pulumi:"signInLabel"`
+	// Localized default option text shown in the SMS carrier selector
+	SmsCarrierDefault pulumi.StringPtrInput `pulumi:"smsCarrierDefault"`
+	// Localized error message shown when no mobile carrier is selected
+	SmsCarrierError pulumi.StringPtrInput `pulumi:"smsCarrierError"`
+	// Label for mobile carrier drop-down list
+	SmsCarrierFieldLabel pulumi.StringPtrInput `pulumi:"smsCarrierFieldLabel"`
+	// Label for cancel confirmation code submission
+	SmsCodeCancel pulumi.StringPtrInput `pulumi:"smsCodeCancel"`
+	// Error message when confirmation code is invalid
+	SmsCodeError pulumi.StringPtrInput `pulumi:"smsCodeError"`
+	// Localized label for the SMS confirmation-code input field
+	SmsCodeFieldLabel pulumi.StringPtrInput `pulumi:"smsCodeFieldLabel"`
+	// Localized instructional text shown before entering the SMS access code
+	SmsCodeMessage pulumi.StringPtrInput `pulumi:"smsCodeMessage"`
+	// Label for confirmation code submit button
+	SmsCodeSubmit pulumi.StringPtrInput `pulumi:"smsCodeSubmit"`
+	// Localized title shown on the SMS access-code entry page
+	SmsCodeTitle pulumi.StringPtrInput `pulumi:"smsCodeTitle"`
+	// Localized label for the SMS country-code input field
+	SmsCountryFieldLabel pulumi.StringPtrInput `pulumi:"smsCountryFieldLabel"`
+	// Localized example country code format shown for SMS authentication
+	SmsCountryFormat pulumi.StringPtrInput `pulumi:"smsCountryFormat"`
+	// Label for checkbox to specify that the user has access code
+	SmsHaveAccessCode pulumi.StringPtrInput `pulumi:"smsHaveAccessCode"`
+	// Format of access code sms message. {{code}} and {{duration}} are placeholders and should be retained as is.
+	SmsMessageFormat pulumi.StringPtrInput `pulumi:"smsMessageFormat"`
+	// Label for canceling mobile details for SMS auth
+	SmsNumberCancel pulumi.StringPtrInput `pulumi:"smsNumberCancel"`
+	// Localized error message shown when the mobile number is invalid
+	SmsNumberError pulumi.StringPtrInput `pulumi:"smsNumberError"`
+	// Label for field to provide mobile number
+	SmsNumberFieldLabel pulumi.StringPtrInput `pulumi:"smsNumberFieldLabel"`
+	// Localized example mobile number format shown for SMS authentication
+	SmsNumberFormat pulumi.StringPtrInput `pulumi:"smsNumberFormat"`
+	// Localized instructional text explaining SMS access-code delivery
+	SmsNumberMessage pulumi.StringPtrInput `pulumi:"smsNumberMessage"`
+	// Label for submit button for code generation
+	SmsNumberSubmit pulumi.StringPtrInput `pulumi:"smsNumberSubmit"`
+	// Title for phone number details
+	SmsNumberTitle pulumi.StringPtrInput `pulumi:"smsNumberTitle"`
+	// Localized example username format shown for SMS authentication
+	SmsUsernameFormat pulumi.StringPtrInput `pulumi:"smsUsernameFormat"`
+	// Localized link text for returning to edit the sponsor request form
+	SponsorBackLink pulumi.StringPtrInput `pulumi:"sponsorBackLink"`
+	// Localized button label for canceling sponsor authentication
+	SponsorCancel pulumi.StringPtrInput `pulumi:"sponsorCancel"`
+	// Label for Sponsor Email
+	SponsorEmail pulumi.StringPtrInput `pulumi:"sponsorEmail"`
+	// Localized error message shown when the sponsor email address is invalid
+	SponsorEmailError pulumi.StringPtrInput `pulumi:"sponsorEmailError"`
+	// Localized status message prefix shown when a sponsor approves the request
+	SponsorInfoApproved pulumi.StringPtrInput `pulumi:"sponsorInfoApproved"`
+	// Localized status message prefix shown when a sponsor denies the request
+	SponsorInfoDenied pulumi.StringPtrInput `pulumi:"sponsorInfoDenied"`
+	// Localized status message prefix shown after a sponsor notification is sent
+	SponsorInfoPending pulumi.StringPtrInput `pulumi:"sponsorInfoPending"`
+	// Label for Sponsor Name
+	SponsorName pulumi.StringPtrInput `pulumi:"sponsorName"`
+	// Localized error message shown when the sponsor name is missing
+	SponsorNameError pulumi.StringPtrInput `pulumi:"sponsorNameError"`
+	// Localized additional status text shown while sponsor approval is pending
+	SponsorNotePending pulumi.StringPtrInput `pulumi:"sponsorNotePending"`
+	// Submit button label request Wifi Access and notify sponsor about guest request
+	SponsorRequestAccess pulumi.StringPtrInput `pulumi:"sponsorRequestAccess"`
+	// Text to display if sponsor approves request
+	SponsorStatusApproved pulumi.StringPtrInput `pulumi:"sponsorStatusApproved"`
+	// Text to display when sponsor denies request
+	SponsorStatusDenied pulumi.StringPtrInput `pulumi:"sponsorStatusDenied"`
+	// Text to display if request is still pending
+	SponsorStatusPending pulumi.StringPtrInput `pulumi:"sponsorStatusPending"`
+	// Submit button label to notify sponsor about guest request
+	SponsorSubmit pulumi.StringPtrInput `pulumi:"sponsorSubmit"`
+	// Localized error message shown when no sponsor is selected
+	SponsorsError pulumi.StringPtrInput `pulumi:"sponsorsError"`
+	// Localized label for the sponsor selection field
+	SponsorsFieldLabel pulumi.StringPtrInput `pulumi:"sponsorsFieldLabel"`
+	// Prefix of the label of the link to go to tos
+	TosAcceptLabel pulumi.StringPtrInput `pulumi:"tosAcceptLabel"`
+	// Error message when tos not accepted
+	TosError pulumi.StringPtrInput `pulumi:"tosError"`
+	// Label of the link to go to tos
+	TosLink pulumi.StringPtrInput `pulumi:"tosLink"`
+	// Text of the Terms of Service
+	TosText pulumi.StringPtrInput `pulumi:"tosText"`
+}
+
+func (WlanPortalTemplatePortalTemplateLocalesArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*WlanPortalTemplatePortalTemplateLocales)(nil)).Elem()
+}
+
+func (i WlanPortalTemplatePortalTemplateLocalesArgs) ToWlanPortalTemplatePortalTemplateLocalesOutput() WlanPortalTemplatePortalTemplateLocalesOutput {
+	return i.ToWlanPortalTemplatePortalTemplateLocalesOutputWithContext(context.Background())
+}
+
+func (i WlanPortalTemplatePortalTemplateLocalesArgs) ToWlanPortalTemplatePortalTemplateLocalesOutputWithContext(ctx context.Context) WlanPortalTemplatePortalTemplateLocalesOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WlanPortalTemplatePortalTemplateLocalesOutput)
+}
+
+// WlanPortalTemplatePortalTemplateLocalesMapInput is an input type that accepts WlanPortalTemplatePortalTemplateLocalesMap and WlanPortalTemplatePortalTemplateLocalesMapOutput values.
+// You can construct a concrete instance of `WlanPortalTemplatePortalTemplateLocalesMapInput` via:
+//
+//	WlanPortalTemplatePortalTemplateLocalesMap{ "key": WlanPortalTemplatePortalTemplateLocalesArgs{...} }
+type WlanPortalTemplatePortalTemplateLocalesMapInput interface {
+	pulumi.Input
+
+	ToWlanPortalTemplatePortalTemplateLocalesMapOutput() WlanPortalTemplatePortalTemplateLocalesMapOutput
+	ToWlanPortalTemplatePortalTemplateLocalesMapOutputWithContext(context.Context) WlanPortalTemplatePortalTemplateLocalesMapOutput
+}
+
+type WlanPortalTemplatePortalTemplateLocalesMap map[string]WlanPortalTemplatePortalTemplateLocalesInput
+
+func (WlanPortalTemplatePortalTemplateLocalesMap) ElementType() reflect.Type {
+	return reflect.TypeOf((*map[string]WlanPortalTemplatePortalTemplateLocales)(nil)).Elem()
+}
+
+func (i WlanPortalTemplatePortalTemplateLocalesMap) ToWlanPortalTemplatePortalTemplateLocalesMapOutput() WlanPortalTemplatePortalTemplateLocalesMapOutput {
+	return i.ToWlanPortalTemplatePortalTemplateLocalesMapOutputWithContext(context.Background())
+}
+
+func (i WlanPortalTemplatePortalTemplateLocalesMap) ToWlanPortalTemplatePortalTemplateLocalesMapOutputWithContext(ctx context.Context) WlanPortalTemplatePortalTemplateLocalesMapOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WlanPortalTemplatePortalTemplateLocalesMapOutput)
+}
+
+type WlanPortalTemplatePortalTemplateLocalesOutput struct{ *pulumi.OutputState }
+
+func (WlanPortalTemplatePortalTemplateLocalesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*WlanPortalTemplatePortalTemplateLocales)(nil)).Elem()
+}
+
+func (o WlanPortalTemplatePortalTemplateLocalesOutput) ToWlanPortalTemplatePortalTemplateLocalesOutput() WlanPortalTemplatePortalTemplateLocalesOutput {
+	return o
+}
+
+func (o WlanPortalTemplatePortalTemplateLocalesOutput) ToWlanPortalTemplatePortalTemplateLocalesOutputWithContext(ctx context.Context) WlanPortalTemplatePortalTemplateLocalesOutput {
+	return o
+}
+
+// Label for Amazon auth button
+func (o WlanPortalTemplatePortalTemplateLocalesOutput) AuthButtonAmazon() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplateLocales) *string { return v.AuthButtonAmazon }).(pulumi.StringPtrOutput)
+}
+
+// Label for Azure auth button
+func (o WlanPortalTemplatePortalTemplateLocalesOutput) AuthButtonAzure() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplateLocales) *string { return v.AuthButtonAzure }).(pulumi.StringPtrOutput)
+}
+
+// Label for Email auth button
+func (o WlanPortalTemplatePortalTemplateLocalesOutput) AuthButtonEmail() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplateLocales) *string { return v.AuthButtonEmail }).(pulumi.StringPtrOutput)
+}
+
+// Label for Facebook auth button
+func (o WlanPortalTemplatePortalTemplateLocalesOutput) AuthButtonFacebook() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplateLocales) *string { return v.AuthButtonFacebook }).(pulumi.StringPtrOutput)
+}
+
+// Label for Google auth button
+func (o WlanPortalTemplatePortalTemplateLocalesOutput) AuthButtonGoogle() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplateLocales) *string { return v.AuthButtonGoogle }).(pulumi.StringPtrOutput)
+}
+
+// Label for Microsoft auth button
+func (o WlanPortalTemplatePortalTemplateLocalesOutput) AuthButtonMicrosoft() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplateLocales) *string { return v.AuthButtonMicrosoft }).(pulumi.StringPtrOutput)
+}
+
+// Label for passphrase auth button
+func (o WlanPortalTemplatePortalTemplateLocalesOutput) AuthButtonPassphrase() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplateLocales) *string { return v.AuthButtonPassphrase }).(pulumi.StringPtrOutput)
+}
+
+// Label for SMS auth button
+func (o WlanPortalTemplatePortalTemplateLocalesOutput) AuthButtonSms() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplateLocales) *string { return v.AuthButtonSms }).(pulumi.StringPtrOutput)
+}
+
+// Label for Sponsor auth button
+func (o WlanPortalTemplatePortalTemplateLocalesOutput) AuthButtonSponsor() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplateLocales) *string { return v.AuthButtonSponsor }).(pulumi.StringPtrOutput)
+}
+
+// Localized heading text displayed above portal authentication options
+func (o WlanPortalTemplatePortalTemplateLocalesOutput) AuthLabel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplateLocales) *string { return v.AuthLabel }).(pulumi.StringPtrOutput)
+}
+
+// Label of the link to go back to /logon
+func (o WlanPortalTemplatePortalTemplateLocalesOutput) BackLink() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplateLocales) *string { return v.BackLink }).(pulumi.StringPtrOutput)
+}
+
+// Error message when company not provided
+func (o WlanPortalTemplatePortalTemplateLocalesOutput) CompanyError() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplateLocales) *string { return v.CompanyError }).(pulumi.StringPtrOutput)
+}
+
+// Localized label displayed for the company input field
+func (o WlanPortalTemplatePortalTemplateLocalesOutput) CompanyLabel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplateLocales) *string { return v.CompanyLabel }).(pulumi.StringPtrOutput)
+}
+
+// Error message when a user has valid social login but doesn't match specified email domains.
+func (o WlanPortalTemplatePortalTemplateLocalesOutput) EmailAccessDomainError() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplateLocales) *string { return v.EmailAccessDomainError }).(pulumi.StringPtrOutput)
+}
+
+// Label for cancel confirmation code submission using email auth
+func (o WlanPortalTemplatePortalTemplateLocalesOutput) EmailCancel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplateLocales) *string { return v.EmailCancel }).(pulumi.StringPtrOutput)
+}
+
+// Localized link text for requesting help when the email access code was not received
+func (o WlanPortalTemplatePortalTemplateLocalesOutput) EmailCodeCancel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplateLocales) *string { return v.EmailCodeCancel }).(pulumi.StringPtrOutput)
+}
+
+// Localized error message shown when the alternate email address for access-code delivery is invalid
+func (o WlanPortalTemplatePortalTemplateLocalesOutput) EmailCodeError() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplateLocales) *string { return v.EmailCodeError }).(pulumi.StringPtrOutput)
+}
+
+// Localized label for the email access-code input field
+func (o WlanPortalTemplatePortalTemplateLocalesOutput) EmailCodeFieldLabel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplateLocales) *string { return v.EmailCodeFieldLabel }).(pulumi.StringPtrOutput)
+}
+
+// Localized instructional text shown before entering the email access code
+func (o WlanPortalTemplatePortalTemplateLocalesOutput) EmailCodeMessage() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplateLocales) *string { return v.EmailCodeMessage }).(pulumi.StringPtrOutput)
+}
+
+// Localized button label for submitting the email access code
+func (o WlanPortalTemplatePortalTemplateLocalesOutput) EmailCodeSubmit() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplateLocales) *string { return v.EmailCodeSubmit }).(pulumi.StringPtrOutput)
+}
+
+// Localized title shown on the email access-code entry page
+func (o WlanPortalTemplatePortalTemplateLocalesOutput) EmailCodeTitle() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplateLocales) *string { return v.EmailCodeTitle }).(pulumi.StringPtrOutput)
+}
+
+// Error message when email not provided
+func (o WlanPortalTemplatePortalTemplateLocalesOutput) EmailError() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplateLocales) *string { return v.EmailError }).(pulumi.StringPtrOutput)
+}
+
+// Localized label for the email address input field
+func (o WlanPortalTemplatePortalTemplateLocalesOutput) EmailFieldLabel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplateLocales) *string { return v.EmailFieldLabel }).(pulumi.StringPtrOutput)
+}
+
+// Localized label displayed for the email input field
+func (o WlanPortalTemplatePortalTemplateLocalesOutput) EmailLabel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplateLocales) *string { return v.EmailLabel }).(pulumi.StringPtrOutput)
+}
+
+// Localized instructional text explaining email access-code delivery
+func (o WlanPortalTemplatePortalTemplateLocalesOutput) EmailMessage() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplateLocales) *string { return v.EmailMessage }).(pulumi.StringPtrOutput)
+}
+
+// Label for confirmation code submit button using email auth
+func (o WlanPortalTemplatePortalTemplateLocalesOutput) EmailSubmit() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplateLocales) *string { return v.EmailSubmit }).(pulumi.StringPtrOutput)
+}
+
+// Title for the Email registration
+func (o WlanPortalTemplatePortalTemplateLocalesOutput) EmailTitle() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplateLocales) *string { return v.EmailTitle }).(pulumi.StringPtrOutput)
+}
+
+// Error message when field1 not provided
+func (o WlanPortalTemplatePortalTemplateLocalesOutput) Field1error() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplateLocales) *string { return v.Field1error }).(pulumi.StringPtrOutput)
+}
+
+// Localized label for custom field 1 input
+func (o WlanPortalTemplatePortalTemplateLocalesOutput) Field1label() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplateLocales) *string { return v.Field1label }).(pulumi.StringPtrOutput)
+}
+
+// Error message when field2 not provided
+func (o WlanPortalTemplatePortalTemplateLocalesOutput) Field2error() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplateLocales) *string { return v.Field2error }).(pulumi.StringPtrOutput)
+}
+
+// Localized label for custom field 2 input
+func (o WlanPortalTemplatePortalTemplateLocalesOutput) Field2label() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplateLocales) *string { return v.Field2label }).(pulumi.StringPtrOutput)
+}
+
+// Error message when field3 not provided
+func (o WlanPortalTemplatePortalTemplateLocalesOutput) Field3error() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplateLocales) *string { return v.Field3error }).(pulumi.StringPtrOutput)
+}
+
+// Localized label for custom field 3 input
+func (o WlanPortalTemplatePortalTemplateLocalesOutput) Field3label() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplateLocales) *string { return v.Field3label }).(pulumi.StringPtrOutput)
+}
+
+// Error message when field4 not provided
+func (o WlanPortalTemplatePortalTemplateLocalesOutput) Field4error() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplateLocales) *string { return v.Field4error }).(pulumi.StringPtrOutput)
+}
+
+// Localized label for custom field 4 input
+func (o WlanPortalTemplatePortalTemplateLocalesOutput) Field4label() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplateLocales) *string { return v.Field4label }).(pulumi.StringPtrOutput)
+}
+
+// label of the link to go to /marketing_policy
+func (o WlanPortalTemplatePortalTemplateLocalesOutput) MarketingPolicyLink() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplateLocales) *string { return v.MarketingPolicyLink }).(pulumi.StringPtrOutput)
+}
+
+// Whether marketing policy optin is enabled
+func (o WlanPortalTemplatePortalTemplateLocalesOutput) MarketingPolicyOptIn() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplateLocales) *bool { return v.MarketingPolicyOptIn }).(pulumi.BoolPtrOutput)
+}
+
+// label for marketing optin
+func (o WlanPortalTemplatePortalTemplateLocalesOutput) MarketingPolicyOptInLabel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplateLocales) *string { return v.MarketingPolicyOptInLabel }).(pulumi.StringPtrOutput)
+}
+
+// Localized text of the marketing policy opt-in content
+func (o WlanPortalTemplatePortalTemplateLocalesOutput) MarketingPolicyOptInText() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplateLocales) *string { return v.MarketingPolicyOptInText }).(pulumi.StringPtrOutput)
+}
+
+// Localized main message displayed on the guest portal sign-in page
+func (o WlanPortalTemplatePortalTemplateLocalesOutput) Message() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplateLocales) *string { return v.Message }).(pulumi.StringPtrOutput)
+}
+
+// Error message when name not provided
+func (o WlanPortalTemplatePortalTemplateLocalesOutput) NameError() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplateLocales) *string { return v.NameError }).(pulumi.StringPtrOutput)
+}
+
+// Localized label displayed for the name input field
+func (o WlanPortalTemplatePortalTemplateLocalesOutput) NameLabel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplateLocales) *string { return v.NameLabel }).(pulumi.StringPtrOutput)
+}
+
+// Label for Do Not Store My Personal Information
+func (o WlanPortalTemplatePortalTemplateLocalesOutput) OptoutLabel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplateLocales) *string { return v.OptoutLabel }).(pulumi.StringPtrOutput)
+}
+
+// Localized browser or page title shown for the guest portal
+func (o WlanPortalTemplatePortalTemplateLocalesOutput) PageTitle() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplateLocales) *string { return v.PageTitle }).(pulumi.StringPtrOutput)
+}
+
+// Label for the Passphrase cancel button
+func (o WlanPortalTemplatePortalTemplateLocalesOutput) PassphraseCancel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplateLocales) *string { return v.PassphraseCancel }).(pulumi.StringPtrOutput)
+}
+
+// Error message when invalid passphrase is provided
+func (o WlanPortalTemplatePortalTemplateLocalesOutput) PassphraseError() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplateLocales) *string { return v.PassphraseError }).(pulumi.StringPtrOutput)
+}
+
+// Localized label for the passphrase input field
+func (o WlanPortalTemplatePortalTemplateLocalesOutput) PassphraseLabel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplateLocales) *string { return v.PassphraseLabel }).(pulumi.StringPtrOutput)
+}
+
+// Localized instructional text shown on the passphrase sign-in page
+func (o WlanPortalTemplatePortalTemplateLocalesOutput) PassphraseMessage() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplateLocales) *string { return v.PassphraseMessage }).(pulumi.StringPtrOutput)
+}
+
+// Label for the Passphrase submit button
+func (o WlanPortalTemplatePortalTemplateLocalesOutput) PassphraseSubmit() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplateLocales) *string { return v.PassphraseSubmit }).(pulumi.StringPtrOutput)
+}
+
+// Title for passphrase details page
+func (o WlanPortalTemplatePortalTemplateLocalesOutput) PassphraseTitle() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplateLocales) *string { return v.PassphraseTitle }).(pulumi.StringPtrOutput)
+}
+
+// Prefix of the label of the link to go to Privacy Policy
+func (o WlanPortalTemplatePortalTemplateLocalesOutput) PrivacyPolicyAcceptLabel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplateLocales) *string { return v.PrivacyPolicyAcceptLabel }).(pulumi.StringPtrOutput)
+}
+
+// Error message when Privacy Policy not accepted
+func (o WlanPortalTemplatePortalTemplateLocalesOutput) PrivacyPolicyError() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplateLocales) *string { return v.PrivacyPolicyError }).(pulumi.StringPtrOutput)
+}
+
+// Label of the link to go to Privacy Policy
+func (o WlanPortalTemplatePortalTemplateLocalesOutput) PrivacyPolicyLink() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplateLocales) *string { return v.PrivacyPolicyLink }).(pulumi.StringPtrOutput)
+}
+
+// Text of the Privacy Policy
+func (o WlanPortalTemplatePortalTemplateLocalesOutput) PrivacyPolicyText() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplateLocales) *string { return v.PrivacyPolicyText }).(pulumi.StringPtrOutput)
+}
+
+// Localized text used to mark a form field as required
+func (o WlanPortalTemplatePortalTemplateLocalesOutput) RequiredFieldLabel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplateLocales) *string { return v.RequiredFieldLabel }).(pulumi.StringPtrOutput)
+}
+
+// Label of the button to signin
+func (o WlanPortalTemplatePortalTemplateLocalesOutput) SignInLabel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplateLocales) *string { return v.SignInLabel }).(pulumi.StringPtrOutput)
+}
+
+// Localized default option text shown in the SMS carrier selector
+func (o WlanPortalTemplatePortalTemplateLocalesOutput) SmsCarrierDefault() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplateLocales) *string { return v.SmsCarrierDefault }).(pulumi.StringPtrOutput)
+}
+
+// Localized error message shown when no mobile carrier is selected
+func (o WlanPortalTemplatePortalTemplateLocalesOutput) SmsCarrierError() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplateLocales) *string { return v.SmsCarrierError }).(pulumi.StringPtrOutput)
+}
+
+// Label for mobile carrier drop-down list
+func (o WlanPortalTemplatePortalTemplateLocalesOutput) SmsCarrierFieldLabel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplateLocales) *string { return v.SmsCarrierFieldLabel }).(pulumi.StringPtrOutput)
+}
+
+// Label for cancel confirmation code submission
+func (o WlanPortalTemplatePortalTemplateLocalesOutput) SmsCodeCancel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplateLocales) *string { return v.SmsCodeCancel }).(pulumi.StringPtrOutput)
+}
+
+// Error message when confirmation code is invalid
+func (o WlanPortalTemplatePortalTemplateLocalesOutput) SmsCodeError() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplateLocales) *string { return v.SmsCodeError }).(pulumi.StringPtrOutput)
+}
+
+// Localized label for the SMS confirmation-code input field
+func (o WlanPortalTemplatePortalTemplateLocalesOutput) SmsCodeFieldLabel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplateLocales) *string { return v.SmsCodeFieldLabel }).(pulumi.StringPtrOutput)
+}
+
+// Localized instructional text shown before entering the SMS access code
+func (o WlanPortalTemplatePortalTemplateLocalesOutput) SmsCodeMessage() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplateLocales) *string { return v.SmsCodeMessage }).(pulumi.StringPtrOutput)
+}
+
+// Label for confirmation code submit button
+func (o WlanPortalTemplatePortalTemplateLocalesOutput) SmsCodeSubmit() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplateLocales) *string { return v.SmsCodeSubmit }).(pulumi.StringPtrOutput)
+}
+
+// Localized title shown on the SMS access-code entry page
+func (o WlanPortalTemplatePortalTemplateLocalesOutput) SmsCodeTitle() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplateLocales) *string { return v.SmsCodeTitle }).(pulumi.StringPtrOutput)
+}
+
+// Localized label for the SMS country-code input field
+func (o WlanPortalTemplatePortalTemplateLocalesOutput) SmsCountryFieldLabel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplateLocales) *string { return v.SmsCountryFieldLabel }).(pulumi.StringPtrOutput)
+}
+
+// Localized example country code format shown for SMS authentication
+func (o WlanPortalTemplatePortalTemplateLocalesOutput) SmsCountryFormat() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplateLocales) *string { return v.SmsCountryFormat }).(pulumi.StringPtrOutput)
+}
+
+// Label for checkbox to specify that the user has access code
+func (o WlanPortalTemplatePortalTemplateLocalesOutput) SmsHaveAccessCode() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplateLocales) *string { return v.SmsHaveAccessCode }).(pulumi.StringPtrOutput)
+}
+
+// Format of access code sms message. {{code}} and {{duration}} are placeholders and should be retained as is.
+func (o WlanPortalTemplatePortalTemplateLocalesOutput) SmsMessageFormat() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplateLocales) *string { return v.SmsMessageFormat }).(pulumi.StringPtrOutput)
+}
+
+// Label for canceling mobile details for SMS auth
+func (o WlanPortalTemplatePortalTemplateLocalesOutput) SmsNumberCancel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplateLocales) *string { return v.SmsNumberCancel }).(pulumi.StringPtrOutput)
+}
+
+// Localized error message shown when the mobile number is invalid
+func (o WlanPortalTemplatePortalTemplateLocalesOutput) SmsNumberError() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplateLocales) *string { return v.SmsNumberError }).(pulumi.StringPtrOutput)
+}
+
+// Label for field to provide mobile number
+func (o WlanPortalTemplatePortalTemplateLocalesOutput) SmsNumberFieldLabel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplateLocales) *string { return v.SmsNumberFieldLabel }).(pulumi.StringPtrOutput)
+}
+
+// Localized example mobile number format shown for SMS authentication
+func (o WlanPortalTemplatePortalTemplateLocalesOutput) SmsNumberFormat() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplateLocales) *string { return v.SmsNumberFormat }).(pulumi.StringPtrOutput)
+}
+
+// Localized instructional text explaining SMS access-code delivery
+func (o WlanPortalTemplatePortalTemplateLocalesOutput) SmsNumberMessage() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplateLocales) *string { return v.SmsNumberMessage }).(pulumi.StringPtrOutput)
+}
+
+// Label for submit button for code generation
+func (o WlanPortalTemplatePortalTemplateLocalesOutput) SmsNumberSubmit() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplateLocales) *string { return v.SmsNumberSubmit }).(pulumi.StringPtrOutput)
+}
+
+// Title for phone number details
+func (o WlanPortalTemplatePortalTemplateLocalesOutput) SmsNumberTitle() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplateLocales) *string { return v.SmsNumberTitle }).(pulumi.StringPtrOutput)
+}
+
+// Localized example username format shown for SMS authentication
+func (o WlanPortalTemplatePortalTemplateLocalesOutput) SmsUsernameFormat() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplateLocales) *string { return v.SmsUsernameFormat }).(pulumi.StringPtrOutput)
+}
+
+// Localized link text for returning to edit the sponsor request form
+func (o WlanPortalTemplatePortalTemplateLocalesOutput) SponsorBackLink() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplateLocales) *string { return v.SponsorBackLink }).(pulumi.StringPtrOutput)
+}
+
+// Localized button label for canceling sponsor authentication
+func (o WlanPortalTemplatePortalTemplateLocalesOutput) SponsorCancel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplateLocales) *string { return v.SponsorCancel }).(pulumi.StringPtrOutput)
+}
+
+// Label for Sponsor Email
+func (o WlanPortalTemplatePortalTemplateLocalesOutput) SponsorEmail() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplateLocales) *string { return v.SponsorEmail }).(pulumi.StringPtrOutput)
+}
+
+// Localized error message shown when the sponsor email address is invalid
+func (o WlanPortalTemplatePortalTemplateLocalesOutput) SponsorEmailError() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplateLocales) *string { return v.SponsorEmailError }).(pulumi.StringPtrOutput)
+}
+
+// Localized status message prefix shown when a sponsor approves the request
+func (o WlanPortalTemplatePortalTemplateLocalesOutput) SponsorInfoApproved() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplateLocales) *string { return v.SponsorInfoApproved }).(pulumi.StringPtrOutput)
+}
+
+// Localized status message prefix shown when a sponsor denies the request
+func (o WlanPortalTemplatePortalTemplateLocalesOutput) SponsorInfoDenied() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplateLocales) *string { return v.SponsorInfoDenied }).(pulumi.StringPtrOutput)
+}
+
+// Localized status message prefix shown after a sponsor notification is sent
+func (o WlanPortalTemplatePortalTemplateLocalesOutput) SponsorInfoPending() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplateLocales) *string { return v.SponsorInfoPending }).(pulumi.StringPtrOutput)
+}
+
+// Label for Sponsor Name
+func (o WlanPortalTemplatePortalTemplateLocalesOutput) SponsorName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplateLocales) *string { return v.SponsorName }).(pulumi.StringPtrOutput)
+}
+
+// Localized error message shown when the sponsor name is missing
+func (o WlanPortalTemplatePortalTemplateLocalesOutput) SponsorNameError() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplateLocales) *string { return v.SponsorNameError }).(pulumi.StringPtrOutput)
+}
+
+// Localized additional status text shown while sponsor approval is pending
+func (o WlanPortalTemplatePortalTemplateLocalesOutput) SponsorNotePending() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplateLocales) *string { return v.SponsorNotePending }).(pulumi.StringPtrOutput)
+}
+
+// Submit button label request Wifi Access and notify sponsor about guest request
+func (o WlanPortalTemplatePortalTemplateLocalesOutput) SponsorRequestAccess() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplateLocales) *string { return v.SponsorRequestAccess }).(pulumi.StringPtrOutput)
+}
+
+// Text to display if sponsor approves request
+func (o WlanPortalTemplatePortalTemplateLocalesOutput) SponsorStatusApproved() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplateLocales) *string { return v.SponsorStatusApproved }).(pulumi.StringPtrOutput)
+}
+
+// Text to display when sponsor denies request
+func (o WlanPortalTemplatePortalTemplateLocalesOutput) SponsorStatusDenied() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplateLocales) *string { return v.SponsorStatusDenied }).(pulumi.StringPtrOutput)
+}
+
+// Text to display if request is still pending
+func (o WlanPortalTemplatePortalTemplateLocalesOutput) SponsorStatusPending() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplateLocales) *string { return v.SponsorStatusPending }).(pulumi.StringPtrOutput)
+}
+
+// Submit button label to notify sponsor about guest request
+func (o WlanPortalTemplatePortalTemplateLocalesOutput) SponsorSubmit() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplateLocales) *string { return v.SponsorSubmit }).(pulumi.StringPtrOutput)
+}
+
+// Localized error message shown when no sponsor is selected
+func (o WlanPortalTemplatePortalTemplateLocalesOutput) SponsorsError() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplateLocales) *string { return v.SponsorsError }).(pulumi.StringPtrOutput)
+}
+
+// Localized label for the sponsor selection field
+func (o WlanPortalTemplatePortalTemplateLocalesOutput) SponsorsFieldLabel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplateLocales) *string { return v.SponsorsFieldLabel }).(pulumi.StringPtrOutput)
+}
+
+// Prefix of the label of the link to go to tos
+func (o WlanPortalTemplatePortalTemplateLocalesOutput) TosAcceptLabel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplateLocales) *string { return v.TosAcceptLabel }).(pulumi.StringPtrOutput)
+}
+
+// Error message when tos not accepted
+func (o WlanPortalTemplatePortalTemplateLocalesOutput) TosError() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplateLocales) *string { return v.TosError }).(pulumi.StringPtrOutput)
+}
+
+// Label of the link to go to tos
+func (o WlanPortalTemplatePortalTemplateLocalesOutput) TosLink() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplateLocales) *string { return v.TosLink }).(pulumi.StringPtrOutput)
+}
+
+// Text of the Terms of Service
+func (o WlanPortalTemplatePortalTemplateLocalesOutput) TosText() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanPortalTemplatePortalTemplateLocales) *string { return v.TosText }).(pulumi.StringPtrOutput)
+}
+
+type WlanPortalTemplatePortalTemplateLocalesMapOutput struct{ *pulumi.OutputState }
+
+func (WlanPortalTemplatePortalTemplateLocalesMapOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*map[string]WlanPortalTemplatePortalTemplateLocales)(nil)).Elem()
+}
+
+func (o WlanPortalTemplatePortalTemplateLocalesMapOutput) ToWlanPortalTemplatePortalTemplateLocalesMapOutput() WlanPortalTemplatePortalTemplateLocalesMapOutput {
+	return o
+}
+
+func (o WlanPortalTemplatePortalTemplateLocalesMapOutput) ToWlanPortalTemplatePortalTemplateLocalesMapOutputWithContext(ctx context.Context) WlanPortalTemplatePortalTemplateLocalesMapOutput {
+	return o
+}
+
+func (o WlanPortalTemplatePortalTemplateLocalesMapOutput) MapIndex(k pulumi.StringInput) WlanPortalTemplatePortalTemplateLocalesOutput {
+	return pulumi.All(o, k).ApplyT(func(vs []interface{}) WlanPortalTemplatePortalTemplateLocales {
+		return vs[0].(map[string]WlanPortalTemplatePortalTemplateLocales)[vs[1].(string)]
+	}).(WlanPortalTemplatePortalTemplateLocalesOutput)
+}
+
+type WlanQos struct {
+	// QoS traffic class applied when WLAN QoS override is enabled. enum: `background`, `bestEffort`, `video`, `voice`.
+	Class *string `pulumi:"class"`
+	// Whether to overwrite QoS
+	Overwrite *bool `pulumi:"overwrite"`
+}
+
+// WlanQosInput is an input type that accepts WlanQosArgs and WlanQosOutput values.
+// You can construct a concrete instance of `WlanQosInput` via:
+//
+//	WlanQosArgs{...}
+type WlanQosInput interface {
+	pulumi.Input
+
+	ToWlanQosOutput() WlanQosOutput
+	ToWlanQosOutputWithContext(context.Context) WlanQosOutput
+}
+
+type WlanQosArgs struct {
+	// QoS traffic class applied when WLAN QoS override is enabled. enum: `background`, `bestEffort`, `video`, `voice`.
+	Class pulumi.StringPtrInput `pulumi:"class"`
+	// Whether to overwrite QoS
+	Overwrite pulumi.BoolPtrInput `pulumi:"overwrite"`
+}
+
+func (WlanQosArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*WlanQos)(nil)).Elem()
+}
+
+func (i WlanQosArgs) ToWlanQosOutput() WlanQosOutput {
+	return i.ToWlanQosOutputWithContext(context.Background())
+}
+
+func (i WlanQosArgs) ToWlanQosOutputWithContext(ctx context.Context) WlanQosOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WlanQosOutput)
+}
+
+func (i WlanQosArgs) ToWlanQosPtrOutput() WlanQosPtrOutput {
+	return i.ToWlanQosPtrOutputWithContext(context.Background())
+}
+
+func (i WlanQosArgs) ToWlanQosPtrOutputWithContext(ctx context.Context) WlanQosPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WlanQosOutput).ToWlanQosPtrOutputWithContext(ctx)
+}
+
+// WlanQosPtrInput is an input type that accepts WlanQosArgs, WlanQosPtr and WlanQosPtrOutput values.
+// You can construct a concrete instance of `WlanQosPtrInput` via:
+//
+//	        WlanQosArgs{...}
+//
+//	or:
+//
+//	        nil
+type WlanQosPtrInput interface {
+	pulumi.Input
+
+	ToWlanQosPtrOutput() WlanQosPtrOutput
+	ToWlanQosPtrOutputWithContext(context.Context) WlanQosPtrOutput
+}
+
+type wlanQosPtrType WlanQosArgs
+
+func WlanQosPtr(v *WlanQosArgs) WlanQosPtrInput {
+	return (*wlanQosPtrType)(v)
+}
+
+func (*wlanQosPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**WlanQos)(nil)).Elem()
+}
+
+func (i *wlanQosPtrType) ToWlanQosPtrOutput() WlanQosPtrOutput {
+	return i.ToWlanQosPtrOutputWithContext(context.Background())
+}
+
+func (i *wlanQosPtrType) ToWlanQosPtrOutputWithContext(ctx context.Context) WlanQosPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WlanQosPtrOutput)
+}
+
+type WlanQosOutput struct{ *pulumi.OutputState }
+
+func (WlanQosOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*WlanQos)(nil)).Elem()
+}
+
+func (o WlanQosOutput) ToWlanQosOutput() WlanQosOutput {
+	return o
+}
+
+func (o WlanQosOutput) ToWlanQosOutputWithContext(ctx context.Context) WlanQosOutput {
+	return o
+}
+
+func (o WlanQosOutput) ToWlanQosPtrOutput() WlanQosPtrOutput {
+	return o.ToWlanQosPtrOutputWithContext(context.Background())
+}
+
+func (o WlanQosOutput) ToWlanQosPtrOutputWithContext(ctx context.Context) WlanQosPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v WlanQos) *WlanQos {
+		return &v
+	}).(WlanQosPtrOutput)
+}
+
+// QoS traffic class applied when WLAN QoS override is enabled. enum: `background`, `bestEffort`, `video`, `voice`.
+func (o WlanQosOutput) Class() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanQos) *string { return v.Class }).(pulumi.StringPtrOutput)
+}
+
+// Whether to overwrite QoS
+func (o WlanQosOutput) Overwrite() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v WlanQos) *bool { return v.Overwrite }).(pulumi.BoolPtrOutput)
+}
+
+type WlanQosPtrOutput struct{ *pulumi.OutputState }
+
+func (WlanQosPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**WlanQos)(nil)).Elem()
+}
+
+func (o WlanQosPtrOutput) ToWlanQosPtrOutput() WlanQosPtrOutput {
+	return o
+}
+
+func (o WlanQosPtrOutput) ToWlanQosPtrOutputWithContext(ctx context.Context) WlanQosPtrOutput {
+	return o
+}
+
+func (o WlanQosPtrOutput) Elem() WlanQosOutput {
+	return o.ApplyT(func(v *WlanQos) WlanQos {
+		if v != nil {
+			return *v
+		}
+		var ret WlanQos
+		return ret
+	}).(WlanQosOutput)
+}
+
+// QoS traffic class applied when WLAN QoS override is enabled. enum: `background`, `bestEffort`, `video`, `voice`.
+func (o WlanQosPtrOutput) Class() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanQos) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Class
+	}).(pulumi.StringPtrOutput)
+}
+
+// Whether to overwrite QoS
+func (o WlanQosPtrOutput) Overwrite() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *WlanQos) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Overwrite
+	}).(pulumi.BoolPtrOutput)
+}
+
+type WlanRadsec struct {
+	// Whether RADIUS Change of Authorization (CoA) is enabled for RadSec traffic
+	CoaEnabled *bool `pulumi:"coaEnabled"`
+	// Whether RadSec is enabled
+	Enabled *bool `pulumi:"enabled"`
+	// Idle timeout, in seconds, for RadSec connections
+	IdleTimeout *string `pulumi:"idleTimeout"`
+	// Mist Edge cluster IDs used as RadSec proxies when the WLAN does not use mxtunnel
+	MxclusterIds []string `pulumi:"mxclusterIds"`
+	// RadSec proxy hostnames advertised to APs
+	ProxyHosts []string `pulumi:"proxyHosts"`
+	// TLS server name to verify against the CA certificates in Org Setting. Only if not Mist Edge.
+	ServerName *string `pulumi:"serverName"`
+	// External RadSec servers. Only if not Mist Edge.
+	Servers []WlanRadsecServer `pulumi:"servers"`
+	// Whether to use organization Mist Edge instances as RadSec proxies
+	UseMxedge *bool `pulumi:"useMxedge"`
+	// Whether to use site Mist Edge instances when this WLAN does not use mxtunnel
+	UseSiteMxedge *bool `pulumi:"useSiteMxedge"`
+}
+
+// WlanRadsecInput is an input type that accepts WlanRadsecArgs and WlanRadsecOutput values.
+// You can construct a concrete instance of `WlanRadsecInput` via:
+//
+//	WlanRadsecArgs{...}
+type WlanRadsecInput interface {
+	pulumi.Input
+
+	ToWlanRadsecOutput() WlanRadsecOutput
+	ToWlanRadsecOutputWithContext(context.Context) WlanRadsecOutput
+}
+
+type WlanRadsecArgs struct {
+	// Whether RADIUS Change of Authorization (CoA) is enabled for RadSec traffic
+	CoaEnabled pulumi.BoolPtrInput `pulumi:"coaEnabled"`
+	// Whether RadSec is enabled
+	Enabled pulumi.BoolPtrInput `pulumi:"enabled"`
+	// Idle timeout, in seconds, for RadSec connections
+	IdleTimeout pulumi.StringPtrInput `pulumi:"idleTimeout"`
+	// Mist Edge cluster IDs used as RadSec proxies when the WLAN does not use mxtunnel
+	MxclusterIds pulumi.StringArrayInput `pulumi:"mxclusterIds"`
+	// RadSec proxy hostnames advertised to APs
+	ProxyHosts pulumi.StringArrayInput `pulumi:"proxyHosts"`
+	// TLS server name to verify against the CA certificates in Org Setting. Only if not Mist Edge.
+	ServerName pulumi.StringPtrInput `pulumi:"serverName"`
+	// External RadSec servers. Only if not Mist Edge.
+	Servers WlanRadsecServerArrayInput `pulumi:"servers"`
+	// Whether to use organization Mist Edge instances as RadSec proxies
+	UseMxedge pulumi.BoolPtrInput `pulumi:"useMxedge"`
+	// Whether to use site Mist Edge instances when this WLAN does not use mxtunnel
+	UseSiteMxedge pulumi.BoolPtrInput `pulumi:"useSiteMxedge"`
+}
+
+func (WlanRadsecArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*WlanRadsec)(nil)).Elem()
+}
+
+func (i WlanRadsecArgs) ToWlanRadsecOutput() WlanRadsecOutput {
+	return i.ToWlanRadsecOutputWithContext(context.Background())
+}
+
+func (i WlanRadsecArgs) ToWlanRadsecOutputWithContext(ctx context.Context) WlanRadsecOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WlanRadsecOutput)
+}
+
+func (i WlanRadsecArgs) ToWlanRadsecPtrOutput() WlanRadsecPtrOutput {
+	return i.ToWlanRadsecPtrOutputWithContext(context.Background())
+}
+
+func (i WlanRadsecArgs) ToWlanRadsecPtrOutputWithContext(ctx context.Context) WlanRadsecPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WlanRadsecOutput).ToWlanRadsecPtrOutputWithContext(ctx)
+}
+
+// WlanRadsecPtrInput is an input type that accepts WlanRadsecArgs, WlanRadsecPtr and WlanRadsecPtrOutput values.
+// You can construct a concrete instance of `WlanRadsecPtrInput` via:
+//
+//	        WlanRadsecArgs{...}
+//
+//	or:
+//
+//	        nil
+type WlanRadsecPtrInput interface {
+	pulumi.Input
+
+	ToWlanRadsecPtrOutput() WlanRadsecPtrOutput
+	ToWlanRadsecPtrOutputWithContext(context.Context) WlanRadsecPtrOutput
+}
+
+type wlanRadsecPtrType WlanRadsecArgs
+
+func WlanRadsecPtr(v *WlanRadsecArgs) WlanRadsecPtrInput {
+	return (*wlanRadsecPtrType)(v)
+}
+
+func (*wlanRadsecPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**WlanRadsec)(nil)).Elem()
+}
+
+func (i *wlanRadsecPtrType) ToWlanRadsecPtrOutput() WlanRadsecPtrOutput {
+	return i.ToWlanRadsecPtrOutputWithContext(context.Background())
+}
+
+func (i *wlanRadsecPtrType) ToWlanRadsecPtrOutputWithContext(ctx context.Context) WlanRadsecPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WlanRadsecPtrOutput)
+}
+
+type WlanRadsecOutput struct{ *pulumi.OutputState }
+
+func (WlanRadsecOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*WlanRadsec)(nil)).Elem()
+}
+
+func (o WlanRadsecOutput) ToWlanRadsecOutput() WlanRadsecOutput {
+	return o
+}
+
+func (o WlanRadsecOutput) ToWlanRadsecOutputWithContext(ctx context.Context) WlanRadsecOutput {
+	return o
+}
+
+func (o WlanRadsecOutput) ToWlanRadsecPtrOutput() WlanRadsecPtrOutput {
+	return o.ToWlanRadsecPtrOutputWithContext(context.Background())
+}
+
+func (o WlanRadsecOutput) ToWlanRadsecPtrOutputWithContext(ctx context.Context) WlanRadsecPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v WlanRadsec) *WlanRadsec {
+		return &v
+	}).(WlanRadsecPtrOutput)
+}
+
+// Whether RADIUS Change of Authorization (CoA) is enabled for RadSec traffic
+func (o WlanRadsecOutput) CoaEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v WlanRadsec) *bool { return v.CoaEnabled }).(pulumi.BoolPtrOutput)
+}
+
+// Whether RadSec is enabled
+func (o WlanRadsecOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v WlanRadsec) *bool { return v.Enabled }).(pulumi.BoolPtrOutput)
+}
+
+// Idle timeout, in seconds, for RadSec connections
+func (o WlanRadsecOutput) IdleTimeout() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanRadsec) *string { return v.IdleTimeout }).(pulumi.StringPtrOutput)
+}
+
+// Mist Edge cluster IDs used as RadSec proxies when the WLAN does not use mxtunnel
+func (o WlanRadsecOutput) MxclusterIds() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v WlanRadsec) []string { return v.MxclusterIds }).(pulumi.StringArrayOutput)
+}
+
+// RadSec proxy hostnames advertised to APs
+func (o WlanRadsecOutput) ProxyHosts() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v WlanRadsec) []string { return v.ProxyHosts }).(pulumi.StringArrayOutput)
+}
+
+// TLS server name to verify against the CA certificates in Org Setting. Only if not Mist Edge.
+func (o WlanRadsecOutput) ServerName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanRadsec) *string { return v.ServerName }).(pulumi.StringPtrOutput)
+}
+
+// External RadSec servers. Only if not Mist Edge.
+func (o WlanRadsecOutput) Servers() WlanRadsecServerArrayOutput {
+	return o.ApplyT(func(v WlanRadsec) []WlanRadsecServer { return v.Servers }).(WlanRadsecServerArrayOutput)
+}
+
+// Whether to use organization Mist Edge instances as RadSec proxies
+func (o WlanRadsecOutput) UseMxedge() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v WlanRadsec) *bool { return v.UseMxedge }).(pulumi.BoolPtrOutput)
+}
+
+// Whether to use site Mist Edge instances when this WLAN does not use mxtunnel
+func (o WlanRadsecOutput) UseSiteMxedge() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v WlanRadsec) *bool { return v.UseSiteMxedge }).(pulumi.BoolPtrOutput)
+}
+
+type WlanRadsecPtrOutput struct{ *pulumi.OutputState }
+
+func (WlanRadsecPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**WlanRadsec)(nil)).Elem()
+}
+
+func (o WlanRadsecPtrOutput) ToWlanRadsecPtrOutput() WlanRadsecPtrOutput {
+	return o
+}
+
+func (o WlanRadsecPtrOutput) ToWlanRadsecPtrOutputWithContext(ctx context.Context) WlanRadsecPtrOutput {
+	return o
+}
+
+func (o WlanRadsecPtrOutput) Elem() WlanRadsecOutput {
+	return o.ApplyT(func(v *WlanRadsec) WlanRadsec {
+		if v != nil {
+			return *v
+		}
+		var ret WlanRadsec
+		return ret
+	}).(WlanRadsecOutput)
+}
+
+// Whether RADIUS Change of Authorization (CoA) is enabled for RadSec traffic
+func (o WlanRadsecPtrOutput) CoaEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *WlanRadsec) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.CoaEnabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Whether RadSec is enabled
+func (o WlanRadsecPtrOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *WlanRadsec) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Enabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Idle timeout, in seconds, for RadSec connections
+func (o WlanRadsecPtrOutput) IdleTimeout() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanRadsec) *string {
+		if v == nil {
+			return nil
+		}
+		return v.IdleTimeout
+	}).(pulumi.StringPtrOutput)
+}
+
+// Mist Edge cluster IDs used as RadSec proxies when the WLAN does not use mxtunnel
+func (o WlanRadsecPtrOutput) MxclusterIds() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *WlanRadsec) []string {
+		if v == nil {
+			return nil
+		}
+		return v.MxclusterIds
+	}).(pulumi.StringArrayOutput)
+}
+
+// RadSec proxy hostnames advertised to APs
+func (o WlanRadsecPtrOutput) ProxyHosts() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *WlanRadsec) []string {
+		if v == nil {
+			return nil
+		}
+		return v.ProxyHosts
+	}).(pulumi.StringArrayOutput)
+}
+
+// TLS server name to verify against the CA certificates in Org Setting. Only if not Mist Edge.
+func (o WlanRadsecPtrOutput) ServerName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WlanRadsec) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ServerName
+	}).(pulumi.StringPtrOutput)
+}
+
+// External RadSec servers. Only if not Mist Edge.
+func (o WlanRadsecPtrOutput) Servers() WlanRadsecServerArrayOutput {
+	return o.ApplyT(func(v *WlanRadsec) []WlanRadsecServer {
+		if v == nil {
+			return nil
+		}
+		return v.Servers
+	}).(WlanRadsecServerArrayOutput)
+}
+
+// Whether to use organization Mist Edge instances as RadSec proxies
+func (o WlanRadsecPtrOutput) UseMxedge() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *WlanRadsec) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.UseMxedge
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Whether to use site Mist Edge instances when this WLAN does not use mxtunnel
+func (o WlanRadsecPtrOutput) UseSiteMxedge() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *WlanRadsec) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.UseSiteMxedge
+	}).(pulumi.BoolPtrOutput)
+}
+
+type WlanRadsecServer struct {
+	// Address or hostname of the RadSec server
+	Host *string `pulumi:"host"`
+	// TCP port used by the RadSec server
+	Port *int `pulumi:"port"`
+}
+
+// WlanRadsecServerInput is an input type that accepts WlanRadsecServerArgs and WlanRadsecServerOutput values.
+// You can construct a concrete instance of `WlanRadsecServerInput` via:
+//
+//	WlanRadsecServerArgs{...}
+type WlanRadsecServerInput interface {
+	pulumi.Input
+
+	ToWlanRadsecServerOutput() WlanRadsecServerOutput
+	ToWlanRadsecServerOutputWithContext(context.Context) WlanRadsecServerOutput
+}
+
+type WlanRadsecServerArgs struct {
+	// Address or hostname of the RadSec server
+	Host pulumi.StringPtrInput `pulumi:"host"`
+	// TCP port used by the RadSec server
+	Port pulumi.IntPtrInput `pulumi:"port"`
+}
+
+func (WlanRadsecServerArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*WlanRadsecServer)(nil)).Elem()
+}
+
+func (i WlanRadsecServerArgs) ToWlanRadsecServerOutput() WlanRadsecServerOutput {
+	return i.ToWlanRadsecServerOutputWithContext(context.Background())
+}
+
+func (i WlanRadsecServerArgs) ToWlanRadsecServerOutputWithContext(ctx context.Context) WlanRadsecServerOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WlanRadsecServerOutput)
+}
+
+// WlanRadsecServerArrayInput is an input type that accepts WlanRadsecServerArray and WlanRadsecServerArrayOutput values.
+// You can construct a concrete instance of `WlanRadsecServerArrayInput` via:
+//
+//	WlanRadsecServerArray{ WlanRadsecServerArgs{...} }
+type WlanRadsecServerArrayInput interface {
+	pulumi.Input
+
+	ToWlanRadsecServerArrayOutput() WlanRadsecServerArrayOutput
+	ToWlanRadsecServerArrayOutputWithContext(context.Context) WlanRadsecServerArrayOutput
+}
+
+type WlanRadsecServerArray []WlanRadsecServerInput
+
+func (WlanRadsecServerArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]WlanRadsecServer)(nil)).Elem()
+}
+
+func (i WlanRadsecServerArray) ToWlanRadsecServerArrayOutput() WlanRadsecServerArrayOutput {
+	return i.ToWlanRadsecServerArrayOutputWithContext(context.Background())
+}
+
+func (i WlanRadsecServerArray) ToWlanRadsecServerArrayOutputWithContext(ctx context.Context) WlanRadsecServerArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WlanRadsecServerArrayOutput)
+}
+
+type WlanRadsecServerOutput struct{ *pulumi.OutputState }
+
+func (WlanRadsecServerOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*WlanRadsecServer)(nil)).Elem()
+}
+
+func (o WlanRadsecServerOutput) ToWlanRadsecServerOutput() WlanRadsecServerOutput {
+	return o
+}
+
+func (o WlanRadsecServerOutput) ToWlanRadsecServerOutputWithContext(ctx context.Context) WlanRadsecServerOutput {
+	return o
+}
+
+// Address or hostname of the RadSec server
+func (o WlanRadsecServerOutput) Host() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanRadsecServer) *string { return v.Host }).(pulumi.StringPtrOutput)
+}
+
+// TCP port used by the RadSec server
+func (o WlanRadsecServerOutput) Port() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v WlanRadsecServer) *int { return v.Port }).(pulumi.IntPtrOutput)
+}
+
+type WlanRadsecServerArrayOutput struct{ *pulumi.OutputState }
+
+func (WlanRadsecServerArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]WlanRadsecServer)(nil)).Elem()
+}
+
+func (o WlanRadsecServerArrayOutput) ToWlanRadsecServerArrayOutput() WlanRadsecServerArrayOutput {
+	return o
+}
+
+func (o WlanRadsecServerArrayOutput) ToWlanRadsecServerArrayOutputWithContext(ctx context.Context) WlanRadsecServerArrayOutput {
+	return o
+}
+
+func (o WlanRadsecServerArrayOutput) Index(i pulumi.IntInput) WlanRadsecServerOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) WlanRadsecServer {
+		return vs[0].([]WlanRadsecServer)[vs[1].(int)]
+	}).(WlanRadsecServerOutput)
+}
+
+type WlanRateset struct {
+	// If `template`==`custom`. EHT MCS bitmasks for 4 streams (16-bit for each stream, MCS0 is least significant bit)
+	Eht *string `pulumi:"eht"`
+	// If `template`==`custom`. HE MCS bitmasks for 4 streams (16-bit for each stream, MCS0 is least significant bit
+	He *string `pulumi:"he"`
+	// If `template`==`custom`. MCS bitmasks for 4 streams (16-bit for each stream, MCS0 is least significant bit), e.g. 00ff 00f0 001f limits HT rates to MCS 0-7 for 1 stream, MCS 4-7 for 2 stream (i.e. MCS 12-15), MCS 1-5 for 3 stream (i.e. MCS 16-20)
+	Ht *string `pulumi:"ht"`
+	// if `template`==`custom`. List of supported rates (IE=1) and extended supported rates (IE=50) for custom template, append ‘b’ at the end to indicate a rate being basic/mandatory. If `template`==`custom` is configured and legacy does not define at least one basic rate, it will use `no-legacy` default values. enum: `1`, `11`, `11b`, `12`, `12b`, `18`, `18b`, `1b`, `2`, `24`, `24b`, `2b`, `36`, `36b`, `48`, `48b`, `5.5`, `5.5b`, `54`, `54b`, `6`, `6b`, `9`, `9b`
+	Legacies []string `pulumi:"legacies"`
+	// Minimum RSSI for client to connect, 0 means not enforcing
+	MinRssi *int `pulumi:"minRssi"`
+	// Data rate template used to derive WLAN rate settings. enum: `compatible`, `legacy-only`, `custom`, `no-legacy`, `high-density`.
+	Template *string `pulumi:"template"`
+	// If `template`==`custom`. MCS bitmasks for 4 streams (16-bit for each stream, MCS0 is least significant bit), e.g. 03ff 01ff 00ff limits VHT rates to MCS 0-9 for 1 stream, MCS 0-8 for 2 streams, and MCS 0-7 for 3 streams.
+	Vht *string `pulumi:"vht"`
+}
+
+// WlanRatesetInput is an input type that accepts WlanRatesetArgs and WlanRatesetOutput values.
+// You can construct a concrete instance of `WlanRatesetInput` via:
+//
+//	WlanRatesetArgs{...}
+type WlanRatesetInput interface {
+	pulumi.Input
+
+	ToWlanRatesetOutput() WlanRatesetOutput
+	ToWlanRatesetOutputWithContext(context.Context) WlanRatesetOutput
+}
+
+type WlanRatesetArgs struct {
+	// If `template`==`custom`. EHT MCS bitmasks for 4 streams (16-bit for each stream, MCS0 is least significant bit)
+	Eht pulumi.StringPtrInput `pulumi:"eht"`
+	// If `template`==`custom`. HE MCS bitmasks for 4 streams (16-bit for each stream, MCS0 is least significant bit
+	He pulumi.StringPtrInput `pulumi:"he"`
+	// If `template`==`custom`. MCS bitmasks for 4 streams (16-bit for each stream, MCS0 is least significant bit), e.g. 00ff 00f0 001f limits HT rates to MCS 0-7 for 1 stream, MCS 4-7 for 2 stream (i.e. MCS 12-15), MCS 1-5 for 3 stream (i.e. MCS 16-20)
+	Ht pulumi.StringPtrInput `pulumi:"ht"`
+	// if `template`==`custom`. List of supported rates (IE=1) and extended supported rates (IE=50) for custom template, append ‘b’ at the end to indicate a rate being basic/mandatory. If `template`==`custom` is configured and legacy does not define at least one basic rate, it will use `no-legacy` default values. enum: `1`, `11`, `11b`, `12`, `12b`, `18`, `18b`, `1b`, `2`, `24`, `24b`, `2b`, `36`, `36b`, `48`, `48b`, `5.5`, `5.5b`, `54`, `54b`, `6`, `6b`, `9`, `9b`
+	Legacies pulumi.StringArrayInput `pulumi:"legacies"`
+	// Minimum RSSI for client to connect, 0 means not enforcing
+	MinRssi pulumi.IntPtrInput `pulumi:"minRssi"`
+	// Data rate template used to derive WLAN rate settings. enum: `compatible`, `legacy-only`, `custom`, `no-legacy`, `high-density`.
+	Template pulumi.StringPtrInput `pulumi:"template"`
+	// If `template`==`custom`. MCS bitmasks for 4 streams (16-bit for each stream, MCS0 is least significant bit), e.g. 03ff 01ff 00ff limits VHT rates to MCS 0-9 for 1 stream, MCS 0-8 for 2 streams, and MCS 0-7 for 3 streams.
+	Vht pulumi.StringPtrInput `pulumi:"vht"`
+}
+
+func (WlanRatesetArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*WlanRateset)(nil)).Elem()
+}
+
+func (i WlanRatesetArgs) ToWlanRatesetOutput() WlanRatesetOutput {
+	return i.ToWlanRatesetOutputWithContext(context.Background())
+}
+
+func (i WlanRatesetArgs) ToWlanRatesetOutputWithContext(ctx context.Context) WlanRatesetOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WlanRatesetOutput)
+}
+
+// WlanRatesetMapInput is an input type that accepts WlanRatesetMap and WlanRatesetMapOutput values.
+// You can construct a concrete instance of `WlanRatesetMapInput` via:
+//
+//	WlanRatesetMap{ "key": WlanRatesetArgs{...} }
+type WlanRatesetMapInput interface {
+	pulumi.Input
+
+	ToWlanRatesetMapOutput() WlanRatesetMapOutput
+	ToWlanRatesetMapOutputWithContext(context.Context) WlanRatesetMapOutput
+}
+
+type WlanRatesetMap map[string]WlanRatesetInput
+
+func (WlanRatesetMap) ElementType() reflect.Type {
+	return reflect.TypeOf((*map[string]WlanRateset)(nil)).Elem()
+}
+
+func (i WlanRatesetMap) ToWlanRatesetMapOutput() WlanRatesetMapOutput {
+	return i.ToWlanRatesetMapOutputWithContext(context.Background())
+}
+
+func (i WlanRatesetMap) ToWlanRatesetMapOutputWithContext(ctx context.Context) WlanRatesetMapOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WlanRatesetMapOutput)
+}
+
+type WlanRatesetOutput struct{ *pulumi.OutputState }
+
+func (WlanRatesetOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*WlanRateset)(nil)).Elem()
+}
+
+func (o WlanRatesetOutput) ToWlanRatesetOutput() WlanRatesetOutput {
+	return o
+}
+
+func (o WlanRatesetOutput) ToWlanRatesetOutputWithContext(ctx context.Context) WlanRatesetOutput {
+	return o
+}
+
+// If `template`==`custom`. EHT MCS bitmasks for 4 streams (16-bit for each stream, MCS0 is least significant bit)
+func (o WlanRatesetOutput) Eht() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanRateset) *string { return v.Eht }).(pulumi.StringPtrOutput)
+}
+
+// If `template`==`custom`. HE MCS bitmasks for 4 streams (16-bit for each stream, MCS0 is least significant bit
+func (o WlanRatesetOutput) He() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanRateset) *string { return v.He }).(pulumi.StringPtrOutput)
+}
+
+// If `template`==`custom`. MCS bitmasks for 4 streams (16-bit for each stream, MCS0 is least significant bit), e.g. 00ff 00f0 001f limits HT rates to MCS 0-7 for 1 stream, MCS 4-7 for 2 stream (i.e. MCS 12-15), MCS 1-5 for 3 stream (i.e. MCS 16-20)
+func (o WlanRatesetOutput) Ht() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanRateset) *string { return v.Ht }).(pulumi.StringPtrOutput)
+}
+
+// if `template`==`custom`. List of supported rates (IE=1) and extended supported rates (IE=50) for custom template, append ‘b’ at the end to indicate a rate being basic/mandatory. If `template`==`custom` is configured and legacy does not define at least one basic rate, it will use `no-legacy` default values. enum: `1`, `11`, `11b`, `12`, `12b`, `18`, `18b`, `1b`, `2`, `24`, `24b`, `2b`, `36`, `36b`, `48`, `48b`, `5.5`, `5.5b`, `54`, `54b`, `6`, `6b`, `9`, `9b`
+func (o WlanRatesetOutput) Legacies() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v WlanRateset) []string { return v.Legacies }).(pulumi.StringArrayOutput)
+}
+
+// Minimum RSSI for client to connect, 0 means not enforcing
+func (o WlanRatesetOutput) MinRssi() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v WlanRateset) *int { return v.MinRssi }).(pulumi.IntPtrOutput)
+}
+
+// Data rate template used to derive WLAN rate settings. enum: `compatible`, `legacy-only`, `custom`, `no-legacy`, `high-density`.
+func (o WlanRatesetOutput) Template() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanRateset) *string { return v.Template }).(pulumi.StringPtrOutput)
+}
+
+// If `template`==`custom`. MCS bitmasks for 4 streams (16-bit for each stream, MCS0 is least significant bit), e.g. 03ff 01ff 00ff limits VHT rates to MCS 0-9 for 1 stream, MCS 0-8 for 2 streams, and MCS 0-7 for 3 streams.
+func (o WlanRatesetOutput) Vht() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WlanRateset) *string { return v.Vht }).(pulumi.StringPtrOutput)
+}
+
+type WlanRatesetMapOutput struct{ *pulumi.OutputState }
+
+func (WlanRatesetMapOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*map[string]WlanRateset)(nil)).Elem()
+}
+
+func (o WlanRatesetMapOutput) ToWlanRatesetMapOutput() WlanRatesetMapOutput {
+	return o
+}
+
+func (o WlanRatesetMapOutput) ToWlanRatesetMapOutputWithContext(ctx context.Context) WlanRatesetMapOutput {
+	return o
+}
+
+func (o WlanRatesetMapOutput) MapIndex(k pulumi.StringInput) WlanRatesetOutput {
+	return pulumi.All(o, k).ApplyT(func(vs []interface{}) WlanRateset {
+		return vs[0].(map[string]WlanRateset)[vs[1].(string)]
+	}).(WlanRatesetOutput)
+}
+
+type WlanSchedule struct {
+	// Whether the WLAN operating schedule is enabled
+	Enabled *bool `pulumi:"enabled"`
+	// Time ranges when the WLAN is scheduled to operate
+	Hours *WlanScheduleHours `pulumi:"hours"`
+}
+
+// WlanScheduleInput is an input type that accepts WlanScheduleArgs and WlanScheduleOutput values.
+// You can construct a concrete instance of `WlanScheduleInput` via:
+//
+//	WlanScheduleArgs{...}
+type WlanScheduleInput interface {
+	pulumi.Input
+
+	ToWlanScheduleOutput() WlanScheduleOutput
+	ToWlanScheduleOutputWithContext(context.Context) WlanScheduleOutput
+}
+
+type WlanScheduleArgs struct {
+	// Whether the WLAN operating schedule is enabled
+	Enabled pulumi.BoolPtrInput `pulumi:"enabled"`
+	// Time ranges when the WLAN is scheduled to operate
+	Hours WlanScheduleHoursPtrInput `pulumi:"hours"`
+}
+
+func (WlanScheduleArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*WlanSchedule)(nil)).Elem()
+}
+
+func (i WlanScheduleArgs) ToWlanScheduleOutput() WlanScheduleOutput {
+	return i.ToWlanScheduleOutputWithContext(context.Background())
+}
+
+func (i WlanScheduleArgs) ToWlanScheduleOutputWithContext(ctx context.Context) WlanScheduleOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WlanScheduleOutput)
+}
+
+func (i WlanScheduleArgs) ToWlanSchedulePtrOutput() WlanSchedulePtrOutput {
+	return i.ToWlanSchedulePtrOutputWithContext(context.Background())
+}
+
+func (i WlanScheduleArgs) ToWlanSchedulePtrOutputWithContext(ctx context.Context) WlanSchedulePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WlanScheduleOutput).ToWlanSchedulePtrOutputWithContext(ctx)
+}
+
+// WlanSchedulePtrInput is an input type that accepts WlanScheduleArgs, WlanSchedulePtr and WlanSchedulePtrOutput values.
+// You can construct a concrete instance of `WlanSchedulePtrInput` via:
+//
+//	        WlanScheduleArgs{...}
+//
+//	or:
+//
+//	        nil
+type WlanSchedulePtrInput interface {
+	pulumi.Input
+
+	ToWlanSchedulePtrOutput() WlanSchedulePtrOutput
+	ToWlanSchedulePtrOutputWithContext(context.Context) WlanSchedulePtrOutput
+}
+
+type wlanSchedulePtrType WlanScheduleArgs
+
+func WlanSchedulePtr(v *WlanScheduleArgs) WlanSchedulePtrInput {
+	return (*wlanSchedulePtrType)(v)
+}
+
+func (*wlanSchedulePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**WlanSchedule)(nil)).Elem()
+}
+
+func (i *wlanSchedulePtrType) ToWlanSchedulePtrOutput() WlanSchedulePtrOutput {
+	return i.ToWlanSchedulePtrOutputWithContext(context.Background())
+}
+
+func (i *wlanSchedulePtrType) ToWlanSchedulePtrOutputWithContext(ctx context.Context) WlanSchedulePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WlanSchedulePtrOutput)
+}
+
+type WlanScheduleOutput struct{ *pulumi.OutputState }
+
+func (WlanScheduleOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*WlanSchedule)(nil)).Elem()
+}
+
+func (o WlanScheduleOutput) ToWlanScheduleOutput() WlanScheduleOutput {
+	return o
+}
+
+func (o WlanScheduleOutput) ToWlanScheduleOutputWithContext(ctx context.Context) WlanScheduleOutput {
+	return o
+}
+
+func (o WlanScheduleOutput) ToWlanSchedulePtrOutput() WlanSchedulePtrOutput {
+	return o.ToWlanSchedulePtrOutputWithContext(context.Background())
+}
+
+func (o WlanScheduleOutput) ToWlanSchedulePtrOutputWithContext(ctx context.Context) WlanSchedulePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v WlanSchedule) *WlanSchedule {
+		return &v
+	}).(WlanSchedulePtrOutput)
+}
+
+// Whether the WLAN operating schedule is enabled
+func (o WlanScheduleOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v WlanSchedule) *bool { return v.Enabled }).(pulumi.BoolPtrOutput)
+}
+
+// Time ranges when the WLAN is scheduled to operate
+func (o WlanScheduleOutput) Hours() WlanScheduleHoursPtrOutput {
+	return o.ApplyT(func(v WlanSchedule) *WlanScheduleHours { return v.Hours }).(WlanScheduleHoursPtrOutput)
+}
+
+type WlanSchedulePtrOutput struct{ *pulumi.OutputState }
+
+func (WlanSchedulePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**WlanSchedule)(nil)).Elem()
+}
+
+func (o WlanSchedulePtrOutput) ToWlanSchedulePtrOutput() WlanSchedulePtrOutput {
+	return o
+}
+
+func (o WlanSchedulePtrOutput) ToWlanSchedulePtrOutputWithContext(ctx context.Context) WlanSchedulePtrOutput {
+	return o
+}
+
+func (o WlanSchedulePtrOutput) Elem() WlanScheduleOutput {
+	return o.ApplyT(func(v *WlanSchedule) WlanSchedule {
+		if v != nil {
+			return *v
+		}
+		var ret WlanSchedule
+		return ret
+	}).(WlanScheduleOutput)
+}
+
+// Whether the WLAN operating schedule is enabled
+func (o WlanSchedulePtrOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *WlanSchedule) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Enabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Time ranges when the WLAN is scheduled to operate
+func (o WlanSchedulePtrOutput) Hours() WlanScheduleHoursPtrOutput {
+	return o.ApplyT(func(v *WlanSchedule) *WlanScheduleHours {
+		if v == nil {
+			return nil
+		}
+		return v.Hours
+	}).(WlanScheduleHoursPtrOutput)
+}
+
 type WlanScheduleHours struct {
 	// Operating hour range for Friday
 	Fri *string `pulumi:"fri"`
@@ -12081,6 +20723,48 @@ func (o GetWxtagsOrgWxtagSpecArrayOutput) Index(i pulumi.IntInput) GetWxtagsOrgW
 }
 
 func init() {
+	pulumi.RegisterInputType(reflect.TypeOf((*WlanAppQosOtherInput)(nil)).Elem(), WlanAppQosOtherArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WlanAppQosOtherArrayInput)(nil)).Elem(), WlanAppQosOtherArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WlanAuthInput)(nil)).Elem(), WlanAuthArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WlanAuthPtrInput)(nil)).Elem(), WlanAuthArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WlanAuthServerInput)(nil)).Elem(), WlanAuthServerArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WlanAuthServerArrayInput)(nil)).Elem(), WlanAuthServerArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WlanBonjourInput)(nil)).Elem(), WlanBonjourArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WlanBonjourPtrInput)(nil)).Elem(), WlanBonjourArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WlanBonjourServicesInput)(nil)).Elem(), WlanBonjourServicesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WlanBonjourServicesMapInput)(nil)).Elem(), WlanBonjourServicesMap{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WlanCiscoCwaInput)(nil)).Elem(), WlanCiscoCwaArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WlanCiscoCwaPtrInput)(nil)).Elem(), WlanCiscoCwaArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WlanCoaServerInput)(nil)).Elem(), WlanCoaServerArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WlanCoaServerArrayInput)(nil)).Elem(), WlanCoaServerArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WlanDnsServerRewriteInput)(nil)).Elem(), WlanDnsServerRewriteArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WlanDnsServerRewritePtrInput)(nil)).Elem(), WlanDnsServerRewriteArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WlanDynamicPskInput)(nil)).Elem(), WlanDynamicPskArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WlanDynamicPskPtrInput)(nil)).Elem(), WlanDynamicPskArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WlanDynamicVlanInput)(nil)).Elem(), WlanDynamicVlanArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WlanDynamicVlanPtrInput)(nil)).Elem(), WlanDynamicVlanArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WlanHotspot20Input)(nil)).Elem(), WlanHotspot20Args{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WlanHotspot20PtrInput)(nil)).Elem(), WlanHotspot20Args{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WlanInjectDhcpOption82Input)(nil)).Elem(), WlanInjectDhcpOption82Args{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WlanInjectDhcpOption82PtrInput)(nil)).Elem(), WlanInjectDhcpOption82Args{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WlanMistNacInput)(nil)).Elem(), WlanMistNacArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WlanMistNacPtrInput)(nil)).Elem(), WlanMistNacArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WlanPortalInput)(nil)).Elem(), WlanPortalArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WlanPortalPtrInput)(nil)).Elem(), WlanPortalArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WlanPortalTemplatePortalTemplateInput)(nil)).Elem(), WlanPortalTemplatePortalTemplateArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WlanPortalTemplatePortalTemplatePtrInput)(nil)).Elem(), WlanPortalTemplatePortalTemplateArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WlanPortalTemplatePortalTemplateLocalesInput)(nil)).Elem(), WlanPortalTemplatePortalTemplateLocalesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WlanPortalTemplatePortalTemplateLocalesMapInput)(nil)).Elem(), WlanPortalTemplatePortalTemplateLocalesMap{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WlanQosInput)(nil)).Elem(), WlanQosArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WlanQosPtrInput)(nil)).Elem(), WlanQosArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WlanRadsecInput)(nil)).Elem(), WlanRadsecArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WlanRadsecPtrInput)(nil)).Elem(), WlanRadsecArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WlanRadsecServerInput)(nil)).Elem(), WlanRadsecServerArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WlanRadsecServerArrayInput)(nil)).Elem(), WlanRadsecServerArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WlanRatesetInput)(nil)).Elem(), WlanRatesetArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WlanRatesetMapInput)(nil)).Elem(), WlanRatesetMap{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WlanScheduleInput)(nil)).Elem(), WlanScheduleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WlanSchedulePtrInput)(nil)).Elem(), WlanScheduleArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*WlanScheduleHoursInput)(nil)).Elem(), WlanScheduleHoursArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*WlanScheduleHoursPtrInput)(nil)).Elem(), WlanScheduleHoursArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*WlantemplateAppliesInput)(nil)).Elem(), WlantemplateAppliesArgs{})
@@ -12219,6 +20903,48 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetWxtagsOrgWxtagArrayInput)(nil)).Elem(), GetWxtagsOrgWxtagArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetWxtagsOrgWxtagSpecInput)(nil)).Elem(), GetWxtagsOrgWxtagSpecArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetWxtagsOrgWxtagSpecArrayInput)(nil)).Elem(), GetWxtagsOrgWxtagSpecArray{})
+	pulumi.RegisterOutputType(WlanAppQosOtherOutput{})
+	pulumi.RegisterOutputType(WlanAppQosOtherArrayOutput{})
+	pulumi.RegisterOutputType(WlanAuthOutput{})
+	pulumi.RegisterOutputType(WlanAuthPtrOutput{})
+	pulumi.RegisterOutputType(WlanAuthServerOutput{})
+	pulumi.RegisterOutputType(WlanAuthServerArrayOutput{})
+	pulumi.RegisterOutputType(WlanBonjourOutput{})
+	pulumi.RegisterOutputType(WlanBonjourPtrOutput{})
+	pulumi.RegisterOutputType(WlanBonjourServicesOutput{})
+	pulumi.RegisterOutputType(WlanBonjourServicesMapOutput{})
+	pulumi.RegisterOutputType(WlanCiscoCwaOutput{})
+	pulumi.RegisterOutputType(WlanCiscoCwaPtrOutput{})
+	pulumi.RegisterOutputType(WlanCoaServerOutput{})
+	pulumi.RegisterOutputType(WlanCoaServerArrayOutput{})
+	pulumi.RegisterOutputType(WlanDnsServerRewriteOutput{})
+	pulumi.RegisterOutputType(WlanDnsServerRewritePtrOutput{})
+	pulumi.RegisterOutputType(WlanDynamicPskOutput{})
+	pulumi.RegisterOutputType(WlanDynamicPskPtrOutput{})
+	pulumi.RegisterOutputType(WlanDynamicVlanOutput{})
+	pulumi.RegisterOutputType(WlanDynamicVlanPtrOutput{})
+	pulumi.RegisterOutputType(WlanHotspot20Output{})
+	pulumi.RegisterOutputType(WlanHotspot20PtrOutput{})
+	pulumi.RegisterOutputType(WlanInjectDhcpOption82Output{})
+	pulumi.RegisterOutputType(WlanInjectDhcpOption82PtrOutput{})
+	pulumi.RegisterOutputType(WlanMistNacOutput{})
+	pulumi.RegisterOutputType(WlanMistNacPtrOutput{})
+	pulumi.RegisterOutputType(WlanPortalOutput{})
+	pulumi.RegisterOutputType(WlanPortalPtrOutput{})
+	pulumi.RegisterOutputType(WlanPortalTemplatePortalTemplateOutput{})
+	pulumi.RegisterOutputType(WlanPortalTemplatePortalTemplatePtrOutput{})
+	pulumi.RegisterOutputType(WlanPortalTemplatePortalTemplateLocalesOutput{})
+	pulumi.RegisterOutputType(WlanPortalTemplatePortalTemplateLocalesMapOutput{})
+	pulumi.RegisterOutputType(WlanQosOutput{})
+	pulumi.RegisterOutputType(WlanQosPtrOutput{})
+	pulumi.RegisterOutputType(WlanRadsecOutput{})
+	pulumi.RegisterOutputType(WlanRadsecPtrOutput{})
+	pulumi.RegisterOutputType(WlanRadsecServerOutput{})
+	pulumi.RegisterOutputType(WlanRadsecServerArrayOutput{})
+	pulumi.RegisterOutputType(WlanRatesetOutput{})
+	pulumi.RegisterOutputType(WlanRatesetMapOutput{})
+	pulumi.RegisterOutputType(WlanScheduleOutput{})
+	pulumi.RegisterOutputType(WlanSchedulePtrOutput{})
 	pulumi.RegisterOutputType(WlanScheduleHoursOutput{})
 	pulumi.RegisterOutputType(WlanScheduleHoursPtrOutput{})
 	pulumi.RegisterOutputType(WlantemplateAppliesOutput{})

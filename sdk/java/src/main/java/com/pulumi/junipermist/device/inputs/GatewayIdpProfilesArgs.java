@@ -33,21 +33,6 @@ public final class GatewayIdpProfilesArgs extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * Unique identifier of the IDP profile
-     * 
-     */
-    @Import(name="id")
-    private @Nullable Output<String> id;
-
-    /**
-     * @return Unique identifier of the IDP profile
-     * 
-     */
-    public Optional<Output<String>> id() {
-        return Optional.ofNullable(this.id);
-    }
-
-    /**
      * Display name of the IDP profile
      * 
      */
@@ -96,7 +81,6 @@ public final class GatewayIdpProfilesArgs extends com.pulumi.resources.ResourceA
 
     private GatewayIdpProfilesArgs(GatewayIdpProfilesArgs $) {
         this.baseProfile = $.baseProfile;
-        this.id = $.id;
         this.name = $.name;
         this.orgId = $.orgId;
         this.overwrites = $.overwrites;
@@ -139,27 +123,6 @@ public final class GatewayIdpProfilesArgs extends com.pulumi.resources.ResourceA
          */
         public Builder baseProfile(String baseProfile) {
             return baseProfile(Output.of(baseProfile));
-        }
-
-        /**
-         * @param id Unique identifier of the IDP profile
-         * 
-         * @return builder
-         * 
-         */
-        public Builder id(@Nullable Output<String> id) {
-            $.id = id;
-            return this;
-        }
-
-        /**
-         * @param id Unique identifier of the IDP profile
-         * 
-         * @return builder
-         * 
-         */
-        public Builder id(String id) {
-            return id(Output.of(id));
         }
 
         /**

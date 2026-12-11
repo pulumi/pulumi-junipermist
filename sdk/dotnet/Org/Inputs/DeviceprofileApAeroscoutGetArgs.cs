@@ -25,6 +25,12 @@ namespace Pulumi.JuniperMist.Org.Inputs
         public Input<string>? Host { get; set; }
 
         /// <summary>
+        /// Optional. Whether to forward BLE advertisements to the AES server for location calculation. Only Securitas Healthcare / AeroScout manufacturer data (company-id 935) is forwarded. Default is false
+        /// </summary>
+        [Input("locateBle")]
+        public Input<bool>? LocateBle { get; set; }
+
+        /// <summary>
         /// Whether to enable the feature to allow wireless clients data received and sent to AES server for location calculation
         /// </summary>
         [Input("locateConnected")]

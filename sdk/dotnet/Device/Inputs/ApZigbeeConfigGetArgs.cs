@@ -42,6 +42,30 @@ namespace Pulumi.JuniperMist.Device.Inputs
         [Input("panId")]
         public Input<string>? PanId { get; set; }
 
+        /// <summary>
+        /// Zigbee transmit power. Only if `PowerMode`==`Custom`
+        /// </summary>
+        [Input("power")]
+        public Input<int>? Power { get; set; }
+
+        /// <summary>
+        /// Zigbee transmit power mode. enum: `Custom`, `Default`.
+        /// </summary>
+        [Input("powerMode")]
+        public Input<string>? PowerMode { get; set; }
+
+        /// <summary>
+        /// Zigbee integration type. enum: `Visionline` (default), `Vostio`.
+        /// </summary>
+        [Input("type")]
+        public Input<string>? Type { get; set; }
+
+        /// <summary>
+        /// If `Type`==`Vostio`, which `vostio.networks` entry (netId) this AP belongs to
+        /// </summary>
+        [Input("vostioNetworkId")]
+        public Input<string>? VostioNetworkId { get; set; }
+
         public ApZigbeeConfigGetArgs()
         {
         }

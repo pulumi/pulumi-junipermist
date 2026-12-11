@@ -145,6 +145,8 @@ type Gatewaytemplate struct {
 	DnsServers pulumi.StringArrayOutput `pulumi:"dnsServers"`
 	// DNS search suffixes provided by this gateway template
 	DnsSuffixes pulumi.StringArrayOutput `pulumi:"dnsSuffixes"`
+	// SRX only, optional. When enabled, the security policy is generated from the org zone policies (`zonepolicies`) and `servicePolicies` are no longer used to generate the security policy
+	EnableZoneBasedPolicies pulumi.BoolPtrOutput `pulumi:"enableZoneBasedPolicies"`
 	// Additional IPv4 route defaults in this gateway template
 	ExtraRoutes GatewaytemplateExtraRoutesMapOutput `pulumi:"extraRoutes"`
 	// Additional IPv6 route defaults in this gateway template
@@ -179,6 +181,8 @@ type Gatewaytemplate struct {
 	RoutingPolicies GatewaytemplateRoutingPoliciesMapOutput `pulumi:"routingPolicies"`
 	// Traffic service policy defaults enforced by this gateway template
 	ServicePolicies GatewaytemplateServicePolicyArrayOutput `pulumi:"servicePolicies"`
+	// SNMP configuration applied by this gateway template, SRX only. Authorization is always read-only
+	SnmpConfig GatewaytemplateSnmpConfigPtrOutput `pulumi:"snmpConfig"`
 	// additional CLI commands to append to the generated SSR config. **Note**: no check is done
 	SsrAdditionalConfigCmds pulumi.StringArrayOutput `pulumi:"ssrAdditionalConfigCmds"`
 	// Property key is the tunnel name
@@ -240,6 +244,8 @@ type gatewaytemplateState struct {
 	DnsServers []string `pulumi:"dnsServers"`
 	// DNS search suffixes provided by this gateway template
 	DnsSuffixes []string `pulumi:"dnsSuffixes"`
+	// SRX only, optional. When enabled, the security policy is generated from the org zone policies (`zonepolicies`) and `servicePolicies` are no longer used to generate the security policy
+	EnableZoneBasedPolicies *bool `pulumi:"enableZoneBasedPolicies"`
 	// Additional IPv4 route defaults in this gateway template
 	ExtraRoutes map[string]GatewaytemplateExtraRoutes `pulumi:"extraRoutes"`
 	// Additional IPv6 route defaults in this gateway template
@@ -274,6 +280,8 @@ type gatewaytemplateState struct {
 	RoutingPolicies map[string]GatewaytemplateRoutingPolicies `pulumi:"routingPolicies"`
 	// Traffic service policy defaults enforced by this gateway template
 	ServicePolicies []GatewaytemplateServicePolicy `pulumi:"servicePolicies"`
+	// SNMP configuration applied by this gateway template, SRX only. Authorization is always read-only
+	SnmpConfig *GatewaytemplateSnmpConfig `pulumi:"snmpConfig"`
 	// additional CLI commands to append to the generated SSR config. **Note**: no check is done
 	SsrAdditionalConfigCmds []string `pulumi:"ssrAdditionalConfigCmds"`
 	// Property key is the tunnel name
@@ -303,6 +311,8 @@ type GatewaytemplateState struct {
 	DnsServers pulumi.StringArrayInput
 	// DNS search suffixes provided by this gateway template
 	DnsSuffixes pulumi.StringArrayInput
+	// SRX only, optional. When enabled, the security policy is generated from the org zone policies (`zonepolicies`) and `servicePolicies` are no longer used to generate the security policy
+	EnableZoneBasedPolicies pulumi.BoolPtrInput
 	// Additional IPv4 route defaults in this gateway template
 	ExtraRoutes GatewaytemplateExtraRoutesMapInput
 	// Additional IPv6 route defaults in this gateway template
@@ -337,6 +347,8 @@ type GatewaytemplateState struct {
 	RoutingPolicies GatewaytemplateRoutingPoliciesMapInput
 	// Traffic service policy defaults enforced by this gateway template
 	ServicePolicies GatewaytemplateServicePolicyArrayInput
+	// SNMP configuration applied by this gateway template, SRX only. Authorization is always read-only
+	SnmpConfig GatewaytemplateSnmpConfigPtrInput
 	// additional CLI commands to append to the generated SSR config. **Note**: no check is done
 	SsrAdditionalConfigCmds pulumi.StringArrayInput
 	// Property key is the tunnel name
@@ -376,6 +388,8 @@ type gatewaytemplateArgs struct {
 	DnsServers []string `pulumi:"dnsServers"`
 	// DNS search suffixes provided by this gateway template
 	DnsSuffixes []string `pulumi:"dnsSuffixes"`
+	// SRX only, optional. When enabled, the security policy is generated from the org zone policies (`zonepolicies`) and `servicePolicies` are no longer used to generate the security policy
+	EnableZoneBasedPolicies *bool `pulumi:"enableZoneBasedPolicies"`
 	// Additional IPv4 route defaults in this gateway template
 	ExtraRoutes map[string]GatewaytemplateExtraRoutes `pulumi:"extraRoutes"`
 	// Additional IPv6 route defaults in this gateway template
@@ -410,6 +424,8 @@ type gatewaytemplateArgs struct {
 	RoutingPolicies map[string]GatewaytemplateRoutingPolicies `pulumi:"routingPolicies"`
 	// Traffic service policy defaults enforced by this gateway template
 	ServicePolicies []GatewaytemplateServicePolicy `pulumi:"servicePolicies"`
+	// SNMP configuration applied by this gateway template, SRX only. Authorization is always read-only
+	SnmpConfig *GatewaytemplateSnmpConfig `pulumi:"snmpConfig"`
 	// additional CLI commands to append to the generated SSR config. **Note**: no check is done
 	SsrAdditionalConfigCmds []string `pulumi:"ssrAdditionalConfigCmds"`
 	// Property key is the tunnel name
@@ -440,6 +456,8 @@ type GatewaytemplateArgs struct {
 	DnsServers pulumi.StringArrayInput
 	// DNS search suffixes provided by this gateway template
 	DnsSuffixes pulumi.StringArrayInput
+	// SRX only, optional. When enabled, the security policy is generated from the org zone policies (`zonepolicies`) and `servicePolicies` are no longer used to generate the security policy
+	EnableZoneBasedPolicies pulumi.BoolPtrInput
 	// Additional IPv4 route defaults in this gateway template
 	ExtraRoutes GatewaytemplateExtraRoutesMapInput
 	// Additional IPv6 route defaults in this gateway template
@@ -474,6 +492,8 @@ type GatewaytemplateArgs struct {
 	RoutingPolicies GatewaytemplateRoutingPoliciesMapInput
 	// Traffic service policy defaults enforced by this gateway template
 	ServicePolicies GatewaytemplateServicePolicyArrayInput
+	// SNMP configuration applied by this gateway template, SRX only. Authorization is always read-only
+	SnmpConfig GatewaytemplateSnmpConfigPtrInput
 	// additional CLI commands to append to the generated SSR config. **Note**: no check is done
 	SsrAdditionalConfigCmds pulumi.StringArrayInput
 	// Property key is the tunnel name
@@ -607,6 +627,11 @@ func (o GatewaytemplateOutput) DnsSuffixes() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *Gatewaytemplate) pulumi.StringArrayOutput { return v.DnsSuffixes }).(pulumi.StringArrayOutput)
 }
 
+// SRX only, optional. When enabled, the security policy is generated from the org zone policies (`zonepolicies`) and `servicePolicies` are no longer used to generate the security policy
+func (o GatewaytemplateOutput) EnableZoneBasedPolicies() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *Gatewaytemplate) pulumi.BoolPtrOutput { return v.EnableZoneBasedPolicies }).(pulumi.BoolPtrOutput)
+}
+
 // Additional IPv4 route defaults in this gateway template
 func (o GatewaytemplateOutput) ExtraRoutes() GatewaytemplateExtraRoutesMapOutput {
 	return o.ApplyT(func(v *Gatewaytemplate) GatewaytemplateExtraRoutesMapOutput { return v.ExtraRoutes }).(GatewaytemplateExtraRoutesMapOutput)
@@ -690,6 +715,11 @@ func (o GatewaytemplateOutput) RoutingPolicies() GatewaytemplateRoutingPoliciesM
 // Traffic service policy defaults enforced by this gateway template
 func (o GatewaytemplateOutput) ServicePolicies() GatewaytemplateServicePolicyArrayOutput {
 	return o.ApplyT(func(v *Gatewaytemplate) GatewaytemplateServicePolicyArrayOutput { return v.ServicePolicies }).(GatewaytemplateServicePolicyArrayOutput)
+}
+
+// SNMP configuration applied by this gateway template, SRX only. Authorization is always read-only
+func (o GatewaytemplateOutput) SnmpConfig() GatewaytemplateSnmpConfigPtrOutput {
+	return o.ApplyT(func(v *Gatewaytemplate) GatewaytemplateSnmpConfigPtrOutput { return v.SnmpConfig }).(GatewaytemplateSnmpConfigPtrOutput)
 }
 
 // additional CLI commands to append to the generated SSR config. **Note**: no check is done

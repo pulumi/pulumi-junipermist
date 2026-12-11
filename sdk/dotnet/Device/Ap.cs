@@ -144,7 +144,7 @@ namespace Pulumi.JuniperMist.Device
         public Output<Outputs.ApLed?> Led { get; private set; } = null!;
 
         /// <summary>
-        /// Whether this map is considered locked down
+        /// Whether this AP is considered locked (placement / orientation has been vetted)
         /// </summary>
         [Output("locked")]
         public Output<bool?> Locked { get; private set; } = null!;
@@ -274,6 +274,12 @@ namespace Pulumi.JuniperMist.Device
         /// </summary>
         [Output("vars")]
         public Output<ImmutableDictionary<string, string>?> Vars { get; private set; } = null!;
+
+        /// <summary>
+        /// Vostio (ASSA ABLOY) ZigBee network credentials. Only relevant when `zigbee_config.type`==`Vostio`
+        /// </summary>
+        [Output("vostio")]
+        public Output<Outputs.ApVostio?> Vostio { get; private set; } = null!;
 
         /// <summary>
         /// Horizontal map position of the AP, in pixels
@@ -440,7 +446,7 @@ namespace Pulumi.JuniperMist.Device
         public Input<Inputs.ApLedArgs>? Led { get; set; }
 
         /// <summary>
-        /// Whether this map is considered locked down
+        /// Whether this AP is considered locked (placement / orientation has been vetted)
         /// </summary>
         [Input("locked")]
         public Input<bool>? Locked { get; set; }
@@ -558,6 +564,12 @@ namespace Pulumi.JuniperMist.Device
             get => _vars ?? (_vars = new InputMap<string>());
             set => _vars = value;
         }
+
+        /// <summary>
+        /// Vostio (ASSA ABLOY) ZigBee network credentials. Only relevant when `zigbee_config.type`==`Vostio`
+        /// </summary>
+        [Input("vostio")]
+        public Input<Inputs.ApVostioArgs>? Vostio { get; set; }
 
         /// <summary>
         /// Horizontal map position of the AP, in pixels
@@ -703,7 +715,7 @@ namespace Pulumi.JuniperMist.Device
         public Input<Inputs.ApLedGetArgs>? Led { get; set; }
 
         /// <summary>
-        /// Whether this map is considered locked down
+        /// Whether this AP is considered locked (placement / orientation has been vetted)
         /// </summary>
         [Input("locked")]
         public Input<bool>? Locked { get; set; }
@@ -851,6 +863,12 @@ namespace Pulumi.JuniperMist.Device
             get => _vars ?? (_vars = new InputMap<string>());
             set => _vars = value;
         }
+
+        /// <summary>
+        /// Vostio (ASSA ABLOY) ZigBee network credentials. Only relevant when `zigbee_config.type`==`Vostio`
+        /// </summary>
+        [Input("vostio")]
+        public Input<Inputs.ApVostioGetArgs>? Vostio { get; set; }
 
         /// <summary>
         /// Horizontal map position of the AP, in pixels

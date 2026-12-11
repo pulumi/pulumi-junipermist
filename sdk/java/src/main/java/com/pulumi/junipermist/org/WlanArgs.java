@@ -737,6 +737,21 @@ public final class WlanArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
+     * Enable Multi-Link Operation (MLO)
+     * 
+     */
+    @Import(name="enableMlo")
+    private @Nullable Output<Boolean> enableMlo;
+
+    /**
+     * @return Enable Multi-Link Operation (MLO)
+     * 
+     */
+    public Optional<Output<Boolean>> enableMlo() {
+        return Optional.ofNullable(this.enableMlo);
+    }
+
+    /**
      * By default, we&#39;d inspect all DHCP packets and drop those unrelated to the wireless client itself in the case where client is a wireless bridge (DHCP packets for other MACs will need to be forwarded), wirelessBridging can be enabled
      * 
      */
@@ -1262,6 +1277,21 @@ public final class WlanArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
+     * Whether to include the Time Zone information element in beacons and probe responses
+     * 
+     */
+    @Import(name="timezoneIe")
+    private @Nullable Output<Boolean> timezoneIe;
+
+    /**
+     * @return Whether to include the Time Zone information element in beacons and probe responses
+     * 
+     */
+    public Optional<Output<Boolean>> timezoneIe() {
+        return Optional.ofNullable(this.timezoneIe);
+    }
+
+    /**
      * If `auth.type`==`eap` or `auth.type`==`psk`, should only be set for legacy client, such as pre-2004, 802.11b devices
      * 
      */
@@ -1490,6 +1520,7 @@ public final class WlanArgs extends com.pulumi.resources.ResourceArgs {
         this.dynamicVlan = $.dynamicVlan;
         this.enableFtm = $.enableFtm;
         this.enableLocalKeycaching = $.enableLocalKeycaching;
+        this.enableMlo = $.enableMlo;
         this.enableWirelessBridging = $.enableWirelessBridging;
         this.enableWirelessBridgingDhcpTracking = $.enableWirelessBridgingDhcpTracking;
         this.enabled = $.enabled;
@@ -1525,6 +1556,7 @@ public final class WlanArgs extends com.pulumi.resources.ResourceArgs {
         this.sleExcluded = $.sleExcluded;
         this.ssid = $.ssid;
         this.templateId = $.templateId;
+        this.timezoneIe = $.timezoneIe;
         this.useEapolV1 = $.useEapolV1;
         this.vlanEnabled = $.vlanEnabled;
         this.vlanId = $.vlanId;
@@ -2580,6 +2612,27 @@ public final class WlanArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
+         * @param enableMlo Enable Multi-Link Operation (MLO)
+         * 
+         * @return builder
+         * 
+         */
+        public Builder enableMlo(@Nullable Output<Boolean> enableMlo) {
+            $.enableMlo = enableMlo;
+            return this;
+        }
+
+        /**
+         * @param enableMlo Enable Multi-Link Operation (MLO)
+         * 
+         * @return builder
+         * 
+         */
+        public Builder enableMlo(Boolean enableMlo) {
+            return enableMlo(Output.of(enableMlo));
+        }
+
+        /**
          * @param enableWirelessBridging By default, we&#39;d inspect all DHCP packets and drop those unrelated to the wireless client itself in the case where client is a wireless bridge (DHCP packets for other MACs will need to be forwarded), wirelessBridging can be enabled
          * 
          * @return builder
@@ -3362,6 +3415,27 @@ public final class WlanArgs extends com.pulumi.resources.ResourceArgs {
          */
         public Builder templateId(String templateId) {
             return templateId(Output.of(templateId));
+        }
+
+        /**
+         * @param timezoneIe Whether to include the Time Zone information element in beacons and probe responses
+         * 
+         * @return builder
+         * 
+         */
+        public Builder timezoneIe(@Nullable Output<Boolean> timezoneIe) {
+            $.timezoneIe = timezoneIe;
+            return this;
+        }
+
+        /**
+         * @param timezoneIe Whether to include the Time Zone information element in beacons and probe responses
+         * 
+         * @return builder
+         * 
+         */
+        public Builder timezoneIe(Boolean timezoneIe) {
+            return timezoneIe(Output.of(timezoneIe));
         }
 
         /**

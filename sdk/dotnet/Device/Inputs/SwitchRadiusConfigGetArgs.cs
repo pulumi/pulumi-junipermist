@@ -91,6 +91,12 @@ namespace Pulumi.JuniperMist.Device.Inputs
         public Input<string>? Network { get; set; }
 
         /// <summary>
+        /// By default, when a hostname is used for RADIUS, the hostname is resolved into an IP when generating configs, and failures to resolve prevent the config from being pushed. Set to `True` to not resolve the RADIUS hostname
+        /// </summary>
+        [Input("noResolveRadiusHostname")]
+        public Input<bool>? NoResolveRadiusHostname { get; set; }
+
+        /// <summary>
         /// Use `Network` or `SourceIp`. Explicit source IP address for RADIUS traffic
         /// </summary>
         [Input("sourceIp")]

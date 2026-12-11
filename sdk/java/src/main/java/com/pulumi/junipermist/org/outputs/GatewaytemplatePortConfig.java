@@ -194,7 +194,7 @@ public final class GatewaytemplatePortConfig {
      */
     private @Nullable GatewaytemplatePortConfigTrafficShaping trafficShaping;
     /**
-     * @return Logical usage assigned to the port. enum: `haControl`, `haData`, `lan`, `wan`.
+     * @return Logical usage assigned to the port. `haLink` is the MNHA link port. enum: `haControl`, `haData`, `haLink`, `lan`, `wan`.
      * 
      */
     private String usage;
@@ -499,7 +499,7 @@ public final class GatewaytemplatePortConfig {
         return Optional.ofNullable(this.trafficShaping);
     }
     /**
-     * @return Logical usage assigned to the port. enum: `haControl`, `haData`, `lan`, `wan`.
+     * @return Logical usage assigned to the port. `haLink` is the MNHA link port. enum: `haControl`, `haData`, `haLink`, `lan`, `wan`.
      * 
      */
     public String usage() {

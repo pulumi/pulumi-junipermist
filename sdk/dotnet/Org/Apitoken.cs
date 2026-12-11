@@ -76,6 +76,36 @@ namespace Pulumi.JuniperMist.Org
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
+        /// Composite OAuth2 `ClientId` (`&lt;org_id&gt;.&lt;token_id&gt;`) to use when the token is used as an OAuth2 client. Only present when `OauthEnabled`==`True`
+        /// </summary>
+        [Output("oauthClientId")]
+        public Output<string> OauthClientId { get; private set; } = null!;
+
+        /// <summary>
+        /// Whether this token can be used as an OAuth2 client. When enabled, the response includes an `OauthClientId` to use as the OAuth2 `ClientId`, and the token `Key` is the `ClientSecret`
+        /// </summary>
+        [Output("oauthEnabled")]
+        public Output<bool> OauthEnabled { get; private set; } = null!;
+
+        /// <summary>
+        /// Require PKCE (`CodeChallenge` with `S256`) on the authorize request for all redirect URIs. PKCE is always enforced for loopback (`http://127.0.0.1[:port]`) redirects regardless of this flag; set this to also mandate it for the pre-registered `Https` redirect URIs
+        /// </summary>
+        [Output("oauthPkceRequired")]
+        public Output<bool> OauthPkceRequired { get; private set; } = null!;
+
+        /// <summary>
+        /// Pre-registered OAuth2 redirect URIs. Each must be an absolute `Https` URL and is matched exactly at `/orgs/oauth/authorize`. The loopback URL `http://127.0.0.1[:port]` is always allowed for native/CLI clients and need not be listed
+        /// </summary>
+        [Output("oauthRedirectUris")]
+        public Output<ImmutableArray<string>> OauthRedirectUris { get; private set; } = null!;
+
+        /// <summary>
+        /// Access token TTL in seconds when the token is used as an OAuth2 client
+        /// </summary>
+        [Output("oauthTtl")]
+        public Output<int> OauthTtl { get; private set; } = null!;
+
+        /// <summary>
         /// Organization that owns this API token
         /// </summary>
         [Output("orgId")]
@@ -151,6 +181,36 @@ namespace Pulumi.JuniperMist.Org
         public Input<string>? Name { get; set; }
 
         /// <summary>
+        /// Whether this token can be used as an OAuth2 client. When enabled, the response includes an `OauthClientId` to use as the OAuth2 `ClientId`, and the token `Key` is the `ClientSecret`
+        /// </summary>
+        [Input("oauthEnabled")]
+        public Input<bool>? OauthEnabled { get; set; }
+
+        /// <summary>
+        /// Require PKCE (`CodeChallenge` with `S256`) on the authorize request for all redirect URIs. PKCE is always enforced for loopback (`http://127.0.0.1[:port]`) redirects regardless of this flag; set this to also mandate it for the pre-registered `Https` redirect URIs
+        /// </summary>
+        [Input("oauthPkceRequired")]
+        public Input<bool>? OauthPkceRequired { get; set; }
+
+        [Input("oauthRedirectUris")]
+        private InputList<string>? _oauthRedirectUris;
+
+        /// <summary>
+        /// Pre-registered OAuth2 redirect URIs. Each must be an absolute `Https` URL and is matched exactly at `/orgs/oauth/authorize`. The loopback URL `http://127.0.0.1[:port]` is always allowed for native/CLI clients and need not be listed
+        /// </summary>
+        public InputList<string> OauthRedirectUris
+        {
+            get => _oauthRedirectUris ?? (_oauthRedirectUris = new InputList<string>());
+            set => _oauthRedirectUris = value;
+        }
+
+        /// <summary>
+        /// Access token TTL in seconds when the token is used as an OAuth2 client
+        /// </summary>
+        [Input("oauthTtl")]
+        public Input<int>? OauthTtl { get; set; }
+
+        /// <summary>
         /// Organization that owns this API token
         /// </summary>
         [Input("orgId", required: true)]
@@ -215,6 +275,42 @@ namespace Pulumi.JuniperMist.Org
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
+
+        /// <summary>
+        /// Composite OAuth2 `ClientId` (`&lt;org_id&gt;.&lt;token_id&gt;`) to use when the token is used as an OAuth2 client. Only present when `OauthEnabled`==`True`
+        /// </summary>
+        [Input("oauthClientId")]
+        public Input<string>? OauthClientId { get; set; }
+
+        /// <summary>
+        /// Whether this token can be used as an OAuth2 client. When enabled, the response includes an `OauthClientId` to use as the OAuth2 `ClientId`, and the token `Key` is the `ClientSecret`
+        /// </summary>
+        [Input("oauthEnabled")]
+        public Input<bool>? OauthEnabled { get; set; }
+
+        /// <summary>
+        /// Require PKCE (`CodeChallenge` with `S256`) on the authorize request for all redirect URIs. PKCE is always enforced for loopback (`http://127.0.0.1[:port]`) redirects regardless of this flag; set this to also mandate it for the pre-registered `Https` redirect URIs
+        /// </summary>
+        [Input("oauthPkceRequired")]
+        public Input<bool>? OauthPkceRequired { get; set; }
+
+        [Input("oauthRedirectUris")]
+        private InputList<string>? _oauthRedirectUris;
+
+        /// <summary>
+        /// Pre-registered OAuth2 redirect URIs. Each must be an absolute `Https` URL and is matched exactly at `/orgs/oauth/authorize`. The loopback URL `http://127.0.0.1[:port]` is always allowed for native/CLI clients and need not be listed
+        /// </summary>
+        public InputList<string> OauthRedirectUris
+        {
+            get => _oauthRedirectUris ?? (_oauthRedirectUris = new InputList<string>());
+            set => _oauthRedirectUris = value;
+        }
+
+        /// <summary>
+        /// Access token TTL in seconds when the token is used as an OAuth2 client
+        /// </summary>
+        [Input("oauthTtl")]
+        public Input<int>? OauthTtl { get; set; }
 
         /// <summary>
         /// Organization that owns this API token

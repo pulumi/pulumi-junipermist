@@ -16,6 +16,13 @@ public final class DeviceprofileSwitchNetworksMulticastArgs extends com.pulumi.r
 
     public static final DeviceprofileSwitchNetworksMulticastArgs Empty = new DeviceprofileSwitchNetworksMulticastArgs();
 
+    @Import(name="disablePim")
+    private @Nullable Output<String> disablePim;
+
+    public Optional<Output<String>> disablePim() {
+        return Optional.ofNullable(this.disablePim);
+    }
+
     /**
      * Whether to enable IGMP snooping on this VLAN
      * 
@@ -49,6 +56,7 @@ public final class DeviceprofileSwitchNetworksMulticastArgs extends com.pulumi.r
     private DeviceprofileSwitchNetworksMulticastArgs() {}
 
     private DeviceprofileSwitchNetworksMulticastArgs(DeviceprofileSwitchNetworksMulticastArgs $) {
+        this.disablePim = $.disablePim;
         this.enabled = $.enabled;
         this.igmpVersion = $.igmpVersion;
     }
@@ -69,6 +77,15 @@ public final class DeviceprofileSwitchNetworksMulticastArgs extends com.pulumi.r
 
         public Builder(DeviceprofileSwitchNetworksMulticastArgs defaults) {
             $ = new DeviceprofileSwitchNetworksMulticastArgs(Objects.requireNonNull(defaults));
+        }
+
+        public Builder disablePim(@Nullable Output<String> disablePim) {
+            $.disablePim = disablePim;
+            return this;
+        }
+
+        public Builder disablePim(String disablePim) {
+            return disablePim(Output.of(disablePim));
         }
 
         /**

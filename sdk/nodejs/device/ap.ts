@@ -137,7 +137,7 @@ export class Ap extends pulumi.CustomResource {
      */
     declare public readonly led: pulumi.Output<outputs.device.ApLed | undefined>;
     /**
-     * Whether this map is considered locked down
+     * Whether this AP is considered locked (placement / orientation has been vetted)
      */
     declare public readonly locked: pulumi.Output<boolean | undefined>;
     /**
@@ -225,6 +225,10 @@ export class Ap extends pulumi.CustomResource {
      */
     declare public readonly vars: pulumi.Output<{[key: string]: string} | undefined>;
     /**
+     * Vostio (ASSA ABLOY) ZigBee network credentials. Only relevant when `zigbee_config.type`==`vostio`
+     */
+    declare public readonly vostio: pulumi.Output<outputs.device.ApVostio | undefined>;
+    /**
      * Horizontal map position of the AP, in pixels
      */
     declare public readonly x: pulumi.Output<number | undefined>;
@@ -292,6 +296,7 @@ export class Ap extends pulumi.CustomResource {
             resourceInputs["usbConfig"] = state?.usbConfig;
             resourceInputs["uwbConfig"] = state?.uwbConfig;
             resourceInputs["vars"] = state?.vars;
+            resourceInputs["vostio"] = state?.vostio;
             resourceInputs["x"] = state?.x;
             resourceInputs["y"] = state?.y;
             resourceInputs["zigbeeConfig"] = state?.zigbeeConfig;
@@ -337,6 +342,7 @@ export class Ap extends pulumi.CustomResource {
             resourceInputs["usbConfig"] = args?.usbConfig;
             resourceInputs["uwbConfig"] = args?.uwbConfig;
             resourceInputs["vars"] = args?.vars;
+            resourceInputs["vostio"] = args?.vostio;
             resourceInputs["x"] = args?.x;
             resourceInputs["y"] = args?.y;
             resourceInputs["zigbeeConfig"] = args?.zigbeeConfig;
@@ -436,7 +442,7 @@ export interface ApState {
      */
     led?: pulumi.Input<inputs.device.ApLed | undefined>;
     /**
-     * Whether this map is considered locked down
+     * Whether this AP is considered locked (placement / orientation has been vetted)
      */
     locked?: pulumi.Input<boolean | undefined>;
     /**
@@ -524,6 +530,10 @@ export interface ApState {
      */
     vars?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
+     * Vostio (ASSA ABLOY) ZigBee network credentials. Only relevant when `zigbee_config.type`==`vostio`
+     */
+    vostio?: pulumi.Input<inputs.device.ApVostio | undefined>;
+    /**
      * Horizontal map position of the AP, in pixels
      */
     x?: pulumi.Input<number | undefined>;
@@ -607,7 +617,7 @@ export interface ApArgs {
      */
     led?: pulumi.Input<inputs.device.ApLed | undefined>;
     /**
-     * Whether this map is considered locked down
+     * Whether this AP is considered locked (placement / orientation has been vetted)
      */
     locked?: pulumi.Input<boolean | undefined>;
     /**
@@ -674,6 +684,10 @@ export interface ApArgs {
      * Variable values that override site variables for this access point
      */
     vars?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+    /**
+     * Vostio (ASSA ABLOY) ZigBee network credentials. Only relevant when `zigbee_config.type`==`vostio`
+     */
+    vostio?: pulumi.Input<inputs.device.ApVostio | undefined>;
     /**
      * Horizontal map position of the AP, in pixels
      */

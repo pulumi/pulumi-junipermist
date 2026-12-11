@@ -16,6 +16,7 @@ import com.pulumi.junipermist.site.outputs.NetworktemplateDhcpSnooping;
 import com.pulumi.junipermist.site.outputs.NetworktemplateExtraRoutes6;
 import com.pulumi.junipermist.site.outputs.NetworktemplateExtraRoutes;
 import com.pulumi.junipermist.site.outputs.NetworktemplateMistNac;
+import com.pulumi.junipermist.site.outputs.NetworktemplateMnhaConfig;
 import com.pulumi.junipermist.site.outputs.NetworktemplateNetworks;
 import com.pulumi.junipermist.site.outputs.NetworktemplateOspfAreas;
 import com.pulumi.junipermist.site.outputs.NetworktemplatePortMirroring;
@@ -297,6 +298,20 @@ public class Networktemplate extends com.pulumi.resources.CustomResource {
      */
     public Output<Optional<NetworktemplateMistNac>> mistNac() {
         return Codegen.optional(this.mistNac);
+    }
+    /**
+     * Multi-Node HA (MNHA) settings for SRX devices at the site, shared and inherited by both node device objects
+     * 
+     */
+    @Export(name="mnhaConfig", refs={NetworktemplateMnhaConfig.class}, tree="[0]")
+    private Output</* @Nullable */ NetworktemplateMnhaConfig> mnhaConfig;
+
+    /**
+     * @return Multi-Node HA (MNHA) settings for SRX devices at the site, shared and inherited by both node device objects
+     * 
+     */
+    public Output<Optional<NetworktemplateMnhaConfig>> mnhaConfig() {
+        return Codegen.optional(this.mnhaConfig);
     }
     /**
      * Switch network definitions configured for the site

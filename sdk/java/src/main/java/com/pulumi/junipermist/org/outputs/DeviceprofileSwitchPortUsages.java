@@ -102,6 +102,11 @@ public final class DeviceprofileSwitchPortUsages {
      */
     private @Nullable Boolean interSwitchLink;
     /**
+     * @return When `portAuth`==`dot1x`, enabling no-mac-table-binding keeps the authentication session active even after the client MAC ages out of the Ethernet switching table. Default is false
+     * 
+     */
+    private @Nullable Boolean keepSessionForIdleClient;
+    /**
      * @return Only if `mode`!=`dynamic` and `enableMacAuth`==`true`
      * 
      */
@@ -121,6 +126,11 @@ public final class DeviceprofileSwitchPortUsages {
      * 
      */
     private @Nullable String macLimit;
+    /**
+     * @return For a bridged-overlay fabric (no PIM/eOISM), flag a port (ESI-LAG or plain trunk) that faces an external PIM router. Every multicast-enabled network carried on the port gets `igmp-snooping &lt;vlan&gt; interface &lt;intf&gt; multicast-router-interface`, so IGMP reports and multicast traffic forward toward that external router
+     * 
+     */
+    private @Nullable Boolean mcastRouterLink;
     /**
      * @return Switching mode for this port usage. enum: `access`, `dynamic`, `inet`, `trunk`.
      * 
@@ -172,7 +182,7 @@ public final class DeviceprofileSwitchPortUsages {
      */
     private @Nullable String portNetwork;
     /**
-     * @return Only if `mode`!=`dynamic` and `portAuth`=`dot1x` reauthentication interval range between 10 and 65535 (default: 3600)
+     * @return Only if `mode`!=`dynamic` and `portAuth`=`dot1x` reauthentication interval in seconds, `0` (disables reauthentication) or between 10 and 65535 (default: 3600)
      * 
      */
     private @Nullable String reauthInterval;
@@ -368,6 +378,13 @@ public final class DeviceprofileSwitchPortUsages {
         return Optional.ofNullable(this.interSwitchLink);
     }
     /**
+     * @return When `portAuth`==`dot1x`, enabling no-mac-table-binding keeps the authentication session active even after the client MAC ages out of the Ethernet switching table. Default is false
+     * 
+     */
+    public Optional<Boolean> keepSessionForIdleClient() {
+        return Optional.ofNullable(this.keepSessionForIdleClient);
+    }
+    /**
      * @return Only if `mode`!=`dynamic` and `enableMacAuth`==`true`
      * 
      */
@@ -394,6 +411,13 @@ public final class DeviceprofileSwitchPortUsages {
      */
     public Optional<String> macLimit() {
         return Optional.ofNullable(this.macLimit);
+    }
+    /**
+     * @return For a bridged-overlay fabric (no PIM/eOISM), flag a port (ESI-LAG or plain trunk) that faces an external PIM router. Every multicast-enabled network carried on the port gets `igmp-snooping &lt;vlan&gt; interface &lt;intf&gt; multicast-router-interface`, so IGMP reports and multicast traffic forward toward that external router
+     * 
+     */
+    public Optional<Boolean> mcastRouterLink() {
+        return Optional.ofNullable(this.mcastRouterLink);
     }
     /**
      * @return Switching mode for this port usage. enum: `access`, `dynamic`, `inet`, `trunk`.
@@ -466,7 +490,7 @@ public final class DeviceprofileSwitchPortUsages {
         return Optional.ofNullable(this.portNetwork);
     }
     /**
-     * @return Only if `mode`!=`dynamic` and `portAuth`=`dot1x` reauthentication interval range between 10 and 65535 (default: 3600)
+     * @return Only if `mode`!=`dynamic` and `portAuth`=`dot1x` reauthentication interval in seconds, `0` (disables reauthentication) or between 10 and 65535 (default: 3600)
      * 
      */
     public Optional<String> reauthInterval() {
@@ -597,10 +621,12 @@ public final class DeviceprofileSwitchPortUsages {
         private @Nullable String guestNetwork;
         private @Nullable Boolean interIsolationNetworkLink;
         private @Nullable Boolean interSwitchLink;
+        private @Nullable Boolean keepSessionForIdleClient;
         private @Nullable Boolean macAuthOnly;
         private @Nullable Boolean macAuthPreferred;
         private @Nullable String macAuthProtocol;
         private @Nullable String macLimit;
+        private @Nullable Boolean mcastRouterLink;
         private @Nullable String mode;
         private @Nullable String mtu;
         private @Nullable List<String> networks;
@@ -646,10 +672,12 @@ public final class DeviceprofileSwitchPortUsages {
     	      this.guestNetwork = defaults.guestNetwork;
     	      this.interIsolationNetworkLink = defaults.interIsolationNetworkLink;
     	      this.interSwitchLink = defaults.interSwitchLink;
+    	      this.keepSessionForIdleClient = defaults.keepSessionForIdleClient;
     	      this.macAuthOnly = defaults.macAuthOnly;
     	      this.macAuthPreferred = defaults.macAuthPreferred;
     	      this.macAuthProtocol = defaults.macAuthProtocol;
     	      this.macLimit = defaults.macLimit;
+    	      this.mcastRouterLink = defaults.mcastRouterLink;
     	      this.mode = defaults.mode;
     	      this.mtu = defaults.mtu;
     	      this.networks = defaults.networks;
@@ -783,6 +811,12 @@ public final class DeviceprofileSwitchPortUsages {
             return this;
         }
         @CustomType.Setter
+        public Builder keepSessionForIdleClient(@Nullable Boolean keepSessionForIdleClient) {
+
+            this.keepSessionForIdleClient = keepSessionForIdleClient;
+            return this;
+        }
+        @CustomType.Setter
         public Builder macAuthOnly(@Nullable Boolean macAuthOnly) {
 
             this.macAuthOnly = macAuthOnly;
@@ -804,6 +838,12 @@ public final class DeviceprofileSwitchPortUsages {
         public Builder macLimit(@Nullable String macLimit) {
 
             this.macLimit = macLimit;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder mcastRouterLink(@Nullable Boolean mcastRouterLink) {
+
+            this.mcastRouterLink = mcastRouterLink;
             return this;
         }
         @CustomType.Setter
@@ -981,10 +1021,12 @@ public final class DeviceprofileSwitchPortUsages {
             _resultValue.guestNetwork = guestNetwork;
             _resultValue.interIsolationNetworkLink = interIsolationNetworkLink;
             _resultValue.interSwitchLink = interSwitchLink;
+            _resultValue.keepSessionForIdleClient = keepSessionForIdleClient;
             _resultValue.macAuthOnly = macAuthOnly;
             _resultValue.macAuthPreferred = macAuthPreferred;
             _resultValue.macAuthProtocol = macAuthProtocol;
             _resultValue.macLimit = macLimit;
+            _resultValue.mcastRouterLink = mcastRouterLink;
             _resultValue.mode = mode;
             _resultValue.mtu = mtu;
             _resultValue.networks = networks;

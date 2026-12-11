@@ -186,6 +186,21 @@ public final class DeviceprofileSwitchRadiusConfigArgs extends com.pulumi.resour
     }
 
     /**
+     * By default, when a hostname is used for RADIUS, the hostname is resolved into an IP when generating configs, and failures to resolve prevent the config from being pushed. Set to `true` to not resolve the RADIUS hostname
+     * 
+     */
+    @Import(name="noResolveRadiusHostname")
+    private @Nullable Output<Boolean> noResolveRadiusHostname;
+
+    /**
+     * @return By default, when a hostname is used for RADIUS, the hostname is resolved into an IP when generating configs, and failures to resolve prevent the config from being pushed. Set to `true` to not resolve the RADIUS hostname
+     * 
+     */
+    public Optional<Output<Boolean>> noResolveRadiusHostname() {
+        return Optional.ofNullable(this.noResolveRadiusHostname);
+    }
+
+    /**
      * Use `network` or `sourceIp`. Explicit source IP address for RADIUS traffic
      * 
      */
@@ -214,6 +229,7 @@ public final class DeviceprofileSwitchRadiusConfigArgs extends com.pulumi.resour
         this.coaPort = $.coaPort;
         this.fastDot1xTimers = $.fastDot1xTimers;
         this.network = $.network;
+        this.noResolveRadiusHostname = $.noResolveRadiusHostname;
         this.sourceIp = $.sourceIp;
     }
 
@@ -484,6 +500,27 @@ public final class DeviceprofileSwitchRadiusConfigArgs extends com.pulumi.resour
          */
         public Builder network(String network) {
             return network(Output.of(network));
+        }
+
+        /**
+         * @param noResolveRadiusHostname By default, when a hostname is used for RADIUS, the hostname is resolved into an IP when generating configs, and failures to resolve prevent the config from being pushed. Set to `true` to not resolve the RADIUS hostname
+         * 
+         * @return builder
+         * 
+         */
+        public Builder noResolveRadiusHostname(@Nullable Output<Boolean> noResolveRadiusHostname) {
+            $.noResolveRadiusHostname = noResolveRadiusHostname;
+            return this;
+        }
+
+        /**
+         * @param noResolveRadiusHostname By default, when a hostname is used for RADIUS, the hostname is resolved into an IP when generating configs, and failures to resolve prevent the config from being pushed. Set to `true` to not resolve the RADIUS hostname
+         * 
+         * @return builder
+         * 
+         */
+        public Builder noResolveRadiusHostname(Boolean noResolveRadiusHostname) {
+            return noResolveRadiusHostname(Output.of(noResolveRadiusHostname));
         }
 
         /**

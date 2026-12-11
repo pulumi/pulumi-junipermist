@@ -48,6 +48,21 @@ public final class DeviceprofileApAeroscoutArgs extends com.pulumi.resources.Res
     }
 
     /**
+     * Optional. Whether to forward BLE advertisements to the AES server for location calculation. Only Securitas Healthcare / AeroScout manufacturer data (company-id 935) is forwarded. Default is false
+     * 
+     */
+    @Import(name="locateBle")
+    private @Nullable Output<Boolean> locateBle;
+
+    /**
+     * @return Optional. Whether to forward BLE advertisements to the AES server for location calculation. Only Securitas Healthcare / AeroScout manufacturer data (company-id 935) is forwarded. Default is false
+     * 
+     */
+    public Optional<Output<Boolean>> locateBle() {
+        return Optional.ofNullable(this.locateBle);
+    }
+
+    /**
      * Whether to enable the feature to allow wireless clients data received and sent to AES server for location calculation
      * 
      */
@@ -82,6 +97,7 @@ public final class DeviceprofileApAeroscoutArgs extends com.pulumi.resources.Res
     private DeviceprofileApAeroscoutArgs(DeviceprofileApAeroscoutArgs $) {
         this.enabled = $.enabled;
         this.host = $.host;
+        this.locateBle = $.locateBle;
         this.locateConnected = $.locateConnected;
         this.port = $.port;
     }
@@ -144,6 +160,27 @@ public final class DeviceprofileApAeroscoutArgs extends com.pulumi.resources.Res
          */
         public Builder host(String host) {
             return host(Output.of(host));
+        }
+
+        /**
+         * @param locateBle Optional. Whether to forward BLE advertisements to the AES server for location calculation. Only Securitas Healthcare / AeroScout manufacturer data (company-id 935) is forwarded. Default is false
+         * 
+         * @return builder
+         * 
+         */
+        public Builder locateBle(@Nullable Output<Boolean> locateBle) {
+            $.locateBle = locateBle;
+            return this;
+        }
+
+        /**
+         * @param locateBle Optional. Whether to forward BLE advertisements to the AES server for location calculation. Only Securitas Healthcare / AeroScout manufacturer data (company-id 935) is forwarded. Default is false
+         * 
+         * @return builder
+         * 
+         */
+        public Builder locateBle(Boolean locateBle) {
+            return locateBle(Output.of(locateBle));
         }
 
         /**

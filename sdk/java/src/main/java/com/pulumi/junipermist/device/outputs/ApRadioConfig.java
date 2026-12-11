@@ -38,7 +38,7 @@ public final class ApRadioConfig {
      */
     private @Nullable Integer antGain6;
     /**
-     * @return Selected radio chain mode for AP models that support antenna mode control. enum: `1x1`, `2x2`, `3x3`, `4x4`, `default`.
+     * @return Selected radio chain mode for AP models that support antenna mode control. enum: `1x1`, `1x4`, `2x2`, `3x3`, `4x4`, `default`.
      * 
      */
     private @Nullable String antennaMode;
@@ -123,7 +123,7 @@ public final class ApRadioConfig {
         return Optional.ofNullable(this.antGain6);
     }
     /**
-     * @return Selected radio chain mode for AP models that support antenna mode control. enum: `1x1`, `2x2`, `3x3`, `4x4`, `default`.
+     * @return Selected radio chain mode for AP models that support antenna mode control. enum: `1x1`, `1x4`, `2x2`, `3x3`, `4x4`, `default`.
      * 
      */
     public Optional<String> antennaMode() {

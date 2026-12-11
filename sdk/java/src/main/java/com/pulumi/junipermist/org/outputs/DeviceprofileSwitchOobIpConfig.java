@@ -4,6 +4,7 @@
 package com.pulumi.junipermist.org.outputs;
 
 import com.pulumi.core.annotations.CustomType;
+import com.pulumi.junipermist.org.outputs.DeviceprofileSwitchOobIpConfigNode1;
 import java.lang.Boolean;
 import java.lang.String;
 import java.util.Objects;
@@ -33,17 +34,22 @@ public final class DeviceprofileSwitchOobIpConfig {
      */
     private @Nullable String network;
     /**
+     * @return Out-of-band management IP configuration override for node1 in an HA cluster
+     * 
+     */
+    private @Nullable DeviceprofileSwitchOobIpConfigNode1 node1;
+    /**
      * @return IP assignment mode for the out-of-band management interface. enum: `dhcp`, `static`.
      * 
      */
     private @Nullable String type;
     /**
-     * @return If supported on the platform. If enabled, DNS will be using this routing-instance, too
+     * @return If supported on the platform. If enabled, DNS will be using this routing-instance, too. EX/Junos switches, user-configurable (default `false`). AOS-CX, driven by the model&#39;s OOB mgmt port (true when present) and this field is ignored
      * 
      */
     private @Nullable Boolean useMgmtVrf;
     /**
-     * @return For host-out traffic (NTP/TACPLUS/RADIUS/SYSLOG/SNMP), if alternative source network/ip is desired
+     * @return Whether to use `mgmtJunos` for host-out traffic (NTP/TACPLUS/RADIUS/SYSLOG/SNMP), if alternative source network/ip is desired
      * 
      */
     private @Nullable Boolean useMgmtVrfForHostOut;
@@ -78,6 +84,13 @@ public final class DeviceprofileSwitchOobIpConfig {
         return Optional.ofNullable(this.network);
     }
     /**
+     * @return Out-of-band management IP configuration override for node1 in an HA cluster
+     * 
+     */
+    public Optional<DeviceprofileSwitchOobIpConfigNode1> node1() {
+        return Optional.ofNullable(this.node1);
+    }
+    /**
      * @return IP assignment mode for the out-of-band management interface. enum: `dhcp`, `static`.
      * 
      */
@@ -85,14 +98,14 @@ public final class DeviceprofileSwitchOobIpConfig {
         return Optional.ofNullable(this.type);
     }
     /**
-     * @return If supported on the platform. If enabled, DNS will be using this routing-instance, too
+     * @return If supported on the platform. If enabled, DNS will be using this routing-instance, too. EX/Junos switches, user-configurable (default `false`). AOS-CX, driven by the model&#39;s OOB mgmt port (true when present) and this field is ignored
      * 
      */
     public Optional<Boolean> useMgmtVrf() {
         return Optional.ofNullable(this.useMgmtVrf);
     }
     /**
-     * @return For host-out traffic (NTP/TACPLUS/RADIUS/SYSLOG/SNMP), if alternative source network/ip is desired
+     * @return Whether to use `mgmtJunos` for host-out traffic (NTP/TACPLUS/RADIUS/SYSLOG/SNMP), if alternative source network/ip is desired
      * 
      */
     public Optional<Boolean> useMgmtVrfForHostOut() {
@@ -112,6 +125,7 @@ public final class DeviceprofileSwitchOobIpConfig {
         private @Nullable String ip;
         private @Nullable String netmask;
         private @Nullable String network;
+        private @Nullable DeviceprofileSwitchOobIpConfigNode1 node1;
         private @Nullable String type;
         private @Nullable Boolean useMgmtVrf;
         private @Nullable Boolean useMgmtVrfForHostOut;
@@ -122,6 +136,7 @@ public final class DeviceprofileSwitchOobIpConfig {
     	      this.ip = defaults.ip;
     	      this.netmask = defaults.netmask;
     	      this.network = defaults.network;
+    	      this.node1 = defaults.node1;
     	      this.type = defaults.type;
     	      this.useMgmtVrf = defaults.useMgmtVrf;
     	      this.useMgmtVrfForHostOut = defaults.useMgmtVrfForHostOut;
@@ -152,6 +167,12 @@ public final class DeviceprofileSwitchOobIpConfig {
             return this;
         }
         @CustomType.Setter
+        public Builder node1(@Nullable DeviceprofileSwitchOobIpConfigNode1 node1) {
+
+            this.node1 = node1;
+            return this;
+        }
+        @CustomType.Setter
         public Builder type(@Nullable String type) {
 
             this.type = type;
@@ -175,6 +196,7 @@ public final class DeviceprofileSwitchOobIpConfig {
             _resultValue.ip = ip;
             _resultValue.netmask = netmask;
             _resultValue.network = network;
+            _resultValue.node1 = node1;
             _resultValue.type = type;
             _resultValue.useMgmtVrf = useMgmtVrf;
             _resultValue.useMgmtVrfForHostOut = useMgmtVrfForHostOut;

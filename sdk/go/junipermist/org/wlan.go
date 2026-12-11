@@ -165,6 +165,8 @@ type Wlan struct {
 	EnableFtm pulumi.BoolOutput `pulumi:"enableFtm"`
 	// Enable AP-AP keycaching via multicast
 	EnableLocalKeycaching pulumi.BoolPtrOutput `pulumi:"enableLocalKeycaching"`
+	// Enable Multi-Link Operation (MLO)
+	EnableMlo pulumi.BoolPtrOutput `pulumi:"enableMlo"`
 	// By default, we'd inspect all DHCP packets and drop those unrelated to the wireless client itself in the case where client is a wireless bridge (DHCP packets for other MACs will need to be forwarded), wirelessBridging can be enabled
 	EnableWirelessBridging pulumi.BoolPtrOutput `pulumi:"enableWirelessBridging"`
 	// If the client bridge is doing DHCP on behalf of other devices (L2-NAT), enable dhcpTracking will cut down DHCP response packets to be forwarded to wireless
@@ -243,6 +245,8 @@ type Wlan struct {
 	Ssid pulumi.StringOutput `pulumi:"ssid"`
 	// Identifier of the WLAN template associated with this WLAN
 	TemplateId pulumi.StringOutput `pulumi:"templateId"`
+	// Whether to include the Time Zone information element in beacons and probe responses
+	TimezoneIe pulumi.BoolPtrOutput `pulumi:"timezoneIe"`
 	// If `auth.type`==`eap` or `auth.type`==`psk`, should only be set for legacy client, such as pre-2004, 802.11b devices
 	UseEapolV1 pulumi.BoolOutput `pulumi:"useEapolV1"`
 	// If vlan tagging is enabled
@@ -403,6 +407,8 @@ type wlanState struct {
 	EnableFtm *bool `pulumi:"enableFtm"`
 	// Enable AP-AP keycaching via multicast
 	EnableLocalKeycaching *bool `pulumi:"enableLocalKeycaching"`
+	// Enable Multi-Link Operation (MLO)
+	EnableMlo *bool `pulumi:"enableMlo"`
 	// By default, we'd inspect all DHCP packets and drop those unrelated to the wireless client itself in the case where client is a wireless bridge (DHCP packets for other MACs will need to be forwarded), wirelessBridging can be enabled
 	EnableWirelessBridging *bool `pulumi:"enableWirelessBridging"`
 	// If the client bridge is doing DHCP on behalf of other devices (L2-NAT), enable dhcpTracking will cut down DHCP response packets to be forwarded to wireless
@@ -481,6 +487,8 @@ type wlanState struct {
 	Ssid *string `pulumi:"ssid"`
 	// Identifier of the WLAN template associated with this WLAN
 	TemplateId *string `pulumi:"templateId"`
+	// Whether to include the Time Zone information element in beacons and probe responses
+	TimezoneIe *bool `pulumi:"timezoneIe"`
 	// If `auth.type`==`eap` or `auth.type`==`psk`, should only be set for legacy client, such as pre-2004, 802.11b devices
 	UseEapolV1 *bool `pulumi:"useEapolV1"`
 	// If vlan tagging is enabled
@@ -603,6 +611,8 @@ type WlanState struct {
 	EnableFtm pulumi.BoolPtrInput
 	// Enable AP-AP keycaching via multicast
 	EnableLocalKeycaching pulumi.BoolPtrInput
+	// Enable Multi-Link Operation (MLO)
+	EnableMlo pulumi.BoolPtrInput
 	// By default, we'd inspect all DHCP packets and drop those unrelated to the wireless client itself in the case where client is a wireless bridge (DHCP packets for other MACs will need to be forwarded), wirelessBridging can be enabled
 	EnableWirelessBridging pulumi.BoolPtrInput
 	// If the client bridge is doing DHCP on behalf of other devices (L2-NAT), enable dhcpTracking will cut down DHCP response packets to be forwarded to wireless
@@ -681,6 +691,8 @@ type WlanState struct {
 	Ssid pulumi.StringPtrInput
 	// Identifier of the WLAN template associated with this WLAN
 	TemplateId pulumi.StringPtrInput
+	// Whether to include the Time Zone information element in beacons and probe responses
+	TimezoneIe pulumi.BoolPtrInput
 	// If `auth.type`==`eap` or `auth.type`==`psk`, should only be set for legacy client, such as pre-2004, 802.11b devices
 	UseEapolV1 pulumi.BoolPtrInput
 	// If vlan tagging is enabled
@@ -813,6 +825,8 @@ type wlanArgs struct {
 	EnableFtm *bool `pulumi:"enableFtm"`
 	// Enable AP-AP keycaching via multicast
 	EnableLocalKeycaching *bool `pulumi:"enableLocalKeycaching"`
+	// Enable Multi-Link Operation (MLO)
+	EnableMlo *bool `pulumi:"enableMlo"`
 	// By default, we'd inspect all DHCP packets and drop those unrelated to the wireless client itself in the case where client is a wireless bridge (DHCP packets for other MACs will need to be forwarded), wirelessBridging can be enabled
 	EnableWirelessBridging *bool `pulumi:"enableWirelessBridging"`
 	// If the client bridge is doing DHCP on behalf of other devices (L2-NAT), enable dhcpTracking will cut down DHCP response packets to be forwarded to wireless
@@ -883,6 +897,8 @@ type wlanArgs struct {
 	Ssid string `pulumi:"ssid"`
 	// Identifier of the WLAN template associated with this WLAN
 	TemplateId string `pulumi:"templateId"`
+	// Whether to include the Time Zone information element in beacons and probe responses
+	TimezoneIe *bool `pulumi:"timezoneIe"`
 	// If `auth.type`==`eap` or `auth.type`==`psk`, should only be set for legacy client, such as pre-2004, 802.11b devices
 	UseEapolV1 *bool `pulumi:"useEapolV1"`
 	// If vlan tagging is enabled
@@ -1006,6 +1022,8 @@ type WlanArgs struct {
 	EnableFtm pulumi.BoolPtrInput
 	// Enable AP-AP keycaching via multicast
 	EnableLocalKeycaching pulumi.BoolPtrInput
+	// Enable Multi-Link Operation (MLO)
+	EnableMlo pulumi.BoolPtrInput
 	// By default, we'd inspect all DHCP packets and drop those unrelated to the wireless client itself in the case where client is a wireless bridge (DHCP packets for other MACs will need to be forwarded), wirelessBridging can be enabled
 	EnableWirelessBridging pulumi.BoolPtrInput
 	// If the client bridge is doing DHCP on behalf of other devices (L2-NAT), enable dhcpTracking will cut down DHCP response packets to be forwarded to wireless
@@ -1076,6 +1094,8 @@ type WlanArgs struct {
 	Ssid pulumi.StringInput
 	// Identifier of the WLAN template associated with this WLAN
 	TemplateId pulumi.StringInput
+	// Whether to include the Time Zone information element in beacons and probe responses
+	TimezoneIe pulumi.BoolPtrInput
 	// If `auth.type`==`eap` or `auth.type`==`psk`, should only be set for legacy client, such as pre-2004, 802.11b devices
 	UseEapolV1 pulumi.BoolPtrInput
 	// If vlan tagging is enabled
@@ -1422,6 +1442,11 @@ func (o WlanOutput) EnableLocalKeycaching() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *Wlan) pulumi.BoolPtrOutput { return v.EnableLocalKeycaching }).(pulumi.BoolPtrOutput)
 }
 
+// Enable Multi-Link Operation (MLO)
+func (o WlanOutput) EnableMlo() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *Wlan) pulumi.BoolPtrOutput { return v.EnableMlo }).(pulumi.BoolPtrOutput)
+}
+
 // By default, we'd inspect all DHCP packets and drop those unrelated to the wireless client itself in the case where client is a wireless bridge (DHCP packets for other MACs will need to be forwarded), wirelessBridging can be enabled
 func (o WlanOutput) EnableWirelessBridging() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *Wlan) pulumi.BoolPtrOutput { return v.EnableWirelessBridging }).(pulumi.BoolPtrOutput)
@@ -1615,6 +1640,11 @@ func (o WlanOutput) Ssid() pulumi.StringOutput {
 // Identifier of the WLAN template associated with this WLAN
 func (o WlanOutput) TemplateId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Wlan) pulumi.StringOutput { return v.TemplateId }).(pulumi.StringOutput)
+}
+
+// Whether to include the Time Zone information element in beacons and probe responses
+func (o WlanOutput) TimezoneIe() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *Wlan) pulumi.BoolPtrOutput { return v.TimezoneIe }).(pulumi.BoolPtrOutput)
 }
 
 // If `auth.type`==`eap` or `auth.type`==`psk`, should only be set for legacy client, such as pre-2004, 802.11b devices

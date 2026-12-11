@@ -23,6 +23,7 @@ import com.pulumi.junipermist.device.inputs.ApRadioConfigArgs;
 import com.pulumi.junipermist.device.inputs.ApUplinkPortConfigArgs;
 import com.pulumi.junipermist.device.inputs.ApUsbConfigArgs;
 import com.pulumi.junipermist.device.inputs.ApUwbConfigArgs;
+import com.pulumi.junipermist.device.inputs.ApVostioArgs;
 import com.pulumi.junipermist.device.inputs.ApZigbeeConfigArgs;
 import java.lang.Boolean;
 import java.lang.Double;
@@ -287,14 +288,14 @@ public final class ApArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Whether this map is considered locked down
+     * Whether this AP is considered locked (placement / orientation has been vetted)
      * 
      */
     @Import(name="locked")
     private @Nullable Output<Boolean> locked;
 
     /**
-     * @return Whether this map is considered locked down
+     * @return Whether this AP is considered locked (placement / orientation has been vetted)
      * 
      */
     public Optional<Output<Boolean>> locked() {
@@ -542,6 +543,21 @@ public final class ApArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
+     * Vostio (ASSA ABLOY) ZigBee network credentials. Only relevant when `zigbee_config.type`==`vostio`
+     * 
+     */
+    @Import(name="vostio")
+    private @Nullable Output<ApVostioArgs> vostio;
+
+    /**
+     * @return Vostio (ASSA ABLOY) ZigBee network credentials. Only relevant when `zigbee_config.type`==`vostio`
+     * 
+     */
+    public Optional<Output<ApVostioArgs>> vostio() {
+        return Optional.ofNullable(this.vostio);
+    }
+
+    /**
      * Horizontal map position of the AP, in pixels
      * 
      */
@@ -623,6 +639,7 @@ public final class ApArgs extends com.pulumi.resources.ResourceArgs {
         this.usbConfig = $.usbConfig;
         this.uwbConfig = $.uwbConfig;
         this.vars = $.vars;
+        this.vostio = $.vostio;
         this.x = $.x;
         this.y = $.y;
         this.zigbeeConfig = $.zigbeeConfig;
@@ -992,7 +1009,7 @@ public final class ApArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param locked Whether this map is considered locked down
+         * @param locked Whether this AP is considered locked (placement / orientation has been vetted)
          * 
          * @return builder
          * 
@@ -1003,7 +1020,7 @@ public final class ApArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param locked Whether this map is considered locked down
+         * @param locked Whether this AP is considered locked (placement / orientation has been vetted)
          * 
          * @return builder
          * 
@@ -1356,6 +1373,27 @@ public final class ApArgs extends com.pulumi.resources.ResourceArgs {
          */
         public Builder vars(Map<String,String> vars) {
             return vars(Output.of(vars));
+        }
+
+        /**
+         * @param vostio Vostio (ASSA ABLOY) ZigBee network credentials. Only relevant when `zigbee_config.type`==`vostio`
+         * 
+         * @return builder
+         * 
+         */
+        public Builder vostio(@Nullable Output<ApVostioArgs> vostio) {
+            $.vostio = vostio;
+            return this;
+        }
+
+        /**
+         * @param vostio Vostio (ASSA ABLOY) ZigBee network credentials. Only relevant when `zigbee_config.type`==`vostio`
+         * 
+         * @return builder
+         * 
+         */
+        public Builder vostio(ApVostioArgs vostio) {
+            return vostio(Output.of(vostio));
         }
 
         /**

@@ -92,6 +92,66 @@ public final class DeviceprofileApZigbeeConfigArgs extends com.pulumi.resources.
         return Optional.ofNullable(this.panId);
     }
 
+    /**
+     * Zigbee transmit power. Only if `powerMode`==`custom`
+     * 
+     */
+    @Import(name="power")
+    private @Nullable Output<Integer> power;
+
+    /**
+     * @return Zigbee transmit power. Only if `powerMode`==`custom`
+     * 
+     */
+    public Optional<Output<Integer>> power() {
+        return Optional.ofNullable(this.power);
+    }
+
+    /**
+     * Zigbee transmit power mode. enum: `custom`, `default`.
+     * 
+     */
+    @Import(name="powerMode")
+    private @Nullable Output<String> powerMode;
+
+    /**
+     * @return Zigbee transmit power mode. enum: `custom`, `default`.
+     * 
+     */
+    public Optional<Output<String>> powerMode() {
+        return Optional.ofNullable(this.powerMode);
+    }
+
+    /**
+     * Zigbee integration type. enum: `visionline` (default), `vostio`.
+     * 
+     */
+    @Import(name="type")
+    private @Nullable Output<String> type;
+
+    /**
+     * @return Zigbee integration type. enum: `visionline` (default), `vostio`.
+     * 
+     */
+    public Optional<Output<String>> type() {
+        return Optional.ofNullable(this.type);
+    }
+
+    /**
+     * If `type`==`vostio`, which `vostio.networks` entry (netId) this AP belongs to
+     * 
+     */
+    @Import(name="vostioNetworkId")
+    private @Nullable Output<String> vostioNetworkId;
+
+    /**
+     * @return If `type`==`vostio`, which `vostio.networks` entry (netId) this AP belongs to
+     * 
+     */
+    public Optional<Output<String>> vostioNetworkId() {
+        return Optional.ofNullable(this.vostioNetworkId);
+    }
+
     private DeviceprofileApZigbeeConfigArgs() {}
 
     private DeviceprofileApZigbeeConfigArgs(DeviceprofileApZigbeeConfigArgs $) {
@@ -100,6 +160,10 @@ public final class DeviceprofileApZigbeeConfigArgs extends com.pulumi.resources.
         this.enabled = $.enabled;
         this.extendedPanId = $.extendedPanId;
         this.panId = $.panId;
+        this.power = $.power;
+        this.powerMode = $.powerMode;
+        this.type = $.type;
+        this.vostioNetworkId = $.vostioNetworkId;
     }
 
     public static Builder builder() {
@@ -223,6 +287,90 @@ public final class DeviceprofileApZigbeeConfigArgs extends com.pulumi.resources.
          */
         public Builder panId(String panId) {
             return panId(Output.of(panId));
+        }
+
+        /**
+         * @param power Zigbee transmit power. Only if `powerMode`==`custom`
+         * 
+         * @return builder
+         * 
+         */
+        public Builder power(@Nullable Output<Integer> power) {
+            $.power = power;
+            return this;
+        }
+
+        /**
+         * @param power Zigbee transmit power. Only if `powerMode`==`custom`
+         * 
+         * @return builder
+         * 
+         */
+        public Builder power(Integer power) {
+            return power(Output.of(power));
+        }
+
+        /**
+         * @param powerMode Zigbee transmit power mode. enum: `custom`, `default`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder powerMode(@Nullable Output<String> powerMode) {
+            $.powerMode = powerMode;
+            return this;
+        }
+
+        /**
+         * @param powerMode Zigbee transmit power mode. enum: `custom`, `default`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder powerMode(String powerMode) {
+            return powerMode(Output.of(powerMode));
+        }
+
+        /**
+         * @param type Zigbee integration type. enum: `visionline` (default), `vostio`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder type(@Nullable Output<String> type) {
+            $.type = type;
+            return this;
+        }
+
+        /**
+         * @param type Zigbee integration type. enum: `visionline` (default), `vostio`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder type(String type) {
+            return type(Output.of(type));
+        }
+
+        /**
+         * @param vostioNetworkId If `type`==`vostio`, which `vostio.networks` entry (netId) this AP belongs to
+         * 
+         * @return builder
+         * 
+         */
+        public Builder vostioNetworkId(@Nullable Output<String> vostioNetworkId) {
+            $.vostioNetworkId = vostioNetworkId;
+            return this;
+        }
+
+        /**
+         * @param vostioNetworkId If `type`==`vostio`, which `vostio.networks` entry (netId) this AP belongs to
+         * 
+         * @return builder
+         * 
+         */
+        public Builder vostioNetworkId(String vostioNetworkId) {
+            return vostioNetworkId(Output.of(vostioNetworkId));
         }
 
         public DeviceprofileApZigbeeConfigArgs build() {

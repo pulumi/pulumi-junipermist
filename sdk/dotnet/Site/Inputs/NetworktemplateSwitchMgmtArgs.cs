@@ -49,6 +49,12 @@ namespace Pulumi.JuniperMist.Site.Inputs
         public Input<bool>? DisableOobDownAlarm { get; set; }
 
         /// <summary>
+        /// Alarm before a switch forwarding table (MAC, routes, next-hops) fills up, instead of silently dropping traffic
+        /// </summary>
+        [Input("enableHwResourceMonitor")]
+        public Input<bool>? EnableHwResourceMonitor { get; set; }
+
+        /// <summary>
         /// Whether FIPS mode is enabled on the switch
         /// </summary>
         [Input("fipsEnabled")]

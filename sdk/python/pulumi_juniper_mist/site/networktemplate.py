@@ -33,6 +33,7 @@ class NetworktemplateArgs:
                  extra_routes: pulumi.Input[Optional[Mapping[str, pulumi.Input['NetworktemplateExtraRoutesArgs']]]] = None,
                  extra_routes6: pulumi.Input[Optional[Mapping[str, pulumi.Input['NetworktemplateExtraRoutes6Args']]]] = None,
                  mist_nac: pulumi.Input[Optional['NetworktemplateMistNacArgs']] = None,
+                 mnha_config: pulumi.Input[Optional['NetworktemplateMnhaConfigArgs']] = None,
                  networks: pulumi.Input[Optional[Mapping[str, pulumi.Input['NetworktemplateNetworksArgs']]]] = None,
                  ntp_servers: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  ospf_areas: pulumi.Input[Optional[Mapping[str, pulumi.Input['NetworktemplateOspfAreasArgs']]]] = None,
@@ -62,6 +63,7 @@ class NetworktemplateArgs:
         :param pulumi.Input[Mapping[str, pulumi.Input['NetworktemplateExtraRoutesArgs']]] extra_routes: Additional IPv4 routes configured for the site
         :param pulumi.Input[Mapping[str, pulumi.Input['NetworktemplateExtraRoutes6Args']]] extra_routes6: Additional IPv6 routes configured for the site
         :param pulumi.Input['NetworktemplateMistNacArgs'] mist_nac: Network access control settings for switches at the site
+        :param pulumi.Input['NetworktemplateMnhaConfigArgs'] mnha_config: Multi-Node HA (MNHA) settings for SRX devices at the site, shared and inherited by both node device objects
         :param pulumi.Input[Mapping[str, pulumi.Input['NetworktemplateNetworksArgs']]] networks: Switch network definitions configured for the site
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ntp_servers: Time synchronization server addresses configured for the site
         :param pulumi.Input[Mapping[str, pulumi.Input['NetworktemplateOspfAreasArgs']]] ospf_areas: Routing area settings for OSPF on site switches
@@ -100,6 +102,8 @@ class NetworktemplateArgs:
             pulumi.set(__self__, "extra_routes6", extra_routes6)
         if mist_nac is not None:
             pulumi.set(__self__, "mist_nac", mist_nac)
+        if mnha_config is not None:
+            pulumi.set(__self__, "mnha_config", mnha_config)
         if networks is not None:
             pulumi.set(__self__, "networks", networks)
         if ntp_servers is not None:
@@ -272,6 +276,18 @@ class NetworktemplateArgs:
     @mist_nac.setter
     def mist_nac(self, value: pulumi.Input[Optional['NetworktemplateMistNacArgs']]):
         pulumi.set(self, "mist_nac", value)
+
+    @_builtins.property
+    @pulumi.getter(name="mnhaConfig")
+    def mnha_config(self) -> pulumi.Input[Optional['NetworktemplateMnhaConfigArgs']]:
+        """
+        Multi-Node HA (MNHA) settings for SRX devices at the site, shared and inherited by both node device objects
+        """
+        return pulumi.get(self, "mnha_config")
+
+    @mnha_config.setter
+    def mnha_config(self, value: pulumi.Input[Optional['NetworktemplateMnhaConfigArgs']]):
+        pulumi.set(self, "mnha_config", value)
 
     @_builtins.property
     @pulumi.getter
@@ -456,6 +472,7 @@ class _NetworktemplateState:
                  extra_routes: pulumi.Input[Optional[Mapping[str, pulumi.Input['NetworktemplateExtraRoutesArgs']]]] = None,
                  extra_routes6: pulumi.Input[Optional[Mapping[str, pulumi.Input['NetworktemplateExtraRoutes6Args']]]] = None,
                  mist_nac: pulumi.Input[Optional['NetworktemplateMistNacArgs']] = None,
+                 mnha_config: pulumi.Input[Optional['NetworktemplateMnhaConfigArgs']] = None,
                  networks: pulumi.Input[Optional[Mapping[str, pulumi.Input['NetworktemplateNetworksArgs']]]] = None,
                  ntp_servers: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  ospf_areas: pulumi.Input[Optional[Mapping[str, pulumi.Input['NetworktemplateOspfAreasArgs']]]] = None,
@@ -485,6 +502,7 @@ class _NetworktemplateState:
         :param pulumi.Input[Mapping[str, pulumi.Input['NetworktemplateExtraRoutesArgs']]] extra_routes: Additional IPv4 routes configured for the site
         :param pulumi.Input[Mapping[str, pulumi.Input['NetworktemplateExtraRoutes6Args']]] extra_routes6: Additional IPv6 routes configured for the site
         :param pulumi.Input['NetworktemplateMistNacArgs'] mist_nac: Network access control settings for switches at the site
+        :param pulumi.Input['NetworktemplateMnhaConfigArgs'] mnha_config: Multi-Node HA (MNHA) settings for SRX devices at the site, shared and inherited by both node device objects
         :param pulumi.Input[Mapping[str, pulumi.Input['NetworktemplateNetworksArgs']]] networks: Switch network definitions configured for the site
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ntp_servers: Time synchronization server addresses configured for the site
         :param pulumi.Input[Mapping[str, pulumi.Input['NetworktemplateOspfAreasArgs']]] ospf_areas: Routing area settings for OSPF on site switches
@@ -523,6 +541,8 @@ class _NetworktemplateState:
             pulumi.set(__self__, "extra_routes6", extra_routes6)
         if mist_nac is not None:
             pulumi.set(__self__, "mist_nac", mist_nac)
+        if mnha_config is not None:
+            pulumi.set(__self__, "mnha_config", mnha_config)
         if networks is not None:
             pulumi.set(__self__, "networks", networks)
         if ntp_servers is not None:
@@ -685,6 +705,18 @@ class _NetworktemplateState:
     @mist_nac.setter
     def mist_nac(self, value: pulumi.Input[Optional['NetworktemplateMistNacArgs']]):
         pulumi.set(self, "mist_nac", value)
+
+    @_builtins.property
+    @pulumi.getter(name="mnhaConfig")
+    def mnha_config(self) -> pulumi.Input[Optional['NetworktemplateMnhaConfigArgs']]:
+        """
+        Multi-Node HA (MNHA) settings for SRX devices at the site, shared and inherited by both node device objects
+        """
+        return pulumi.get(self, "mnha_config")
+
+    @mnha_config.setter
+    def mnha_config(self, value: pulumi.Input[Optional['NetworktemplateMnhaConfigArgs']]):
+        pulumi.set(self, "mnha_config", value)
 
     @_builtins.property
     @pulumi.getter
@@ -884,6 +916,7 @@ class Networktemplate(pulumi.CustomResource):
                  extra_routes: pulumi.Input[Optional[Mapping[str, pulumi.Input[Union['NetworktemplateExtraRoutesArgs', 'NetworktemplateExtraRoutesArgsDict', 'outputs.NetworktemplateExtraRoutes']]]]] = None,
                  extra_routes6: pulumi.Input[Optional[Mapping[str, pulumi.Input[Union['NetworktemplateExtraRoutes6Args', 'NetworktemplateExtraRoutes6ArgsDict', 'outputs.NetworktemplateExtraRoutes6']]]]] = None,
                  mist_nac: pulumi.Input[Optional[Union['NetworktemplateMistNacArgs', 'NetworktemplateMistNacArgsDict', 'outputs.NetworktemplateMistNac']]] = None,
+                 mnha_config: pulumi.Input[Optional[Union['NetworktemplateMnhaConfigArgs', 'NetworktemplateMnhaConfigArgsDict', 'outputs.NetworktemplateMnhaConfig']]] = None,
                  networks: pulumi.Input[Optional[Mapping[str, pulumi.Input[Union['NetworktemplateNetworksArgs', 'NetworktemplateNetworksArgsDict', 'outputs.NetworktemplateNetworks']]]]] = None,
                  ntp_servers: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  ospf_areas: pulumi.Input[Optional[Mapping[str, pulumi.Input[Union['NetworktemplateOspfAreasArgs', 'NetworktemplateOspfAreasArgsDict', 'outputs.NetworktemplateOspfAreas']]]]] = None,
@@ -995,6 +1028,7 @@ class Networktemplate(pulumi.CustomResource):
         :param pulumi.Input[Mapping[str, pulumi.Input[Union['NetworktemplateExtraRoutesArgs', 'NetworktemplateExtraRoutesArgsDict', 'outputs.NetworktemplateExtraRoutes']]]] extra_routes: Additional IPv4 routes configured for the site
         :param pulumi.Input[Mapping[str, pulumi.Input[Union['NetworktemplateExtraRoutes6Args', 'NetworktemplateExtraRoutes6ArgsDict', 'outputs.NetworktemplateExtraRoutes6']]]] extra_routes6: Additional IPv6 routes configured for the site
         :param pulumi.Input[Union['NetworktemplateMistNacArgs', 'NetworktemplateMistNacArgsDict', 'outputs.NetworktemplateMistNac']] mist_nac: Network access control settings for switches at the site
+        :param pulumi.Input[Union['NetworktemplateMnhaConfigArgs', 'NetworktemplateMnhaConfigArgsDict', 'outputs.NetworktemplateMnhaConfig']] mnha_config: Multi-Node HA (MNHA) settings for SRX devices at the site, shared and inherited by both node device objects
         :param pulumi.Input[Mapping[str, pulumi.Input[Union['NetworktemplateNetworksArgs', 'NetworktemplateNetworksArgsDict', 'outputs.NetworktemplateNetworks']]]] networks: Switch network definitions configured for the site
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ntp_servers: Time synchronization server addresses configured for the site
         :param pulumi.Input[Mapping[str, pulumi.Input[Union['NetworktemplateOspfAreasArgs', 'NetworktemplateOspfAreasArgsDict', 'outputs.NetworktemplateOspfAreas']]]] ospf_areas: Routing area settings for OSPF on site switches
@@ -1125,6 +1159,7 @@ class Networktemplate(pulumi.CustomResource):
                  extra_routes: pulumi.Input[Optional[Mapping[str, pulumi.Input[Union['NetworktemplateExtraRoutesArgs', 'NetworktemplateExtraRoutesArgsDict', 'outputs.NetworktemplateExtraRoutes']]]]] = None,
                  extra_routes6: pulumi.Input[Optional[Mapping[str, pulumi.Input[Union['NetworktemplateExtraRoutes6Args', 'NetworktemplateExtraRoutes6ArgsDict', 'outputs.NetworktemplateExtraRoutes6']]]]] = None,
                  mist_nac: pulumi.Input[Optional[Union['NetworktemplateMistNacArgs', 'NetworktemplateMistNacArgsDict', 'outputs.NetworktemplateMistNac']]] = None,
+                 mnha_config: pulumi.Input[Optional[Union['NetworktemplateMnhaConfigArgs', 'NetworktemplateMnhaConfigArgsDict', 'outputs.NetworktemplateMnhaConfig']]] = None,
                  networks: pulumi.Input[Optional[Mapping[str, pulumi.Input[Union['NetworktemplateNetworksArgs', 'NetworktemplateNetworksArgsDict', 'outputs.NetworktemplateNetworks']]]]] = None,
                  ntp_servers: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  ospf_areas: pulumi.Input[Optional[Mapping[str, pulumi.Input[Union['NetworktemplateOspfAreasArgs', 'NetworktemplateOspfAreasArgsDict', 'outputs.NetworktemplateOspfAreas']]]]] = None,
@@ -1160,6 +1195,7 @@ class Networktemplate(pulumi.CustomResource):
             __props__.__dict__["extra_routes"] = extra_routes
             __props__.__dict__["extra_routes6"] = extra_routes6
             __props__.__dict__["mist_nac"] = mist_nac
+            __props__.__dict__["mnha_config"] = mnha_config
             __props__.__dict__["networks"] = networks
             __props__.__dict__["ntp_servers"] = ntp_servers
             __props__.__dict__["ospf_areas"] = ospf_areas
@@ -1198,6 +1234,7 @@ class Networktemplate(pulumi.CustomResource):
             extra_routes: pulumi.Input[Optional[Mapping[str, pulumi.Input[Union['NetworktemplateExtraRoutesArgs', 'NetworktemplateExtraRoutesArgsDict', 'outputs.NetworktemplateExtraRoutes']]]]] = None,
             extra_routes6: pulumi.Input[Optional[Mapping[str, pulumi.Input[Union['NetworktemplateExtraRoutes6Args', 'NetworktemplateExtraRoutes6ArgsDict', 'outputs.NetworktemplateExtraRoutes6']]]]] = None,
             mist_nac: pulumi.Input[Optional[Union['NetworktemplateMistNacArgs', 'NetworktemplateMistNacArgsDict', 'outputs.NetworktemplateMistNac']]] = None,
+            mnha_config: pulumi.Input[Optional[Union['NetworktemplateMnhaConfigArgs', 'NetworktemplateMnhaConfigArgsDict', 'outputs.NetworktemplateMnhaConfig']]] = None,
             networks: pulumi.Input[Optional[Mapping[str, pulumi.Input[Union['NetworktemplateNetworksArgs', 'NetworktemplateNetworksArgsDict', 'outputs.NetworktemplateNetworks']]]]] = None,
             ntp_servers: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             ospf_areas: pulumi.Input[Optional[Mapping[str, pulumi.Input[Union['NetworktemplateOspfAreasArgs', 'NetworktemplateOspfAreasArgsDict', 'outputs.NetworktemplateOspfAreas']]]]] = None,
@@ -1231,6 +1268,7 @@ class Networktemplate(pulumi.CustomResource):
         :param pulumi.Input[Mapping[str, pulumi.Input[Union['NetworktemplateExtraRoutesArgs', 'NetworktemplateExtraRoutesArgsDict', 'outputs.NetworktemplateExtraRoutes']]]] extra_routes: Additional IPv4 routes configured for the site
         :param pulumi.Input[Mapping[str, pulumi.Input[Union['NetworktemplateExtraRoutes6Args', 'NetworktemplateExtraRoutes6ArgsDict', 'outputs.NetworktemplateExtraRoutes6']]]] extra_routes6: Additional IPv6 routes configured for the site
         :param pulumi.Input[Union['NetworktemplateMistNacArgs', 'NetworktemplateMistNacArgsDict', 'outputs.NetworktemplateMistNac']] mist_nac: Network access control settings for switches at the site
+        :param pulumi.Input[Union['NetworktemplateMnhaConfigArgs', 'NetworktemplateMnhaConfigArgsDict', 'outputs.NetworktemplateMnhaConfig']] mnha_config: Multi-Node HA (MNHA) settings for SRX devices at the site, shared and inherited by both node device objects
         :param pulumi.Input[Mapping[str, pulumi.Input[Union['NetworktemplateNetworksArgs', 'NetworktemplateNetworksArgsDict', 'outputs.NetworktemplateNetworks']]]] networks: Switch network definitions configured for the site
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ntp_servers: Time synchronization server addresses configured for the site
         :param pulumi.Input[Mapping[str, pulumi.Input[Union['NetworktemplateOspfAreasArgs', 'NetworktemplateOspfAreasArgsDict', 'outputs.NetworktemplateOspfAreas']]]] ospf_areas: Routing area settings for OSPF on site switches
@@ -1262,6 +1300,7 @@ class Networktemplate(pulumi.CustomResource):
         __props__.__dict__["extra_routes"] = extra_routes
         __props__.__dict__["extra_routes6"] = extra_routes6
         __props__.__dict__["mist_nac"] = mist_nac
+        __props__.__dict__["mnha_config"] = mnha_config
         __props__.__dict__["networks"] = networks
         __props__.__dict__["ntp_servers"] = ntp_servers
         __props__.__dict__["ospf_areas"] = ospf_areas
@@ -1293,6 +1332,7 @@ class Networktemplate(pulumi.CustomResource):
             extra_routes: pulumi.Input[Optional[Mapping[str, pulumi.Input[Union['NetworktemplateExtraRoutesArgs', 'NetworktemplateExtraRoutesArgsDict', 'outputs.NetworktemplateExtraRoutes']]]]] = None,
             extra_routes6: pulumi.Input[Optional[Mapping[str, pulumi.Input[Union['NetworktemplateExtraRoutes6Args', 'NetworktemplateExtraRoutes6ArgsDict', 'outputs.NetworktemplateExtraRoutes6']]]]] = None,
             mist_nac: pulumi.Input[Optional[Union['NetworktemplateMistNacArgs', 'NetworktemplateMistNacArgsDict', 'outputs.NetworktemplateMistNac']]] = None,
+            mnha_config: pulumi.Input[Optional[Union['NetworktemplateMnhaConfigArgs', 'NetworktemplateMnhaConfigArgsDict', 'outputs.NetworktemplateMnhaConfig']]] = None,
             networks: pulumi.Input[Optional[Mapping[str, pulumi.Input[Union['NetworktemplateNetworksArgs', 'NetworktemplateNetworksArgsDict', 'outputs.NetworktemplateNetworks']]]]] = None,
             ntp_servers: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             ospf_areas: pulumi.Input[Optional[Mapping[str, pulumi.Input[Union['NetworktemplateOspfAreasArgs', 'NetworktemplateOspfAreasArgsDict', 'outputs.NetworktemplateOspfAreas']]]]] = None,
@@ -1320,6 +1360,7 @@ class Networktemplate(pulumi.CustomResource):
         __props__["extraRoutes"] = extra_routes
         __props__["extraRoutes6"] = extra_routes6
         __props__["mistNac"] = mist_nac
+        __props__["mnhaConfig"] = mnha_config
         __props__["networks"] = networks
         __props__["ntpServers"] = ntp_servers
         __props__["ospfAreas"] = ospf_areas
@@ -1424,6 +1465,14 @@ class Networktemplate(pulumi.CustomResource):
         Network access control settings for switches at the site
         """
         return pulumi.get(self, "mist_nac")
+
+    @_builtins.property
+    @pulumi.getter(name="mnhaConfig")
+    def mnha_config(self) -> pulumi.Output[Optional['outputs.NetworktemplateMnhaConfig']]:
+        """
+        Multi-Node HA (MNHA) settings for SRX devices at the site, shared and inherited by both node device objects
+        """
+        return pulumi.get(self, "mnha_config")
 
     @_builtins.property
     @pulumi.getter

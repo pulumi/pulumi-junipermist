@@ -18,10 +18,6 @@ namespace Pulumi.JuniperMist.Device.Outputs
         /// </summary>
         public readonly string? BaseProfile;
         /// <summary>
-        /// Unique identifier of the IDP profile
-        /// </summary>
-        public readonly string? Id;
-        /// <summary>
         /// Display name of the IDP profile
         /// </summary>
         public readonly string? Name;
@@ -38,8 +34,6 @@ namespace Pulumi.JuniperMist.Device.Outputs
         private GatewayIdpProfiles(
             string? baseProfile,
 
-            string? id,
-
             string? name,
 
             string? orgId,
@@ -47,7 +41,6 @@ namespace Pulumi.JuniperMist.Device.Outputs
             ImmutableArray<Outputs.GatewayIdpProfilesOverwrite> overwrites)
         {
             BaseProfile = baseProfile;
-            Id = id;
             Name = name;
             OrgId = orgId;
             Overwrites = overwrites;

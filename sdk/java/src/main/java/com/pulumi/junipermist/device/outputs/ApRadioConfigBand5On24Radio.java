@@ -30,7 +30,7 @@ public final class ApRadioConfigBand5On24Radio {
      */
     private @Nullable String antennaBeamPattern;
     /**
-     * @return Radio chain mode for the 5 GHz radio. enum: `1x1`, `2x2`, `3x3`, `4x4`, `default`.
+     * @return Radio chain mode for the 5 GHz radio. enum: `1x1`, `1x4`, `2x2`, `3x3`, `4x4`, `default`.
      * 
      */
     private @Nullable String antennaMode;
@@ -98,7 +98,7 @@ public final class ApRadioConfigBand5On24Radio {
         return Optional.ofNullable(this.antennaBeamPattern);
     }
     /**
-     * @return Radio chain mode for the 5 GHz radio. enum: `1x1`, `2x2`, `3x3`, `4x4`, `default`.
+     * @return Radio chain mode for the 5 GHz radio. enum: `1x1`, `1x4`, `2x2`, `3x3`, `4x4`, `default`.
      * 
      */
     public Optional<String> antennaMode() {

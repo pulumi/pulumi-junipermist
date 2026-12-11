@@ -38,6 +38,10 @@ namespace Pulumi.JuniperMist.Org.Outputs
         /// </summary>
         public readonly string? Ip6;
         /// <summary>
+        /// For SRX MNHA only. Virtual IP address shared by the two nodes on this interface
+        /// </summary>
+        public readonly string? MnhaVip;
+        /// <summary>
         /// Used only if `Subnet` is not specified in `Networks`. Interface Netmask (i.e. "/24") or a Variable (i.e. "{{myvar}}")
         /// </summary>
         public readonly string? Netmask;
@@ -84,6 +88,8 @@ namespace Pulumi.JuniperMist.Org.Outputs
 
             string? ip6,
 
+            string? mnhaVip,
+
             string? netmask,
 
             string? netmask6,
@@ -106,6 +112,7 @@ namespace Pulumi.JuniperMist.Org.Outputs
             Gateway6 = gateway6;
             Ip = ip;
             Ip6 = ip6;
+            MnhaVip = mnhaVip;
             Netmask = netmask;
             Netmask6 = netmask6;
             Network = network;

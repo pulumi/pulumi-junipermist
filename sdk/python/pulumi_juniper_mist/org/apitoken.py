@@ -24,6 +24,10 @@ class ApitokenArgs:
                  org_id: pulumi.Input[_builtins.str],
                  privileges: pulumi.Input[Sequence[pulumi.Input['ApitokenPrivilegeArgs']]],
                  name: pulumi.Input[Optional[_builtins.str]] = None,
+                 oauth_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 oauth_pkce_required: pulumi.Input[Optional[_builtins.bool]] = None,
+                 oauth_redirect_uris: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 oauth_ttl: pulumi.Input[Optional[_builtins.int]] = None,
                  src_ips: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
         """
         The set of arguments for constructing a Apitoken resource.
@@ -31,12 +35,24 @@ class ApitokenArgs:
         :param pulumi.Input[_builtins.str] org_id: Organization that owns this API token
         :param pulumi.Input[Sequence[pulumi.Input['ApitokenPrivilegeArgs']]] privileges: Access scopes and roles granted to the organization API token
         :param pulumi.Input[_builtins.str] name: Display name of the organization API token
+        :param pulumi.Input[_builtins.bool] oauth_enabled: Whether this token can be used as an OAuth2 client. When enabled, the response includes an `oauth_client_id` to use as the OAuth2 `client_id`, and the token `key` is the `client_secret`
+        :param pulumi.Input[_builtins.bool] oauth_pkce_required: Require PKCE (`code_challenge` with `S256`) on the authorize request for all redirect URIs. PKCE is always enforced for loopback (`http://127.0.0.1[:port]`) redirects regardless of this flag; set this to also mandate it for the pre-registered `https` redirect URIs
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] oauth_redirect_uris: Pre-registered OAuth2 redirect URIs. Each must be an absolute `https` URL and is matched exactly at `/orgs/oauth/authorize`. The loopback URL `http://127.0.0.1[:port]` is always allowed for native/CLI clients and need not be listed
+        :param pulumi.Input[_builtins.int] oauth_ttl: Access token TTL in seconds when the token is used as an OAuth2 client
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] src_ips: Allowed source IP addresses or CIDRs from which the token may be used
         """
         pulumi.set(__self__, "org_id", org_id)
         pulumi.set(__self__, "privileges", privileges)
         if name is not None:
             pulumi.set(__self__, "name", name)
+        if oauth_enabled is not None:
+            pulumi.set(__self__, "oauth_enabled", oauth_enabled)
+        if oauth_pkce_required is not None:
+            pulumi.set(__self__, "oauth_pkce_required", oauth_pkce_required)
+        if oauth_redirect_uris is not None:
+            pulumi.set(__self__, "oauth_redirect_uris", oauth_redirect_uris)
+        if oauth_ttl is not None:
+            pulumi.set(__self__, "oauth_ttl", oauth_ttl)
         if src_ips is not None:
             pulumi.set(__self__, "src_ips", src_ips)
 
@@ -77,6 +93,54 @@ class ApitokenArgs:
         pulumi.set(self, "name", value)
 
     @_builtins.property
+    @pulumi.getter(name="oauthEnabled")
+    def oauth_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether this token can be used as an OAuth2 client. When enabled, the response includes an `oauth_client_id` to use as the OAuth2 `client_id`, and the token `key` is the `client_secret`
+        """
+        return pulumi.get(self, "oauth_enabled")
+
+    @oauth_enabled.setter
+    def oauth_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "oauth_enabled", value)
+
+    @_builtins.property
+    @pulumi.getter(name="oauthPkceRequired")
+    def oauth_pkce_required(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Require PKCE (`code_challenge` with `S256`) on the authorize request for all redirect URIs. PKCE is always enforced for loopback (`http://127.0.0.1[:port]`) redirects regardless of this flag; set this to also mandate it for the pre-registered `https` redirect URIs
+        """
+        return pulumi.get(self, "oauth_pkce_required")
+
+    @oauth_pkce_required.setter
+    def oauth_pkce_required(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "oauth_pkce_required", value)
+
+    @_builtins.property
+    @pulumi.getter(name="oauthRedirectUris")
+    def oauth_redirect_uris(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        Pre-registered OAuth2 redirect URIs. Each must be an absolute `https` URL and is matched exactly at `/orgs/oauth/authorize`. The loopback URL `http://127.0.0.1[:port]` is always allowed for native/CLI clients and need not be listed
+        """
+        return pulumi.get(self, "oauth_redirect_uris")
+
+    @oauth_redirect_uris.setter
+    def oauth_redirect_uris(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "oauth_redirect_uris", value)
+
+    @_builtins.property
+    @pulumi.getter(name="oauthTtl")
+    def oauth_ttl(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Access token TTL in seconds when the token is used as an OAuth2 client
+        """
+        return pulumi.get(self, "oauth_ttl")
+
+    @oauth_ttl.setter
+    def oauth_ttl(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "oauth_ttl", value)
+
+    @_builtins.property
     @pulumi.getter(name="srcIps")
     def src_ips(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
@@ -95,6 +159,11 @@ class _ApitokenState:
                  created_by: pulumi.Input[Optional[_builtins.str]] = None,
                  key: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
+                 oauth_client_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 oauth_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 oauth_pkce_required: pulumi.Input[Optional[_builtins.bool]] = None,
+                 oauth_redirect_uris: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 oauth_ttl: pulumi.Input[Optional[_builtins.int]] = None,
                  org_id: pulumi.Input[Optional[_builtins.str]] = None,
                  privileges: pulumi.Input[Optional[Sequence[pulumi.Input['ApitokenPrivilegeArgs']]]] = None,
                  src_ips: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
@@ -104,6 +173,11 @@ class _ApitokenState:
         :param pulumi.Input[_builtins.str] created_by: email of the token creator / null if creator is deleted
         :param pulumi.Input[_builtins.str] key: Token secret key. The full API Token is only returned when the API token is created and can only be partially retrieved afterward
         :param pulumi.Input[_builtins.str] name: Display name of the organization API token
+        :param pulumi.Input[_builtins.str] oauth_client_id: Composite OAuth2 `client_id` (`<org_id>.<token_id>`) to use when the token is used as an OAuth2 client. Only present when `oauth_enabled`==`true`
+        :param pulumi.Input[_builtins.bool] oauth_enabled: Whether this token can be used as an OAuth2 client. When enabled, the response includes an `oauth_client_id` to use as the OAuth2 `client_id`, and the token `key` is the `client_secret`
+        :param pulumi.Input[_builtins.bool] oauth_pkce_required: Require PKCE (`code_challenge` with `S256`) on the authorize request for all redirect URIs. PKCE is always enforced for loopback (`http://127.0.0.1[:port]`) redirects regardless of this flag; set this to also mandate it for the pre-registered `https` redirect URIs
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] oauth_redirect_uris: Pre-registered OAuth2 redirect URIs. Each must be an absolute `https` URL and is matched exactly at `/orgs/oauth/authorize`. The loopback URL `http://127.0.0.1[:port]` is always allowed for native/CLI clients and need not be listed
+        :param pulumi.Input[_builtins.int] oauth_ttl: Access token TTL in seconds when the token is used as an OAuth2 client
         :param pulumi.Input[_builtins.str] org_id: Organization that owns this API token
         :param pulumi.Input[Sequence[pulumi.Input['ApitokenPrivilegeArgs']]] privileges: Access scopes and roles granted to the organization API token
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] src_ips: Allowed source IP addresses or CIDRs from which the token may be used
@@ -114,6 +188,16 @@ class _ApitokenState:
             pulumi.set(__self__, "key", key)
         if name is not None:
             pulumi.set(__self__, "name", name)
+        if oauth_client_id is not None:
+            pulumi.set(__self__, "oauth_client_id", oauth_client_id)
+        if oauth_enabled is not None:
+            pulumi.set(__self__, "oauth_enabled", oauth_enabled)
+        if oauth_pkce_required is not None:
+            pulumi.set(__self__, "oauth_pkce_required", oauth_pkce_required)
+        if oauth_redirect_uris is not None:
+            pulumi.set(__self__, "oauth_redirect_uris", oauth_redirect_uris)
+        if oauth_ttl is not None:
+            pulumi.set(__self__, "oauth_ttl", oauth_ttl)
         if org_id is not None:
             pulumi.set(__self__, "org_id", org_id)
         if privileges is not None:
@@ -156,6 +240,66 @@ class _ApitokenState:
     @name.setter
     def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="oauthClientId")
+    def oauth_client_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Composite OAuth2 `client_id` (`<org_id>.<token_id>`) to use when the token is used as an OAuth2 client. Only present when `oauth_enabled`==`true`
+        """
+        return pulumi.get(self, "oauth_client_id")
+
+    @oauth_client_id.setter
+    def oauth_client_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "oauth_client_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="oauthEnabled")
+    def oauth_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether this token can be used as an OAuth2 client. When enabled, the response includes an `oauth_client_id` to use as the OAuth2 `client_id`, and the token `key` is the `client_secret`
+        """
+        return pulumi.get(self, "oauth_enabled")
+
+    @oauth_enabled.setter
+    def oauth_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "oauth_enabled", value)
+
+    @_builtins.property
+    @pulumi.getter(name="oauthPkceRequired")
+    def oauth_pkce_required(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Require PKCE (`code_challenge` with `S256`) on the authorize request for all redirect URIs. PKCE is always enforced for loopback (`http://127.0.0.1[:port]`) redirects regardless of this flag; set this to also mandate it for the pre-registered `https` redirect URIs
+        """
+        return pulumi.get(self, "oauth_pkce_required")
+
+    @oauth_pkce_required.setter
+    def oauth_pkce_required(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "oauth_pkce_required", value)
+
+    @_builtins.property
+    @pulumi.getter(name="oauthRedirectUris")
+    def oauth_redirect_uris(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        Pre-registered OAuth2 redirect URIs. Each must be an absolute `https` URL and is matched exactly at `/orgs/oauth/authorize`. The loopback URL `http://127.0.0.1[:port]` is always allowed for native/CLI clients and need not be listed
+        """
+        return pulumi.get(self, "oauth_redirect_uris")
+
+    @oauth_redirect_uris.setter
+    def oauth_redirect_uris(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "oauth_redirect_uris", value)
+
+    @_builtins.property
+    @pulumi.getter(name="oauthTtl")
+    def oauth_ttl(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Access token TTL in seconds when the token is used as an OAuth2 client
+        """
+        return pulumi.get(self, "oauth_ttl")
+
+    @oauth_ttl.setter
+    def oauth_ttl(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "oauth_ttl", value)
 
     @_builtins.property
     @pulumi.getter(name="orgId")
@@ -201,6 +345,10 @@ class Apitoken(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
+                 oauth_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 oauth_pkce_required: pulumi.Input[Optional[_builtins.bool]] = None,
+                 oauth_redirect_uris: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 oauth_ttl: pulumi.Input[Optional[_builtins.int]] = None,
                  org_id: pulumi.Input[Optional[_builtins.str]] = None,
                  privileges: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ApitokenPrivilegeArgs', 'ApitokenPrivilegeArgsDict', 'outputs.ApitokenPrivilege']]]]] = None,
                  src_ips: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
@@ -240,6 +388,10 @@ class Apitoken(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] name: Display name of the organization API token
+        :param pulumi.Input[_builtins.bool] oauth_enabled: Whether this token can be used as an OAuth2 client. When enabled, the response includes an `oauth_client_id` to use as the OAuth2 `client_id`, and the token `key` is the `client_secret`
+        :param pulumi.Input[_builtins.bool] oauth_pkce_required: Require PKCE (`code_challenge` with `S256`) on the authorize request for all redirect URIs. PKCE is always enforced for loopback (`http://127.0.0.1[:port]`) redirects regardless of this flag; set this to also mandate it for the pre-registered `https` redirect URIs
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] oauth_redirect_uris: Pre-registered OAuth2 redirect URIs. Each must be an absolute `https` URL and is matched exactly at `/orgs/oauth/authorize`. The loopback URL `http://127.0.0.1[:port]` is always allowed for native/CLI clients and need not be listed
+        :param pulumi.Input[_builtins.int] oauth_ttl: Access token TTL in seconds when the token is used as an OAuth2 client
         :param pulumi.Input[_builtins.str] org_id: Organization that owns this API token
         :param pulumi.Input[Sequence[pulumi.Input[Union['ApitokenPrivilegeArgs', 'ApitokenPrivilegeArgsDict', 'outputs.ApitokenPrivilege']]]] privileges: Access scopes and roles granted to the organization API token
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] src_ips: Allowed source IP addresses or CIDRs from which the token may be used
@@ -298,6 +450,10 @@ class Apitoken(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
+                 oauth_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 oauth_pkce_required: pulumi.Input[Optional[_builtins.bool]] = None,
+                 oauth_redirect_uris: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 oauth_ttl: pulumi.Input[Optional[_builtins.int]] = None,
                  org_id: pulumi.Input[Optional[_builtins.str]] = None,
                  privileges: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ApitokenPrivilegeArgs', 'ApitokenPrivilegeArgsDict', 'outputs.ApitokenPrivilege']]]]] = None,
                  src_ips: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
@@ -311,6 +467,10 @@ class Apitoken(pulumi.CustomResource):
             __props__ = ApitokenArgs.__new__(ApitokenArgs)
 
             __props__.__dict__["name"] = name
+            __props__.__dict__["oauth_enabled"] = oauth_enabled
+            __props__.__dict__["oauth_pkce_required"] = oauth_pkce_required
+            __props__.__dict__["oauth_redirect_uris"] = oauth_redirect_uris
+            __props__.__dict__["oauth_ttl"] = oauth_ttl
             if org_id is None and not opts.urn:
                 raise TypeError("Missing required property 'org_id'")
             __props__.__dict__["org_id"] = org_id
@@ -320,6 +480,7 @@ class Apitoken(pulumi.CustomResource):
             __props__.__dict__["src_ips"] = src_ips
             __props__.__dict__["created_by"] = None
             __props__.__dict__["key"] = None
+            __props__.__dict__["oauth_client_id"] = None
         secret_opts = pulumi.ResourceOptions(additional_secret_outputs=["key"])
         opts = pulumi.ResourceOptions.merge(opts, secret_opts)
         super(Apitoken, __self__).__init__(
@@ -335,6 +496,11 @@ class Apitoken(pulumi.CustomResource):
             created_by: pulumi.Input[Optional[_builtins.str]] = None,
             key: pulumi.Input[Optional[_builtins.str]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
+            oauth_client_id: pulumi.Input[Optional[_builtins.str]] = None,
+            oauth_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+            oauth_pkce_required: pulumi.Input[Optional[_builtins.bool]] = None,
+            oauth_redirect_uris: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            oauth_ttl: pulumi.Input[Optional[_builtins.int]] = None,
             org_id: pulumi.Input[Optional[_builtins.str]] = None,
             privileges: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ApitokenPrivilegeArgs', 'ApitokenPrivilegeArgsDict', 'outputs.ApitokenPrivilege']]]]] = None,
             src_ips: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None) -> 'Apitoken':
@@ -348,6 +514,11 @@ class Apitoken(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] created_by: email of the token creator / null if creator is deleted
         :param pulumi.Input[_builtins.str] key: Token secret key. The full API Token is only returned when the API token is created and can only be partially retrieved afterward
         :param pulumi.Input[_builtins.str] name: Display name of the organization API token
+        :param pulumi.Input[_builtins.str] oauth_client_id: Composite OAuth2 `client_id` (`<org_id>.<token_id>`) to use when the token is used as an OAuth2 client. Only present when `oauth_enabled`==`true`
+        :param pulumi.Input[_builtins.bool] oauth_enabled: Whether this token can be used as an OAuth2 client. When enabled, the response includes an `oauth_client_id` to use as the OAuth2 `client_id`, and the token `key` is the `client_secret`
+        :param pulumi.Input[_builtins.bool] oauth_pkce_required: Require PKCE (`code_challenge` with `S256`) on the authorize request for all redirect URIs. PKCE is always enforced for loopback (`http://127.0.0.1[:port]`) redirects regardless of this flag; set this to also mandate it for the pre-registered `https` redirect URIs
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] oauth_redirect_uris: Pre-registered OAuth2 redirect URIs. Each must be an absolute `https` URL and is matched exactly at `/orgs/oauth/authorize`. The loopback URL `http://127.0.0.1[:port]` is always allowed for native/CLI clients and need not be listed
+        :param pulumi.Input[_builtins.int] oauth_ttl: Access token TTL in seconds when the token is used as an OAuth2 client
         :param pulumi.Input[_builtins.str] org_id: Organization that owns this API token
         :param pulumi.Input[Sequence[pulumi.Input[Union['ApitokenPrivilegeArgs', 'ApitokenPrivilegeArgsDict', 'outputs.ApitokenPrivilege']]]] privileges: Access scopes and roles granted to the organization API token
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] src_ips: Allowed source IP addresses or CIDRs from which the token may be used
@@ -359,6 +530,11 @@ class Apitoken(pulumi.CustomResource):
         __props__.__dict__["created_by"] = created_by
         __props__.__dict__["key"] = key
         __props__.__dict__["name"] = name
+        __props__.__dict__["oauth_client_id"] = oauth_client_id
+        __props__.__dict__["oauth_enabled"] = oauth_enabled
+        __props__.__dict__["oauth_pkce_required"] = oauth_pkce_required
+        __props__.__dict__["oauth_redirect_uris"] = oauth_redirect_uris
+        __props__.__dict__["oauth_ttl"] = oauth_ttl
         __props__.__dict__["org_id"] = org_id
         __props__.__dict__["privileges"] = privileges
         __props__.__dict__["src_ips"] = src_ips
@@ -370,6 +546,11 @@ class Apitoken(pulumi.CustomResource):
             created_by: pulumi.Input[Optional[_builtins.str]] = None,
             key: pulumi.Input[Optional[_builtins.str]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
+            oauth_client_id: pulumi.Input[Optional[_builtins.str]] = None,
+            oauth_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+            oauth_pkce_required: pulumi.Input[Optional[_builtins.bool]] = None,
+            oauth_redirect_uris: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            oauth_ttl: pulumi.Input[Optional[_builtins.int]] = None,
             org_id: pulumi.Input[Optional[_builtins.str]] = None,
             privileges: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ApitokenPrivilegeArgs', 'ApitokenPrivilegeArgsDict', 'outputs.ApitokenPrivilege']]]]] = None,
             src_ips: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None) -> pulumi.Output[bool]:
@@ -377,6 +558,11 @@ class Apitoken(pulumi.CustomResource):
         __props__["createdBy"] = created_by
         __props__["key"] = key
         __props__["name"] = name
+        __props__["oauthClientId"] = oauth_client_id
+        __props__["oauthEnabled"] = oauth_enabled
+        __props__["oauthPkceRequired"] = oauth_pkce_required
+        __props__["oauthRedirectUris"] = oauth_redirect_uris
+        __props__["oauthTtl"] = oauth_ttl
         __props__["orgId"] = org_id
         __props__["privileges"] = privileges
         __props__["srcIps"] = src_ips
@@ -405,6 +591,46 @@ class Apitoken(pulumi.CustomResource):
         Display name of the organization API token
         """
         return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter(name="oauthClientId")
+    def oauth_client_id(self) -> pulumi.Output[_builtins.str]:
+        """
+        Composite OAuth2 `client_id` (`<org_id>.<token_id>`) to use when the token is used as an OAuth2 client. Only present when `oauth_enabled`==`true`
+        """
+        return pulumi.get(self, "oauth_client_id")
+
+    @_builtins.property
+    @pulumi.getter(name="oauthEnabled")
+    def oauth_enabled(self) -> pulumi.Output[_builtins.bool]:
+        """
+        Whether this token can be used as an OAuth2 client. When enabled, the response includes an `oauth_client_id` to use as the OAuth2 `client_id`, and the token `key` is the `client_secret`
+        """
+        return pulumi.get(self, "oauth_enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="oauthPkceRequired")
+    def oauth_pkce_required(self) -> pulumi.Output[_builtins.bool]:
+        """
+        Require PKCE (`code_challenge` with `S256`) on the authorize request for all redirect URIs. PKCE is always enforced for loopback (`http://127.0.0.1[:port]`) redirects regardless of this flag; set this to also mandate it for the pre-registered `https` redirect URIs
+        """
+        return pulumi.get(self, "oauth_pkce_required")
+
+    @_builtins.property
+    @pulumi.getter(name="oauthRedirectUris")
+    def oauth_redirect_uris(self) -> pulumi.Output[Sequence[_builtins.str]]:
+        """
+        Pre-registered OAuth2 redirect URIs. Each must be an absolute `https` URL and is matched exactly at `/orgs/oauth/authorize`. The loopback URL `http://127.0.0.1[:port]` is always allowed for native/CLI clients and need not be listed
+        """
+        return pulumi.get(self, "oauth_redirect_uris")
+
+    @_builtins.property
+    @pulumi.getter(name="oauthTtl")
+    def oauth_ttl(self) -> pulumi.Output[_builtins.int]:
+        """
+        Access token TTL in seconds when the token is used as an OAuth2 client
+        """
+        return pulumi.get(self, "oauth_ttl")
 
     @_builtins.property
     @pulumi.getter(name="orgId")

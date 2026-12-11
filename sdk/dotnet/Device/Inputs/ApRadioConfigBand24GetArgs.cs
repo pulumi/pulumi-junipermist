@@ -25,7 +25,7 @@ namespace Pulumi.JuniperMist.Device.Inputs
         public Input<int>? AntGain { get; set; }
 
         /// <summary>
-        /// Radio chain mode for the 2.4 GHz radio. enum: `1x1`, `2x2`, `3x3`, `4x4`, `Default`.
+        /// Radio chain mode for the 2.4 GHz radio. enum: `1x1`, `1x4`, `2x2`, `3x3`, `4x4`, `Default`.
         /// </summary>
         [Input("antennaMode")]
         public Input<string>? AntennaMode { get; set; }

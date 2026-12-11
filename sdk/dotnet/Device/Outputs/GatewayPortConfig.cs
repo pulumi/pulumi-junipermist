@@ -150,7 +150,7 @@ namespace Pulumi.JuniperMist.Device.Outputs
         /// </summary>
         public readonly Outputs.GatewayPortConfigTrafficShaping? TrafficShaping;
         /// <summary>
-        /// Logical usage assigned to the port. enum: `HaControl`, `HaData`, `Lan`, `Wan`.
+        /// Logical usage assigned to the port. `HaLink` is the MNHA link port. enum: `HaControl`, `HaData`, `HaLink`, `Lan`, `Wan`.
         /// </summary>
         public readonly string Usage;
         /// <summary>

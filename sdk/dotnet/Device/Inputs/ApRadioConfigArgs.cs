@@ -37,7 +37,7 @@ namespace Pulumi.JuniperMist.Device.Inputs
         public Input<int>? AntGain6 { get; set; }
 
         /// <summary>
-        /// Selected radio chain mode for AP models that support antenna mode control. enum: `1x1`, `2x2`, `3x3`, `4x4`, `Default`.
+        /// Selected radio chain mode for AP models that support antenna mode control. enum: `1x1`, `1x4`, `2x2`, `3x3`, `4x4`, `Default`.
         /// </summary>
         [Input("antennaMode")]
         public Input<string>? AntennaMode { get; set; }

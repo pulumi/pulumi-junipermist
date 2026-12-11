@@ -30,15 +30,19 @@ namespace Pulumi.JuniperMist.Device.Outputs
         /// </summary>
         public readonly string? Network;
         /// <summary>
+        /// Out-of-band management IP configuration override for node1 in an HA cluster
+        /// </summary>
+        public readonly Outputs.SwitchOobIpConfigNode1? Node1;
+        /// <summary>
         /// IP assignment mode for the out-of-band management interface. enum: `Dhcp`, `Static`.
         /// </summary>
         public readonly string? Type;
         /// <summary>
-        /// If supported on the platform. If enabled, DNS will be using this routing-instance, too
+        /// If supported on the platform. If enabled, DNS will be using this routing-instance, too. EX/Junos switches, user-configurable (default `False`). AOS-CX, driven by the model's OOB mgmt port (true when present) and this field is ignored
         /// </summary>
         public readonly bool? UseMgmtVrf;
         /// <summary>
-        /// For host-out traffic (NTP/TACPLUS/RADIUS/SYSLOG/SNMP), if alternative source network/ip is desired
+        /// Whether to use `MgmtJunos` for host-out traffic (NTP/TACPLUS/RADIUS/SYSLOG/SNMP), if alternative source network/ip is desired
         /// </summary>
         public readonly bool? UseMgmtVrfForHostOut;
 
@@ -52,6 +56,8 @@ namespace Pulumi.JuniperMist.Device.Outputs
 
             string? network,
 
+            Outputs.SwitchOobIpConfigNode1? node1,
+
             string? type,
 
             bool? useMgmtVrf,
@@ -62,6 +68,7 @@ namespace Pulumi.JuniperMist.Device.Outputs
             Ip = ip;
             Netmask = netmask;
             Network = network;
+            Node1 = node1;
             Type = type;
             UseMgmtVrf = useMgmtVrf;
             UseMgmtVrfForHostOut = useMgmtVrfForHostOut;

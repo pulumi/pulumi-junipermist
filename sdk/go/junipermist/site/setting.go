@@ -119,6 +119,8 @@ type Setting struct {
 	Led SettingLedOutput `pulumi:"led"`
 	// AI assistant settings for Marvis at the site
 	Marvis SettingMarvisPtrOutput `pulumi:"marvis"`
+	// Multi-Node HA (MNHA) settings for SRX devices at the site, shared and inherited by both node device objects
+	MnhaConfig SettingMnhaConfigPtrOutput `pulumi:"mnhaConfig"`
 	// Mist Edge management access settings for the site
 	MxedgeMgmt SettingMxedgeMgmtPtrOutput `pulumi:"mxedgeMgmt"`
 	// Site Mist Tunnel configuration
@@ -272,6 +274,8 @@ type settingState struct {
 	Led *SettingLed `pulumi:"led"`
 	// AI assistant settings for Marvis at the site
 	Marvis *SettingMarvis `pulumi:"marvis"`
+	// Multi-Node HA (MNHA) settings for SRX devices at the site, shared and inherited by both node device objects
+	MnhaConfig *SettingMnhaConfig `pulumi:"mnhaConfig"`
 	// Mist Edge management access settings for the site
 	MxedgeMgmt *SettingMxedgeMgmt `pulumi:"mxedgeMgmt"`
 	// Site Mist Tunnel configuration
@@ -393,6 +397,8 @@ type SettingState struct {
 	Led SettingLedPtrInput
 	// AI assistant settings for Marvis at the site
 	Marvis SettingMarvisPtrInput
+	// Multi-Node HA (MNHA) settings for SRX devices at the site, shared and inherited by both node device objects
+	MnhaConfig SettingMnhaConfigPtrInput
 	// Mist Edge management access settings for the site
 	MxedgeMgmt SettingMxedgeMgmtPtrInput
 	// Site Mist Tunnel configuration
@@ -522,6 +528,8 @@ type settingArgs struct {
 	Led *SettingLed `pulumi:"led"`
 	// AI assistant settings for Marvis at the site
 	Marvis *SettingMarvis `pulumi:"marvis"`
+	// Multi-Node HA (MNHA) settings for SRX devices at the site, shared and inherited by both node device objects
+	MnhaConfig *SettingMnhaConfig `pulumi:"mnhaConfig"`
 	// Mist Edge management access settings for the site
 	MxedgeMgmt *SettingMxedgeMgmt `pulumi:"mxedgeMgmt"`
 	// Site Mist Tunnel configuration
@@ -638,6 +646,8 @@ type SettingArgs struct {
 	Led SettingLedPtrInput
 	// AI assistant settings for Marvis at the site
 	Marvis SettingMarvisPtrInput
+	// Multi-Node HA (MNHA) settings for SRX devices at the site, shared and inherited by both node device objects
+	MnhaConfig SettingMnhaConfigPtrInput
 	// Mist Edge management access settings for the site
 	MxedgeMgmt SettingMxedgeMgmtPtrInput
 	// Site Mist Tunnel configuration
@@ -905,6 +915,11 @@ func (o SettingOutput) Led() SettingLedOutput {
 // AI assistant settings for Marvis at the site
 func (o SettingOutput) Marvis() SettingMarvisPtrOutput {
 	return o.ApplyT(func(v *Setting) SettingMarvisPtrOutput { return v.Marvis }).(SettingMarvisPtrOutput)
+}
+
+// Multi-Node HA (MNHA) settings for SRX devices at the site, shared and inherited by both node device objects
+func (o SettingOutput) MnhaConfig() SettingMnhaConfigPtrOutput {
+	return o.ApplyT(func(v *Setting) SettingMnhaConfigPtrOutput { return v.MnhaConfig }).(SettingMnhaConfigPtrOutput)
 }
 
 // Mist Edge management access settings for the site

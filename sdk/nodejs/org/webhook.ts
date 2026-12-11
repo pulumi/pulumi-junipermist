@@ -90,7 +90,7 @@ export class Webhook extends pulumi.CustomResource {
     }
 
     /**
-     * Default action applied when none of the `rules` match the incoming event. enum: `permit`, `block`.
+     * Deprecated, replaced by per-topic `rules`: when no rule matches a message it is accepted by default. enum: `permit`, `block`.
      */
     declare public readonly defaultAction: pulumi.Output<string | undefined>;
     /**
@@ -138,9 +138,9 @@ export class Webhook extends pulumi.CustomResource {
      */
     declare public readonly orgId: pulumi.Output<string>;
     /**
-     * Optional filtering rules to override `topics`. Each rule permits or blocks events for a topic, optionally based on event payload matching criteria
+     * Optional per-topic filtering rules, `map<topic, list<rule>>`. Each rule accepts or drops messages of the topic, optionally based on message matching criteria. The first matching rule's `action` is applied, messages matching no rule are accepted
      */
-    declare public readonly rules: pulumi.Output<outputs.org.WebhookRule[] | undefined>;
+    declare public readonly rules: pulumi.Output<{[key: string]: outputs.org.WebhookRules[]} | undefined>;
     /**
      * Only if `type`=`http-post`
      */
@@ -247,7 +247,7 @@ export class Webhook extends pulumi.CustomResource {
  */
 export interface WebhookState {
     /**
-     * Default action applied when none of the `rules` match the incoming event. enum: `permit`, `block`.
+     * Deprecated, replaced by per-topic `rules`: when no rule matches a message it is accepted by default. enum: `permit`, `block`.
      */
     defaultAction?: pulumi.Input<string | undefined>;
     /**
@@ -295,9 +295,9 @@ export interface WebhookState {
      */
     orgId?: pulumi.Input<string | undefined>;
     /**
-     * Optional filtering rules to override `topics`. Each rule permits or blocks events for a topic, optionally based on event payload matching criteria
+     * Optional per-topic filtering rules, `map<topic, list<rule>>`. Each rule accepts or drops messages of the topic, optionally based on message matching criteria. The first matching rule's `action` is applied, messages matching no rule are accepted
      */
-    rules?: pulumi.Input<pulumi.Input<inputs.org.WebhookRule>[] | undefined>;
+    rules?: pulumi.Input<{[key: string]: pulumi.Input<pulumi.Input<inputs.org.WebhookRules>[]>} | undefined>;
     /**
      * Only if `type`=`http-post`
      */
@@ -333,7 +333,7 @@ export interface WebhookState {
  */
 export interface WebhookArgs {
     /**
-     * Default action applied when none of the `rules` match the incoming event. enum: `permit`, `block`.
+     * Deprecated, replaced by per-topic `rules`: when no rule matches a message it is accepted by default. enum: `permit`, `block`.
      */
     defaultAction?: pulumi.Input<string | undefined>;
     /**
@@ -381,9 +381,9 @@ export interface WebhookArgs {
      */
     orgId: pulumi.Input<string>;
     /**
-     * Optional filtering rules to override `topics`. Each rule permits or blocks events for a topic, optionally based on event payload matching criteria
+     * Optional per-topic filtering rules, `map<topic, list<rule>>`. Each rule accepts or drops messages of the topic, optionally based on message matching criteria. The first matching rule's `action` is applied, messages matching no rule are accepted
      */
-    rules?: pulumi.Input<pulumi.Input<inputs.org.WebhookRule>[] | undefined>;
+    rules?: pulumi.Input<{[key: string]: pulumi.Input<pulumi.Input<inputs.org.WebhookRules>[]>} | undefined>;
     /**
      * Only if `type`=`http-post`
      */

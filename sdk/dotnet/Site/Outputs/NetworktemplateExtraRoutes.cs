@@ -34,6 +34,10 @@ namespace Pulumi.JuniperMist.Site.Outputs
         /// </summary>
         public readonly int? Preference;
         /// <summary>
+        /// Optional route tag usable by routing policy. AOS-CX supports `1-4294967295`
+        /// </summary>
+        public readonly int? Tag;
+        /// <summary>
         /// Next-hop IPv4 address or ECMP next-hop IPv4 addresses for the route
         /// </summary>
         public readonly string Via;
@@ -50,6 +54,8 @@ namespace Pulumi.JuniperMist.Site.Outputs
 
             int? preference,
 
+            int? tag,
+
             string via)
         {
             Discard = discard;
@@ -57,6 +63,7 @@ namespace Pulumi.JuniperMist.Site.Outputs
             NextQualified = nextQualified;
             NoResolve = noResolve;
             Preference = preference;
+            Tag = tag;
             Via = via;
         }
     }

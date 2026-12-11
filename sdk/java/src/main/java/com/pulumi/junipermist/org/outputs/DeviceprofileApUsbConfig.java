@@ -19,7 +19,7 @@ public final class DeviceprofileApUsbConfig {
      */
     private @Nullable String cacert;
     /**
-     * @return Only if `type`==`imagotag`, channel selection, not needed by default, required for manual channel override only
+     * @return Only if `type`==`imagotag`, channel selection, 0-10, not needed by default, required for manual channel override only
      * 
      */
     private @Nullable Integer channel;
@@ -39,7 +39,7 @@ public final class DeviceprofileApUsbConfig {
      */
     private @Nullable Integer port;
     /**
-     * @return USB integration type for this legacy AP USB configuration. enum: `hanshow`, `imagotag`, `solum`.
+     * @return USB integration type for this legacy AP USB configuration. enum: `hanshow`, `imagotag`, `solum`, `vusion`.
      * 
      */
     private @Nullable String type;
@@ -49,7 +49,7 @@ public final class DeviceprofileApUsbConfig {
      */
     private @Nullable Boolean verifyCert;
     /**
-     * @return Only if `type`==`solum` or `type`==`hanshow`
+     * @return Only if `type`==`solum`, `type`==`hanshow` or `type`==`vusion`
      * 
      */
     private @Nullable Integer vlanId;
@@ -63,7 +63,7 @@ public final class DeviceprofileApUsbConfig {
         return Optional.ofNullable(this.cacert);
     }
     /**
-     * @return Only if `type`==`imagotag`, channel selection, not needed by default, required for manual channel override only
+     * @return Only if `type`==`imagotag`, channel selection, 0-10, not needed by default, required for manual channel override only
      * 
      */
     public Optional<Integer> channel() {
@@ -91,7 +91,7 @@ public final class DeviceprofileApUsbConfig {
         return Optional.ofNullable(this.port);
     }
     /**
-     * @return USB integration type for this legacy AP USB configuration. enum: `hanshow`, `imagotag`, `solum`.
+     * @return USB integration type for this legacy AP USB configuration. enum: `hanshow`, `imagotag`, `solum`, `vusion`.
      * 
      */
     public Optional<String> type() {
@@ -105,7 +105,7 @@ public final class DeviceprofileApUsbConfig {
         return Optional.ofNullable(this.verifyCert);
     }
     /**
-     * @return Only if `type`==`solum` or `type`==`hanshow`
+     * @return Only if `type`==`solum`, `type`==`hanshow` or `type`==`vusion`
      * 
      */
     public Optional<Integer> vlanId() {

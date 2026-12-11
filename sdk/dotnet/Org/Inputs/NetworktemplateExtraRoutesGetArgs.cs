@@ -49,6 +49,12 @@ namespace Pulumi.JuniperMist.Org.Inputs
         public Input<int>? Preference { get; set; }
 
         /// <summary>
+        /// Optional route tag usable by routing policy. AOS-CX supports `1-4294967295`
+        /// </summary>
+        [Input("tag")]
+        public Input<int>? Tag { get; set; }
+
+        /// <summary>
         /// Next-hop IPv4 address or ECMP next-hop IPv4 addresses for the route
         /// </summary>
         [Input("via", required: true)]

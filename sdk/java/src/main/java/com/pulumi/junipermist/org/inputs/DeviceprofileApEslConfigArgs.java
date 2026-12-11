@@ -33,14 +33,14 @@ public final class DeviceprofileApEslConfigArgs extends com.pulumi.resources.Res
     }
 
     /**
-     * Only if `type`==`imagotag` or `type`==`native`
+     * Only if `type`==`imagotag` or `type`==`native`. Channel selection, 0-10, not needed by default, required for manual channel override only
      * 
      */
     @Import(name="channel")
     private @Nullable Output<Integer> channel;
 
     /**
-     * @return Only if `type`==`imagotag` or `type`==`native`
+     * @return Only if `type`==`imagotag` or `type`==`native`. Channel selection, 0-10, not needed by default, required for manual channel override only
      * 
      */
     public Optional<Output<Integer>> channel() {
@@ -78,14 +78,14 @@ public final class DeviceprofileApEslConfigArgs extends com.pulumi.resources.Res
     }
 
     /**
-     * Only if `type`==`imagotag` or `type`==`native`
+     * Only if `type`==`imagotag` or `type`==`native`. Defaults to 0
      * 
      */
     @Import(name="port")
     private @Nullable Output<Integer> port;
 
     /**
-     * @return Only if `type`==`imagotag` or `type`==`native`
+     * @return Only if `type`==`imagotag` or `type`==`native`. Defaults to 0
      * 
      */
     public Optional<Output<Integer>> port() {
@@ -93,14 +93,14 @@ public final class DeviceprofileApEslConfigArgs extends com.pulumi.resources.Res
     }
 
     /**
-     * ESL integration type to enable on the AP. enum: `hanshow`, `imagotag`, `native`, `solum`.
+     * ESL integration type to enable on the AP. enum: `hanshow`, `imagotag`, `native`, `solum`, `vusion`.
      * 
      */
     @Import(name="type")
     private @Nullable Output<String> type;
 
     /**
-     * @return ESL integration type to enable on the AP. enum: `hanshow`, `imagotag`, `native`, `solum`.
+     * @return ESL integration type to enable on the AP. enum: `hanshow`, `imagotag`, `native`, `solum`, `vusion`.
      * 
      */
     public Optional<Output<String>> type() {
@@ -123,14 +123,14 @@ public final class DeviceprofileApEslConfigArgs extends com.pulumi.resources.Res
     }
 
     /**
-     * Only if `type`==`solum` or `type`==`hanshow`
+     * Only if `type`==`solum`, `type`==`hanshow` or `type`==`vusion`
      * 
      */
     @Import(name="vlanId")
     private @Nullable Output<Integer> vlanId;
 
     /**
-     * @return Only if `type`==`solum` or `type`==`hanshow`
+     * @return Only if `type`==`solum`, `type`==`hanshow` or `type`==`vusion`
      * 
      */
     public Optional<Output<Integer>> vlanId() {
@@ -190,7 +190,7 @@ public final class DeviceprofileApEslConfigArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param channel Only if `type`==`imagotag` or `type`==`native`
+         * @param channel Only if `type`==`imagotag` or `type`==`native`. Channel selection, 0-10, not needed by default, required for manual channel override only
          * 
          * @return builder
          * 
@@ -201,7 +201,7 @@ public final class DeviceprofileApEslConfigArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param channel Only if `type`==`imagotag` or `type`==`native`
+         * @param channel Only if `type`==`imagotag` or `type`==`native`. Channel selection, 0-10, not needed by default, required for manual channel override only
          * 
          * @return builder
          * 
@@ -253,7 +253,7 @@ public final class DeviceprofileApEslConfigArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param port Only if `type`==`imagotag` or `type`==`native`
+         * @param port Only if `type`==`imagotag` or `type`==`native`. Defaults to 0
          * 
          * @return builder
          * 
@@ -264,7 +264,7 @@ public final class DeviceprofileApEslConfigArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param port Only if `type`==`imagotag` or `type`==`native`
+         * @param port Only if `type`==`imagotag` or `type`==`native`. Defaults to 0
          * 
          * @return builder
          * 
@@ -274,7 +274,7 @@ public final class DeviceprofileApEslConfigArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param type ESL integration type to enable on the AP. enum: `hanshow`, `imagotag`, `native`, `solum`.
+         * @param type ESL integration type to enable on the AP. enum: `hanshow`, `imagotag`, `native`, `solum`, `vusion`.
          * 
          * @return builder
          * 
@@ -285,7 +285,7 @@ public final class DeviceprofileApEslConfigArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param type ESL integration type to enable on the AP. enum: `hanshow`, `imagotag`, `native`, `solum`.
+         * @param type ESL integration type to enable on the AP. enum: `hanshow`, `imagotag`, `native`, `solum`, `vusion`.
          * 
          * @return builder
          * 
@@ -316,7 +316,7 @@ public final class DeviceprofileApEslConfigArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param vlanId Only if `type`==`solum` or `type`==`hanshow`
+         * @param vlanId Only if `type`==`solum`, `type`==`hanshow` or `type`==`vusion`
          * 
          * @return builder
          * 
@@ -327,7 +327,7 @@ public final class DeviceprofileApEslConfigArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param vlanId Only if `type`==`solum` or `type`==`hanshow`
+         * @param vlanId Only if `type`==`solum`, `type`==`hanshow` or `type`==`vusion`
          * 
          * @return builder
          * 

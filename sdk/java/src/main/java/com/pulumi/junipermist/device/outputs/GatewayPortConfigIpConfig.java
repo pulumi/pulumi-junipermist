@@ -43,6 +43,11 @@ public final class GatewayPortConfigIpConfig {
      */
     private @Nullable String ip6;
     /**
+     * @return For SRX MNHA only. Virtual IP address shared by the two nodes on this interface
+     * 
+     */
+    private @Nullable String mnhaVip;
+    /**
      * @return Used only if `subnet` is not specified in `networks`. Interface Netmask (i.e. &#34;/24&#34;) or a Variable (i.e. &#34;{{myvar}}&#34;)
      * 
      */
@@ -127,6 +132,13 @@ public final class GatewayPortConfigIpConfig {
         return Optional.ofNullable(this.ip6);
     }
     /**
+     * @return For SRX MNHA only. Virtual IP address shared by the two nodes on this interface
+     * 
+     */
+    public Optional<String> mnhaVip() {
+        return Optional.ofNullable(this.mnhaVip);
+    }
+    /**
      * @return Used only if `subnet` is not specified in `networks`. Interface Netmask (i.e. &#34;/24&#34;) or a Variable (i.e. &#34;{{myvar}}&#34;)
      * 
      */
@@ -198,6 +210,7 @@ public final class GatewayPortConfigIpConfig {
         private @Nullable String gateway6;
         private @Nullable String ip;
         private @Nullable String ip6;
+        private @Nullable String mnhaVip;
         private @Nullable String netmask;
         private @Nullable String netmask6;
         private @Nullable String network;
@@ -215,6 +228,7 @@ public final class GatewayPortConfigIpConfig {
     	      this.gateway6 = defaults.gateway6;
     	      this.ip = defaults.ip;
     	      this.ip6 = defaults.ip6;
+    	      this.mnhaVip = defaults.mnhaVip;
     	      this.netmask = defaults.netmask;
     	      this.netmask6 = defaults.netmask6;
     	      this.network = defaults.network;
@@ -265,6 +279,12 @@ public final class GatewayPortConfigIpConfig {
         public Builder ip6(@Nullable String ip6) {
 
             this.ip6 = ip6;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder mnhaVip(@Nullable String mnhaVip) {
+
+            this.mnhaVip = mnhaVip;
             return this;
         }
         @CustomType.Setter
@@ -323,6 +343,7 @@ public final class GatewayPortConfigIpConfig {
             _resultValue.gateway6 = gateway6;
             _resultValue.ip = ip;
             _resultValue.ip6 = ip6;
+            _resultValue.mnhaVip = mnhaVip;
             _resultValue.netmask = netmask;
             _resultValue.netmask6 = netmask6;
             _resultValue.network = network;

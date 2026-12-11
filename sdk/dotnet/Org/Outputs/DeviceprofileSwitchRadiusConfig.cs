@@ -58,6 +58,10 @@ namespace Pulumi.JuniperMist.Org.Outputs
         /// </summary>
         public readonly string? Network;
         /// <summary>
+        /// By default, when a hostname is used for RADIUS, the hostname is resolved into an IP when generating configs, and failures to resolve prevent the config from being pushed. Set to `True` to not resolve the RADIUS hostname
+        /// </summary>
+        public readonly bool? NoResolveRadiusHostname;
+        /// <summary>
         /// Use `Network` or `SourceIp`. Explicit source IP address for RADIUS traffic
         /// </summary>
         public readonly string? SourceIp;
@@ -86,6 +90,8 @@ namespace Pulumi.JuniperMist.Org.Outputs
 
             string? network,
 
+            bool? noResolveRadiusHostname,
+
             string? sourceIp)
         {
             AcctImmediateUpdate = acctImmediateUpdate;
@@ -99,6 +105,7 @@ namespace Pulumi.JuniperMist.Org.Outputs
             CoaPort = coaPort;
             FastDot1xTimers = fastDot1xTimers;
             Network = network;
+            NoResolveRadiusHostname = noResolveRadiusHostname;
             SourceIp = sourceIp;
         }
     }

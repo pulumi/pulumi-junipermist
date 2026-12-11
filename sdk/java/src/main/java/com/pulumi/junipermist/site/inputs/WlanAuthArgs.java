@@ -34,6 +34,21 @@ public final class WlanAuthArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
+     * Whether to disable GTK/GMK group rekey (for broadcast/multicast traffic). Only honored on AP firmware &lt; 0.15
+     * 
+     */
+    @Import(name="disableGtkRekey")
+    private @Nullable Output<Boolean> disableGtkRekey;
+
+    /**
+     * @return Whether to disable GTK/GMK group rekey (for broadcast/multicast traffic). Only honored on AP firmware &lt; 0.15
+     * 
+     */
+    public Optional<Output<Boolean>> disableGtkRekey() {
+        return Optional.ofNullable(this.disableGtkRekey);
+    }
+
+    /**
      * Whether to trigger EAP reauth when the session ends
      * 
      */
@@ -232,6 +247,7 @@ public final class WlanAuthArgs extends com.pulumi.resources.ResourceArgs {
 
     private WlanAuthArgs(WlanAuthArgs $) {
         this.anticlogThreshold = $.anticlogThreshold;
+        this.disableGtkRekey = $.disableGtkRekey;
         this.eapReauth = $.eapReauth;
         this.enableBeaconProtection = $.enableBeaconProtection;
         this.enableGcmp256 = $.enableGcmp256;
@@ -284,6 +300,27 @@ public final class WlanAuthArgs extends com.pulumi.resources.ResourceArgs {
          */
         public Builder anticlogThreshold(Integer anticlogThreshold) {
             return anticlogThreshold(Output.of(anticlogThreshold));
+        }
+
+        /**
+         * @param disableGtkRekey Whether to disable GTK/GMK group rekey (for broadcast/multicast traffic). Only honored on AP firmware &lt; 0.15
+         * 
+         * @return builder
+         * 
+         */
+        public Builder disableGtkRekey(@Nullable Output<Boolean> disableGtkRekey) {
+            $.disableGtkRekey = disableGtkRekey;
+            return this;
+        }
+
+        /**
+         * @param disableGtkRekey Whether to disable GTK/GMK group rekey (for broadcast/multicast traffic). Only honored on AP firmware &lt; 0.15
+         * 
+         * @return builder
+         * 
+         */
+        public Builder disableGtkRekey(Boolean disableGtkRekey) {
+            return disableGtkRekey(Output.of(disableGtkRekey));
         }
 
         /**
