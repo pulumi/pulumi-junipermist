@@ -103,6 +103,12 @@ namespace Pulumi.JuniperMist.Site.Inputs
         public Input<bool>? EnableQos { get; set; }
 
         /// <summary>
+        /// Only if `Mode`!=`Dynamic`. Switch platform(s) this port usage is applied to. Junos switches use `Junos`, `junos+aoscx` and `All`; AOS-CX switches use `Aoscx`, `Aos`, `junos+aoscx` and `All`. enum: `Aos`, `Aoscx`, `All`, `Junos`, `junos+aoscx`.
+        /// </summary>
+        [Input("family")]
+        public Input<string>? Family { get; set; }
+
+        /// <summary>
         /// Only if `Mode`!=`Dynamic` and `PortAuth`==`Dot1x`. Which network to put the device into if the device cannot do dot1x. default is null (i.e. not allowed)
         /// </summary>
         [Input("guestNetwork")]
@@ -203,6 +209,12 @@ namespace Pulumi.JuniperMist.Site.Inputs
         /// </summary>
         [Input("poeKeepStateWhenReboot")]
         public Input<bool>? PoeKeepStateWhenReboot { get; set; }
+
+        /// <summary>
+        /// Only if `Mode`!=`Dynamic`. Whether to enable detection of legacy (pre-standard) PoE powered devices on ports using this port usage. Ignored when `PoeDisabled`==`True`, when `Family`==`junos+aoscx`, or on switch models without legacy PD support
+        /// </summary>
+        [Input("poeLegacyPd")]
+        public Input<bool>? PoeLegacyPd { get; set; }
 
         /// <summary>
         /// Only if `Mode`!=`Dynamic`. PoE priority for ports using this port usage. enum: `Low`, `High`.

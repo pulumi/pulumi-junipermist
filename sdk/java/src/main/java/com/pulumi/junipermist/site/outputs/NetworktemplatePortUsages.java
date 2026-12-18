@@ -87,6 +87,11 @@ public final class NetworktemplatePortUsages {
      */
     private @Nullable Boolean enableQos;
     /**
+     * @return Only if `mode`!=`dynamic`. Switch platform(s) this port usage is applied to. Junos switches use `junos`, `junos+aoscx` and `all`; AOS-CX switches use `aoscx`, `aos`, `junos+aoscx` and `all`. enum: `aos`, `aoscx`, `all`, `junos`, `junos+aoscx`.
+     * 
+     */
+    private @Nullable String family;
+    /**
      * @return Only if `mode`!=`dynamic` and `portAuth`==`dot1x`. Which network to put the device into if the device cannot do dot1x. default is null (i.e. not allowed)
      * 
      */
@@ -166,6 +171,11 @@ public final class NetworktemplatePortUsages {
      * 
      */
     private @Nullable Boolean poeKeepStateWhenReboot;
+    /**
+     * @return Only if `mode`!=`dynamic`. Whether to enable detection of legacy (pre-standard) PoE powered devices on ports using this port usage. Ignored when `poeDisabled`==`true`, when `family`==`junos+aoscx`, or on switch models without legacy PD support
+     * 
+     */
+    private @Nullable Boolean poeLegacyPd;
     /**
      * @return Only if `mode`!=`dynamic`. PoE priority for ports using this port usage. enum: `low`, `high`.
      * 
@@ -362,6 +372,13 @@ public final class NetworktemplatePortUsages {
         return Optional.ofNullable(this.enableQos);
     }
     /**
+     * @return Only if `mode`!=`dynamic`. Switch platform(s) this port usage is applied to. Junos switches use `junos`, `junos+aoscx` and `all`; AOS-CX switches use `aoscx`, `aos`, `junos+aoscx` and `all`. enum: `aos`, `aoscx`, `all`, `junos`, `junos+aoscx`.
+     * 
+     */
+    public Optional<String> family() {
+        return Optional.ofNullable(this.family);
+    }
+    /**
      * @return Only if `mode`!=`dynamic` and `portAuth`==`dot1x`. Which network to put the device into if the device cannot do dot1x. default is null (i.e. not allowed)
      * 
      */
@@ -472,6 +489,13 @@ public final class NetworktemplatePortUsages {
      */
     public Optional<Boolean> poeKeepStateWhenReboot() {
         return Optional.ofNullable(this.poeKeepStateWhenReboot);
+    }
+    /**
+     * @return Only if `mode`!=`dynamic`. Whether to enable detection of legacy (pre-standard) PoE powered devices on ports using this port usage. Ignored when `poeDisabled`==`true`, when `family`==`junos+aoscx`, or on switch models without legacy PD support
+     * 
+     */
+    public Optional<Boolean> poeLegacyPd() {
+        return Optional.ofNullable(this.poeLegacyPd);
     }
     /**
      * @return Only if `mode`!=`dynamic`. PoE priority for ports using this port usage. enum: `low`, `high`.
@@ -630,6 +654,7 @@ public final class NetworktemplatePortUsages {
         private @Nullable List<String> dynamicVlanNetworks;
         private @Nullable Boolean enableMacAuth;
         private @Nullable Boolean enableQos;
+        private @Nullable String family;
         private @Nullable String guestNetwork;
         private @Nullable Boolean interIsolationNetworkLink;
         private @Nullable Boolean interSwitchLink;
@@ -646,6 +671,7 @@ public final class NetworktemplatePortUsages {
         private @Nullable Boolean persistMac;
         private @Nullable Boolean poeDisabled;
         private @Nullable Boolean poeKeepStateWhenReboot;
+        private @Nullable Boolean poeLegacyPd;
         private @Nullable String poePriority;
         private @Nullable String portAuth;
         private @Nullable String portNetwork;
@@ -682,6 +708,7 @@ public final class NetworktemplatePortUsages {
     	      this.dynamicVlanNetworks = defaults.dynamicVlanNetworks;
     	      this.enableMacAuth = defaults.enableMacAuth;
     	      this.enableQos = defaults.enableQos;
+    	      this.family = defaults.family;
     	      this.guestNetwork = defaults.guestNetwork;
     	      this.interIsolationNetworkLink = defaults.interIsolationNetworkLink;
     	      this.interSwitchLink = defaults.interSwitchLink;
@@ -698,6 +725,7 @@ public final class NetworktemplatePortUsages {
     	      this.persistMac = defaults.persistMac;
     	      this.poeDisabled = defaults.poeDisabled;
     	      this.poeKeepStateWhenReboot = defaults.poeKeepStateWhenReboot;
+    	      this.poeLegacyPd = defaults.poeLegacyPd;
     	      this.poePriority = defaults.poePriority;
     	      this.portAuth = defaults.portAuth;
     	      this.portNetwork = defaults.portNetwork;
@@ -807,6 +835,12 @@ public final class NetworktemplatePortUsages {
             return this;
         }
         @CustomType.Setter
+        public Builder family(@Nullable String family) {
+
+            this.family = family;
+            return this;
+        }
+        @CustomType.Setter
         public Builder guestNetwork(@Nullable String guestNetwork) {
 
             this.guestNetwork = guestNetwork;
@@ -903,6 +937,12 @@ public final class NetworktemplatePortUsages {
         public Builder poeKeepStateWhenReboot(@Nullable Boolean poeKeepStateWhenReboot) {
 
             this.poeKeepStateWhenReboot = poeKeepStateWhenReboot;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder poeLegacyPd(@Nullable Boolean poeLegacyPd) {
+
+            this.poeLegacyPd = poeLegacyPd;
             return this;
         }
         @CustomType.Setter
@@ -1038,6 +1078,7 @@ public final class NetworktemplatePortUsages {
             _resultValue.dynamicVlanNetworks = dynamicVlanNetworks;
             _resultValue.enableMacAuth = enableMacAuth;
             _resultValue.enableQos = enableQos;
+            _resultValue.family = family;
             _resultValue.guestNetwork = guestNetwork;
             _resultValue.interIsolationNetworkLink = interIsolationNetworkLink;
             _resultValue.interSwitchLink = interSwitchLink;
@@ -1054,6 +1095,7 @@ public final class NetworktemplatePortUsages {
             _resultValue.persistMac = persistMac;
             _resultValue.poeDisabled = poeDisabled;
             _resultValue.poeKeepStateWhenReboot = poeKeepStateWhenReboot;
+            _resultValue.poeLegacyPd = poeLegacyPd;
             _resultValue.poePriority = poePriority;
             _resultValue.portAuth = portAuth;
             _resultValue.portNetwork = portNetwork;

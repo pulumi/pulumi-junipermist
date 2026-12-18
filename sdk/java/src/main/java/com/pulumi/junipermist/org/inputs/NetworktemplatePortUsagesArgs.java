@@ -231,6 +231,21 @@ public final class NetworktemplatePortUsagesArgs extends com.pulumi.resources.Re
     }
 
     /**
+     * Only if `mode`!=`dynamic`. Switch platform(s) this port usage is applied to. Junos switches use `junos`, `junos+aoscx` and `all`; AOS-CX switches use `aoscx`, `aos`, `junos+aoscx` and `all`. enum: `aos`, `aoscx`, `all`, `junos`, `junos+aoscx`.
+     * 
+     */
+    @Import(name="family")
+    private @Nullable Output<String> family;
+
+    /**
+     * @return Only if `mode`!=`dynamic`. Switch platform(s) this port usage is applied to. Junos switches use `junos`, `junos+aoscx` and `all`; AOS-CX switches use `aoscx`, `aos`, `junos+aoscx` and `all`. enum: `aos`, `aoscx`, `all`, `junos`, `junos+aoscx`.
+     * 
+     */
+    public Optional<Output<String>> family() {
+        return Optional.ofNullable(this.family);
+    }
+
+    /**
      * Only if `mode`!=`dynamic` and `portAuth`==`dot1x`. Which network to put the device into if the device cannot do dot1x. default is null (i.e. not allowed)
      * 
      */
@@ -468,6 +483,21 @@ public final class NetworktemplatePortUsagesArgs extends com.pulumi.resources.Re
      */
     public Optional<Output<Boolean>> poeKeepStateWhenReboot() {
         return Optional.ofNullable(this.poeKeepStateWhenReboot);
+    }
+
+    /**
+     * Only if `mode`!=`dynamic`. Whether to enable detection of legacy (pre-standard) PoE powered devices on ports using this port usage. Ignored when `poeDisabled`==`true`, when `family`==`junos+aoscx`, or on switch models without legacy PD support
+     * 
+     */
+    @Import(name="poeLegacyPd")
+    private @Nullable Output<Boolean> poeLegacyPd;
+
+    /**
+     * @return Only if `mode`!=`dynamic`. Whether to enable detection of legacy (pre-standard) PoE powered devices on ports using this port usage. Ignored when `poeDisabled`==`true`, when `family`==`junos+aoscx`, or on switch models without legacy PD support
+     * 
+     */
+    public Optional<Output<Boolean>> poeLegacyPd() {
+        return Optional.ofNullable(this.poeLegacyPd);
     }
 
     /**
@@ -772,6 +802,7 @@ public final class NetworktemplatePortUsagesArgs extends com.pulumi.resources.Re
         this.dynamicVlanNetworks = $.dynamicVlanNetworks;
         this.enableMacAuth = $.enableMacAuth;
         this.enableQos = $.enableQos;
+        this.family = $.family;
         this.guestNetwork = $.guestNetwork;
         this.interIsolationNetworkLink = $.interIsolationNetworkLink;
         this.interSwitchLink = $.interSwitchLink;
@@ -788,6 +819,7 @@ public final class NetworktemplatePortUsagesArgs extends com.pulumi.resources.Re
         this.persistMac = $.persistMac;
         this.poeDisabled = $.poeDisabled;
         this.poeKeepStateWhenReboot = $.poeKeepStateWhenReboot;
+        this.poeLegacyPd = $.poeLegacyPd;
         this.poePriority = $.poePriority;
         this.portAuth = $.portAuth;
         this.portNetwork = $.portNetwork;
@@ -1129,6 +1161,27 @@ public final class NetworktemplatePortUsagesArgs extends com.pulumi.resources.Re
          */
         public Builder enableQos(Boolean enableQos) {
             return enableQos(Output.of(enableQos));
+        }
+
+        /**
+         * @param family Only if `mode`!=`dynamic`. Switch platform(s) this port usage is applied to. Junos switches use `junos`, `junos+aoscx` and `all`; AOS-CX switches use `aoscx`, `aos`, `junos+aoscx` and `all`. enum: `aos`, `aoscx`, `all`, `junos`, `junos+aoscx`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder family(@Nullable Output<String> family) {
+            $.family = family;
+            return this;
+        }
+
+        /**
+         * @param family Only if `mode`!=`dynamic`. Switch platform(s) this port usage is applied to. Junos switches use `junos`, `junos+aoscx` and `all`; AOS-CX switches use `aoscx`, `aos`, `junos+aoscx` and `all`. enum: `aos`, `aoscx`, `all`, `junos`, `junos+aoscx`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder family(String family) {
+            return family(Output.of(family));
         }
 
         /**
@@ -1475,6 +1528,27 @@ public final class NetworktemplatePortUsagesArgs extends com.pulumi.resources.Re
          */
         public Builder poeKeepStateWhenReboot(Boolean poeKeepStateWhenReboot) {
             return poeKeepStateWhenReboot(Output.of(poeKeepStateWhenReboot));
+        }
+
+        /**
+         * @param poeLegacyPd Only if `mode`!=`dynamic`. Whether to enable detection of legacy (pre-standard) PoE powered devices on ports using this port usage. Ignored when `poeDisabled`==`true`, when `family`==`junos+aoscx`, or on switch models without legacy PD support
+         * 
+         * @return builder
+         * 
+         */
+        public Builder poeLegacyPd(@Nullable Output<Boolean> poeLegacyPd) {
+            $.poeLegacyPd = poeLegacyPd;
+            return this;
+        }
+
+        /**
+         * @param poeLegacyPd Only if `mode`!=`dynamic`. Whether to enable detection of legacy (pre-standard) PoE powered devices on ports using this port usage. Ignored when `poeDisabled`==`true`, when `family`==`junos+aoscx`, or on switch models without legacy PD support
+         * 
+         * @return builder
+         * 
+         */
+        public Builder poeLegacyPd(Boolean poeLegacyPd) {
+            return poeLegacyPd(Output.of(poeLegacyPd));
         }
 
         /**

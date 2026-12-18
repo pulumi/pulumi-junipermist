@@ -15152,6 +15152,8 @@ class SwitchPortUsages(dict):
             suggest = "poe_disabled"
         elif key == "poeKeepStateWhenReboot":
             suggest = "poe_keep_state_when_reboot"
+        elif key == "poeLegacyPd":
+            suggest = "poe_legacy_pd"
         elif key == "poePriority":
             suggest = "poe_priority"
         elif key == "portAuth":
@@ -15211,6 +15213,7 @@ class SwitchPortUsages(dict):
                  dynamic_vlan_networks: Optional[Sequence[_builtins.str]] = None,
                  enable_mac_auth: Optional[_builtins.bool] = None,
                  enable_qos: Optional[_builtins.bool] = None,
+                 family: Optional[_builtins.str] = None,
                  guest_network: Optional[_builtins.str] = None,
                  inter_isolation_network_link: Optional[_builtins.bool] = None,
                  inter_switch_link: Optional[_builtins.bool] = None,
@@ -15227,6 +15230,7 @@ class SwitchPortUsages(dict):
                  persist_mac: Optional[_builtins.bool] = None,
                  poe_disabled: Optional[_builtins.bool] = None,
                  poe_keep_state_when_reboot: Optional[_builtins.bool] = None,
+                 poe_legacy_pd: Optional[_builtins.bool] = None,
                  poe_priority: Optional[_builtins.str] = None,
                  port_auth: Optional[_builtins.str] = None,
                  port_network: Optional[_builtins.str] = None,
@@ -15260,6 +15264,7 @@ class SwitchPortUsages(dict):
         :param Sequence[_builtins.str] dynamic_vlan_networks: Only if `mode`!=`dynamic` and `port_auth`==`dot1x`. Networks or VLANs that RADIUS can return for dynamic VLAN assignment
         :param _builtins.bool enable_mac_auth: Only if `mode`!=`dynamic` and `port_auth`==`dot1x`. Whether to enable MAC Auth
         :param _builtins.bool enable_qos: Only if `mode`!=`dynamic`
+        :param _builtins.str family: Only if `mode`!=`dynamic`. Switch platform(s) this port usage is applied to. Junos switches use `junos`, `junos+aoscx` and `all`; AOS-CX switches use `aoscx`, `aos`, `junos+aoscx` and `all`. enum: `aos`, `aoscx`, `all`, `junos`, `junos+aoscx`.
         :param _builtins.str guest_network: Only if `mode`!=`dynamic` and `port_auth`==`dot1x`. Which network to put the device into if the device cannot do dot1x. default is null (i.e. not allowed)
         :param _builtins.bool inter_isolation_network_link: Only if `mode`!=`dynamic`. `inter_isolation_network_link` is used together with `isolation` under networks, signaling that this port connects to isolated networks
         :param _builtins.bool inter_switch_link: Only if `mode`!=`dynamic`. `inter_switch_link` is used together with `isolation` under networks. NOTE: `inter_switch_link` works only between Juniper devices. This has to be applied to both ports connected together
@@ -15276,6 +15281,7 @@ class SwitchPortUsages(dict):
         :param _builtins.bool persist_mac: Only if `mode`==`access` and `port_auth`!=`dot1x`. Whether the port should retain dynamically learned MAC addresses
         :param _builtins.bool poe_disabled: Only if `mode`!=`dynamic`. Whether PoE capabilities are disabled for a port
         :param _builtins.bool poe_keep_state_when_reboot: Only if `mode`!=`dynamic`. Whether Perpetual PoE is enabled; keeps PoE state across reboots
+        :param _builtins.bool poe_legacy_pd: Only if `mode`!=`dynamic`. Whether to enable detection of legacy (pre-standard) PoE powered devices on ports using this port usage. Ignored when `poe_disabled`==`true`, when `family`==`junos+aoscx`, or on switch models without legacy PD support
         :param _builtins.str poe_priority: Only if `mode`!=`dynamic`. PoE priority for ports using this port usage. enum: `low`, `high`.
         :param _builtins.str port_auth: Only if `mode`!=`dynamic`. 802.1X authentication mode for this port usage. enum: `dot1x`.
         :param _builtins.str port_network: Only if `mode`!=`dynamic`. Native network/vlan for untagged traffic
@@ -15323,6 +15329,8 @@ class SwitchPortUsages(dict):
             pulumi.set(__self__, "enable_mac_auth", enable_mac_auth)
         if enable_qos is not None:
             pulumi.set(__self__, "enable_qos", enable_qos)
+        if family is not None:
+            pulumi.set(__self__, "family", family)
         if guest_network is not None:
             pulumi.set(__self__, "guest_network", guest_network)
         if inter_isolation_network_link is not None:
@@ -15355,6 +15363,8 @@ class SwitchPortUsages(dict):
             pulumi.set(__self__, "poe_disabled", poe_disabled)
         if poe_keep_state_when_reboot is not None:
             pulumi.set(__self__, "poe_keep_state_when_reboot", poe_keep_state_when_reboot)
+        if poe_legacy_pd is not None:
+            pulumi.set(__self__, "poe_legacy_pd", poe_legacy_pd)
         if poe_priority is not None:
             pulumi.set(__self__, "poe_priority", poe_priority)
         if port_auth is not None:
@@ -15505,6 +15515,14 @@ class SwitchPortUsages(dict):
         return pulumi.get(self, "enable_qos")
 
     @_builtins.property
+    @pulumi.getter
+    def family(self) -> Optional[_builtins.str]:
+        """
+        Only if `mode`!=`dynamic`. Switch platform(s) this port usage is applied to. Junos switches use `junos`, `junos+aoscx` and `all`; AOS-CX switches use `aoscx`, `aos`, `junos+aoscx` and `all`. enum: `aos`, `aoscx`, `all`, `junos`, `junos+aoscx`.
+        """
+        return pulumi.get(self, "family")
+
+    @_builtins.property
     @pulumi.getter(name="guestNetwork")
     def guest_network(self) -> Optional[_builtins.str]:
         """
@@ -15631,6 +15649,14 @@ class SwitchPortUsages(dict):
         Only if `mode`!=`dynamic`. Whether Perpetual PoE is enabled; keeps PoE state across reboots
         """
         return pulumi.get(self, "poe_keep_state_when_reboot")
+
+    @_builtins.property
+    @pulumi.getter(name="poeLegacyPd")
+    def poe_legacy_pd(self) -> Optional[_builtins.bool]:
+        """
+        Only if `mode`!=`dynamic`. Whether to enable detection of legacy (pre-standard) PoE powered devices on ports using this port usage. Ignored when `poe_disabled`==`true`, when `family`==`junos+aoscx`, or on switch models without legacy PD support
+        """
+        return pulumi.get(self, "poe_legacy_pd")
 
     @_builtins.property
     @pulumi.getter(name="poePriority")
@@ -16031,6 +16057,7 @@ class SwitchRadiusConfig(dict):
                  auth_servers_timeout: Optional[_builtins.int] = None,
                  coa_enabled: Optional[_builtins.bool] = None,
                  coa_port: Optional[_builtins.str] = None,
+                 enabled: Optional[_builtins.bool] = None,
                  fast_dot1x_timers: Optional[_builtins.bool] = None,
                  network: Optional[_builtins.str] = None,
                  no_resolve_radius_hostname: Optional[_builtins.bool] = None,
@@ -16045,6 +16072,7 @@ class SwitchRadiusConfig(dict):
         :param _builtins.int auth_servers_timeout: RADIUS auth session timeout
         :param _builtins.bool coa_enabled: Whether RADIUS Change of Authorization (CoA) is enabled
         :param _builtins.str coa_port: UDP port used for RADIUS Change of Authorization (CoA)
+        :param _builtins.bool enabled: Whether port-access RADIUS is enabled
         :param _builtins.bool fast_dot1x_timers: Whether fast 802.1X timers are enabled for RADIUS authentication
         :param _builtins.str network: Use `network`or `source_ip`. Which network the RADIUS server resides, if there's static IP for this network, we'd use it as source-ip
         :param _builtins.bool no_resolve_radius_hostname: By default, when a hostname is used for RADIUS, the hostname is resolved into an IP when generating configs, and failures to resolve prevent the config from being pushed. Set to `true` to not resolve the RADIUS hostname
@@ -16068,6 +16096,8 @@ class SwitchRadiusConfig(dict):
             pulumi.set(__self__, "coa_enabled", coa_enabled)
         if coa_port is not None:
             pulumi.set(__self__, "coa_port", coa_port)
+        if enabled is not None:
+            pulumi.set(__self__, "enabled", enabled)
         if fast_dot1x_timers is not None:
             pulumi.set(__self__, "fast_dot1x_timers", fast_dot1x_timers)
         if network is not None:
@@ -16148,6 +16178,14 @@ class SwitchRadiusConfig(dict):
         UDP port used for RADIUS Change of Authorization (CoA)
         """
         return pulumi.get(self, "coa_port")
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> Optional[_builtins.bool]:
+        """
+        Whether port-access RADIUS is enabled
+        """
+        return pulumi.get(self, "enabled")
 
     @_builtins.property
     @pulumi.getter(name="fastDot1xTimers")

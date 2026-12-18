@@ -62,6 +62,11 @@ public final class SwitchRadiusConfig {
      */
     private @Nullable String coaPort;
     /**
+     * @return Whether port-access RADIUS is enabled
+     * 
+     */
+    private @Nullable Boolean enabled;
+    /**
      * @return Whether fast 802.1X timers are enabled for RADIUS authentication
      * 
      */
@@ -147,6 +152,13 @@ public final class SwitchRadiusConfig {
         return Optional.ofNullable(this.coaPort);
     }
     /**
+     * @return Whether port-access RADIUS is enabled
+     * 
+     */
+    public Optional<Boolean> enabled() {
+        return Optional.ofNullable(this.enabled);
+    }
+    /**
      * @return Whether fast 802.1X timers are enabled for RADIUS authentication
      * 
      */
@@ -193,6 +205,7 @@ public final class SwitchRadiusConfig {
         private @Nullable Integer authServersTimeout;
         private @Nullable Boolean coaEnabled;
         private @Nullable String coaPort;
+        private @Nullable Boolean enabled;
         private @Nullable Boolean fastDot1xTimers;
         private @Nullable String network;
         private @Nullable Boolean noResolveRadiusHostname;
@@ -209,6 +222,7 @@ public final class SwitchRadiusConfig {
     	      this.authServersTimeout = defaults.authServersTimeout;
     	      this.coaEnabled = defaults.coaEnabled;
     	      this.coaPort = defaults.coaPort;
+    	      this.enabled = defaults.enabled;
     	      this.fastDot1xTimers = defaults.fastDot1xTimers;
     	      this.network = defaults.network;
     	      this.noResolveRadiusHostname = defaults.noResolveRadiusHostname;
@@ -276,6 +290,12 @@ public final class SwitchRadiusConfig {
             return this;
         }
         @CustomType.Setter
+        public Builder enabled(@Nullable Boolean enabled) {
+
+            this.enabled = enabled;
+            return this;
+        }
+        @CustomType.Setter
         public Builder fastDot1xTimers(@Nullable Boolean fastDot1xTimers) {
 
             this.fastDot1xTimers = fastDot1xTimers;
@@ -310,6 +330,7 @@ public final class SwitchRadiusConfig {
             _resultValue.authServersTimeout = authServersTimeout;
             _resultValue.coaEnabled = coaEnabled;
             _resultValue.coaPort = coaPort;
+            _resultValue.enabled = enabled;
             _resultValue.fastDot1xTimers = fastDot1xTimers;
             _resultValue.network = network;
             _resultValue.noResolveRadiusHostname = noResolveRadiusHostname;

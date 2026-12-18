@@ -156,6 +156,21 @@ public final class SwitchRadiusConfigArgs extends com.pulumi.resources.ResourceA
     }
 
     /**
+     * Whether port-access RADIUS is enabled
+     * 
+     */
+    @Import(name="enabled")
+    private @Nullable Output<Boolean> enabled;
+
+    /**
+     * @return Whether port-access RADIUS is enabled
+     * 
+     */
+    public Optional<Output<Boolean>> enabled() {
+        return Optional.ofNullable(this.enabled);
+    }
+
+    /**
      * Whether fast 802.1X timers are enabled for RADIUS authentication
      * 
      */
@@ -227,6 +242,7 @@ public final class SwitchRadiusConfigArgs extends com.pulumi.resources.ResourceA
         this.authServersTimeout = $.authServersTimeout;
         this.coaEnabled = $.coaEnabled;
         this.coaPort = $.coaPort;
+        this.enabled = $.enabled;
         this.fastDot1xTimers = $.fastDot1xTimers;
         this.network = $.network;
         this.noResolveRadiusHostname = $.noResolveRadiusHostname;
@@ -458,6 +474,27 @@ public final class SwitchRadiusConfigArgs extends com.pulumi.resources.ResourceA
          */
         public Builder coaPort(String coaPort) {
             return coaPort(Output.of(coaPort));
+        }
+
+        /**
+         * @param enabled Whether port-access RADIUS is enabled
+         * 
+         * @return builder
+         * 
+         */
+        public Builder enabled(@Nullable Output<Boolean> enabled) {
+            $.enabled = enabled;
+            return this;
+        }
+
+        /**
+         * @param enabled Whether port-access RADIUS is enabled
+         * 
+         * @return builder
+         * 
+         */
+        public Builder enabled(Boolean enabled) {
+            return enabled(Output.of(enabled));
         }
 
         /**

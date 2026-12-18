@@ -7004,6 +7004,10 @@ export namespace device {
          */
         enableQos?: boolean;
         /**
+         * Only if `mode`!=`dynamic`. Switch platform(s) this port usage is applied to. Junos switches use `junos`, `junos+aoscx` and `all`; AOS-CX switches use `aoscx`, `aos`, `junos+aoscx` and `all`. enum: `aos`, `aoscx`, `all`, `junos`, `junos+aoscx`.
+         */
+        family?: string;
+        /**
          * Only if `mode`!=`dynamic` and `portAuth`==`dot1x`. Which network to put the device into if the device cannot do dot1x. default is null (i.e. not allowed)
          */
         guestNetwork?: string;
@@ -7067,6 +7071,10 @@ export namespace device {
          * Only if `mode`!=`dynamic`. Whether Perpetual PoE is enabled; keeps PoE state across reboots
          */
         poeKeepStateWhenReboot?: boolean;
+        /**
+         * Only if `mode`!=`dynamic`. Whether to enable detection of legacy (pre-standard) PoE powered devices on ports using this port usage. Ignored when `poeDisabled`==`true`, when `family`==`junos+aoscx`, or on switch models without legacy PD support
+         */
+        poeLegacyPd?: boolean;
         /**
          * Only if `mode`!=`dynamic`. PoE priority for ports using this port usage. enum: `low`, `high`.
          */
@@ -7234,6 +7242,10 @@ export namespace device {
          * UDP port used for RADIUS Change of Authorization (CoA)
          */
         coaPort: string;
+        /**
+         * Whether port-access RADIUS is enabled
+         */
+        enabled?: boolean;
         /**
          * Whether fast 802.1X timers are enabled for RADIUS authentication
          */
@@ -12003,6 +12015,10 @@ export namespace org {
          */
         enableQos?: boolean;
         /**
+         * Only if `mode`!=`dynamic`. Switch platform(s) this port usage is applied to. Junos switches use `junos`, `junos+aoscx` and `all`; AOS-CX switches use `aoscx`, `aos`, `junos+aoscx` and `all`. enum: `aos`, `aoscx`, `all`, `junos`, `junos+aoscx`.
+         */
+        family?: string;
+        /**
          * Only if `mode`!=`dynamic` and `portAuth`==`dot1x`. Which network to put the device into if the device cannot do dot1x. default is null (i.e. not allowed)
          */
         guestNetwork?: string;
@@ -12066,6 +12082,10 @@ export namespace org {
          * Only if `mode`!=`dynamic`. Whether Perpetual PoE is enabled; keeps PoE state across reboots
          */
         poeKeepStateWhenReboot?: boolean;
+        /**
+         * Only if `mode`!=`dynamic`. Whether to enable detection of legacy (pre-standard) PoE powered devices on ports using this port usage. Ignored when `poeDisabled`==`true`, when `family`==`junos+aoscx`, or on switch models without legacy PD support
+         */
+        poeLegacyPd?: boolean;
         /**
          * Only if `mode`!=`dynamic`. PoE priority for ports using this port usage. enum: `low`, `high`.
          */
@@ -12233,6 +12253,10 @@ export namespace org {
          * UDP port used for RADIUS Change of Authorization (CoA)
          */
         coaPort: string;
+        /**
+         * Whether port-access RADIUS is enabled
+         */
+        enabled?: boolean;
         /**
          * Whether fast 802.1X timers are enabled for RADIUS authentication
          */
@@ -19844,6 +19868,10 @@ export namespace org {
          */
         enableQos?: boolean;
         /**
+         * Only if `mode`!=`dynamic`. Switch platform(s) this port usage is applied to. Junos switches use `junos`, `junos+aoscx` and `all`; AOS-CX switches use `aoscx`, `aos`, `junos+aoscx` and `all`. enum: `aos`, `aoscx`, `all`, `junos`, `junos+aoscx`.
+         */
+        family?: string;
+        /**
          * Only if `mode`!=`dynamic` and `portAuth`==`dot1x`. Which network to put the device into if the device cannot do dot1x. default is null (i.e. not allowed)
          */
         guestNetwork?: string;
@@ -19907,6 +19935,10 @@ export namespace org {
          * Only if `mode`!=`dynamic`. Whether Perpetual PoE is enabled; keeps PoE state across reboots
          */
         poeKeepStateWhenReboot: boolean;
+        /**
+         * Only if `mode`!=`dynamic`. Whether to enable detection of legacy (pre-standard) PoE powered devices on ports using this port usage. Ignored when `poeDisabled`==`true`, when `family`==`junos+aoscx`, or on switch models without legacy PD support
+         */
+        poeLegacyPd?: boolean;
         /**
          * Only if `mode`!=`dynamic`. PoE priority for ports using this port usage. enum: `low`, `high`.
          */
@@ -20078,6 +20110,10 @@ export namespace org {
          * UDP port used for RADIUS Change of Authorization (CoA)
          */
         coaPort: string;
+        /**
+         * Whether port-access RADIUS is enabled
+         */
+        enabled?: boolean;
         /**
          * Whether fast 802.1X timers are enabled for RADIUS authentication
          */
@@ -26417,6 +26453,10 @@ export namespace site {
          */
         enableQos?: boolean;
         /**
+         * Only if `mode`!=`dynamic`. Switch platform(s) this port usage is applied to. Junos switches use `junos`, `junos+aoscx` and `all`; AOS-CX switches use `aoscx`, `aos`, `junos+aoscx` and `all`. enum: `aos`, `aoscx`, `all`, `junos`, `junos+aoscx`.
+         */
+        family?: string;
+        /**
          * Only if `mode`!=`dynamic` and `portAuth`==`dot1x`. Which network to put the device into if the device cannot do dot1x. default is null (i.e. not allowed)
          */
         guestNetwork?: string;
@@ -26480,6 +26520,10 @@ export namespace site {
          * Only if `mode`!=`dynamic`. Whether Perpetual PoE is enabled; keeps PoE state across reboots
          */
         poeKeepStateWhenReboot: boolean;
+        /**
+         * Only if `mode`!=`dynamic`. Whether to enable detection of legacy (pre-standard) PoE powered devices on ports using this port usage. Ignored when `poeDisabled`==`true`, when `family`==`junos+aoscx`, or on switch models without legacy PD support
+         */
+        poeLegacyPd?: boolean;
         /**
          * Only if `mode`!=`dynamic`. PoE priority for ports using this port usage. enum: `low`, `high`.
          */
@@ -26651,6 +26695,10 @@ export namespace site {
          * UDP port used for RADIUS Change of Authorization (CoA)
          */
         coaPort: string;
+        /**
+         * Whether port-access RADIUS is enabled
+         */
+        enabled?: boolean;
         /**
          * Whether fast 802.1X timers are enabled for RADIUS authentication
          */
