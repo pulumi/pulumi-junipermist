@@ -25515,6 +25515,8 @@ type DeviceprofileSwitchPortUsages struct {
 	EnableMacAuth *bool `pulumi:"enableMacAuth"`
 	// Only if `mode`!=`dynamic`
 	EnableQos *bool `pulumi:"enableQos"`
+	// Only if `mode`!=`dynamic`. Switch platform(s) this port usage is applied to. Junos switches use `junos`, `junos+aoscx` and `all`; AOS-CX switches use `aoscx`, `aos`, `junos+aoscx` and `all`. enum: `aos`, `aoscx`, `all`, `junos`, `junos+aoscx`.
+	Family *string `pulumi:"family"`
 	// Only if `mode`!=`dynamic` and `portAuth`==`dot1x`. Which network to put the device into if the device cannot do dot1x. default is null (i.e. not allowed)
 	GuestNetwork *string `pulumi:"guestNetwork"`
 	// Only if `mode`!=`dynamic`. `interIsolationNetworkLink` is used together with `isolation` under networks, signaling that this port connects to isolated networks
@@ -25547,6 +25549,8 @@ type DeviceprofileSwitchPortUsages struct {
 	PoeDisabled *bool `pulumi:"poeDisabled"`
 	// Only if `mode`!=`dynamic`. Whether Perpetual PoE is enabled; keeps PoE state across reboots
 	PoeKeepStateWhenReboot *bool `pulumi:"poeKeepStateWhenReboot"`
+	// Only if `mode`!=`dynamic`. Whether to enable detection of legacy (pre-standard) PoE powered devices on ports using this port usage. Ignored when `poeDisabled`==`true`, when `family`==`junos+aoscx`, or on switch models without legacy PD support
+	PoeLegacyPd *bool `pulumi:"poeLegacyPd"`
 	// Only if `mode`!=`dynamic`. PoE priority for ports using this port usage. enum: `low`, `high`.
 	PoePriority *string `pulumi:"poePriority"`
 	// Only if `mode`!=`dynamic`. 802.1X authentication mode for this port usage. enum: `dot1x`.
@@ -25625,6 +25629,8 @@ type DeviceprofileSwitchPortUsagesArgs struct {
 	EnableMacAuth pulumi.BoolPtrInput `pulumi:"enableMacAuth"`
 	// Only if `mode`!=`dynamic`
 	EnableQos pulumi.BoolPtrInput `pulumi:"enableQos"`
+	// Only if `mode`!=`dynamic`. Switch platform(s) this port usage is applied to. Junos switches use `junos`, `junos+aoscx` and `all`; AOS-CX switches use `aoscx`, `aos`, `junos+aoscx` and `all`. enum: `aos`, `aoscx`, `all`, `junos`, `junos+aoscx`.
+	Family pulumi.StringPtrInput `pulumi:"family"`
 	// Only if `mode`!=`dynamic` and `portAuth`==`dot1x`. Which network to put the device into if the device cannot do dot1x. default is null (i.e. not allowed)
 	GuestNetwork pulumi.StringPtrInput `pulumi:"guestNetwork"`
 	// Only if `mode`!=`dynamic`. `interIsolationNetworkLink` is used together with `isolation` under networks, signaling that this port connects to isolated networks
@@ -25657,6 +25663,8 @@ type DeviceprofileSwitchPortUsagesArgs struct {
 	PoeDisabled pulumi.BoolPtrInput `pulumi:"poeDisabled"`
 	// Only if `mode`!=`dynamic`. Whether Perpetual PoE is enabled; keeps PoE state across reboots
 	PoeKeepStateWhenReboot pulumi.BoolPtrInput `pulumi:"poeKeepStateWhenReboot"`
+	// Only if `mode`!=`dynamic`. Whether to enable detection of legacy (pre-standard) PoE powered devices on ports using this port usage. Ignored when `poeDisabled`==`true`, when `family`==`junos+aoscx`, or on switch models without legacy PD support
+	PoeLegacyPd pulumi.BoolPtrInput `pulumi:"poeLegacyPd"`
 	// Only if `mode`!=`dynamic`. PoE priority for ports using this port usage. enum: `low`, `high`.
 	PoePriority pulumi.StringPtrInput `pulumi:"poePriority"`
 	// Only if `mode`!=`dynamic`. 802.1X authentication mode for this port usage. enum: `dot1x`.
@@ -25816,6 +25824,11 @@ func (o DeviceprofileSwitchPortUsagesOutput) EnableQos() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v DeviceprofileSwitchPortUsages) *bool { return v.EnableQos }).(pulumi.BoolPtrOutput)
 }
 
+// Only if `mode`!=`dynamic`. Switch platform(s) this port usage is applied to. Junos switches use `junos`, `junos+aoscx` and `all`; AOS-CX switches use `aoscx`, `aos`, `junos+aoscx` and `all`. enum: `aos`, `aoscx`, `all`, `junos`, `junos+aoscx`.
+func (o DeviceprofileSwitchPortUsagesOutput) Family() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DeviceprofileSwitchPortUsages) *string { return v.Family }).(pulumi.StringPtrOutput)
+}
+
 // Only if `mode`!=`dynamic` and `portAuth`==`dot1x`. Which network to put the device into if the device cannot do dot1x. default is null (i.e. not allowed)
 func (o DeviceprofileSwitchPortUsagesOutput) GuestNetwork() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DeviceprofileSwitchPortUsages) *string { return v.GuestNetwork }).(pulumi.StringPtrOutput)
@@ -25894,6 +25907,11 @@ func (o DeviceprofileSwitchPortUsagesOutput) PoeDisabled() pulumi.BoolPtrOutput 
 // Only if `mode`!=`dynamic`. Whether Perpetual PoE is enabled; keeps PoE state across reboots
 func (o DeviceprofileSwitchPortUsagesOutput) PoeKeepStateWhenReboot() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v DeviceprofileSwitchPortUsages) *bool { return v.PoeKeepStateWhenReboot }).(pulumi.BoolPtrOutput)
+}
+
+// Only if `mode`!=`dynamic`. Whether to enable detection of legacy (pre-standard) PoE powered devices on ports using this port usage. Ignored when `poeDisabled`==`true`, when `family`==`junos+aoscx`, or on switch models without legacy PD support
+func (o DeviceprofileSwitchPortUsagesOutput) PoeLegacyPd() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v DeviceprofileSwitchPortUsages) *bool { return v.PoeLegacyPd }).(pulumi.BoolPtrOutput)
 }
 
 // Only if `mode`!=`dynamic`. PoE priority for ports using this port usage. enum: `low`, `high`.
@@ -26407,6 +26425,8 @@ type DeviceprofileSwitchRadiusConfig struct {
 	CoaEnabled *bool `pulumi:"coaEnabled"`
 	// UDP port used for RADIUS Change of Authorization (CoA)
 	CoaPort *string `pulumi:"coaPort"`
+	// Whether port-access RADIUS is enabled
+	Enabled *bool `pulumi:"enabled"`
 	// Whether fast 802.1X timers are enabled for RADIUS authentication
 	FastDot1xTimers *bool `pulumi:"fastDot1xTimers"`
 	// Use `network`or `sourceIp`. Which network the RADIUS server resides, if there's static IP for this network, we'd use it as source-ip
@@ -26447,6 +26467,8 @@ type DeviceprofileSwitchRadiusConfigArgs struct {
 	CoaEnabled pulumi.BoolPtrInput `pulumi:"coaEnabled"`
 	// UDP port used for RADIUS Change of Authorization (CoA)
 	CoaPort pulumi.StringPtrInput `pulumi:"coaPort"`
+	// Whether port-access RADIUS is enabled
+	Enabled pulumi.BoolPtrInput `pulumi:"enabled"`
 	// Whether fast 802.1X timers are enabled for RADIUS authentication
 	FastDot1xTimers pulumi.BoolPtrInput `pulumi:"fastDot1xTimers"`
 	// Use `network`or `sourceIp`. Which network the RADIUS server resides, if there's static IP for this network, we'd use it as source-ip
@@ -26583,6 +26605,11 @@ func (o DeviceprofileSwitchRadiusConfigOutput) CoaPort() pulumi.StringPtrOutput 
 	return o.ApplyT(func(v DeviceprofileSwitchRadiusConfig) *string { return v.CoaPort }).(pulumi.StringPtrOutput)
 }
 
+// Whether port-access RADIUS is enabled
+func (o DeviceprofileSwitchRadiusConfigOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v DeviceprofileSwitchRadiusConfig) *bool { return v.Enabled }).(pulumi.BoolPtrOutput)
+}
+
 // Whether fast 802.1X timers are enabled for RADIUS authentication
 func (o DeviceprofileSwitchRadiusConfigOutput) FastDot1xTimers() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v DeviceprofileSwitchRadiusConfig) *bool { return v.FastDot1xTimers }).(pulumi.BoolPtrOutput)
@@ -26715,6 +26742,16 @@ func (o DeviceprofileSwitchRadiusConfigPtrOutput) CoaPort() pulumi.StringPtrOutp
 		}
 		return v.CoaPort
 	}).(pulumi.StringPtrOutput)
+}
+
+// Whether port-access RADIUS is enabled
+func (o DeviceprofileSwitchRadiusConfigPtrOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *DeviceprofileSwitchRadiusConfig) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Enabled
+	}).(pulumi.BoolPtrOutput)
 }
 
 // Whether fast 802.1X timers are enabled for RADIUS authentication
@@ -65167,6 +65204,8 @@ type NetworktemplatePortUsages struct {
 	EnableMacAuth *bool `pulumi:"enableMacAuth"`
 	// Only if `mode`!=`dynamic`
 	EnableQos *bool `pulumi:"enableQos"`
+	// Only if `mode`!=`dynamic`. Switch platform(s) this port usage is applied to. Junos switches use `junos`, `junos+aoscx` and `all`; AOS-CX switches use `aoscx`, `aos`, `junos+aoscx` and `all`. enum: `aos`, `aoscx`, `all`, `junos`, `junos+aoscx`.
+	Family *string `pulumi:"family"`
 	// Only if `mode`!=`dynamic` and `portAuth`==`dot1x`. Which network to put the device into if the device cannot do dot1x. default is null (i.e. not allowed)
 	GuestNetwork *string `pulumi:"guestNetwork"`
 	// Only if `mode`!=`dynamic`. `interIsolationNetworkLink` is used together with `isolation` under networks, signaling that this port connects to isolated networks
@@ -65199,6 +65238,8 @@ type NetworktemplatePortUsages struct {
 	PoeDisabled *bool `pulumi:"poeDisabled"`
 	// Only if `mode`!=`dynamic`. Whether Perpetual PoE is enabled; keeps PoE state across reboots
 	PoeKeepStateWhenReboot *bool `pulumi:"poeKeepStateWhenReboot"`
+	// Only if `mode`!=`dynamic`. Whether to enable detection of legacy (pre-standard) PoE powered devices on ports using this port usage. Ignored when `poeDisabled`==`true`, when `family`==`junos+aoscx`, or on switch models without legacy PD support
+	PoeLegacyPd *bool `pulumi:"poeLegacyPd"`
 	// Only if `mode`!=`dynamic`. PoE priority for ports using this port usage. enum: `low`, `high`.
 	PoePriority *string `pulumi:"poePriority"`
 	// Only if `mode`!=`dynamic`. 802.1X authentication mode for this port usage. enum: `dot1x`.
@@ -65279,6 +65320,8 @@ type NetworktemplatePortUsagesArgs struct {
 	EnableMacAuth pulumi.BoolPtrInput `pulumi:"enableMacAuth"`
 	// Only if `mode`!=`dynamic`
 	EnableQos pulumi.BoolPtrInput `pulumi:"enableQos"`
+	// Only if `mode`!=`dynamic`. Switch platform(s) this port usage is applied to. Junos switches use `junos`, `junos+aoscx` and `all`; AOS-CX switches use `aoscx`, `aos`, `junos+aoscx` and `all`. enum: `aos`, `aoscx`, `all`, `junos`, `junos+aoscx`.
+	Family pulumi.StringPtrInput `pulumi:"family"`
 	// Only if `mode`!=`dynamic` and `portAuth`==`dot1x`. Which network to put the device into if the device cannot do dot1x. default is null (i.e. not allowed)
 	GuestNetwork pulumi.StringPtrInput `pulumi:"guestNetwork"`
 	// Only if `mode`!=`dynamic`. `interIsolationNetworkLink` is used together with `isolation` under networks, signaling that this port connects to isolated networks
@@ -65311,6 +65354,8 @@ type NetworktemplatePortUsagesArgs struct {
 	PoeDisabled pulumi.BoolPtrInput `pulumi:"poeDisabled"`
 	// Only if `mode`!=`dynamic`. Whether Perpetual PoE is enabled; keeps PoE state across reboots
 	PoeKeepStateWhenReboot pulumi.BoolPtrInput `pulumi:"poeKeepStateWhenReboot"`
+	// Only if `mode`!=`dynamic`. Whether to enable detection of legacy (pre-standard) PoE powered devices on ports using this port usage. Ignored when `poeDisabled`==`true`, when `family`==`junos+aoscx`, or on switch models without legacy PD support
+	PoeLegacyPd pulumi.BoolPtrInput `pulumi:"poeLegacyPd"`
 	// Only if `mode`!=`dynamic`. PoE priority for ports using this port usage. enum: `low`, `high`.
 	PoePriority pulumi.StringPtrInput `pulumi:"poePriority"`
 	// Only if `mode`!=`dynamic`. 802.1X authentication mode for this port usage. enum: `dot1x`.
@@ -65472,6 +65517,11 @@ func (o NetworktemplatePortUsagesOutput) EnableQos() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v NetworktemplatePortUsages) *bool { return v.EnableQos }).(pulumi.BoolPtrOutput)
 }
 
+// Only if `mode`!=`dynamic`. Switch platform(s) this port usage is applied to. Junos switches use `junos`, `junos+aoscx` and `all`; AOS-CX switches use `aoscx`, `aos`, `junos+aoscx` and `all`. enum: `aos`, `aoscx`, `all`, `junos`, `junos+aoscx`.
+func (o NetworktemplatePortUsagesOutput) Family() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NetworktemplatePortUsages) *string { return v.Family }).(pulumi.StringPtrOutput)
+}
+
 // Only if `mode`!=`dynamic` and `portAuth`==`dot1x`. Which network to put the device into if the device cannot do dot1x. default is null (i.e. not allowed)
 func (o NetworktemplatePortUsagesOutput) GuestNetwork() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v NetworktemplatePortUsages) *string { return v.GuestNetwork }).(pulumi.StringPtrOutput)
@@ -65550,6 +65600,11 @@ func (o NetworktemplatePortUsagesOutput) PoeDisabled() pulumi.BoolPtrOutput {
 // Only if `mode`!=`dynamic`. Whether Perpetual PoE is enabled; keeps PoE state across reboots
 func (o NetworktemplatePortUsagesOutput) PoeKeepStateWhenReboot() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v NetworktemplatePortUsages) *bool { return v.PoeKeepStateWhenReboot }).(pulumi.BoolPtrOutput)
+}
+
+// Only if `mode`!=`dynamic`. Whether to enable detection of legacy (pre-standard) PoE powered devices on ports using this port usage. Ignored when `poeDisabled`==`true`, when `family`==`junos+aoscx`, or on switch models without legacy PD support
+func (o NetworktemplatePortUsagesOutput) PoeLegacyPd() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v NetworktemplatePortUsages) *bool { return v.PoeLegacyPd }).(pulumi.BoolPtrOutput)
 }
 
 // Only if `mode`!=`dynamic`. PoE priority for ports using this port usage. enum: `low`, `high`.
@@ -66066,6 +66121,8 @@ type NetworktemplateRadiusConfig struct {
 	CoaEnabled *bool `pulumi:"coaEnabled"`
 	// UDP port used for RADIUS Change of Authorization (CoA)
 	CoaPort *string `pulumi:"coaPort"`
+	// Whether port-access RADIUS is enabled
+	Enabled *bool `pulumi:"enabled"`
 	// Whether fast 802.1X timers are enabled for RADIUS authentication
 	FastDot1xTimers *bool `pulumi:"fastDot1xTimers"`
 	// Use `network`or `sourceIp`. Which network the RADIUS server resides, if there's static IP for this network, we'd use it as source-ip
@@ -66106,6 +66163,8 @@ type NetworktemplateRadiusConfigArgs struct {
 	CoaEnabled pulumi.BoolPtrInput `pulumi:"coaEnabled"`
 	// UDP port used for RADIUS Change of Authorization (CoA)
 	CoaPort pulumi.StringPtrInput `pulumi:"coaPort"`
+	// Whether port-access RADIUS is enabled
+	Enabled pulumi.BoolPtrInput `pulumi:"enabled"`
 	// Whether fast 802.1X timers are enabled for RADIUS authentication
 	FastDot1xTimers pulumi.BoolPtrInput `pulumi:"fastDot1xTimers"`
 	// Use `network`or `sourceIp`. Which network the RADIUS server resides, if there's static IP for this network, we'd use it as source-ip
@@ -66236,6 +66295,11 @@ func (o NetworktemplateRadiusConfigOutput) CoaEnabled() pulumi.BoolPtrOutput {
 // UDP port used for RADIUS Change of Authorization (CoA)
 func (o NetworktemplateRadiusConfigOutput) CoaPort() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v NetworktemplateRadiusConfig) *string { return v.CoaPort }).(pulumi.StringPtrOutput)
+}
+
+// Whether port-access RADIUS is enabled
+func (o NetworktemplateRadiusConfigOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v NetworktemplateRadiusConfig) *bool { return v.Enabled }).(pulumi.BoolPtrOutput)
 }
 
 // Whether fast 802.1X timers are enabled for RADIUS authentication
@@ -66370,6 +66434,16 @@ func (o NetworktemplateRadiusConfigPtrOutput) CoaPort() pulumi.StringPtrOutput {
 		}
 		return v.CoaPort
 	}).(pulumi.StringPtrOutput)
+}
+
+// Whether port-access RADIUS is enabled
+func (o NetworktemplateRadiusConfigPtrOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *NetworktemplateRadiusConfig) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Enabled
+	}).(pulumi.BoolPtrOutput)
 }
 
 // Whether fast 802.1X timers are enabled for RADIUS authentication

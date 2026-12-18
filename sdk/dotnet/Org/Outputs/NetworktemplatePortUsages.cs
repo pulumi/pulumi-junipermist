@@ -70,6 +70,10 @@ namespace Pulumi.JuniperMist.Org.Outputs
         /// </summary>
         public readonly bool? EnableQos;
         /// <summary>
+        /// Only if `Mode`!=`Dynamic`. Switch platform(s) this port usage is applied to. Junos switches use `Junos`, `junos+aoscx` and `All`; AOS-CX switches use `Aoscx`, `Aos`, `junos+aoscx` and `All`. enum: `Aos`, `Aoscx`, `All`, `Junos`, `junos+aoscx`.
+        /// </summary>
+        public readonly string? Family;
+        /// <summary>
         /// Only if `Mode`!=`Dynamic` and `PortAuth`==`Dot1x`. Which network to put the device into if the device cannot do dot1x. default is null (i.e. not allowed)
         /// </summary>
         public readonly string? GuestNetwork;
@@ -133,6 +137,10 @@ namespace Pulumi.JuniperMist.Org.Outputs
         /// Only if `Mode`!=`Dynamic`. Whether Perpetual PoE is enabled; keeps PoE state across reboots
         /// </summary>
         public readonly bool? PoeKeepStateWhenReboot;
+        /// <summary>
+        /// Only if `Mode`!=`Dynamic`. Whether to enable detection of legacy (pre-standard) PoE powered devices on ports using this port usage. Ignored when `PoeDisabled`==`True`, when `Family`==`junos+aoscx`, or on switch models without legacy PD support
+        /// </summary>
+        public readonly bool? PoeLegacyPd;
         /// <summary>
         /// Only if `Mode`!=`Dynamic`. PoE priority for ports using this port usage. enum: `Low`, `High`.
         /// </summary>
@@ -240,6 +248,8 @@ namespace Pulumi.JuniperMist.Org.Outputs
 
             bool? enableQos,
 
+            string? family,
+
             string? guestNetwork,
 
             bool? interIsolationNetworkLink,
@@ -271,6 +281,8 @@ namespace Pulumi.JuniperMist.Org.Outputs
             bool? poeDisabled,
 
             bool? poeKeepStateWhenReboot,
+
+            bool? poeLegacyPd,
 
             string? poePriority,
 
@@ -324,6 +336,7 @@ namespace Pulumi.JuniperMist.Org.Outputs
             DynamicVlanNetworks = dynamicVlanNetworks;
             EnableMacAuth = enableMacAuth;
             EnableQos = enableQos;
+            Family = family;
             GuestNetwork = guestNetwork;
             InterIsolationNetworkLink = interIsolationNetworkLink;
             InterSwitchLink = interSwitchLink;
@@ -340,6 +353,7 @@ namespace Pulumi.JuniperMist.Org.Outputs
             PersistMac = persistMac;
             PoeDisabled = poeDisabled;
             PoeKeepStateWhenReboot = poeKeepStateWhenReboot;
+            PoeLegacyPd = poeLegacyPd;
             PoePriority = poePriority;
             PortAuth = portAuth;
             PortNetwork = portNetwork;

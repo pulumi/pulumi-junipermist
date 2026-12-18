@@ -50,6 +50,10 @@ namespace Pulumi.JuniperMist.Site.Outputs
         /// </summary>
         public readonly string? CoaPort;
         /// <summary>
+        /// Whether port-access RADIUS is enabled
+        /// </summary>
+        public readonly bool? Enabled;
+        /// <summary>
         /// Whether fast 802.1X timers are enabled for RADIUS authentication
         /// </summary>
         public readonly bool? FastDot1xTimers;
@@ -86,6 +90,8 @@ namespace Pulumi.JuniperMist.Site.Outputs
 
             string? coaPort,
 
+            bool? enabled,
+
             bool? fastDot1xTimers,
 
             string? network,
@@ -103,6 +109,7 @@ namespace Pulumi.JuniperMist.Site.Outputs
             AuthServersTimeout = authServersTimeout;
             CoaEnabled = coaEnabled;
             CoaPort = coaPort;
+            Enabled = enabled;
             FastDot1xTimers = fastDot1xTimers;
             Network = network;
             NoResolveRadiusHostname = noResolveRadiusHostname;

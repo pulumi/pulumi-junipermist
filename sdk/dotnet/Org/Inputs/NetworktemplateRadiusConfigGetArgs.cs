@@ -79,6 +79,12 @@ namespace Pulumi.JuniperMist.Org.Inputs
         public Input<string>? CoaPort { get; set; }
 
         /// <summary>
+        /// Whether port-access RADIUS is enabled
+        /// </summary>
+        [Input("enabled")]
+        public Input<bool>? Enabled { get; set; }
+
+        /// <summary>
         /// Whether fast 802.1X timers are enabled for RADIUS authentication
         /// </summary>
         [Input("fastDot1xTimers")]
