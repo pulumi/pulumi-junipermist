@@ -215,15 +215,15 @@ def get_inventory(mac: Optional[_builtins.str] = None,
         unassigned=pulumi.get(__ret__, 'unassigned'),
         vc=pulumi.get(__ret__, 'vc'),
         vc_mac=pulumi.get(__ret__, 'vc_mac'))
-def get_inventory_output(mac: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                         model: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_inventory_output(mac: pulumi.Input[Optional[_builtins.str]] = None,
+                         model: pulumi.Input[Optional[_builtins.str]] = None,
                          org_id: pulumi.Input[Optional[_builtins.str]] = None,
-                         serial: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                         site_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                         type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                         unassigned: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                         vc: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                         vc_mac: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                         serial: pulumi.Input[Optional[_builtins.str]] = None,
+                         site_id: pulumi.Input[Optional[_builtins.str]] = None,
+                         type: pulumi.Input[Optional[_builtins.str]] = None,
+                         unassigned: pulumi.Input[Optional[_builtins.bool]] = None,
+                         vc: pulumi.Input[Optional[_builtins.bool]] = None,
+                         vc_mac: pulumi.Input[Optional[_builtins.str]] = None,
                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetInventoryResult]:
     """
     This data source provides the list of Devices in the Org inventory.
